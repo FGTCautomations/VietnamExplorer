@@ -17,7 +17,7 @@ This is a premium mobile-first Vietnam travel application built with a modern fu
 ### Backend Architecture
 - **Runtime**: Node.js with Express.js server
 - **Language**: TypeScript with ES modules
-- **Database**: PostgreSQL with Drizzle ORM for type-safe database operations
+- **Database**: Supabase PostgreSQL with Drizzle ORM for type-safe database operations
 - **Authentication**: Replit Auth with OpenID Connect (OIDC) integration
 - **Session Management**: Express sessions with PostgreSQL storage
 - **File Handling**: Multer for image uploads with local filesystem storage
@@ -64,7 +64,7 @@ This is a premium mobile-first Vietnam travel application built with a modern fu
 ## External Dependencies
 
 ### Core Dependencies
-- **@neondatabase/serverless**: PostgreSQL connection with serverless compatibility
+- **pg**: PostgreSQL client for Supabase database connection
 - **drizzle-orm**: Type-safe SQL query builder and ORM
 - **@stripe/stripe-js** & **@stripe/react-stripe-js**: Payment processing
 - **@tanstack/react-query**: Server state management and caching
@@ -86,7 +86,7 @@ This is a premium mobile-first Vietnam travel application built with a modern fu
 
 ### Development Environment
 - **Runtime**: Node.js 20 with ESM support
-- **Database**: PostgreSQL 16 via Replit's managed database
+- **Database**: Supabase PostgreSQL with connection pooling
 - **File Storage**: Local filesystem with uploads directory
 - **Hot Reload**: Vite dev server with HMR
 
@@ -121,6 +121,8 @@ Preferred communication style: Simple, everyday language.
   - Added new Currency tab to main navigation with real-time conversion capabilities
   - Updated navigation to icon-only display to fit mobile width constraints
   - Updated currency rates with accurate December 2024 values and daily update reminders
+  - Migrated database from Neon PostgreSQL to Supabase PostgreSQL
+  - Updated database connection to use standard PostgreSQL driver for Supabase compatibility
 
 ## Changelog
 
