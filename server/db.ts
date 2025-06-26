@@ -11,15 +11,20 @@ if (!databaseUrl) {
   );
 }
 
-// Log connection attempt for debugging
-console.log('Attempting to connect to database:', databaseUrl.includes('supabase.com') ? 'Supabase' : 'Other');
+// Parse URL for Supabase configuration
+const url = new URL(databaseUrl);
+const isSupabase = url.hostname.includes('supabase');
+
+console.log('Connecting to:', isSupabase ? 'Supabase' : 'Other', 'database');
 
 export const pool = new Pool({ 
   connectionString: databaseUrl,
-  max: 5,
-  idleTimeoutMillis: 10000,
-  connectionTimeoutMillis: 5000,
-  ssl: databaseUrl.includes('supabase.com') ? { rejectUnauthorized: false } : false
+  max: 10,
+  idleTimeoutMillis: 20000,
+  connectionTimeoutMillis: 20000,
+  keepAlive: true,
+  keepAliveInitialDelayMillis: 0,
+  ssl: isSupabase ? { rejectUnauthorized: false } : false
 });
 
 export const db = drizzle(pool, { schema });
