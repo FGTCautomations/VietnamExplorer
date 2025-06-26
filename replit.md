@@ -111,7 +111,8 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
-- June 26, 2025: **Complete Image Management System Implemented**
+- June 26, 2025: **Complete Image Management System with Supabase Storage**
+  - Integrated Supabase Storage for professional cloud-based image hosting
   - Created comprehensive image management interface in admin panel with full CRUD operations
   - Catalogued all images actually used throughout the Vietnam travel app including:
     * Hero images for landing page and backgrounds
@@ -127,8 +128,8 @@ Preferred communication style: Simple, everyday language.
   - Enhanced admin interface with category filtering, image preview, usage context display
   - Added upload, replace, edit metadata, and delete functionality for all images
   - Connected image management to actual usage locations throughout the travel guide
-  - Images now properly display with fallback handling for both local and external URLs
-  - System provides complete visual content management for the entire application
+  - Images now stored in Supabase Storage with automatic fallback to local storage
+  - System provides complete visual content management with cloud reliability
 
 - June 26, 2025: **Database Migration Completed**
   - Successfully migrated from Neon to Supabase PostgreSQL database

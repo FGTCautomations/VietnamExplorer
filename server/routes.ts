@@ -15,6 +15,7 @@ import {
 import multer from "multer";
 import path from "path";
 import fs from "fs";
+import { supabaseStorage } from "./supabaseStorage";
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
@@ -43,6 +44,10 @@ const upload = multer({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Initialize Supabase Storage
+  const storageInitialized = await supabaseStorage.initializeBucket();
+  console.log('Supabase Storage initialized:', storageInitialized);
+
   // Auth middleware
   await setupAuth(app);
 
@@ -676,25 +681,51 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       console.log('Found existing image:', existingImage.filename);
 
-      // Only delete old file if it's a local upload (not external URL)
-      if (existingImage.filename && !existingImage.url?.startsWith('http')) {
-        const oldFilePath = path.join(process.cwd(), 'uploads', existingImage.filename);
+      let newImageUrl = `/uploads/${req.file.filename}`;
+      let newStoragePath = req.file.filename;
+
+      // Try to upload to Supabase Storage
+      const supabaseResult = await supabaseStorage.uploadFile(req.file.path, req.file.originalname);
+      if (supabaseResult) {
+        newImageUrl = supabaseResult.url;
+        newStoragePath = supabaseResult.path;
+        console.log('Replacement image uploaded to Supabase Storage:', newImageUrl);
         
+        // Clean up local file after successful Supabase upload
         try {
-          if (fs.existsSync(oldFilePath)) {
-            fs.unlinkSync(oldFilePath);
-            console.log('Deleted old file:', oldFilePath);
+          fs.unlinkSync(req.file.path);
+        } catch (cleanupError) {
+          console.warn('Warning: Could not delete local file after Supabase upload:', cleanupError);
+        }
+      } else {
+        console.log('Falling back to local storage for replacement');
+      }
+
+      // Delete old file from appropriate storage
+      if (existingImage.filename) {
+        if (existingImage.url?.includes('supabase')) {
+          // Delete from Supabase Storage
+          await supabaseStorage.deleteFile(existingImage.filename);
+          console.log('Deleted old file from Supabase Storage:', existingImage.filename);
+        } else if (!existingImage.url?.startsWith('http')) {
+          // Delete from local storage
+          const oldFilePath = path.join(process.cwd(), 'uploads', existingImage.filename);
+          try {
+            if (fs.existsSync(oldFilePath)) {
+              fs.unlinkSync(oldFilePath);
+              console.log('Deleted old local file:', oldFilePath);
+            }
+          } catch (fileError) {
+            console.warn("Warning: Could not delete old local file:", fileError);
           }
-        } catch (fileError) {
-          console.warn("Warning: Could not delete old image file:", fileError);
         }
       }
 
       // Update with new file data
       const updateData = {
-        filename: req.file.filename,
+        filename: newStoragePath,
         originalName: req.file.originalname,
-        url: `/uploads/${req.file.filename}`
+        url: newImageUrl
       };
 
       console.log('Updating image with:', updateData);
