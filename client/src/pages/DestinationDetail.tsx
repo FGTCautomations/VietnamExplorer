@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Star, MapPin, Clock, DollarSign } from "lucide-react";
+import { ArrowLeft, Star, MapPin, Clock, DollarSign, Calendar } from "lucide-react";
 import { useLocation } from "wouter";
 
 export default function DestinationDetail() {
@@ -28,6 +28,19 @@ export default function DestinationDetail() {
   // Fetch restaurants for this destination
   const { data: restaurants = [], isLoading: restaurantsLoading } = useQuery({
     queryKey: ["/api/destinations", (destination as any)?.id, "restaurants"],
+    enabled: !!(destination as any)?.id,
+    retry: false,
+  });
+
+  // Fetch user travel period
+  const { data: travelPeriod } = useQuery({
+    queryKey: ["/api/travel-period"],
+    retry: false,
+  });
+
+  // Fetch festivals for this destination
+  const { data: festivals = [], isLoading: festivalsLoading } = useQuery({
+    queryKey: ["/api/destinations", (destination as any)?.id, "festivals"],
     enabled: !!(destination as any)?.id,
     retry: false,
   });
@@ -159,6 +172,48 @@ export default function DestinationDetail() {
                 </option>
               ))}
             </select>
+          </div>
+        </div>
+      )}
+
+      {/* Festivals Section */}
+      {festivalsLoading ? (
+        <div className="mb-6">
+          <h3 className="font-bold text-darkText mb-3">🎉 Local Festivals</h3>
+          <div className="space-y-3">
+            {[1, 2].map(i => (
+              <div key={i} className="animate-pulse">
+                <div className="h-16 bg-gray-200 rounded-xl"></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (festivals as any[]).length > 0 && (
+        <div className="mb-6">
+          <h3 className="font-bold text-darkText mb-3">🎉 Local Festivals</h3>
+          <div className="space-y-3">
+            {(festivals as any[]).map((festival: any) => (
+              <Card key={festival.id} className="bg-white shadow-sm border border-gray-100">
+                <CardContent className="p-4">
+                  <div className="flex justify-between items-start mb-2">
+                    <h4 className="font-semibold text-darkText">{festival.nameKey}</h4>
+                    <Badge className="px-2 py-1 text-xs bg-purple-100 text-purple-700">
+                      {festival.category}
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-gray-600 mb-2">{festival.descriptionKey}</p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center text-xs text-gray-500">
+                      <Calendar className="w-3 h-3 mr-1" />
+                      {festival.isLunar ? festival.lunarDate : `Month ${festival.startMonth}-${festival.endMonth}`}
+                    </div>
+                    {festival.significance && (
+                      <span className="text-xs text-vietnamRed">{festival.significance}</span>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       )}
