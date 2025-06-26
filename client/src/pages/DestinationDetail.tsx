@@ -191,7 +191,7 @@ export default function DestinationDetail() {
       ) : (festivals as any[]).length > 0 && (
         <div className="mb-6">
           <h3 className="font-bold text-darkText mb-3">🎉 Local Festivals</h3>
-          <div className="space-y-3">
+          <div className="space-y-4">
             {(festivals as any[]).map((festival: any) => (
               <Card key={festival.id} className="bg-white shadow-sm border border-gray-100">
                 <CardContent className="p-4">
@@ -201,16 +201,62 @@ export default function DestinationDetail() {
                       {festival.category}
                     </Badge>
                   </div>
-                  <p className="text-xs text-gray-600 mb-2">{festival.descriptionKey}</p>
-                  <div className="flex items-center justify-between">
+                  <p className="text-xs text-gray-600 mb-3">{festival.descriptionKey}</p>
+                  
+                  {/* Festival Details */}
+                  <div className="space-y-2 mb-3">
                     <div className="flex items-center text-xs text-gray-500">
                       <Calendar className="w-3 h-3 mr-1" />
                       {festival.isLunar ? festival.lunarDate : `Month ${festival.startMonth}-${festival.endMonth}`}
+                      {festival.durationDays && ` • ${festival.durationDays} days`}
                     </div>
-                    {festival.significance && (
-                      <span className="text-xs text-vietnamRed">{festival.significance}</span>
+                    {festival.location && (
+                      <div className="flex items-center text-xs text-gray-500">
+                        <MapPin className="w-3 h-3 mr-1" />
+                        {festival.location}
+                      </div>
+                    )}
+                    {festival.ticketPrice && (
+                      <div className="flex items-center text-xs text-vietnamRed font-medium">
+                        <span className="mr-1">💰</span>
+                        {festival.ticketPrice}
+                      </div>
                     )}
                   </div>
+
+                  {/* Cultural Importance */}
+                  {festival.culturalImportance && (
+                    <div className="mb-3">
+                      <p className="text-xs font-medium text-darkText mb-1">Cultural Significance:</p>
+                      <p className="text-xs text-gray-600">{festival.culturalImportance}</p>
+                    </div>
+                  )}
+
+                  {/* Activities */}
+                  {festival.activities && (
+                    <div className="mb-3">
+                      <p className="text-xs font-medium text-darkText mb-1">Activities:</p>
+                      <p className="text-xs text-gray-600">{festival.activities}</p>
+                    </div>
+                  )}
+
+                  {/* Visitor Tips */}
+                  {festival.visitorTips && (
+                    <div className="mb-3">
+                      <p className="text-xs font-medium text-darkText mb-1">💡 Visitor Tips:</p>
+                      <p className="text-xs text-gray-600">{festival.visitorTips}</p>
+                    </div>
+                  )}
+
+                  {/* Best Time to Visit */}
+                  {festival.bestTimeToVisit && (
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-gray-500">Best time: {festival.bestTimeToVisit}</span>
+                      {festival.significance && (
+                        <span className="text-xs text-vietnamRed">{festival.significance}</span>
+                      )}
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             ))}
@@ -233,7 +279,7 @@ export default function DestinationDetail() {
       ) : restaurants.length > 0 && (
         <div className="mb-6">
           <h3 className="font-bold text-darkText mb-3">🍜 Local Restaurants</h3>
-          <div className="space-y-3">
+          <div className="space-y-4">
             {restaurants.map((restaurant: any) => (
               <Card key={restaurant.id} className="bg-white shadow-sm border border-gray-100">
                 <CardContent className="p-4">
@@ -244,11 +290,70 @@ export default function DestinationDetail() {
                       <span className="text-xs font-medium">{restaurant.rating}</span>
                     </div>
                   </div>
-                  <p className="text-xs text-gray-600 mb-2">{restaurant.descriptionKey || restaurant.description_key}</p>
-                  <div className="flex items-center justify-between">
+                  <p className="text-xs text-gray-600 mb-3">{restaurant.descriptionKey || restaurant.description_key}</p>
+                  
+                  {/* Restaurant Details */}
+                  <div className="space-y-2 mb-3">
+                    {restaurant.address && (
+                      <div className="flex items-start text-xs text-gray-500">
+                        <MapPin className="w-3 h-3 mr-1 mt-0.5 flex-shrink-0" />
+                        <span>{restaurant.address}</span>
+                      </div>
+                    )}
+                    {restaurant.phone && (
+                      <div className="flex items-center text-xs text-gray-500">
+                        <span className="mr-1">📞</span>
+                        {restaurant.phone}
+                      </div>
+                    )}
+                    {restaurant.openingHours && (
+                      <div className="flex items-center text-xs text-gray-500">
+                        <Clock className="w-3 h-3 mr-1" />
+                        {restaurant.openingHours}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Specialties */}
+                  {restaurant.specialties && (
+                    <div className="mb-3">
+                      <p className="text-xs font-medium text-darkText mb-1">Specialties:</p>
+                      <p className="text-xs text-gray-600">{restaurant.specialties}</p>
+                    </div>
+                  )}
+
+                  {/* Ambiance & Details */}
+                  <div className="flex flex-wrap gap-2 mb-3">
                     <Badge className="px-2 py-1 text-xs bg-orange-100 text-orange-700">
                       {restaurant.category}
                     </Badge>
+                    {restaurant.ambiance && (
+                      <Badge variant="outline" className="px-2 py-1 text-xs">
+                        {restaurant.ambiance}
+                      </Badge>
+                    )}
+                    {restaurant.reservationRequired && (
+                      <Badge variant="outline" className="px-2 py-1 text-xs text-red-600 border-red-200">
+                        Reservation Required
+                      </Badge>
+                    )}
+                  </div>
+
+                  {/* Dietary Options */}
+                  {restaurant.dietaryOptions && (
+                    <div className="mb-3">
+                      <p className="text-xs font-medium text-darkText mb-1">Dietary Options:</p>
+                      <p className="text-xs text-gray-600">{restaurant.dietaryOptions}</p>
+                    </div>
+                  )}
+
+                  {/* Amenities */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-2 text-xs text-gray-500">
+                      {restaurant.wifiAvailable && <span>📶 WiFi</span>}
+                      {restaurant.parkingAvailable && <span>🅿️ Parking</span>}
+                      {restaurant.averageMealDuration && <span>⏱️ {restaurant.averageMealDuration}min avg</span>}
+                    </div>
                     {restaurant.priceRange && (
                       <span className="text-xs text-vietnamRed font-medium">{restaurant.priceRange}</span>
                     )}
