@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Star, MapPin, Clock, Phone, ExternalLink, X, Wifi, Car, Globe } from "lucide-react";
+import { Star, MapPin, Clock, Phone, ExternalLink, X, Wifi, Car, Globe, Users, Timer, Utensils } from "lucide-react";
 
 interface Restaurant {
   id: number;
@@ -179,8 +179,29 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
           {/* Dietary Options */}
           {restaurant.dietaryOptions && (
             <div>
-              <h4 className="font-semibold text-darkText mb-2">Dietary Options</h4>
+              <h4 className="font-semibold text-darkText mb-2 flex items-center">
+                <Utensils className="w-4 h-4 mr-2" />
+                Dietary Options
+              </h4>
               <p className="text-sm text-gray-600">{restaurant.dietaryOptions}</p>
+            </div>
+          )}
+
+          {/* Website */}
+          {restaurant.website && (
+            <div className="flex items-center text-sm text-gray-600">
+              <Globe className="w-4 h-4 mr-2" />
+              <a href={restaurant.website} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                Visit Website
+              </a>
+            </div>
+          )}
+
+          {/* Average Meal Duration */}
+          {restaurant.averageMealDuration && (
+            <div className="flex items-center text-sm text-gray-600">
+              <Timer className="w-4 h-4 mr-2" />
+              Average meal duration: {restaurant.averageMealDuration} minutes
             </div>
           )}
 

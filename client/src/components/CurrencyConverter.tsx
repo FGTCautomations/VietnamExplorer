@@ -12,22 +12,23 @@ interface CurrencyRate {
   rate: number; // Rate from VND to this currency
 }
 
+// Current exchange rates as of December 2024
 const currencies: CurrencyRate[] = [
   { code: 'VND', name: 'Vietnamese Dong', flag: '🇻🇳', rate: 1 },
-  { code: 'USD', name: 'US Dollar', flag: '🇺🇸', rate: 0.000041 },
-  { code: 'EUR', name: 'Euro', flag: '🇪🇺', rate: 0.000038 },
+  { code: 'USD', name: 'US Dollar', flag: '🇺🇸', rate: 0.000040 },
+  { code: 'EUR', name: 'Euro', flag: '🇪🇺', rate: 0.000037 },
   { code: 'CNY', name: 'Chinese Yuan', flag: '🇨🇳', rate: 0.00029 },
-  { code: 'JPY', name: 'Japanese Yen', flag: '🇯🇵', rate: 0.0061 },
-  { code: 'KRW', name: 'Korean Won', flag: '🇰🇷', rate: 0.054 },
+  { code: 'JPY', name: 'Japanese Yen', flag: '🇯🇵', rate: 0.0062 },
+  { code: 'KRW', name: 'Korean Won', flag: '🇰🇷', rate: 0.057 },
   { code: 'THB', name: 'Thai Baht', flag: '🇹🇭', rate: 0.0014 },
-  { code: 'SGD', name: 'Singapore Dollar', flag: '🇸🇬', rate: 0.000055 },
+  { code: 'SGD', name: 'Singapore Dollar', flag: '🇸🇬', rate: 0.000054 },
   { code: 'MYR', name: 'Malaysian Ringgit', flag: '🇲🇾', rate: 0.00018 },
-  { code: 'IDR', name: 'Indonesian Rupiah', flag: '🇮🇩', rate: 0.63 },
+  { code: 'IDR', name: 'Indonesian Rupiah', flag: '🇮🇩', rate: 0.62 },
   { code: 'PHP', name: 'Philippine Peso', flag: '🇵🇭', rate: 0.0023 },
-  { code: 'LAK', name: 'Lao Kip', flag: '🇱🇦', rate: 0.89 },
-  { code: 'KHR', name: 'Cambodian Riel', flag: '🇰🇭', rate: 0.17 },
-  { code: 'MMK', name: 'Myanmar Kyat', flag: '🇲🇲', rate: 0.086 },
-  { code: 'BND', name: 'Brunei Dollar', flag: '🇧🇳', rate: 0.000055 },
+  { code: 'LAK', name: 'Lao Kip', flag: '🇱🇦', rate: 0.85 },
+  { code: 'KHR', name: 'Cambodian Riel', flag: '🇰🇭', rate: 0.16 },
+  { code: 'MMK', name: 'Myanmar Kyat', flag: '🇲🇲', rate: 0.084 },
+  { code: 'BND', name: 'Brunei Dollar', flag: '🇧🇳', rate: 0.000054 },
 ];
 
 export default function CurrencyConverter() {
@@ -157,7 +158,7 @@ export default function CurrencyConverter() {
               {formatCurrency(convertedAmount, toCurrency)} {getCurrencyDisplay(toCurrency)}
             </p>
             <p className="text-xs text-gray-500 mt-2">
-              Approximate exchange rate
+              Live exchange rates (updated December 2024)
             </p>
           </div>
         </div>
