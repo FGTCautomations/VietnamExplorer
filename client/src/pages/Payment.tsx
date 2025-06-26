@@ -1,219 +1,207 @@
-import { useStripe, Elements, PaymentElement, useElements } from '@stripe/react-stripe-js';
-import { loadStripe } from '@stripe/stripe-js';
 import { useEffect, useState } from 'react';
-import { apiRequest } from "@/lib/queryClient";
-import { useToast } from "@/hooks/use-toast";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Crown, Check, MapPin } from "lucide-react";
-import { isUnauthorizedError } from "@/lib/authUtils";
+import { loadStripe } from '@stripe/stripe-js';
+import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useToast } from '@/hooks/use-toast';
+import { useLocation } from 'wouter';
+import { CheckCircle, CreditCard } from 'lucide-react';
 
-if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
-  throw new Error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY');
+const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY!);
+
+interface PaymentFormProps {
+  clientSecret: string;
+  email: string;
 }
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
 
-const PaymentForm = () => {
+function PaymentForm({ clientSecret, email }: PaymentFormProps) {
   const stripe = useStripe();
   const elements = useElements();
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [loginCode, setLoginCode] = useState('');
   const { toast } = useToast();
-  const [isProcessing, setIsProcessing] = useState(false);
+  const [, setLocation] = useLocation();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsProcessing(true);
 
     if (!stripe || !elements) {
-      setIsProcessing(false);
       return;
     }
 
+    setIsLoading(true);
+
     try {
-      const { error, paymentIntent } = await stripe.confirmPayment({
+      const { error } = await stripe.confirmPayment({
         elements,
         confirmParams: {
-          return_url: window.location.origin,
+          return_url: window.location.origin + '/payment-success',
         },
-        redirect: 'if_required',
+        redirect: 'if_required'
       });
 
       if (error) {
         toast({
-          title: "Payment Failed",
+          title: "Payment failed",
           description: error.message,
           variant: "destructive",
         });
-      } else if (paymentIntent?.status === 'succeeded') {
-        // Verify payment on backend
-        await apiRequest("POST", "/api/verify-payment", {
-          paymentIntentId: paymentIntent.id
+      } else {
+        // Payment succeeded, get the login code
+        const response = await fetch('/api/payment-success', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
         });
-        
-        toast({
-          title: "Payment Successful",
-          description: "Welcome to Vietnam Guide Premium!",
-        });
-        
-        // Reload page to update user state
-        window.location.reload();
+
+        if (response.ok) {
+          const { loginCode } = await response.json();
+          setLoginCode(loginCode);
+          setIsSuccess(true);
+          toast({
+            title: "Payment successful!",
+            description: "Your login code has been generated.",
+          });
+        } else {
+          throw new Error('Failed to generate login code');
+        }
       }
     } catch (error: any) {
-      if (isUnauthorizedError(error)) {
-        toast({
-          title: "Unauthorized",
-          description: "You are logged out. Logging in again...",
-          variant: "destructive",
-        });
-        setTimeout(() => {
-          window.location.href = "/api/login";
-        }, 500);
-        return;
-      }
-      
       toast({
-        title: "Payment Error",
-        description: "Something went wrong. Please try again.",
+        title: "Payment processing failed",
+        description: error.message,
         variant: "destructive",
       });
     } finally {
-      setIsProcessing(false);
+      setIsLoading(false);
     }
   };
 
-  return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <PaymentElement />
-      <Button 
-        type="submit" 
-        className="w-full bg-primary hover:bg-blue-600 text-white py-3 rounded-xl font-semibold"
-        disabled={!stripe || isProcessing}
-      >
-        {isProcessing ? "Processing..." : "Complete Payment - $5.00"}
-      </Button>
-    </form>
-  );
-};
-
-export default function Payment() {
-  const [clientSecret, setClientSecret] = useState("");
-  const { toast } = useToast();
-
-  useEffect(() => {
-    // Create PaymentIntent as soon as the page loads
-    apiRequest("POST", "/api/create-payment-intent", {})
-      .then((res) => res.json())
-      .then((data) => {
-        setClientSecret(data.clientSecret);
-      })
-      .catch((error) => {
-        if (isUnauthorizedError(error)) {
-          toast({
-            title: "Unauthorized",
-            description: "You are logged out. Logging in again...",
-            variant: "destructive",
-          });
-          setTimeout(() => {
-            window.location.href = "/api/login";
-          }, 500);
-          return;
-        }
-        
-        toast({
-          title: "Error",
-          description: "Failed to initialize payment. Please try again.",
-          variant: "destructive",
-        });
-      });
-  }, [toast]);
-
-  if (!clientSecret) {
+  if (isSuccess) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-lightBg to-white">
-        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
-      </div>
+      <Card className="w-full max-w-md mx-auto">
+        <CardHeader className="text-center">
+          <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
+          <CardTitle className="text-2xl font-bold text-darkText">
+            Payment Successful!
+          </CardTitle>
+          <p className="text-gray-600">
+            Welcome to Vietnam Travel Guide
+          </p>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="text-center">
+            <p className="text-sm text-gray-600 mb-4">
+              Your login code is:
+            </p>
+            <div className="bg-gray-100 p-4 rounded-lg">
+              <code className="text-2xl font-mono font-bold tracking-widest text-primary">
+                {loginCode}
+              </code>
+            </div>
+            <p className="text-xs text-gray-500 mt-2">
+              Save this code to sign in to your account
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <h4 className="font-semibold text-darkText">What's next?</h4>
+            <ul className="text-sm text-gray-600 space-y-1">
+              <li>• Use your login code to sign in</li>
+              <li>• Explore all 16 Vietnamese destinations</li>
+              <li>• Plan your perfect Vietnam itinerary</li>
+              <li>• Access premium travel guides</li>
+            </ul>
+          </div>
+
+          <Button 
+            onClick={() => setLocation('/login')}
+            className="w-full bg-primary hover:bg-blue-600 text-white"
+          >
+            Continue to Login
+          </Button>
+        </CardContent>
+      </Card>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-lightBg to-white">
-      {/* Header */}
-      <header className="px-4 py-6">
-        <div className="max-w-md mx-auto flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <MapPin className="text-white w-4 h-4" />
-            </div>
-            <h1 className="text-lg font-bold text-darkText">Vietnam Guide</h1>
+    <Card className="w-full max-w-md mx-auto">
+      <CardHeader className="text-center">
+        <CardTitle className="text-2xl font-bold text-darkText">
+          Complete Payment
+        </CardTitle>
+        <p className="text-gray-600">
+          Secure payment for {email}
+        </p>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="text-center mb-6">
+            <div className="text-2xl font-bold text-primary">$5.00 USD</div>
+            <p className="text-sm text-gray-600">Vietnam Travel Guide - Lifetime Access</p>
           </div>
-          <Button 
-            variant="ghost" 
-            size="sm"
-            onClick={() => window.location.href = "/api/logout"}
-            className="text-gray-600"
+
+          <PaymentElement />
+
+          <Button
+            type="submit"
+            disabled={!stripe || isLoading}
+            className="w-full bg-primary hover:bg-blue-600 text-white py-3"
           >
-            Sign Out
+            <CreditCard className="w-4 h-4 mr-2" />
+            {isLoading ? "Processing..." : "Pay $5.00"}
           </Button>
-        </div>
-      </header>
 
-      <div className="max-w-md mx-auto px-4 py-8">
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-            <Crown className="text-primary w-8 h-8" />
-          </div>
-          <h2 className="text-2xl font-bold text-darkText mb-2">Unlock Premium Access</h2>
-          <p className="text-gray-600">Get lifetime access to all features for just $5</p>
-        </div>
-
-        {/* Features List */}
-        <Card className="mb-6 border-gray-100">
-          <CardContent className="p-6">
-            <h3 className="font-semibold text-darkText mb-4">Premium Features Include:</h3>
-            <div className="space-y-3">
-              <div className="flex items-center">
-                <Check className="w-5 h-5 text-green-500 mr-3 flex-shrink-0" />
-                <span className="text-sm text-gray-700">Complete guides for 16 Vietnam destinations</span>
-              </div>
-              <div className="flex items-center">
-                <Check className="w-5 h-5 text-green-500 mr-3 flex-shrink-0" />
-                <span className="text-sm text-gray-700">Personalized itinerary planner with PDF upload</span>
-              </div>
-              <div className="flex items-center">
-                <Check className="w-5 h-5 text-green-500 mr-3 flex-shrink-0" />
-                <span className="text-sm text-gray-700">Photo album with unlimited uploads</span>
-              </div>
-              <div className="flex items-center">
-                <Check className="w-5 h-5 text-green-500 mr-3 flex-shrink-0" />
-                <span className="text-sm text-gray-700">Multi-language support (EN, VI, ZH)</span>
-              </div>
-              <div className="flex items-center">
-                <Check className="w-5 h-5 text-green-500 mr-3 flex-shrink-0" />
-                <span className="text-sm text-gray-700">Seasonal travel recommendations</span>
-              </div>
-              <div className="flex items-center">
-                <Check className="w-5 h-5 text-green-500 mr-3 flex-shrink-0" />
-                <span className="text-sm text-gray-700">Premium restaurant and transport guides</span>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Payment Form */}
-        <Card className="border-gray-100">
-          <CardContent className="p-6">
-            <h3 className="font-semibold text-darkText mb-4">Complete Your Purchase</h3>
-            <Elements stripe={stripePromise} options={{ clientSecret }}>
-              <PaymentForm />
-            </Elements>
-          </CardContent>
-        </Card>
-
-        <div className="text-center mt-6">
-          <p className="text-xs text-gray-500">
-            Secure payment powered by Stripe. One-time payment, lifetime access.
+          <p className="text-xs text-gray-500 text-center">
+            Secure payment powered by Stripe
           </p>
-        </div>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}
+
+export default function Payment() {
+  const [clientSecret, setClientSecret] = useState('');
+  const [email, setEmail] = useState('');
+
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const secret = urlParams.get('client_secret');
+    const emailParam = urlParams.get('email');
+
+    if (secret && emailParam) {
+      setClientSecret(secret);
+      setEmail(decodeURIComponent(emailParam));
+    }
+  }, []);
+
+  if (!clientSecret) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-lightBg to-white flex items-center justify-center px-4">
+        <Card className="w-full max-w-md">
+          <CardContent className="p-8 text-center">
+            <p className="text-gray-600">Loading payment form...</p>
+          </CardContent>
+        </Card>
       </div>
+    );
+  }
+
+  const options = {
+    clientSecret,
+    appearance: {
+      theme: 'stripe' as const,
+    },
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-lightBg to-white flex items-center justify-center px-4 py-8">
+      <Elements stripe={stripePromise} options={options}>
+        <PaymentForm clientSecret={clientSecret} email={email} />
+      </Elements>
     </div>
   );
 }

@@ -3,6 +3,8 @@ import { createServer, type Server } from "http";
 import Stripe from "stripe";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
+import { supabaseAdmin, isAuthenticated as supabaseAuth, requireAdmin, requirePaidAccess } from "./supabaseAuth";
+import Stripe from "stripe";
 import { 
   insertItineraryEntrySchema, 
   insertUserPhotoSchema,
@@ -43,6 +45,11 @@ const upload = multer({
   },
 });
 
+// Initialize Stripe
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
+  apiVersion: '2023-10-16',
+});
+
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize Supabase Storage
   const storageInitialized = await supabaseStorage.initializeBucket();
@@ -58,7 +65,266 @@ export async function registerRoutes(app: Express): Promise<Server> {
     next();
   });
 
-  // Auth routes
+  // Supabase Auth routes
+  app.post('/api/auth/login-code', async (req, res) => {
+    try {
+      const { email, loginCode } = req.body;
+
+      if (!email || !loginCode) {
+        return res.status(400).json({ message: 'Email and login code required' });
+      }
+
+      // Find user with matching email and valid login code
+      const { data: profile, error } = await supabaseAdmin
+        .from('user_profiles')
+        .select('*')
+        .eq('email', email.toLowerCase())
+        .eq('login_code', loginCode.toUpperCase())
+        .gte('login_code_expiry', new Date().toISOString())
+        .single();
+
+      if (error || !profile) {
+        return res.status(401).json({ message: 'Invalid login code or email' });
+      }
+
+      // Create a session for the user
+      const { data: { user }, error: authError } = await supabaseAdmin.auth.admin.getUserById(profile.id);
+      
+      if (authError || !user) {
+        return res.status(401).json({ message: 'User not found' });
+      }
+
+      // Generate session
+      const { data: session, error: sessionError } = await supabaseAdmin.auth.admin.createSession({
+        user_id: user.id
+      });
+
+      if (sessionError) {
+        return res.status(500).json({ message: 'Failed to create session' });
+      }
+
+      // Clear the login code after successful use
+      await supabaseAdmin
+        .from('user_profiles')
+        .update({ 
+          login_code: null, 
+          login_code_expiry: null 
+        })
+        .eq('id', profile.id);
+
+      res.json({ session });
+    } catch (error) {
+      console.error('Login code error:', error);
+      res.status(500).json({ message: 'Authentication failed' });
+    }
+  });
+
+  // Payment routes
+  app.post('/api/create-payment-intent', async (req, res) => {
+    try {
+      const { amount, email, description } = req.body;
+
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: Math.round(amount * 100), // Convert to cents
+        currency: 'usd',
+        automatic_payment_methods: {
+          enabled: true,
+        },
+        metadata: {
+          email,
+          description: description || 'Vietnam Travel Guide Access'
+        }
+      });
+
+      res.json({ clientSecret: paymentIntent.client_secret });
+    } catch (error: any) {
+      console.error('Payment intent error:', error);
+      res.status(500).json({ message: 'Payment setup failed' });
+    }
+  });
+
+  app.post('/api/payment-success', async (req, res) => {
+    try {
+      const { email } = req.body;
+
+      if (!email) {
+        return res.status(400).json({ message: 'Email required' });
+      }
+
+      // Generate a unique 6-character login code
+      const loginCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+      const loginCodeExpiry = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7 days
+
+      // Update user profile with payment status and login code
+      const { error } = await supabaseAdmin
+        .from('user_profiles')
+        .update({
+          has_paid_access: true,
+          login_code: loginCode,
+          login_code_expiry: loginCodeExpiry.toISOString()
+        })
+        .eq('email', email.toLowerCase());
+
+      if (error) {
+        console.error('Error updating user payment status:', error);
+        return res.status(500).json({ message: 'Failed to update payment status' });
+      }
+
+      res.json({ loginCode, message: 'Payment processed successfully' });
+    } catch (error) {
+      console.error('Payment success error:', error);
+      res.status(500).json({ message: 'Payment processing failed' });
+    }
+  });
+
+  // Admin user management routes
+  app.get('/api/admin/users', supabaseAuth, requireAdmin, async (req, res) => {
+    try {
+      const { data: users, error } = await supabaseAdmin
+        .from('user_profiles')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        throw error;
+      }
+
+      res.json(users);
+    } catch (error) {
+      console.error('Error fetching users:', error);
+      res.status(500).json({ message: 'Failed to fetch users' });
+    }
+  });
+
+  app.post('/api/admin/users', supabaseAuth, requireAdmin, async (req, res) => {
+    try {
+      const { email, password, isAdmin, hasPaidAccess } = req.body;
+
+      // Create user in Supabase Auth
+      const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
+        email,
+        password,
+        email_confirm: true
+      });
+
+      if (authError) {
+        throw authError;
+      }
+
+      // Update user profile
+      const { error: profileError } = await supabaseAdmin
+        .from('user_profiles')
+        .update({
+          is_admin: isAdmin || false,
+          has_paid_access: hasPaidAccess || false
+        })
+        .eq('id', authData.user.id);
+
+      if (profileError) {
+        throw profileError;
+      }
+
+      const { data: profile } = await supabaseAdmin
+        .from('user_profiles')
+        .select('*')
+        .eq('id', authData.user.id)
+        .single();
+
+      res.status(201).json(profile);
+    } catch (error: any) {
+      console.error('Error creating user:', error);
+      res.status(500).json({ message: error.message || 'Failed to create user' });
+    }
+  });
+
+  app.put('/api/admin/users/:id', supabaseAuth, requireAdmin, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { email, isAdmin, hasPaidAccess } = req.body;
+
+      // Update auth email if changed
+      if (email) {
+        const { error: authError } = await supabaseAdmin.auth.admin.updateUserById(id, {
+          email
+        });
+
+        if (authError) {
+          throw authError;
+        }
+      }
+
+      // Update profile
+      const { data: profile, error: profileError } = await supabaseAdmin
+        .from('user_profiles')
+        .update({
+          email: email,
+          is_admin: isAdmin,
+          has_paid_access: hasPaidAccess,
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', id)
+        .select()
+        .single();
+
+      if (profileError) {
+        throw profileError;
+      }
+
+      res.json(profile);
+    } catch (error: any) {
+      console.error('Error updating user:', error);
+      res.status(500).json({ message: error.message || 'Failed to update user' });
+    }
+  });
+
+  app.delete('/api/admin/users/:id', supabaseAuth, requireAdmin, async (req, res) => {
+    try {
+      const { id } = req.params;
+
+      // Delete from Supabase Auth (this will cascade to user_profiles due to foreign key)
+      const { error } = await supabaseAdmin.auth.admin.deleteUser(id);
+
+      if (error) {
+        throw error;
+      }
+
+      res.json({ message: 'User deleted successfully' });
+    } catch (error: any) {
+      console.error('Error deleting user:', error);
+      res.status(500).json({ message: error.message || 'Failed to delete user' });
+    }
+  });
+
+  app.post('/api/admin/users/:id/generate-code', supabaseAuth, requireAdmin, async (req, res) => {
+    try {
+      const { id } = req.params;
+
+      const loginCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+      const loginCodeExpiry = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+
+      const { data: profile, error } = await supabaseAdmin
+        .from('user_profiles')
+        .update({
+          login_code: loginCode,
+          login_code_expiry: loginCodeExpiry.toISOString(),
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', id)
+        .select()
+        .single();
+
+      if (error) {
+        throw error;
+      }
+
+      res.json({ loginCode, profile });
+    } catch (error: any) {
+      console.error('Error generating login code:', error);
+      res.status(500).json({ message: error.message || 'Failed to generate login code' });
+    }
+  });
+
+  // Legacy Replit auth routes (keep for backwards compatibility)
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;

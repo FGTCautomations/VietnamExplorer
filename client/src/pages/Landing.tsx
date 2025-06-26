@@ -1,10 +1,20 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { MapPin, Star, Camera, Calendar, Bus, Utensils } from "lucide-react";
+import { supabase } from "@/lib/supabaseClient";
+import { useLocation } from "wouter";
 
 export default function Landing() {
-  const handleLogin = () => {
-    window.location.href = "/api/login";
+  const [, setLocation] = useLocation();
+  const handleGetStarted = () => {
+    // Check if user is already logged in
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session) {
+        setLocation('/');
+      } else {
+        setLocation('/signup');
+      }
+    });
   };
 
   return (
@@ -120,10 +130,10 @@ export default function Landing() {
             Join thousands of travelers who trust our comprehensive guide for their Vietnam adventures.
           </p>
           <Button 
-            onClick={handleLogin} 
+            onClick={handleGetStarted} 
             className="w-full bg-primary hover:bg-blue-600 text-white py-3 rounded-xl font-semibold"
           >
-            Get Started - Sign In
+            Get Started - $5 Lifetime Access
           </Button>
         </div>
 
