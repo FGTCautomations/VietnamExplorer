@@ -38,7 +38,7 @@ export default function PhotosTab() {
   });
 
   // Fetch user photos
-  const { data: photos = [], isLoading } = useQuery({
+  const { data: photos = [], isLoading } = useQuery<UserPhoto[]>({
     queryKey: ["/api/photos"],
     retry: false,
   });
@@ -61,14 +61,6 @@ export default function PhotosTab() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/photos"] });
-      setUploadData({ caption: "", destinationId: "" });
-      if (fileInputRef.current) {
-        fileInputRef.current.value = "";
-      }
-      toast({
-        title: "Photo Uploaded",
-        description: "Your photo has been added to your album.",
-      });
     },
     onError: (error) => {
       if (isUnauthorizedError(error)) {
@@ -151,30 +143,52 @@ export default function PhotosTab() {
       });
     }
 
-    if (validFiles.length === 0) return;
-
-    setSelectedFiles(validFiles);
-
-    if (file.size > 10 * 1024 * 1024) {
+    // Check file sizes
+    const maxSize = 5 * 1024 * 1024; // 5MB
+    const oversizedFiles = validFiles.filter(file => file.size > maxSize);
+    
+    if (oversizedFiles.length > 0) {
       toast({
-        title: "File Too Large",
-        description: "Please select an image smaller than 10MB.",
+        title: "Files Too Large",
+        description: `${oversizedFiles.length} file(s) are larger than 5MB and will be skipped.`,
         variant: "destructive",
       });
-      return;
     }
+
+    const validSizedFiles = validFiles.filter(file => file.size <= maxSize);
+    if (validSizedFiles.length === 0) return;
+
+    setSelectedFiles(prev => [...prev, ...validSizedFiles]);
+  };
+
+  const handleUploadSelected = async () => {
+    if (selectedFiles.length === 0) return;
 
     setIsUploading(true);
-    const formData = new FormData();
-    formData.append("photo", file);
-    if (uploadData.caption) {
-      formData.append("caption", uploadData.caption);
-    }
-    if (uploadData.destinationId) {
-      formData.append("destinationId", uploadData.destinationId);
-    }
+    
+    try {
+      for (const file of selectedFiles) {
+        const formData = new FormData();
+        formData.append("photo", file);
+        formData.append("caption", uploadData.caption);
+        formData.append("destinationId", uploadData.destinationId);
 
-    uploadPhotoMutation.mutate(formData);
+        await uploadPhotoMutation.mutateAsync(formData);
+      }
+      
+      setSelectedFiles([]);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+      toast({
+        title: "Upload Complete",
+        description: `Successfully uploaded ${selectedFiles.length} photo(s).`,
+      });
+    } catch (error) {
+      // Error handling is already in the mutation
+    } finally {
+      setIsUploading(false);
+    }
   };
 
   const getPhotoUrl = (filename: string) => {
@@ -341,11 +355,100 @@ export default function PhotosTab() {
                 ))}
               </div>
 
-              <p className="text-xs text-gray-500 text-center">
+              <p className="text-xs text-gray-500 text-center mb-4">
                 {photos.length} photos • Last updated {formatDate(photos[0]?.createdAt || new Date().toISOString())}
               </p>
+
+              {/* Photo Album Creation */}
+              {photos.length >= 3 && (
+                <div className="bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-xl p-4">
+                  <h4 className="font-semibold text-darkText mb-2 flex items-center">
+                    📖 Create Photo Album
+                  </h4>
+                  <p className="text-sm text-gray-600 mb-3">
+                    Transform your Vietnam memories into a professional photo book
+                  </p>
+                  <div className="space-y-2">
+                    <Button
+                      className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white"
+                      onClick={() => {
+                        const photoUrls = photos.slice(0, 20).map((photo: UserPhoto) => 
+                          window.location.origin + getPhotoUrl(photo.filename)
+                        ).join(',');
+                        window.open(`https://www.shutterfly.com/photo-books?photos=${encodeURIComponent(photoUrls)}`, '_blank');
+                      }}
+                    >
+                      <ExternalLink className="w-4 h-4 mr-2" />
+                      Create with Shutterfly
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="w-full border-purple-200 hover:bg-purple-50"
+                      onClick={() => {
+                        const photoUrls = photos.slice(0, 15).map((photo: UserPhoto) => 
+                          window.location.origin + getPhotoUrl(photo.filename)
+                        ).join(',');
+                        window.open(`https://www.mixbook.com/photo-books?source=vietnam-travel&photos=${encodeURIComponent(photoUrls)}`, '_blank');
+                      }}
+                    >
+                      <ExternalLink className="w-4 h-4 mr-2" />
+                      Create with Mixbook
+                    </Button>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-2 text-center">
+                    Professional photo books starting from $15
+                  </p>
+                </div>
+              )}
             </div>
           )}
+        </CardContent>
+      </Card>
+
+      {/* Grab Transportation Links */}
+      <Card className="bg-white shadow-sm border border-gray-100 mb-4">
+        <CardContent className="p-4">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="font-bold text-darkText flex items-center">
+              <Smartphone className="text-green-600 w-5 h-5 mr-2" />
+              Transportation in Vietnam
+            </h3>
+          </div>
+          
+          <div className="bg-green-50 border border-green-200 rounded-xl p-4">
+            <div className="flex items-center mb-3">
+              <div className="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center mr-3">
+                <span className="text-white font-bold text-lg">G</span>
+              </div>
+              <div>
+                <h4 className="font-semibold text-darkText">Grab - Southeast Asia's Super App</h4>
+                <p className="text-sm text-gray-600">Safe, reliable transportation & food delivery</p>
+              </div>
+            </div>
+            
+            <div className="grid grid-cols-2 gap-3">
+              <Button
+                className="bg-gray-900 hover:bg-gray-800 text-white"
+                onClick={() => window.open('https://apps.apple.com/app/grab-app/id647268330', '_blank')}
+              >
+                <ExternalLink className="w-4 h-4 mr-2" />
+                App Store
+              </Button>
+              <Button
+                className="bg-green-600 hover:bg-green-700 text-white"
+                onClick={() => window.open('https://play.google.com/store/apps/details?id=com.grabtaxi.passenger', '_blank')}
+              >
+                <ExternalLink className="w-4 h-4 mr-2" />
+                Google Play
+              </Button>
+            </div>
+            
+            <div className="mt-3 text-xs text-gray-600 space-y-1">
+              <p>• Available in Ho Chi Minh City, Hanoi, Da Nang & more</p>
+              <p>• Book rides, order food, and make payments</p>
+              <p>• Supports English language for tourists</p>
+            </div>
+          </div>
         </CardContent>
       </Card>
 
