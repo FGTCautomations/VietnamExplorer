@@ -11,12 +11,15 @@ if (!databaseUrl) {
   );
 }
 
+// Log connection attempt for debugging
+console.log('Attempting to connect to database:', databaseUrl.includes('supabase.com') ? 'Supabase' : 'Other');
+
 export const pool = new Pool({ 
   connectionString: databaseUrl,
-  max: 20,
-  idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 10000,
-  ssl: { rejectUnauthorized: false }
+  max: 5,
+  idleTimeoutMillis: 10000,
+  connectionTimeoutMillis: 5000,
+  ssl: databaseUrl.includes('supabase.com') ? { rejectUnauthorized: false } : false
 });
 
 export const db = drizzle(pool, { schema });
