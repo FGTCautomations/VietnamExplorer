@@ -1055,17 +1055,33 @@ function ImagesManagement() {
           {(images as any[]).map((image: any) => (
             <Card key={image.id} className="overflow-hidden">
               <div className="relative h-32">
-                <div 
-                  className="w-full h-full bg-gradient-to-br from-blue-100 to-green-100 flex items-center justify-center border-2 border-dashed border-gray-300"
-                  style={{
-                    backgroundImage: `url(/uploads/${image.filename})`,
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center'
-                  }}
-                >
-                  <span className="text-xs text-gray-500 text-center p-2">
-                    {image.title || 'Image Preview'}
-                  </span>
+                <div className="w-full h-full bg-gradient-to-br from-blue-100 to-green-100 flex items-center justify-center border-2 border-dashed border-gray-300">
+                  {image.filename ? (
+                    <img
+                      src={`/uploads/${image.filename}`}
+                      alt={image.altText || image.title}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        // If image fails to load, show placeholder
+                        const target = e.target as HTMLImageElement;
+                        target.style.display = 'none';
+                        const parent = target.parentElement;
+                        if (parent) {
+                          parent.innerHTML = `<div class="flex flex-col items-center justify-center h-full text-gray-500">
+                            <div class="text-2xl mb-2">🖼️</div>
+                            <span class="text-xs text-center">${image.title || 'No Image'}</span>
+                            <span class="text-xs text-gray-400">${image.category}</span>
+                          </div>`;
+                        }
+                      }}
+                    />
+                  ) : (
+                    <div className="flex flex-col items-center justify-center h-full text-gray-500">
+                      <div className="text-2xl mb-2">🖼️</div>
+                      <span className="text-xs text-center">{image.title || 'No Image'}</span>
+                      <span className="text-xs text-gray-400">{image.category}</span>
+                    </div>
+                  )}
                 </div>
                 <div className="absolute top-1 right-1 flex gap-1">
                   <Button
