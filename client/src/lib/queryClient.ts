@@ -29,7 +29,19 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
-    const res = await fetch(queryKey[0] as string, {
+    // Handle nested API endpoints
+    let url: string;
+    if (queryKey.length === 1) {
+      url = queryKey[0] as string;
+    } else if (queryKey.length === 3 && queryKey[2] === "attractions") {
+      url = `/api/destinations/${queryKey[1]}/attractions`;
+    } else if (queryKey.length === 3 && queryKey[2] === "restaurants") {
+      url = `/api/destinations/${queryKey[1]}/restaurants`;
+    } else {
+      url = queryKey.join('/');
+    }
+
+    const res = await fetch(url, {
       credentials: "include",
     });
 

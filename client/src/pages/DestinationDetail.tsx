@@ -20,15 +20,15 @@ export default function DestinationDetail() {
 
   // Fetch attractions for this destination
   const { data: attractions = [], isLoading: attractionsLoading } = useQuery({
-    queryKey: ["/api/attractions", destination?.id],
-    enabled: !!destination?.id,
+    queryKey: ["/api/destinations", (destination as any)?.id, "attractions"],
+    enabled: !!(destination as any)?.id,
     retry: false,
   });
 
   // Fetch restaurants for this destination
   const { data: restaurants = [], isLoading: restaurantsLoading } = useQuery({
-    queryKey: ["/api/restaurants", destination?.id],
-    enabled: !!destination?.id,
+    queryKey: ["/api/destinations", (destination as any)?.id, "restaurants"],
+    enabled: !!(destination as any)?.id,
     retry: false,
   });
 

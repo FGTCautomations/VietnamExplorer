@@ -8,6 +8,7 @@ import Landing from "@/pages/Landing";
 import Home from "@/pages/Home";
 import Payment from "@/pages/Payment";
 import Admin from "@/pages/Admin";
+import DestinationDetail from "@/pages/DestinationDetail";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -30,6 +31,7 @@ function Router() {
       ) : (
         <>
           <Route path="/" component={Home} />
+          <Route path="/destination/:slug" component={DestinationDetail} />
           <Route path="/admin" component={Admin} />
         </>
       )}

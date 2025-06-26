@@ -148,6 +148,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get('/api/destinations/:id/restaurants', async (req, res) => {
+    try {
+      const restaurants = await storage.getRestaurantsByDestination(parseInt(req.params.id));
+      res.json(restaurants);
+    } catch (error) {
+      console.error("Error fetching restaurants:", error);
+      res.status(500).json({ message: "Failed to fetch restaurants" });
+    }
+  });
+
   // Travel period routes
   app.get('/api/travel-period', isAuthenticated, async (req: any, res) => {
     try {
