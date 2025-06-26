@@ -4,6 +4,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Clock, ExternalLink, X } from "lucide-react";
 
+const getMonthName = (month: number): string => {
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return months[month - 1] || '';
+};
+
 interface Festival {
   id: number;
   nameKey: string;
@@ -98,7 +103,12 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
           <div className="space-y-3">
             <div className="flex items-center text-sm text-gray-600">
               <Calendar className="w-4 h-4 mr-2" />
-              {festival.isLunar ? festival.lunarDate : `Month ${festival.startMonth}-${festival.endMonth}`}
+              {festival.isLunar ? 
+                festival.lunarDate : 
+                festival.startDay && festival.endDay ? 
+                  `${festival.startDay}-${festival.endDay} ${getMonthName(festival.startMonth)} ${new Date().getFullYear()}` :
+                  `Month ${festival.startMonth}${festival.endMonth !== festival.startMonth ? `-${festival.endMonth}` : ''}`
+              }
               {festival.durationDays && ` • ${festival.durationDays} days`}
             </div>
 

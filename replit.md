@@ -115,6 +115,10 @@ Preferred communication style: Simple, everyday language.
   - Added practical details to restaurants: address, phone, hours, specialties, ambiance, dietary options, amenities
   - Expanded database schema to support richer content for both content types
   - Added 4 new festivals and 6 new restaurants for Ho Chi Minh City with authentic Vietnamese data
+  - Added exact dates for festivals where available (Hue Festival: 20-28 Apr, Tet: 30 Jan-2 Feb, etc.)
+  - Created comprehensive currency converter supporting VND to 15 currencies including all Southeast Asian currencies, Chinese yuan, USD, Euro, Korean won, and Japanese yen
+  - Fixed restaurant and festival modal functionality issues
+  - Added new Currency tab to main navigation with real-time conversion capabilities
 
 ## Changelog
 
