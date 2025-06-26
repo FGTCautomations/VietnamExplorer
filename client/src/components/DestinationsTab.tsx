@@ -186,18 +186,18 @@ export default function DestinationsTab() {
       <div className="mb-6">
         <h3 className="font-bold text-darkText mb-3">🗺️ All Destinations</h3>
         <div className="grid grid-cols-2 gap-3">
-          {(destinations as any[]).filter((dest: any) => !dest.featured).map((destination: any, index: number) => (
+          {mockOtherDestinations.map((destination: any, index: number) => (
             <Card 
               key={destination.id} 
               className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all cursor-pointer"
               onClick={() => handleDestinationClick(destination)}
             >
-              <div className={`h-20 bg-gradient-to-br ${getGradientColor(index)} flex items-center justify-center`}>
+              <div className={`h-20 bg-gradient-to-br ${destination.color} flex items-center justify-center`}>
                 <MapPin className="text-white w-6 h-6" />
               </div>
               <CardContent className="p-3">
-                <h5 className="font-medium text-darkText text-sm">{destination.nameKey || destination.name_key}</h5>
-                <p className="text-xs text-gray-600">{destination.attractionCount || destination.attraction_count} attractions</p>
+                <h5 className="font-medium text-darkText text-sm">{destination.name}</h5>
+                <p className="text-xs text-gray-600">{destination.attractions} attractions</p>
               </CardContent>
             </Card>
           ))}
