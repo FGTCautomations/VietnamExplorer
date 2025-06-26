@@ -619,9 +619,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         title,
         description: description || null,
         altText: alt_text || null,
-        usageContext: usage_context || null,
-        fileSize: req.file.size,
-        mimeType: req.file.mimetype
+        usageContext: usage_context || null
       };
 
       const newImage = await storage.createAppImage(imageData);

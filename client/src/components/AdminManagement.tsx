@@ -1064,32 +1064,25 @@ function ImagesManagement() {
             <Card key={image.id} className="overflow-hidden">
               <div className="relative h-32">
                 <div className="w-full h-full bg-gradient-to-br from-blue-100 to-green-100 flex items-center justify-center border-2 border-dashed border-gray-300">
-                  {image.filename ? (
-                    <img
-                      src={`/uploads/${image.filename}`}
-                      alt={image.altText || image.title}
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        // If image fails to load, show placeholder
-                        const target = e.target as HTMLImageElement;
-                        target.style.display = 'none';
-                        const parent = target.parentElement;
-                        if (parent) {
-                          parent.innerHTML = `<div class="flex flex-col items-center justify-center h-full text-gray-500">
-                            <div class="text-2xl mb-2">🖼️</div>
-                            <span class="text-xs text-center">${image.title || 'No Image'}</span>
-                            <span class="text-xs text-gray-400">${image.category}</span>
-                          </div>`;
-                        }
-                      }}
-                    />
-                  ) : (
-                    <div className="flex flex-col items-center justify-center h-full text-gray-500">
-                      <div className="text-2xl mb-2">🖼️</div>
-                      <span className="text-xs text-center">{image.title || 'No Image'}</span>
-                      <span className="text-xs text-gray-400">{image.category}</span>
-                    </div>
-                  )}
+                  <img
+                    src={`/uploads/${image.filename}`}
+                    alt={image.altText || image.title}
+                    className="w-full h-full object-cover rounded"
+                    onError={(e) => {
+                      // If image fails to load, show styled placeholder
+                      const target = e.target as HTMLImageElement;
+                      target.style.display = 'none';
+                      const parent = target.parentElement;
+                      if (parent) {
+                        parent.innerHTML = `<div class="flex flex-col items-center justify-center h-full text-gray-500 bg-gradient-to-br from-blue-50 to-green-50 rounded">
+                          <div class="text-2xl mb-2">🖼️</div>
+                          <span class="text-xs text-center font-medium">${image.title || 'No Image'}</span>
+                          <span class="text-xs text-gray-400 uppercase">${image.category}</span>
+                          <span class="text-xs text-blue-600 mt-1">${image.usageContext || ''}</span>
+                        </div>`;
+                      }
+                    }}
+                  />
                 </div>
                 <div className="absolute top-1 right-1 flex gap-1">
                   <Button
@@ -1104,12 +1097,15 @@ function ImagesManagement() {
               </div>
               <CardContent className="p-2">
                 <div className="space-y-1">
-                  <div className="flex justify-between items-center">
-                    <h4 className="font-medium text-xs truncate">{image.title}</h4>
-                    <Badge variant="outline" className="text-xs">
+                  <div className="flex justify-between items-start">
+                    <h4 className="font-medium text-xs truncate flex-1">{image.title}</h4>
+                    <Badge variant="outline" className="text-xs ml-1">
                       {image.category}
                     </Badge>
                   </div>
+                  {image.usageContext && (
+                    <p className="text-xs text-blue-600 truncate">Used: {image.usageContext}</p>
+                  )}
                   
                   {/* Replace Image */}
                   <label className="cursor-pointer block">
