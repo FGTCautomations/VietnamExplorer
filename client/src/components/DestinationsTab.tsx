@@ -192,12 +192,13 @@ export default function DestinationsTab() {
               className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all cursor-pointer"
               onClick={() => handleDestinationClick(destination)}
             >
-              <div className={`h-20 bg-gradient-to-br ${destination.color} flex items-center justify-center`}>
-                <MapPin className="text-white w-6 h-6" />
+              <div className="h-20 bg-white flex items-center justify-center p-4">
+                <h4 className="font-bold text-darkText text-center text-lg leading-tight">
+                  {destination.name}
+                </h4>
               </div>
               <CardContent className="p-3">
-                <h5 className="font-medium text-darkText text-sm">{destination.name}</h5>
-                <p className="text-xs text-gray-600">{destination.attractions} attractions</p>
+                <p className="text-xs text-gray-600 text-center">{destination.attractions} attractions</p>
               </CardContent>
             </Card>
           ))}
