@@ -549,9 +549,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const imageData = {
         filename: req.file.filename,
         originalName: req.file.originalname,
+        url: `/uploads/${req.file.filename}`,
         category: category || 'general',
-        title: title || null,
-        description: description || null,
+        altText: title || null,
       };
 
       const image = await storage.createAppImage(imageData);
