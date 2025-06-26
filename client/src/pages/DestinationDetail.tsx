@@ -312,109 +312,94 @@ export default function DestinationDetail() {
       )}
 
       {/* Restaurants Section */}
-      {restaurantsLoading ? (
-        <div className="mb-6">
-          <h3 className="font-bold text-darkText mb-3">🍜 Local Restaurants</h3>
-          <div className="space-y-3">
-            {[1, 2].map(i => (
-              <div key={i} className="animate-pulse">
-                <div className="h-20 bg-gray-200 rounded-xl"></div>
-              </div>
-            ))}
-          </div>
-        </div>
-      ) : restaurants.length > 0 && (
-        <div className="mb-6">
-          <h3 className="font-bold text-darkText mb-3">🍜 Local Restaurants</h3>
-          <div className="space-y-4">
-            {restaurants.map((restaurant: any) => (
-              <Card 
-                key={restaurant.id} 
-                className="bg-white shadow-sm border border-gray-100 cursor-pointer hover:shadow-md transition-shadow"
-                onClick={() => handleRestaurantClick(restaurant)}
-              >
-                <CardContent className="p-4">
-                  <div className="flex justify-between items-start mb-2">
-                    <h4 className="font-semibold text-darkText">{restaurant.nameKey || restaurant.name_key}</h4>
-                    <div className="flex items-center">
-                      <Star className="text-yellow-400 w-4 h-4 mr-1" />
-                      <span className="text-xs font-medium">{restaurant.rating}</span>
+      <Card className="mb-6">
+        <Collapsible open={isRestaurantsOpen} onOpenChange={setIsRestaurantsOpen}>
+          <CollapsibleTrigger asChild>
+            <CardHeader className="cursor-pointer hover:bg-gray-50 transition-colors">
+              <CardTitle className="flex items-center justify-between text-lg">
+                <div className="flex items-center">
+                  <Utensils className="w-5 h-5 mr-2 text-orange-600" />
+                  🍜 Local Restaurants
+                </div>
+                {isRestaurantsOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+              </CardTitle>
+            </CardHeader>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <CardContent>
+              {restaurantsLoading ? (
+                <div className="space-y-3">
+                  {[1, 2].map(i => (
+                    <div key={i} className="animate-pulse">
+                      <div className="h-20 bg-gray-200 rounded-xl"></div>
                     </div>
-                  </div>
-                  <p className="text-xs text-gray-600 mb-3">{restaurant.descriptionKey || restaurant.description_key}</p>
-                  
-                  {/* Restaurant Details */}
-                  <div className="space-y-2 mb-3">
-                    {restaurant.address && (
-                      <div className="flex items-start text-xs text-gray-500">
-                        <MapPin className="w-3 h-3 mr-1 mt-0.5 flex-shrink-0" />
-                        <span>{restaurant.address}</span>
+                  ))}
+                </div>
+              ) : restaurants && restaurants.length > 0 ? (
+                <div className="grid gap-4">
+                  {restaurants.slice(0, 10).map((restaurant: any) => (
+                    <div 
+                      key={restaurant.id} 
+                      className="border rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer"
+                      onClick={() => {
+                        setSelectedRestaurant(restaurant);
+                        setIsRestaurantModalOpen(true);
+                      }}
+                    >
+                      <div className="flex justify-between items-start mb-2">
+                        <h3 className="font-semibold text-gray-800">{restaurant.nameKey}</h3>
+                        <div className="flex items-center ml-2">
+                          {restaurant.googleRating && (
+                            <>
+                              <Star className="w-4 h-4 text-yellow-500 mr-1" />
+                              <span className="text-sm">{restaurant.googleRating}/5</span>
+                            </>
+                          )}
+                        </div>
                       </div>
-                    )}
-                    {restaurant.phone && (
-                      <div className="flex items-center text-xs text-gray-500">
-                        <span className="mr-1">📞</span>
-                        {restaurant.phone}
+                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{restaurant.descriptionKey}</p>
+                      <div className="flex items-center justify-between">
+                        <div className="flex space-x-2">
+                          <Badge variant="outline" className="text-xs">
+                            {restaurant.category}
+                          </Badge>
+                          {restaurant.priceRange && (
+                            <Badge variant="secondary" className="text-xs">
+                              {restaurant.priceRange}
+                            </Badge>
+                          )}
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          {restaurant.address && (
+                            <Button
+                              variant="link" 
+                              size="sm"
+                              className="text-blue-600 hover:text-blue-800 p-0 text-xs"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                const mapsUrl = restaurant.googleMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(restaurant.address)}`;
+                                window.open(mapsUrl, '_blank');
+                              }}
+                            >
+                              <ExternalLink className="w-3 h-3 mr-1" />
+                              Maps
+                            </Button>
+                          )}
+                          <Button variant="link" size="sm" className="text-blue-600 hover:text-blue-800 p-0">
+                            View Details
+                          </Button>
+                        </div>
                       </div>
-                    )}
-                    {restaurant.openingHours && (
-                      <div className="flex items-center text-xs text-gray-500">
-                        <Clock className="w-3 h-3 mr-1" />
-                        {restaurant.openingHours}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Specialties */}
-                  {restaurant.specialties && (
-                    <div className="mb-3">
-                      <p className="text-xs font-medium text-darkText mb-1">Specialties:</p>
-                      <p className="text-xs text-gray-600">{restaurant.specialties}</p>
                     </div>
-                  )}
-
-                  {/* Ambiance & Details */}
-                  <div className="flex flex-wrap gap-2 mb-3">
-                    <Badge className="px-2 py-1 text-xs bg-orange-100 text-orange-700">
-                      {restaurant.category}
-                    </Badge>
-                    {restaurant.ambiance && (
-                      <Badge variant="outline" className="px-2 py-1 text-xs">
-                        {restaurant.ambiance}
-                      </Badge>
-                    )}
-                    {restaurant.reservationRequired && (
-                      <Badge variant="outline" className="px-2 py-1 text-xs text-red-600 border-red-200">
-                        Reservation Required
-                      </Badge>
-                    )}
-                  </div>
-
-                  {/* Dietary Options */}
-                  {restaurant.dietaryOptions && (
-                    <div className="mb-3">
-                      <p className="text-xs font-medium text-darkText mb-1">Dietary Options:</p>
-                      <p className="text-xs text-gray-600">{restaurant.dietaryOptions}</p>
-                    </div>
-                  )}
-
-                  {/* Amenities */}
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-2 text-xs text-gray-500">
-                      {restaurant.wifiAvailable && <span>📶 WiFi</span>}
-                      {restaurant.parkingAvailable && <span>🅿️ Parking</span>}
-                      {restaurant.averageMealDuration && <span>⏱️ {restaurant.averageMealDuration}min avg</span>}
-                    </div>
-                    {restaurant.priceRange && (
-                      <span className="text-xs text-vietnamRed font-medium">{restaurant.priceRange}</span>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      )}
+                  ))}
+                </div>
+              ) : (
+                <p className="text-gray-500 text-center py-4">No restaurants available for this destination.</p>
+              )}
+            </CardContent>
+          </CollapsibleContent>
+        </Collapsible>
+      </Card>
 
       {/* Action Buttons */}
       <div className="space-y-3 mt-8">

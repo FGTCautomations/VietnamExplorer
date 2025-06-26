@@ -16,16 +16,12 @@ export default function FoodTab() {
     retry: false,
   });
 
-  // Get top 10 highest-rated restaurants based on Google and TripAdvisor ratings
+  // Get top 10 highest-rated restaurants based on Google ratings
   const topRestaurants = allRestaurants
-    .filter(restaurant => restaurant.googleRating || restaurant.tripadvisorRating)
+    .filter(restaurant => restaurant.googleRating)
     .sort((a, b) => {
       const getRatingScore = (restaurant) => {
-        const google = parseFloat(restaurant.googleRating) || 0;
-        const tripadvisor = parseFloat(restaurant.tripadvisorRating) || 0;
-        // Calculate average if both exist, otherwise use the available one
-        if (google && tripadvisor) return (google + tripadvisor) / 2;
-        return google || tripadvisor;
+        return parseFloat(restaurant.googleRating) || 0;
       };
       return getRatingScore(b) - getRatingScore(a);
     })
@@ -43,14 +39,9 @@ export default function FoodTab() {
 
   const getRatingDisplay = (restaurant) => {
     const google = parseFloat(restaurant.googleRating);
-    const tripadvisor = parseFloat(restaurant.tripadvisorRating);
     
-    if (google && tripadvisor) {
-      return `${google}/5 (Google) • ${tripadvisor}/5 (TripAdvisor)`;
-    } else if (google) {
+    if (google) {
       return `${google}/5 (Google)`;
-    } else if (tripadvisor) {
-      return `${tripadvisor}/5 (TripAdvisor)`;
     }
     return null;
   };
