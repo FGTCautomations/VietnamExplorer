@@ -43,6 +43,16 @@ export default function Header() {
               </SelectContent>
             </Select>
             
+            {/* Admin Access */}
+            {user?.isAdmin && (
+              <Link href="/admin">
+                <Button variant="outline" size="sm" className="h-8 px-2">
+                  <Shield className="w-3 h-3 mr-1" />
+                  Admin
+                </Button>
+              </Link>
+            )}
+            
             {/* User Status */}
             <div className="flex items-center space-x-1">
               <div className={`w-2 h-2 rounded-full ${user?.hasPaidAccess ? 'bg-green-500' : 'bg-yellow-500'}`}></div>
