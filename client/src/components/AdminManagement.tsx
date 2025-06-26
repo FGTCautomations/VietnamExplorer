@@ -978,37 +978,49 @@ function ImagesManagement() {
       return;
     }
 
-    selectedFiles.forEach(file => {
+    console.log('Uploading files:', selectedFiles.length);
+    selectedFiles.forEach((file, index) => {
       const formData = new FormData();
       formData.append('image', file);
       formData.append('category', uploadForm.category);
-      formData.append('title', uploadForm.title);
+      formData.append('title', `${uploadForm.title}${selectedFiles.length > 1 ? ` ${index + 1}` : ''}`);
       formData.append('description', uploadForm.description);
       formData.append('alt_text', uploadForm.alt_text);
       formData.append('usage_context', uploadForm.usage_context);
       
+      console.log('Uploading file:', file.name);
       uploadMutation.mutate(formData);
     });
   };
 
   const handleReplace = (imageId: number, file: File) => {
+    if (!file) {
+      toast({ title: "No file selected", variant: "destructive" });
+      return;
+    }
+
     const formData = new FormData();
     formData.append('image', file);
     formData.append('replace', 'true');
+    
+    console.log('Replacing image with ID:', imageId, 'File:', file.name);
     
     fetch(`/api/app-images/${imageId}/replace`, {
       method: 'POST',
       body: formData,
     })
     .then(response => {
-      if (!response.ok) throw new Error('Failed to replace image');
+      console.log('Replace response status:', response.status);
+      if (!response.ok) throw new Error(`Failed to replace image: ${response.status}`);
       return response.json();
     })
-    .then(() => {
+    .then((result) => {
+      console.log('Replace successful:', result);
       refetch();
       toast({ title: "Image replaced successfully" });
     })
     .catch((error) => {
+      console.error('Replace error:', error);
       toast({ title: "Replace failed", description: error.message, variant: "destructive" });
     });
   };
@@ -1114,22 +1126,30 @@ function ImagesManagement() {
                   <p className="text-xs text-gray-500 truncate">{image.url || `/uploads/${image.filename}`}</p>
                   
                   {/* Replace Image */}
-                  <label className="cursor-pointer block">
+                  <div className="pt-2">
                     <input
                       type="file"
                       accept="image/*"
+                      id={`replace-${image.id}`}
                       className="hidden"
                       onChange={(e) => {
+                        console.log('File input changed:', e.target.files);
                         if (e.target.files && e.target.files[0]) {
-                          handleReplace(image.id, e.target.files[0]);
+                          const file = e.target.files[0];
+                          console.log('Selected file:', file.name, file.size);
+                          handleReplace(image.id, file);
+                          // Reset input after handling
+                          e.target.value = '';
                         }
                       }}
                     />
-                    <Button variant="outline" size="sm" className="w-full h-6 text-xs">
-                      <Upload className="w-3 h-3 mr-1" />
-                      Replace
-                    </Button>
-                  </label>
+                    <label htmlFor={`replace-${image.id}`} className="cursor-pointer block">
+                      <Button variant="outline" size="sm" className="w-full h-6 text-xs">
+                        <Upload className="w-3 h-3 mr-1" />
+                        Replace
+                      </Button>
+                    </label>
+                  </div>
 
                   {/* Quick Edit */}
                   <div className="grid grid-cols-1 gap-1">

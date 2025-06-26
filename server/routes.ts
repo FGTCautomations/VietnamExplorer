@@ -657,45 +657,57 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/app-images/:id/replace", upload.single('image'), async (req, res) => {
     try {
       const imageId = parseInt(req.params.id);
+      console.log('Replace request for image ID:', imageId);
       
       if (!req.file) {
+        console.log('No file provided in replace request');
         return res.status(400).json({ message: "No replacement image file provided" });
       }
 
-      // Get the existing image to delete the old file
+      console.log('Uploaded file:', req.file.filename, req.file.originalname);
+
+      // Get the existing image to optionally delete the old file
       const existingImages = await storage.getAppImages();
       const existingImage = existingImages.find((img: any) => img.id === imageId);
       
       if (!existingImage) {
+        console.log('Image not found with ID:', imageId);
         return res.status(404).json({ message: "Image not found" });
       }
 
-      // Delete old file
-      const fs = require('fs');
-      const path = require('path');
-      const oldFilePath = path.join(process.cwd(), 'uploads', existingImage.filename);
-      
-      try {
-        if (fs.existsSync(oldFilePath)) {
-          fs.unlinkSync(oldFilePath);
+      console.log('Found existing image:', existingImage.filename);
+
+      // Only delete old file if it's a local upload (not external URL)
+      if (existingImage.filename && !existingImage.url?.startsWith('http')) {
+        const fs = require('fs');
+        const path = require('path');
+        const oldFilePath = path.join(process.cwd(), 'uploads', existingImage.filename);
+        
+        try {
+          if (fs.existsSync(oldFilePath)) {
+            fs.unlinkSync(oldFilePath);
+            console.log('Deleted old file:', oldFilePath);
+          }
+        } catch (fileError) {
+          console.warn("Warning: Could not delete old image file:", fileError);
         }
-      } catch (fileError) {
-        console.warn("Warning: Could not delete old image file:", fileError);
       }
 
-      // Update with new file
+      // Update with new file data
       const updateData = {
         filename: req.file.filename,
         originalName: req.file.originalname,
-        fileSize: req.file.size,
-        mimeType: req.file.mimetype
+        url: `/uploads/${req.file.filename}`
       };
 
+      console.log('Updating image with:', updateData);
       const updatedImage = await storage.updateAppImage(imageId, updateData);
+      console.log('Image updated successfully:', updatedImage);
+      
       res.json(updatedImage);
     } catch (error) {
       console.error("Error replacing app image:", error);
-      res.status(500).json({ message: "Failed to replace image" });
+      res.status(500).json({ message: "Failed to replace image", error: error.message });
     }
   });
 
