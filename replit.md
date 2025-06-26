@@ -17,7 +17,7 @@ This is a premium mobile-first Vietnam travel application built with a modern fu
 ### Backend Architecture
 - **Runtime**: Node.js with Express.js server
 - **Language**: TypeScript with ES modules
-- **Database**: Supabase PostgreSQL with Drizzle ORM for type-safe database operations
+- **Database**: Supabase PostgreSQL with Drizzle ORM for type-safe database operations (with Neon fallback for development)
 - **Authentication**: Replit Auth with OpenID Connect (OIDC) integration
 - **Session Management**: Express sessions with PostgreSQL storage
 - **File Handling**: Multer for image uploads with local filesystem storage
@@ -86,7 +86,7 @@ This is a premium mobile-first Vietnam travel application built with a modern fu
 
 ### Development Environment
 - **Runtime**: Node.js 20 with ESM support
-- **Database**: Supabase PostgreSQL with connection pooling
+- **Database**: Supabase PostgreSQL with connection pooling (Neon fallback available)
 - **File Storage**: Local filesystem with uploads directory
 - **Hot Reload**: Vite dev server with HMR
 
@@ -97,7 +97,8 @@ This is a premium mobile-first Vietnam travel application built with a modern fu
 - **Environment**: Production mode with optimizations
 
 ### Configuration Requirements
-- **DATABASE_URL**: PostgreSQL connection string
+- **SUPABASE_DATABASE_URL**: Primary Supabase PostgreSQL connection string
+- **DATABASE_URL**: Fallback PostgreSQL connection string (for development)
 - **SESSION_SECRET**: Secure session encryption key
 - **STRIPE_SECRET_KEY**: Stripe API key for payments
 - **VITE_STRIPE_PUBLIC_KEY**: Stripe publishable key for frontend
@@ -109,6 +110,12 @@ This is a premium mobile-first Vietnam travel application built with a modern fu
 Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
+
+- June 26, 2025: **Database Migration Status**
+  - Currently using Neon PostgreSQL database instead of Supabase
+  - App configured to prioritize Supabase connection when SUPABASE_DATABASE_URL is properly set
+  - User needs to provide correct Supabase connection string to complete migration
+  - Authentication remains Replit Auth (not Supabase Auth) as per project architecture
 
 - June 26, 2025: Added comprehensive Vietnamese culture guide for foreigners
   - Created detailed culture tab with essential guidance for visitors to Vietnam
