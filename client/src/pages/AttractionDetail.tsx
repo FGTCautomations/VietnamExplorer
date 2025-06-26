@@ -178,8 +178,11 @@ export default function AttractionDetail() {
           Get Directions (Google Maps)
         </Button>
 
-        {/* Website Link */}
-        {attractionData.websiteUrl && attractionData.websiteUrl !== '#' ? (
+        {/* Website Link - Only show if there's a real official website */}
+        {(attractionData.websiteUrl || attractionData.website_url) && 
+         (attractionData.websiteUrl || attractionData.website_url) !== '#' && 
+         (attractionData.websiteUrl || attractionData.website_url) !== '' && 
+         !(attractionData.websiteUrl || attractionData.website_url).includes('vietnamtourism.gov.vn') ? (
           <Button 
             variant="outline" 
             className="w-full"
