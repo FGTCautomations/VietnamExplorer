@@ -7,11 +7,12 @@ import CalendarTab from "@/components/CalendarTab";
 import TransportTab from "@/components/TransportTab";
 import FoodTab from "@/components/FoodTab";
 import PhotosTab from "@/components/PhotosTab";
+import CultureTab from "@/components/CultureTab";
 import CurrencyConverter from "@/components/CurrencyConverter";
 import FloatingButtons from "@/components/FloatingButtons";
 import BottomNavigation from "@/components/BottomNavigation";
 
-type TabType = 'destinations' | 'calendar' | 'transport' | 'food' | 'photos' | 'currency';
+type TabType = 'destinations' | 'calendar' | 'transport' | 'food' | 'photos' | 'currency' | 'culture';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<TabType>('destinations');
@@ -26,6 +27,8 @@ export default function Home() {
         return <TransportTab />;
       case 'food':
         return <FoodTab />;
+      case 'culture':
+        return <CultureTab />;
       case 'photos':
         return <PhotosTab />;
       case 'currency':

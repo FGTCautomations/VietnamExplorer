@@ -110,6 +110,13 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- June 26, 2025: Added comprehensive Vietnamese culture guide for foreigners
+  - Created detailed culture tab with essential guidance for visitors to Vietnam
+  - Covered legal restrictions, restaurant etiquette, bar/nightlife behavior, massage parlor guidelines
+  - Included dating customs, business culture, religious practices, and general social etiquette
+  - Added emergency cultural tips and contact information for legal/health situations
+  - Emphasized authentic Vietnamese customs and respectful cultural interaction
+
 - June 26, 2025: Enhanced photo upload and transportation features
   - Upgraded photo upload to support multiple image selection with file preview
   - Added external photo album creation integration with Shutterfly and Mixbook (available when users have 3+ photos)
