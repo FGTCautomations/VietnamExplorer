@@ -22,7 +22,7 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
   return (
     <div className="max-w-md mx-auto px-4">
       <Card className="bg-white shadow-sm border border-gray-100 overflow-hidden">
-        <div className="flex overflow-x-auto scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+        <div className="flex justify-center">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -32,14 +32,14 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
                 key={tab.id}
                 variant="ghost"
                 onClick={() => onTabChange(tab.id)}
-                className={`flex-shrink-0 px-4 py-3 font-medium text-sm transition-colors border-b-2 rounded-none ${
+                className={`flex-shrink-0 px-2 py-3 font-medium text-sm transition-colors border-b-2 rounded-none ${
                   isActive
                     ? 'bg-primary text-white border-primary'
                     : 'text-gray-600 border-transparent hover:bg-gray-50'
                 }`}
+                title={tab.label}
               >
-                <Icon className="w-4 h-4 mr-1" />
-                {tab.label}
+                <Icon className="w-5 h-5" />
               </Button>
             );
           })}

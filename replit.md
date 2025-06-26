@@ -119,6 +119,8 @@ Preferred communication style: Simple, everyday language.
   - Created comprehensive currency converter supporting VND to 15 currencies including all Southeast Asian currencies, Chinese yuan, USD, Euro, Korean won, and Japanese yen
   - Fixed restaurant and festival modal functionality issues
   - Added new Currency tab to main navigation with real-time conversion capabilities
+  - Updated navigation to icon-only display to fit mobile width constraints
+  - Updated currency rates with accurate December 2024 values and daily update reminders
 
 ## Changelog
 

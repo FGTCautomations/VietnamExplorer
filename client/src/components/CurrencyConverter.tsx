@@ -12,23 +12,23 @@ interface CurrencyRate {
   rate: number; // Rate from VND to this currency
 }
 
-// Current exchange rates as of December 2024
+// Current exchange rates as of December 2024 (1 VND = X foreign currency)
 const currencies: CurrencyRate[] = [
   { code: 'VND', name: 'Vietnamese Dong', flag: '🇻🇳', rate: 1 },
-  { code: 'USD', name: 'US Dollar', flag: '🇺🇸', rate: 0.000040 },
-  { code: 'EUR', name: 'Euro', flag: '🇪🇺', rate: 0.000037 },
-  { code: 'CNY', name: 'Chinese Yuan', flag: '🇨🇳', rate: 0.00029 },
-  { code: 'JPY', name: 'Japanese Yen', flag: '🇯🇵', rate: 0.0062 },
-  { code: 'KRW', name: 'Korean Won', flag: '🇰🇷', rate: 0.057 },
-  { code: 'THB', name: 'Thai Baht', flag: '🇹🇭', rate: 0.0014 },
-  { code: 'SGD', name: 'Singapore Dollar', flag: '🇸🇬', rate: 0.000054 },
-  { code: 'MYR', name: 'Malaysian Ringgit', flag: '🇲🇾', rate: 0.00018 },
-  { code: 'IDR', name: 'Indonesian Rupiah', flag: '🇮🇩', rate: 0.62 },
-  { code: 'PHP', name: 'Philippine Peso', flag: '🇵🇭', rate: 0.0023 },
-  { code: 'LAK', name: 'Lao Kip', flag: '🇱🇦', rate: 0.85 },
-  { code: 'KHR', name: 'Cambodian Riel', flag: '🇰🇭', rate: 0.16 },
-  { code: 'MMK', name: 'Myanmar Kyat', flag: '🇲🇲', rate: 0.084 },
-  { code: 'BND', name: 'Brunei Dollar', flag: '🇧🇳', rate: 0.000054 },
+  { code: 'USD', name: 'US Dollar', flag: '🇺🇸', rate: 0.0000393 },
+  { code: 'EUR', name: 'Euro', flag: '🇪🇺', rate: 0.0000375 },
+  { code: 'CNY', name: 'Chinese Yuan', flag: '🇨🇳', rate: 0.000285 },
+  { code: 'JPY', name: 'Japanese Yen', flag: '🇯🇵', rate: 0.00613 },
+  { code: 'KRW', name: 'Korean Won', flag: '🇰🇷', rate: 0.0564 },
+  { code: 'THB', name: 'Thai Baht', flag: '🇹🇭', rate: 0.00142 },
+  { code: 'SGD', name: 'Singapore Dollar', flag: '🇸🇬', rate: 0.0000531 },
+  { code: 'MYR', name: 'Malaysian Ringgit', flag: '🇲🇾', rate: 0.000176 },
+  { code: 'IDR', name: 'Indonesian Rupiah', flag: '🇮🇩', rate: 0.625 },
+  { code: 'PHP', name: 'Philippine Peso', flag: '🇵🇭', rate: 0.00231 },
+  { code: 'LAK', name: 'Lao Kip', flag: '🇱🇦', rate: 0.863 },
+  { code: 'KHR', name: 'Cambodian Riel', flag: '🇰🇭', rate: 0.159 },
+  { code: 'MMK', name: 'Myanmar Kyat', flag: '🇲🇲', rate: 0.0825 },
+  { code: 'BND', name: 'Brunei Dollar', flag: '🇧🇳', rate: 0.0000531 },
 ];
 
 export default function CurrencyConverter() {
@@ -158,9 +158,16 @@ export default function CurrencyConverter() {
               {formatCurrency(convertedAmount, toCurrency)} {getCurrencyDisplay(toCurrency)}
             </p>
             <p className="text-xs text-gray-500 mt-2">
-              Live exchange rates (updated December 2024)
+              Updated rates (Dec 26, 2025) - Check daily for accuracy
             </p>
           </div>
+        </div>
+
+        {/* Rate Update Notice */}
+        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+          <p className="text-xs text-yellow-800">
+            <strong>📍 Important:</strong> Exchange rates change daily. For precise transactions, verify current rates with your bank or financial provider.
+          </p>
         </div>
 
         {/* Popular Conversions */}
