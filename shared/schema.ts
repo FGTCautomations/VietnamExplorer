@@ -215,7 +215,7 @@ export type InsertAppImage = z.infer<typeof insertAppImageSchema>;
 export const festivals = pgTable("festivals", {
   id: serial("id").primaryKey(),
   nameKey: varchar("name_key", { length: 200 }).notNull(),
-  descriptionKey: varchar("description_key", { length: 1000 }),
+  descriptionKey: text("description_key"),
   startMonth: integer("start_month").notNull(), // 1-12
   endMonth: integer("end_month").notNull(), // 1-12
   startDay: integer("start_day"), // null for lunar calendar
@@ -225,7 +225,7 @@ export const festivals = pgTable("festivals", {
   destinationId: integer("destination_id").references(() => destinations.id),
   category: varchar("category", { length: 50 }).default("traditional"), // traditional, modern, religious
   imageUrl: varchar("image_url", { length: 500 }),
-  significance: varchar("significance", { length: 200 }),
+  significance: text("significance"),
   location: varchar("location", { length: 200 }),
   durationDays: integer("duration_days"),
   ticketPrice: varchar("ticket_price", { length: 100 }),
