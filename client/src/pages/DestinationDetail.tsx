@@ -74,8 +74,10 @@ export default function DestinationDetail() {
   };
 
   const handleRestaurantClick = (restaurant: any) => {
+    console.log('Restaurant clicked:', restaurant);
     setSelectedRestaurant(restaurant);
     setIsRestaurantModalOpen(true);
+    console.log('Modal should be open now');
   };
 
   if (destinationLoading) {
