@@ -1,0 +1,202 @@
+import {
+  pgTable,
+  text,
+  varchar,
+  timestamp,
+  jsonb,
+  index,
+  serial,
+  integer,
+  decimal,
+  boolean,
+  date,
+} from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
+
+// Session storage table.
+// (IMPORTANT) This table is mandatory for Replit Auth, don't drop it.
+export const sessions = pgTable(
+  "sessions",
+  {
+    sid: varchar("sid").primaryKey(),
+    sess: jsonb("sess").notNull(),
+    expire: timestamp("expire").notNull(),
+  },
+  (table) => [index("IDX_session_expire").on(table.expire)],
+);
+
+// User storage table.
+// (IMPORTANT) This table is mandatory for Replit Auth, don't drop it.
+export const users = pgTable("users", {
+  id: varchar("id").primaryKey().notNull(),
+  email: varchar("email").unique(),
+  firstName: varchar("first_name"),
+  lastName: varchar("last_name"),
+  profileImageUrl: varchar("profile_image_url"),
+  isAdmin: boolean("is_admin").default(false),
+  hasPaidAccess: boolean("has_paid_access").default(false),
+  stripeCustomerId: varchar("stripe_customer_id"),
+  stripePaymentIntentId: varchar("stripe_payment_intent_id"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const translations = pgTable("translations", {
+  id: serial("id").primaryKey(),
+  key: varchar("key", { length: 500 }).notNull(),
+  language: varchar("language", { length: 10 }).notNull(),
+  value: text("value").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const destinations = pgTable("destinations", {
+  id: serial("id").primaryKey(),
+  slug: varchar("slug", { length: 100 }).notNull().unique(),
+  nameKey: varchar("name_key", { length: 200 }).notNull(),
+  descriptionKey: varchar("description_key", { length: 200 }).notNull(),
+  imageUrl: varchar("image_url", { length: 500 }),
+  rating: decimal("rating", { precision: 3, scale: 2 }).default("0"),
+  attractionCount: integer("attraction_count").default(0),
+  featured: boolean("featured").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const attractions = pgTable("attractions", {
+  id: serial("id").primaryKey(),
+  destinationId: integer("destination_id").references(() => destinations.id),
+  nameKey: varchar("name_key", { length: 200 }).notNull(),
+  descriptionKey: varchar("description_key", { length: 200 }).notNull(),
+  category: varchar("category", { length: 100 }).notNull(),
+  price: varchar("price", { length: 100 }),
+  rating: decimal("rating", { precision: 3, scale: 2 }).default("0"),
+  websiteUrl: varchar("website_url", { length: 500 }),
+  imageUrl: varchar("image_url", { length: 500 }),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const userTravelPeriods = pgTable("user_travel_periods", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id),
+  startDate: date("start_date").notNull(),
+  endDate: date("end_date").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const userPhotos = pgTable("user_photos", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id),
+  filename: varchar("filename", { length: 255 }).notNull(),
+  originalName: varchar("original_name", { length: 255 }).notNull(),
+  mimeType: varchar("mime_type", { length: 100 }).notNull(),
+  size: integer("size").notNull(),
+  caption: text("caption"),
+  destinationId: integer("destination_id").references(() => destinations.id),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const itineraryEntries = pgTable("itinerary_entries", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id),
+  date: date("date").notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  location: varchar("location", { length: 255 }),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const restaurants = pgTable("restaurants", {
+  id: serial("id").primaryKey(),
+  destinationId: integer("destination_id").references(() => destinations.id),
+  nameKey: varchar("name_key", { length: 200 }).notNull(),
+  descriptionKey: varchar("description_key", { length: 200 }).notNull(),
+  category: varchar("category", { length: 100 }).notNull(),
+  priceRange: varchar("price_range", { length: 50 }),
+  rating: decimal("rating", { precision: 3, scale: 2 }).default("0"),
+  imageUrl: varchar("image_url", { length: 500 }),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const transportOptions = pgTable("transport_options", {
+  id: serial("id").primaryKey(),
+  type: varchar("type", { length: 100 }).notNull(),
+  nameKey: varchar("name_key", { length: 200 }).notNull(),
+  descriptionKey: varchar("description_key", { length: 200 }).notNull(),
+  priceRange: varchar("price_range", { length: 100 }),
+  route: varchar("route", { length: 255 }),
+  duration: varchar("duration", { length: 100 }),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const appImages = pgTable("app_images", {
+  id: serial("id").primaryKey(),
+  category: varchar("category", { length: 100 }).notNull(),
+  filename: varchar("filename", { length: 255 }).notNull(),
+  originalName: varchar("original_name", { length: 255 }).notNull(),
+  altText: varchar("alt_text", { length: 255 }),
+  url: varchar("url", { length: 500 }).notNull(),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type UpsertUser = typeof users.$inferInsert;
+export type User = typeof users.$inferSelect;
+
+export const insertUserSchema = createInsertSchema(users).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertDestinationSchema = createInsertSchema(destinations).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertAttractionSchema = createInsertSchema(attractions).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertUserPhotoSchema = createInsertSchema(userPhotos).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertItineraryEntrySchema = createInsertSchema(itineraryEntries).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertRestaurantSchema = createInsertSchema(restaurants).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertTransportOptionSchema = createInsertSchema(transportOptions).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertAppImageSchema = createInsertSchema(appImages).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type Destination = typeof destinations.$inferSelect;
+export type Attraction = typeof attractions.$inferSelect;
+export type UserPhoto = typeof userPhotos.$inferSelect;
+export type ItineraryEntry = typeof itineraryEntries.$inferSelect;
+export type Restaurant = typeof restaurants.$inferSelect;
+export type TransportOption = typeof transportOptions.$inferSelect;
+export type AppImage = typeof appImages.$inferSelect;
+export type Translation = typeof translations.$inferSelect;
+export type UserTravelPeriod = typeof userTravelPeriods.$inferSelect;
+
+export type InsertDestination = z.infer<typeof insertDestinationSchema>;
+export type InsertAttraction = z.infer<typeof insertAttractionSchema>;
+export type InsertUserPhoto = z.infer<typeof insertUserPhotoSchema>;
+export type InsertItineraryEntry = z.infer<typeof insertItineraryEntrySchema>;
+export type InsertRestaurant = z.infer<typeof insertRestaurantSchema>;
+export type InsertTransportOption = z.infer<typeof insertTransportOptionSchema>;
+export type InsertAppImage = z.infer<typeof insertAppImageSchema>;

@@ -1,0 +1,114 @@
+# Vietnam Travel Guide - Mobile App
+
+## Overview
+
+This is a premium mobile-first Vietnam travel application built with a modern full-stack architecture. The app provides comprehensive travel guidance for 16 Vietnamese destinations, featuring personalized itinerary planning, photo management, and multi-language support. It operates on a freemium model with Stripe payments for premium access.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript and Vite for fast development and building
+- **UI Library**: Shadcn/ui components built on Radix UI primitives for accessibility
+- **Styling**: Tailwind CSS with custom design tokens and mobile-first responsive design
+- **State Management**: TanStack Query (React Query) for server state and caching
+- **Routing**: Wouter for lightweight client-side routing
+- **Mobile Optimization**: Progressive Web App (PWA) capabilities with touch-friendly interfaces
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js server
+- **Language**: TypeScript with ES modules
+- **Database**: PostgreSQL with Drizzle ORM for type-safe database operations
+- **Authentication**: Replit Auth with OpenID Connect (OIDC) integration
+- **Session Management**: Express sessions with PostgreSQL storage
+- **File Handling**: Multer for image uploads with local filesystem storage
+
+### Database Schema
+- **Users**: Core user data with payment status and admin flags
+- **Sessions**: Mandatory session storage for Replit Auth
+- **Destinations**: Vietnam travel locations with multilingual content
+- **Attractions**: Points of interest linked to destinations
+- **Restaurants**: Food and dining recommendations
+- **Transport**: Transportation options and pricing
+- **User Photos**: Personal travel photo albums with metadata
+- **Itinerary Entries**: User-created travel plans and schedules
+- **Translations**: Multi-language support (English, Vietnamese, Chinese)
+
+## Key Components
+
+### Authentication System
+- **Provider**: Replit Auth with OIDC integration
+- **Session Management**: PostgreSQL-backed sessions with 7-day TTL
+- **User Roles**: Basic users and admin access levels
+- **Payment Integration**: Stripe-based premium access control
+
+### Content Management
+- **Destinations**: 16 Vietnamese locations with rich content
+- **Multilingual Support**: Dynamic language switching with stored translations
+- **Media Handling**: User photo uploads with file type validation and size limits
+- **Itinerary Planning**: Personal trip planning with date-based organization
+
+### Payment System
+- **Provider**: Stripe with server-side verification
+- **Model**: One-time $5 payment for lifetime premium access
+- **Features**: Premium users get full access to all destinations and features
+- **Security**: Payment intent verification and webhook handling
+
+## Data Flow
+
+1. **Authentication Flow**: Users authenticate via Replit Auth, sessions stored in PostgreSQL
+2. **Content Delivery**: Destinations and attractions served via RESTful API endpoints
+3. **User Generated Content**: Photos and itinerary entries uploaded and stored with metadata
+4. **Payment Processing**: Stripe handles payments with server-side verification
+5. **Language Support**: Dynamic content translation based on user language preference
+
+## External Dependencies
+
+### Core Dependencies
+- **@neondatabase/serverless**: PostgreSQL connection with serverless compatibility
+- **drizzle-orm**: Type-safe SQL query builder and ORM
+- **@stripe/stripe-js** & **@stripe/react-stripe-js**: Payment processing
+- **@tanstack/react-query**: Server state management and caching
+- **passport** & **openid-client**: Authentication via Replit Auth
+
+### UI Dependencies
+- **@radix-ui/react-\***: Accessible component primitives
+- **tailwindcss**: Utility-first CSS framework
+- **lucide-react**: Modern icon library
+- **wouter**: Lightweight routing
+
+### Development Tools
+- **vite**: Fast build tool and dev server
+- **typescript**: Type safety and developer experience
+- **tsx**: TypeScript execution for development
+- **esbuild**: Fast bundling for production
+
+## Deployment Strategy
+
+### Development Environment
+- **Runtime**: Node.js 20 with ESM support
+- **Database**: PostgreSQL 16 via Replit's managed database
+- **File Storage**: Local filesystem with uploads directory
+- **Hot Reload**: Vite dev server with HMR
+
+### Production Deployment
+- **Platform**: Replit Autoscale deployment
+- **Build Process**: Vite builds client, esbuild bundles server
+- **Static Assets**: Served from dist/public directory
+- **Environment**: Production mode with optimizations
+
+### Configuration Requirements
+- **DATABASE_URL**: PostgreSQL connection string
+- **SESSION_SECRET**: Secure session encryption key
+- **STRIPE_SECRET_KEY**: Stripe API key for payments
+- **VITE_STRIPE_PUBLIC_KEY**: Stripe publishable key for frontend
+- **REPLIT_DOMAINS**: Allowed domains for OIDC
+- **ISSUER_URL**: OIDC issuer URL (defaults to Replit)
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## Changelog
+
+Changelog:
+- June 26, 2025. Initial setup

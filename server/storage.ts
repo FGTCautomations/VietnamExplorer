@@ -1,0 +1,301 @@
+import {
+  users,
+  destinations,
+  attractions,
+  userPhotos,
+  itineraryEntries,
+  restaurants,
+  transportOptions,
+  appImages,
+  translations,
+  userTravelPeriods,
+  type User,
+  type UpsertUser,
+  type Destination,
+  type Attraction,
+  type UserPhoto,
+  type ItineraryEntry,
+  type Restaurant,
+  type TransportOption,
+  type AppImage,
+  type Translation,
+  type UserTravelPeriod,
+  type InsertDestination,
+  type InsertAttraction,
+  type InsertUserPhoto,
+  type InsertItineraryEntry,
+  type InsertRestaurant,
+  type InsertTransportOption,
+  type InsertAppImage,
+} from "@shared/schema";
+import { db } from "./db";
+import { eq, and, desc, like } from "drizzle-orm";
+
+export interface IStorage {
+  // User operations (mandatory for Replit Auth)
+  getUser(id: string): Promise<User | undefined>;
+  upsertUser(user: UpsertUser): Promise<User>;
+  updateUserPaymentStatus(userId: string, hasPaidAccess: boolean, stripePaymentIntentId?: string): Promise<User>;
+  
+  // Destinations
+  getDestinations(): Promise<Destination[]>;
+  getFeaturedDestinations(): Promise<Destination[]>;
+  getDestinationBySlug(slug: string): Promise<Destination | undefined>;
+  createDestination(destination: InsertDestination): Promise<Destination>;
+  
+  // Attractions
+  getAttractionsByDestination(destinationId: number): Promise<Attraction[]>;
+  createAttraction(attraction: InsertAttraction): Promise<Attraction>;
+  
+  // User Travel Periods
+  getUserTravelPeriod(userId: string): Promise<UserTravelPeriod | undefined>;
+  upsertUserTravelPeriod(userId: string, startDate: string, endDate: string): Promise<UserTravelPeriod>;
+  
+  // User Photos
+  getUserPhotos(userId: string): Promise<UserPhoto[]>;
+  createUserPhoto(photo: InsertUserPhoto): Promise<UserPhoto>;
+  deleteUserPhoto(userId: string, photoId: number): Promise<void>;
+  
+  // Itinerary
+  getUserItinerary(userId: string): Promise<ItineraryEntry[]>;
+  createItineraryEntry(entry: InsertItineraryEntry): Promise<ItineraryEntry>;
+  updateItineraryEntry(id: number, entry: Partial<InsertItineraryEntry>): Promise<ItineraryEntry>;
+  deleteItineraryEntry(userId: string, entryId: number): Promise<void>;
+  
+  // Restaurants
+  getRestaurantsByDestination(destinationId: number): Promise<Restaurant[]>;
+  getAllRestaurants(): Promise<Restaurant[]>;
+  createRestaurant(restaurant: InsertRestaurant): Promise<Restaurant>;
+  
+  // Transport
+  getTransportOptions(): Promise<TransportOption[]>;
+  createTransportOption(transport: InsertTransportOption): Promise<TransportOption>;
+  
+  // App Images
+  getAppImages(category?: string): Promise<AppImage[]>;
+  createAppImage(image: InsertAppImage): Promise<AppImage>;
+  updateAppImage(id: number, image: Partial<InsertAppImage>): Promise<AppImage>;
+  deleteAppImage(id: number): Promise<void>;
+  
+  // Translations
+  getTranslations(language: string): Promise<Translation[]>;
+  getTranslation(key: string, language: string): Promise<Translation | undefined>;
+  createTranslation(key: string, language: string, value: string): Promise<Translation>;
+  updateTranslation(key: string, language: string, value: string): Promise<Translation>;
+}
+
+export class DatabaseStorage implements IStorage {
+  // User operations (mandatory for Replit Auth)
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
+  }
+
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return user;
+  }
+
+  async updateUserPaymentStatus(userId: string, hasPaidAccess: boolean, stripePaymentIntentId?: string): Promise<User> {
+    const updateData: any = { hasPaidAccess, updatedAt: new Date() };
+    if (stripePaymentIntentId) {
+      updateData.stripePaymentIntentId = stripePaymentIntentId;
+    }
+    
+    const [user] = await db
+      .update(users)
+      .set(updateData)
+      .where(eq(users.id, userId))
+      .returning();
+    return user;
+  }
+
+  // Destinations
+  async getDestinations(): Promise<Destination[]> {
+    return await db.select().from(destinations).orderBy(destinations.nameKey);
+  }
+
+  async getFeaturedDestinations(): Promise<Destination[]> {
+    return await db.select().from(destinations).where(eq(destinations.featured, true)).orderBy(destinations.nameKey);
+  }
+
+  async getDestinationBySlug(slug: string): Promise<Destination | undefined> {
+    const [destination] = await db.select().from(destinations).where(eq(destinations.slug, slug));
+    return destination;
+  }
+
+  async createDestination(destination: InsertDestination): Promise<Destination> {
+    const [newDestination] = await db.insert(destinations).values(destination).returning();
+    return newDestination;
+  }
+
+  // Attractions
+  async getAttractionsByDestination(destinationId: number): Promise<Attraction[]> {
+    return await db.select().from(attractions).where(eq(attractions.destinationId, destinationId));
+  }
+
+  async createAttraction(attraction: InsertAttraction): Promise<Attraction> {
+    const [newAttraction] = await db.insert(attractions).values(attraction).returning();
+    return newAttraction;
+  }
+
+  // User Travel Periods
+  async getUserTravelPeriod(userId: string): Promise<UserTravelPeriod | undefined> {
+    const [period] = await db.select().from(userTravelPeriods)
+      .where(eq(userTravelPeriods.userId, userId))
+      .orderBy(desc(userTravelPeriods.createdAt));
+    return period;
+  }
+
+  async upsertUserTravelPeriod(userId: string, startDate: string, endDate: string): Promise<UserTravelPeriod> {
+    // Delete existing periods for user
+    await db.delete(userTravelPeriods).where(eq(userTravelPeriods.userId, userId));
+    
+    // Insert new period
+    const [period] = await db.insert(userTravelPeriods).values({
+      userId,
+      startDate,
+      endDate,
+    }).returning();
+    return period;
+  }
+
+  // User Photos
+  async getUserPhotos(userId: string): Promise<UserPhoto[]> {
+    return await db.select().from(userPhotos)
+      .where(eq(userPhotos.userId, userId))
+      .orderBy(desc(userPhotos.createdAt));
+  }
+
+  async createUserPhoto(photo: InsertUserPhoto): Promise<UserPhoto> {
+    const [newPhoto] = await db.insert(userPhotos).values(photo).returning();
+    return newPhoto;
+  }
+
+  async deleteUserPhoto(userId: string, photoId: number): Promise<void> {
+    await db.delete(userPhotos).where(
+      and(eq(userPhotos.id, photoId), eq(userPhotos.userId, userId))
+    );
+  }
+
+  // Itinerary
+  async getUserItinerary(userId: string): Promise<ItineraryEntry[]> {
+    return await db.select().from(itineraryEntries)
+      .where(eq(itineraryEntries.userId, userId))
+      .orderBy(itineraryEntries.date);
+  }
+
+  async createItineraryEntry(entry: InsertItineraryEntry): Promise<ItineraryEntry> {
+    const [newEntry] = await db.insert(itineraryEntries).values(entry).returning();
+    return newEntry;
+  }
+
+  async updateItineraryEntry(id: number, entry: Partial<InsertItineraryEntry>): Promise<ItineraryEntry> {
+    const [updatedEntry] = await db.update(itineraryEntries)
+      .set(entry)
+      .where(eq(itineraryEntries.id, id))
+      .returning();
+    return updatedEntry;
+  }
+
+  async deleteItineraryEntry(userId: string, entryId: number): Promise<void> {
+    await db.delete(itineraryEntries).where(
+      and(eq(itineraryEntries.id, entryId), eq(itineraryEntries.userId, userId))
+    );
+  }
+
+  // Restaurants
+  async getRestaurantsByDestination(destinationId: number): Promise<Restaurant[]> {
+    return await db.select().from(restaurants).where(eq(restaurants.destinationId, destinationId));
+  }
+
+  async getAllRestaurants(): Promise<Restaurant[]> {
+    return await db.select().from(restaurants).orderBy(restaurants.nameKey);
+  }
+
+  async createRestaurant(restaurant: InsertRestaurant): Promise<Restaurant> {
+    const [newRestaurant] = await db.insert(restaurants).values(restaurant).returning();
+    return newRestaurant;
+  }
+
+  // Transport
+  async getTransportOptions(): Promise<TransportOption[]> {
+    return await db.select().from(transportOptions).orderBy(transportOptions.nameKey);
+  }
+
+  async createTransportOption(transport: InsertTransportOption): Promise<TransportOption> {
+    const [newTransport] = await db.insert(transportOptions).values(transport).returning();
+    return newTransport;
+  }
+
+  // App Images
+  async getAppImages(category?: string): Promise<AppImage[]> {
+    if (category) {
+      return await db.select().from(appImages)
+        .where(and(eq(appImages.category, category), eq(appImages.isActive, true)))
+        .orderBy(desc(appImages.createdAt));
+    }
+    return await db.select().from(appImages)
+      .where(eq(appImages.isActive, true))
+      .orderBy(desc(appImages.createdAt));
+  }
+
+  async createAppImage(image: InsertAppImage): Promise<AppImage> {
+    const [newImage] = await db.insert(appImages).values(image).returning();
+    return newImage;
+  }
+
+  async updateAppImage(id: number, image: Partial<InsertAppImage>): Promise<AppImage> {
+    const [updatedImage] = await db.update(appImages)
+      .set(image)
+      .where(eq(appImages.id, id))
+      .returning();
+    return updatedImage;
+  }
+
+  async deleteAppImage(id: number): Promise<void> {
+    await db.update(appImages)
+      .set({ isActive: false })
+      .where(eq(appImages.id, id));
+  }
+
+  // Translations
+  async getTranslations(language: string): Promise<Translation[]> {
+    return await db.select().from(translations).where(eq(translations.language, language));
+  }
+
+  async getTranslation(key: string, language: string): Promise<Translation | undefined> {
+    const [translation] = await db.select().from(translations)
+      .where(and(eq(translations.key, key), eq(translations.language, language)));
+    return translation;
+  }
+
+  async createTranslation(key: string, language: string, value: string): Promise<Translation> {
+    const [translation] = await db.insert(translations).values({
+      key,
+      language,
+      value,
+    }).returning();
+    return translation;
+  }
+
+  async updateTranslation(key: string, language: string, value: string): Promise<Translation> {
+    const [translation] = await db.update(translations)
+      .set({ value })
+      .where(and(eq(translations.key, key), eq(translations.language, language)))
+      .returning();
+    return translation;
+  }
+}
+
+export const storage = new DatabaseStorage();
