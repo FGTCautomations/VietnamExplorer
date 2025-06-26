@@ -158,6 +158,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get('/api/attractions/:id', async (req, res) => {
+    try {
+      const attraction = await storage.getAttractionById(parseInt(req.params.id));
+      if (!attraction) {
+        return res.status(404).json({ message: "Attraction not found" });
+      }
+      res.json(attraction);
+    } catch (error) {
+      console.error("Error fetching attraction:", error);
+      res.status(500).json({ message: "Failed to fetch attraction" });
+    }
+  });
+
   // Travel period routes
   app.get('/api/travel-period', isAuthenticated, async (req: any, res) => {
     try {

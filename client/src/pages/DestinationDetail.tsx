@@ -100,19 +100,25 @@ export default function DestinationDetail() {
         <div className="mb-6">
           <h3 className="font-bold text-darkText mb-3">🎯 Top Attractions</h3>
           <div className="space-y-3">
-            {[1, 2, 3].map(i => (
+            {[1, 2].map(i => (
               <div key={i} className="animate-pulse">
                 <div className="h-20 bg-gray-200 rounded-xl"></div>
               </div>
             ))}
           </div>
         </div>
-      ) : attractions.length > 0 && (
+      ) : (attractions as any[]).length > 0 && (
         <div className="mb-6">
           <h3 className="font-bold text-darkText mb-3">🎯 Top Attractions</h3>
-          <div className="space-y-3">
-            {attractions.map((attraction: any) => (
-              <Card key={attraction.id} className="bg-white shadow-sm border border-gray-100">
+          
+          {/* Top 2 Attractions */}
+          <div className="space-y-3 mb-4">
+            {(attractions as any[]).slice(0, 2).map((attraction: any) => (
+              <Card 
+                key={attraction.id} 
+                className="bg-white shadow-sm border border-gray-100 cursor-pointer hover:shadow-md transition-all"
+                onClick={() => setLocation(`/attraction/${attraction.id}`)}
+              >
                 <CardContent className="p-4">
                   <div className="flex justify-between items-start mb-2">
                     <h4 className="font-semibold text-darkText">{attraction.nameKey || attraction.name_key}</h4>
@@ -134,6 +140,28 @@ export default function DestinationDetail() {
               </Card>
             ))}
           </div>
+
+          {/* All Attractions Dropdown */}
+          {(attractions as any[]).length > 2 && (
+            <div className="mb-4">
+              <select 
+                className="w-full p-3 border border-gray-200 rounded-xl bg-white text-sm"
+                onChange={(e) => {
+                  if (e.target.value) {
+                    setLocation(`/attraction/${e.target.value}`);
+                  }
+                }}
+                defaultValue=""
+              >
+                <option value="" disabled>View all {(attractions as any[]).length} attractions</option>
+                {(attractions as any[]).map((attraction: any) => (
+                  <option key={attraction.id} value={attraction.id}>
+                    {attraction.nameKey || attraction.name_key} - {attraction.price || 'Free'}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
         </div>
       )}
 

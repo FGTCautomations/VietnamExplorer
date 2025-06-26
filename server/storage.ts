@@ -45,6 +45,7 @@ export interface IStorage {
   
   // Attractions
   getAttractionsByDestination(destinationId: number): Promise<Attraction[]>;
+  getAttractionById(id: number): Promise<Attraction | undefined>;
   createAttraction(attraction: InsertAttraction): Promise<Attraction>;
   
   // User Travel Periods
@@ -142,6 +143,11 @@ export class DatabaseStorage implements IStorage {
   // Attractions
   async getAttractionsByDestination(destinationId: number): Promise<Attraction[]> {
     return await db.select().from(attractions).where(eq(attractions.destinationId, destinationId));
+  }
+
+  async getAttractionById(id: number): Promise<Attraction | undefined> {
+    const [attraction] = await db.select().from(attractions).where(eq(attractions.id, id));
+    return attraction || undefined;
   }
 
   async createAttraction(attraction: InsertAttraction): Promise<Attraction> {
