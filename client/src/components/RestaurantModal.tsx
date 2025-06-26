@@ -61,7 +61,7 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
             </Button>
           </div>
           <DialogDescription className="sr-only">
-            Detailed restaurant information including menu, contact details, hours, amenities, and location.
+            Restaurant information and details
           </DialogDescription>
         </DialogHeader>
 
@@ -97,103 +97,160 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
           {/* Description */}
           <p className="text-sm text-gray-600">{restaurant.descriptionKey}</p>
 
-          {/* Contact Information */}
-          <div className="space-y-3">
-            {restaurant.address && (
-              <div className="flex items-start text-sm text-gray-600">
-                <MapPin className="w-4 h-4 mr-2 mt-0.5 flex-shrink-0" />
-                <span className="flex-1">{restaurant.address}</span>
+          {/* Price Range */}
+          {restaurant.priceRange && (
+            <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+              <div className="flex items-center">
+                <span className="text-green-600 text-lg mr-2">💰</span>
+                <span className="text-sm font-medium text-green-800">{restaurant.priceRange}</span>
               </div>
-            )}
-
-            {restaurant.phone && (
-              <div className="flex items-center text-sm text-gray-600">
-                <Phone className="w-4 h-4 mr-2" />
-                <a href={getPhoneUrl(restaurant.phone)} className="text-blue-600 hover:underline">
-                  {restaurant.phone}
-                </a>
-              </div>
-            )}
-
-            {restaurant.openingHours && (
-              <div className="flex items-center text-sm text-gray-600">
-                <Clock className="w-4 h-4 mr-2" />
-                {restaurant.openingHours}
-              </div>
-            )}
-
-            {restaurant.priceRange && (
-              <div className="flex items-center text-sm text-vietnamRed font-medium">
-                <span className="mr-2">💰</span>
-                {restaurant.priceRange}
-              </div>
-            )}
-          </div>
+            </div>
+          )}
 
           {/* Specialties */}
           {restaurant.specialties && (
-            <div>
-              <h4 className="font-semibold text-darkText mb-2">Specialties</h4>
-              <p className="text-sm text-gray-600">{restaurant.specialties}</p>
-            </div>
-          )}
-
-          {/* Ambiance & Features */}
-          <div className="space-y-3">
-            {restaurant.ambiance && (
-              <div>
-                <h4 className="font-semibold text-darkText mb-2">Ambiance</h4>
-                <Badge variant="outline" className="px-2 py-1 text-sm">
-                  {restaurant.ambiance}
-                </Badge>
-              </div>
-            )}
-
-            {/* Amenities */}
-            <div className="flex flex-wrap gap-2">
-              {restaurant.reservationRequired && (
-                <Badge variant="outline" className="px-2 py-1 text-xs text-red-600 border-red-200">
-                  Reservation Required
-                </Badge>
-              )}
-              {restaurant.wifiAvailable && (
-                <Badge variant="outline" className="px-2 py-1 text-xs">
-                  <Wifi className="w-3 h-3 mr-1" />
-                  WiFi
-                </Badge>
-              )}
-              {restaurant.parkingAvailable && (
-                <Badge variant="outline" className="px-2 py-1 text-xs">
-                  <Car className="w-3 h-3 mr-1" />
-                  Parking
-                </Badge>
-              )}
-              {restaurant.averageMealDuration && (
-                <Badge variant="outline" className="px-2 py-1 text-xs">
-                  ⏱️ {restaurant.averageMealDuration}min avg
-                </Badge>
-              )}
-            </div>
-          </div>
-
-          {/* Dietary Options */}
-          {restaurant.dietaryOptions && (
-            <div>
-              <h4 className="font-semibold text-darkText mb-2 flex items-center">
+            <div className="bg-orange-50 border border-orange-200 rounded-lg p-3">
+              <h4 className="text-sm font-semibold text-orange-800 mb-2 flex items-center">
                 <Utensils className="w-4 h-4 mr-2" />
-                Dietary Options
+                Must-Try Specialties
               </h4>
-              <p className="text-sm text-gray-600">{restaurant.dietaryOptions}</p>
+              <p className="text-sm text-orange-700">{restaurant.specialties}</p>
             </div>
           )}
 
-          {/* Website */}
-          {restaurant.website && (
-            <div className="flex items-center text-sm text-gray-600">
-              <Globe className="w-4 h-4 mr-2" />
-              <a href={restaurant.website} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
-                Visit Website
-              </a>
+          {/* Contact Information - Only show if any contact info exists */}
+          {(restaurant.address || restaurant.phone || restaurant.openingHours || restaurant.website) && (
+            <div className="space-y-3">
+              <h4 className="text-sm font-semibold text-gray-700">Contact Information</h4>
+              
+              {restaurant.address && (
+                <div className="flex items-start space-x-3">
+                  <MapPin className="text-gray-500 w-4 h-4 mt-0.5 flex-shrink-0" />
+                  <div className="flex-1">
+                    <p className="text-sm text-gray-600 mb-1">{restaurant.address}</p>
+                    <Button
+                      variant="link"
+                      size="sm"
+                      className="p-0 h-auto text-blue-600 hover:text-blue-800 text-xs"
+                      onClick={() => window.open(getGoogleMapsUrl(restaurant.address!), '_blank')}
+                    >
+                      <ExternalLink className="w-3 h-3 mr-1" />
+                      View on Maps
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {restaurant.phone && (
+                <div className="flex items-start space-x-3">
+                  <Phone className="text-gray-500 w-4 h-4 mt-0.5 flex-shrink-0" />
+                  <div className="flex-1">
+                    <p className="text-sm text-gray-600 mb-1">{restaurant.phone}</p>
+                    <Button
+                      variant="link"
+                      size="sm"
+                      className="p-0 h-auto text-blue-600 hover:text-blue-800 text-xs"
+                      onClick={() => window.open(getPhoneUrl(restaurant.phone!), '_blank')}
+                    >
+                      Call Restaurant
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {restaurant.openingHours && (
+                <div className="flex items-start space-x-3">
+                  <Clock className="text-gray-500 w-4 h-4 mt-0.5 flex-shrink-0" />
+                  <div className="flex-1">
+                    <p className="text-sm text-gray-600">{restaurant.openingHours}</p>
+                  </div>
+                </div>
+              )}
+
+              {restaurant.website && (
+                <div className="flex items-start space-x-3">
+                  <Globe className="text-gray-500 w-4 h-4 mt-0.5 flex-shrink-0" />
+                  <div className="flex-1">
+                    <Button
+                      variant="link"
+                      size="sm"
+                      className="p-0 h-auto text-blue-600 hover:text-blue-800 text-xs"
+                      onClick={() => window.open(restaurant.website!, '_blank')}
+                    >
+                      <ExternalLink className="w-3 h-3 mr-1" />
+                      Visit Website
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Restaurant Details - Only show if any details exist */}
+          {(restaurant.ambiance || restaurant.dietaryOptions || restaurant.averageMealDuration) && (
+            <div className="space-y-3">
+              <h4 className="text-sm font-semibold text-gray-700">Restaurant Details</h4>
+              
+              {restaurant.ambiance && (
+                <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
+                  <h5 className="text-sm font-medium text-purple-800 mb-1">Atmosphere</h5>
+                  <p className="text-sm text-purple-700">{restaurant.ambiance}</p>
+                </div>
+              )}
+
+              {restaurant.dietaryOptions && (
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                  <h5 className="text-sm font-medium text-blue-800 mb-1">Dietary Options</h5>
+                  <p className="text-sm text-blue-700">{restaurant.dietaryOptions}</p>
+                </div>
+              )}
+
+              {restaurant.averageMealDuration && (
+                <div className="flex items-center space-x-2 p-2 bg-gray-50 rounded-lg">
+                  <Timer className="text-gray-500 w-4 h-4" />
+                  <span className="text-sm text-gray-700">
+                    Average dining time: {restaurant.averageMealDuration} minutes
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Amenities & Services - Only show if any amenities exist */}
+          {(restaurant.reservationRequired || restaurant.wifiAvailable || restaurant.parkingAvailable) && (
+            <div className="space-y-2">
+              <h4 className="text-sm font-semibold text-gray-700">Amenities & Services</h4>
+              <div className="flex flex-wrap gap-2">
+                {restaurant.reservationRequired && (
+                  <Badge className="text-xs bg-red-100 text-red-700 hover:bg-red-200">
+                    <Users className="w-3 h-3 mr-1" />
+                    Reservations Required
+                  </Badge>
+                )}
+                {restaurant.wifiAvailable && (
+                  <Badge className="text-xs bg-green-100 text-green-700 hover:bg-green-200">
+                    <Wifi className="w-3 h-3 mr-1" />
+                    Free WiFi
+                  </Badge>
+                )}
+                {restaurant.parkingAvailable && (
+                  <Badge className="text-xs bg-blue-100 text-blue-700 hover:bg-blue-200">
+                    <Car className="w-3 h-3 mr-1" />
+                    Parking Available
+                  </Badge>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Show a note if no additional details are available */}
+          {!restaurant.address && !restaurant.phone && !restaurant.openingHours && !restaurant.website && 
+           !restaurant.ambiance && !restaurant.dietaryOptions && !restaurant.averageMealDuration &&
+           !restaurant.reservationRequired && !restaurant.wifiAvailable && !restaurant.parkingAvailable && (
+            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+              <p className="text-sm text-yellow-800">
+                Additional restaurant details are not available at this time. Please contact the restaurant directly for more information.
+              </p>
             </div>
           )}
 
