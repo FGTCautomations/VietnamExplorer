@@ -22,7 +22,7 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
   return (
     <div className="max-w-md mx-auto px-4">
       <Card className="bg-white shadow-sm border border-gray-100 overflow-hidden">
-        <div className="flex overflow-x-auto scrollbar-hide">
+        <div className="flex overflow-x-auto scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
