@@ -1051,83 +1051,83 @@ function ImagesManagement() {
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4">
           {(images as any[]).map((image: any) => (
             <Card key={image.id} className="overflow-hidden">
-              <div className="relative h-48">
-                <img
-                  src={`/uploads/${image.filename}`}
-                  alt={image.altText || image.title}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute top-2 right-2 flex gap-1">
+              <div className="relative h-32">
+                <div 
+                  className="w-full h-full bg-gradient-to-br from-blue-100 to-green-100 flex items-center justify-center border-2 border-dashed border-gray-300"
+                  style={{
+                    backgroundImage: `url(/uploads/${image.filename})`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center'
+                  }}
+                >
+                  <span className="text-xs text-gray-500 text-center p-2">
+                    {image.title || 'Image Preview'}
+                  </span>
+                </div>
+                <div className="absolute top-1 right-1 flex gap-1">
                   <Button
                     size="sm"
                     variant="destructive"
                     onClick={() => deleteMutation.mutate(image.id)}
+                    className="h-6 w-6 p-0"
                   >
                     <Trash2 className="w-3 h-3" />
                   </Button>
                 </div>
               </div>
-              <CardContent className="p-4">
-                <div className="space-y-2">
-                  <div className="flex justify-between items-start">
-                    <h4 className="font-medium text-sm">{image.title}</h4>
+              <CardContent className="p-2">
+                <div className="space-y-1">
+                  <div className="flex justify-between items-center">
+                    <h4 className="font-medium text-xs truncate">{image.title}</h4>
                     <Badge variant="outline" className="text-xs">
                       {image.category}
                     </Badge>
                   </div>
-                  {image.description && (
-                    <p className="text-xs text-gray-600 line-clamp-2">{image.description}</p>
-                  )}
-                  {image.usageContext && (
-                    <p className="text-xs text-blue-600">Used in: {image.usageContext}</p>
-                  )}
                   
                   {/* Replace Image */}
-                  <div className="pt-2">
-                    <label className="cursor-pointer">
-                      <input
-                        type="file"
-                        accept="image/*"
-                        className="hidden"
-                        onChange={(e) => {
-                          if (e.target.files && e.target.files[0]) {
-                            handleReplace(image.id, e.target.files[0]);
-                          }
-                        }}
-                      />
-                      <Button variant="outline" size="sm" className="w-full">
-                        <Upload className="w-3 h-3 mr-1" />
-                        Replace
-                      </Button>
-                    </label>
-                  </div>
+                  <label className="cursor-pointer block">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        if (e.target.files && e.target.files[0]) {
+                          handleReplace(image.id, e.target.files[0]);
+                        }
+                      }}
+                    />
+                    <Button variant="outline" size="sm" className="w-full h-6 text-xs">
+                      <Upload className="w-3 h-3 mr-1" />
+                      Replace
+                    </Button>
+                  </label>
 
                   {/* Quick Edit */}
-                  <div className="grid grid-cols-2 gap-1 pt-1">
+                  <div className="grid grid-cols-1 gap-1">
                     <input
                       type="text"
                       placeholder="Title"
-                      value={image.title}
+                      value={image.title || ''}
                       onChange={(e) => {
                         updateMutation.mutate({
                           id: image.id,
                           data: { title: e.target.value }
                         });
                       }}
-                      className="text-xs p-1 border rounded"
+                      className="text-xs p-1 border rounded h-6"
                     />
                     <select
-                      value={image.category}
+                      value={image.category || ''}
                       onChange={(e) => {
                         updateMutation.mutate({
                           id: image.id,
                           data: { category: e.target.value }
                         });
                       }}
-                      className="text-xs p-1 border rounded"
+                      className="text-xs p-1 border rounded h-6"
                     >
                       {categories.map(cat => (
                         <option key={cat} value={cat}>{cat}</option>

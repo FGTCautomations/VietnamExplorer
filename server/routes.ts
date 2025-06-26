@@ -599,6 +599,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const imageData = {
         filename: req.file.filename,
         originalName: req.file.originalname,
+        url: `/uploads/${req.file.filename}`,
         category,
         title,
         description: description || null,
