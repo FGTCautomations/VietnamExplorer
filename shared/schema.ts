@@ -109,11 +109,21 @@ export const restaurants = pgTable("restaurants", {
   id: serial("id").primaryKey(),
   destinationId: integer("destination_id").references(() => destinations.id),
   nameKey: varchar("name_key", { length: 200 }).notNull(),
-  descriptionKey: varchar("description_key", { length: 200 }).notNull(),
+  descriptionKey: varchar("description_key", { length: 1000 }),
   category: varchar("category", { length: 100 }).notNull(),
   priceRange: varchar("price_range", { length: 50 }),
   rating: decimal("rating", { precision: 3, scale: 2 }).default("0"),
   imageUrl: varchar("image_url", { length: 500 }),
+  address: varchar("address", { length: 300 }),
+  phone: varchar("phone", { length: 20 }),
+  openingHours: varchar("opening_hours", { length: 200 }),
+  specialties: text("specialties"),
+  ambiance: varchar("ambiance", { length: 100 }),
+  dietaryOptions: varchar("dietary_options", { length: 200 }),
+  averageMealDuration: integer("average_meal_duration"),
+  reservationRequired: boolean("reservation_required").default(false),
+  wifiAvailable: boolean("wifi_available").default(true),
+  parkingAvailable: boolean("parking_available").default(false),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -215,6 +225,13 @@ export const festivals = pgTable("festivals", {
   category: varchar("category", { length: 50 }).default("traditional"), // traditional, modern, religious
   imageUrl: varchar("image_url", { length: 500 }),
   significance: varchar("significance", { length: 200 }),
+  location: varchar("location", { length: 200 }),
+  durationDays: integer("duration_days"),
+  ticketPrice: varchar("ticket_price", { length: 100 }),
+  visitorTips: text("visitor_tips"),
+  bestTimeToVisit: varchar("best_time_to_visit", { length: 200 }),
+  culturalImportance: text("cultural_importance"),
+  activities: text("activities"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
