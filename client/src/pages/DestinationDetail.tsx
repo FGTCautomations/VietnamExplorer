@@ -9,6 +9,11 @@ import { useLocation } from "wouter";
 import FestivalModal from "@/components/FestivalModal";
 import RestaurantModal from "@/components/RestaurantModal";
 
+const getMonthName = (month: number): string => {
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return months[month - 1] || '';
+};
+
 export default function DestinationDetail() {
   const [, params] = useRoute("/destination/:slug");
   const [, setLocation] = useLocation();
@@ -244,7 +249,12 @@ export default function DestinationDetail() {
                   <div className="space-y-2 mb-3">
                     <div className="flex items-center text-xs text-gray-500">
                       <Calendar className="w-3 h-3 mr-1" />
-                      {festival.isLunar ? festival.lunarDate : `Month ${festival.startMonth}-${festival.endMonth}`}
+                      {festival.isLunar ? 
+                        festival.lunarDate : 
+                        festival.startDay && festival.endDay ? 
+                          `${festival.startDay}-${festival.endDay} ${getMonthName(festival.startMonth)} ${new Date().getFullYear()}` :
+                          `Month ${festival.startMonth}${festival.endMonth !== festival.startMonth ? `-${festival.endMonth}` : ''}`
+                      }
                       {festival.durationDays && ` • ${festival.durationDays} days`}
                     </div>
                     {festival.location && (
