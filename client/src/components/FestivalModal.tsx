@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Clock, ExternalLink, X } from "lucide-react";
@@ -57,6 +57,9 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
               <X className="h-4 w-4" />
             </Button>
           </div>
+          <DialogDescription className="sr-only">
+            Detailed information about {festival.nameKey} including dates, location, cultural significance, and visitor information.
+          </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4">
