@@ -171,6 +171,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get('/api/destinations/:id/festivals', async (req, res) => {
+    try {
+      const festivals = await storage.getFestivalsByDestination(parseInt(req.params.id));
+      res.json(festivals);
+    } catch (error) {
+      console.error("Error fetching festivals:", error);
+      res.status(500).json({ message: "Failed to fetch festivals" });
+    }
+  });
+
+  app.get('/api/festivals/travel-period/:destinationId/:startMonth/:endMonth', async (req, res) => {
+    try {
+      const { destinationId, startMonth, endMonth } = req.params;
+      const destId = destinationId === 'null' ? null : parseInt(destinationId);
+      const festivals = await storage.getFestivalsByDateRange(destId, parseInt(startMonth), parseInt(endMonth));
+      res.json(festivals);
+    } catch (error) {
+      console.error("Error fetching festivals by date range:", error);
+      res.status(500).json({ message: "Failed to fetch festivals" });
+    }
+  });
+
   // Travel period routes
   app.get('/api/travel-period', isAuthenticated, async (req: any, res) => {
     try {

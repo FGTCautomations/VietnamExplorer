@@ -9,6 +9,7 @@ import {
   appImages,
   translations,
   userTravelPeriods,
+  festivals,
   type User,
   type UpsertUser,
   type Destination,
@@ -20,16 +21,18 @@ import {
   type AppImage,
   type Translation,
   type UserTravelPeriod,
+  type Festival,
   type InsertDestination,
   type InsertAttraction,
   type InsertUserPhoto,
+  type InsertFestival,
   type InsertItineraryEntry,
   type InsertRestaurant,
   type InsertTransportOption,
   type InsertAppImage,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, desc, like } from "drizzle-orm";
+import { eq, and, desc, like, or, gte, lte, isNull } from "drizzle-orm";
 
 export interface IStorage {
   // User operations (mandatory for Replit Auth)
@@ -306,6 +309,45 @@ export class DatabaseStorage implements IStorage {
       .where(and(eq(translations.key, key), eq(translations.language, language)))
       .returning();
     return translation;
+  }
+
+  // Festivals
+  async getFestivalsByDestination(destinationId: number): Promise<Festival[]> {
+    return await db.select().from(festivals).where(eq(festivals.destinationId, destinationId));
+  }
+
+  async getFestivalsByDateRange(destinationId: number | null, startMonth: number, endMonth: number): Promise<Festival[]> {
+    if (destinationId) {
+      // Get festivals for specific destination + national festivals
+      const destinationFestivals = await db.select().from(festivals)
+        .where(eq(festivals.destinationId, destinationId));
+      const nationalFestivals = await db.select().from(festivals)
+        .where(isNull(festivals.destinationId));
+      
+      const allFestivals = [...destinationFestivals, ...nationalFestivals];
+      
+      // Filter by date range
+      return allFestivals.filter(festival => {
+        return (festival.startMonth >= startMonth && festival.endMonth <= endMonth) ||
+               (festival.startMonth <= startMonth && festival.endMonth >= startMonth) ||
+               (festival.startMonth <= endMonth && festival.endMonth >= endMonth);
+      });
+    } else {
+      // Get only national festivals
+      const nationalFestivals = await db.select().from(festivals)
+        .where(isNull(festivals.destinationId));
+      
+      return nationalFestivals.filter(festival => {
+        return (festival.startMonth >= startMonth && festival.endMonth <= endMonth) ||
+               (festival.startMonth <= startMonth && festival.endMonth >= startMonth) ||
+               (festival.startMonth <= endMonth && festival.endMonth >= endMonth);
+      });
+    }
+  }
+
+  async createFestival(festival: InsertFestival): Promise<Festival> {
+    const [newFestival] = await db.insert(festivals).values(festival).returning();
+    return newFestival;
   }
 }
 
