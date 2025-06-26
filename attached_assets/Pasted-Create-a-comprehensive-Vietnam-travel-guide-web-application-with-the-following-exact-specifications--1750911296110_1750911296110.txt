@@ -1,0 +1,90 @@
+Create a comprehensive Vietnam travel guide web application with the following exact specifications optimised for Mobile phone use:
+Core Architecture & Tech Stack
+•	React with TypeScript and Vite
+•	Tailwind CSS for styling with shadcn/ui component library
+•	Supabase for backend (authentication, database, edge functions)
+•	React Router for navigation
+•	Tanstack React Query for data fetching
+•	Lucide React for icons
+Authentication & Payment System
+•	Supabase authentication with email/password
+•	USD 5.00 one-time lifetime access payment via Stripe
+•	Users must receive a code via email which can be used to show they have paid before accessing main content
+•	Payment verification through Supabase edge functions
+•	Three-tier access: unauthenticated → authenticated but unpaid → paid user
+Multi-language Support
+•	Vietnamese (vi), English (en), and Mandarin chinese (zh-chs)(zh) translations
+•	Database-driven translations stored in Supabase translations table
+•	Language switcher in header
+•	Dynamic seasonal content that changes based on selected language
+Travel Period Personalization
+•	Users can select start/end travel dates
+•	Content dynamically adapts based on selected travel period
+•	Monthly highlights 
+•	Travel notes titles dynamically reflect the period (e.g., "Notes for March Travel", "Notes for April Travel")
+Main Content Sections (8 Tabs)
+•  Ho Chi Minh City
+•  Hanoi
+•  Haiphong
+•  Can Tho
+•  Hue
+•  Da Nang
+•  Biên Hòa
+•  Thanh Hóa
+•  Vinh
+•  Thuận An
+•  Hạ Long Bay
+•  Hội An
+•  Ninh Bình
+•  Sapa
+•  Phong Nha
+•  Mekong Delta
+With attractions categorized by museums, nature, culture, architecture,activities etc. Each attraction has price, rating, and description and their website.
+•	Calendar: Travel itinerary planner with PDF upload parsing, manual entry, and example entries that fade out when user adds real content
+•	Transport: Taxis, trains, trams, buses, bikes with pricing and route information
+•	Culture: Vietnamese etiquette, customs, do's and don'ts, bike culture
+•	Restaurants: Categorized dining options by city
+•	Currency: VND converter functionality
+•	Photos: User photo album with upload capabilities
+•	Maps: Google Maps integration
+Dynamic Seasonal Features
+•	Seasonal highlights that activate/deactivate based on travel month
+•	Season-specific travel tips and notes
+•	Weather-appropriate recommendations
+•	Festival and event timing awareness
+Database Schema (Supabase)
+Tables needed:
+•	profiles (user data)
+•	translations (multi-language content)
+•	user_travel_periods (travel date storage)
+•	user_photos (photo album)
+•	subscriptions (payment tracking)
+•	app_images (app content images)
+UI/UX Details
+•	Blue color scheme (#0093DE primary, #151E26 dark text)
+•	Gradient background from #F2F7FC to white
+•	Cards with hover effects and smooth transitions
+•	Badge system for categorization
+•	Loading states and error handling
+•	Responsive design for mobile/desktop
+Admin Features
+•	Admin panel accessible only to admin users
+•	Image management system
+•	Content management capabilities
+PDF Processing
+•	Upload travel PDF itineraries
+•	Parse and extract dates, locations, activities
+•	Automatically populate calendar with parsed data
+Payment Flow
+•	Sign up → Payment required screen → Stripe checkout → Access granted
+•	Payment verification through webhook integration
+•	Status checking and refresh capabilities
+Content Examples
+Include specific vietnam attractions 
+
+Edge Functions
+•	create-payment: Stripe checkout session creation
+•	verify-payment: Payment status verification
+•	get-maps-config: Google Maps API configuration
+The app should feel like a premium, personalized travel companion that adapts its content based on when users are traveling, with seamless payment integration and comprehensive Vietnam-specific travel information.
+
