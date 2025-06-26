@@ -71,14 +71,14 @@ export default function DestinationsTab() {
   ];
 
   const mockOtherDestinations = [
-    { id: 5, name: "Da Nang", attractions: 6, color: "from-blue-400 to-blue-600" },
-    { id: 6, name: "Sapa", attractions: 9, color: "from-green-400 to-green-600" },
-    { id: 7, name: "Mekong Delta", attractions: 7, color: "from-purple-400 to-purple-600" },
-    { id: 8, name: "Hue", attractions: 11, color: "from-orange-400 to-orange-600" },
-    { id: 9, name: "Can Tho", attractions: 5, color: "from-teal-400 to-teal-600" },
-    { id: 10, name: "Haiphong", attractions: 4, color: "from-pink-400 to-pink-600" },
-    { id: 11, name: "Biên Hòa", attractions: 3, color: "from-indigo-400 to-indigo-600" },
-    { id: 12, name: "Ninh Bình", attractions: 8, color: "from-red-400 to-red-600" },
+    { id: 6, name: "Đà Nẵng", slug: "da-nang", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 5, name: "Sapa", slug: "sapa", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 10, name: "Mekong Delta", slug: "mekong-delta", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 7, name: "Huế", slug: "hue", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 9, name: "Cần Thơ", slug: "can-tho", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 12, name: "Hải Phòng", slug: "haiphong", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 13, name: "Biên Hòa", slug: "bien-hoa", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 8, name: "Ninh Bình", slug: "ninh-binh", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
   ];
 
   const filteredDestinations = mockFeaturedDestinations.filter(dest =>
@@ -192,8 +192,16 @@ export default function DestinationsTab() {
               className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all cursor-pointer"
               onClick={() => handleDestinationClick(destination)}
             >
-              <div className="h-20 bg-white flex items-center justify-center p-4">
-                <h4 className="font-bold text-darkText text-center text-lg leading-tight">
+              <div 
+                className="h-20 relative overflow-hidden flex items-center justify-center p-4"
+                style={{
+                  backgroundImage: `url(${destination.imageUrl})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center'
+                }}
+              >
+                <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+                <h4 className="relative z-10 font-bold text-white text-center text-lg leading-tight drop-shadow-lg">
                   {destination.name}
                 </h4>
               </div>
