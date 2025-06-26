@@ -1,0 +1,154 @@
+import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Calendar, MapPin, Clock, ExternalLink, X } from "lucide-react";
+
+interface Festival {
+  id: number;
+  nameKey: string;
+  descriptionKey: string;
+  startMonth: number;
+  endMonth: number;
+  startDay?: number;
+  endDay?: number;
+  isLunar: boolean;
+  lunarDate?: string;
+  category: string;
+  imageUrl?: string;
+  significance?: string;
+  location?: string;
+  durationDays?: number;
+  ticketPrice?: string;
+  visitorTips?: string;
+  bestTimeToVisit?: string;
+  culturalImportance?: string;
+  activities?: string;
+}
+
+interface FestivalModalProps {
+  festival: Festival | null;
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export default function FestivalModal({ festival, isOpen, onClose }: FestivalModalProps) {
+  if (!festival) return null;
+
+  const getGoogleMapsUrl = (location: string) => {
+    const encodedLocation = encodeURIComponent(location);
+    return `https://www.google.com/maps/search/?api=1&query=${encodedLocation}`;
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-md mx-auto max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <div className="flex items-center justify-between">
+            <DialogTitle className="text-lg font-bold text-darkText pr-8">
+              {festival.nameKey}
+            </DialogTitle>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onClose}
+              className="h-6 w-6 p-0"
+            >
+              <X className="h-4 w-4" />
+            </Button>
+          </div>
+        </DialogHeader>
+
+        <div className="space-y-4">
+          {/* Festival Image */}
+          {festival.imageUrl && (
+            <div className="w-full h-48 overflow-hidden rounded-lg">
+              <img
+                src={festival.imageUrl}
+                alt={festival.nameKey}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  const target = e.target as HTMLImageElement;
+                  target.src = "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300";
+                }}
+              />
+            </div>
+          )}
+
+          {/* Festival Category */}
+          <Badge className="px-3 py-1 text-sm bg-purple-100 text-purple-700">
+            {festival.category}
+          </Badge>
+
+          {/* Description */}
+          <p className="text-sm text-gray-600">{festival.descriptionKey}</p>
+
+          {/* Festival Details */}
+          <div className="space-y-3">
+            <div className="flex items-center text-sm text-gray-600">
+              <Calendar className="w-4 h-4 mr-2" />
+              {festival.isLunar ? festival.lunarDate : `Month ${festival.startMonth}-${festival.endMonth}`}
+              {festival.durationDays && ` • ${festival.durationDays} days`}
+            </div>
+
+            {festival.location && (
+              <div className="flex items-start text-sm text-gray-600">
+                <MapPin className="w-4 h-4 mr-2 mt-0.5 flex-shrink-0" />
+                <span className="flex-1">{festival.location}</span>
+              </div>
+            )}
+
+            {festival.ticketPrice && (
+              <div className="flex items-center text-sm text-vietnamRed font-medium">
+                <span className="mr-2">💰</span>
+                {festival.ticketPrice}
+              </div>
+            )}
+
+            {festival.bestTimeToVisit && (
+              <div className="flex items-center text-sm text-gray-600">
+                <Clock className="w-4 h-4 mr-2" />
+                {festival.bestTimeToVisit}
+              </div>
+            )}
+          </div>
+
+          {/* Cultural Importance */}
+          {festival.culturalImportance && (
+            <div>
+              <h4 className="font-semibold text-darkText mb-2">Cultural Significance</h4>
+              <p className="text-sm text-gray-600">{festival.culturalImportance}</p>
+            </div>
+          )}
+
+          {/* Activities */}
+          {festival.activities && (
+            <div>
+              <h4 className="font-semibold text-darkText mb-2">Activities</h4>
+              <p className="text-sm text-gray-600">{festival.activities}</p>
+            </div>
+          )}
+
+          {/* Visitor Tips */}
+          {festival.visitorTips && (
+            <div>
+              <h4 className="font-semibold text-darkText mb-2">💡 Visitor Tips</h4>
+              <p className="text-sm text-gray-600">{festival.visitorTips}</p>
+            </div>
+          )}
+
+          {/* Google Maps Link */}
+          {festival.location && (
+            <Button
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+              onClick={() => window.open(getGoogleMapsUrl(festival.location!), '_blank')}
+            >
+              <ExternalLink className="w-4 h-4 mr-2" />
+              View on Google Maps
+            </Button>
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

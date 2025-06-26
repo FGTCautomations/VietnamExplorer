@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useRoute } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
@@ -5,11 +6,19 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Star, MapPin, Clock, DollarSign, Calendar } from "lucide-react";
 import { useLocation } from "wouter";
+import FestivalModal from "@/components/FestivalModal";
+import RestaurantModal from "@/components/RestaurantModal";
 
 export default function DestinationDetail() {
   const [, params] = useRoute("/destination/:slug");
   const [, setLocation] = useLocation();
   const slug = params?.slug;
+  
+  // Modal state
+  const [selectedFestival, setSelectedFestival] = useState<any>(null);
+  const [selectedRestaurant, setSelectedRestaurant] = useState<any>(null);
+  const [isFestivalModalOpen, setIsFestivalModalOpen] = useState(false);
+  const [isRestaurantModalOpen, setIsRestaurantModalOpen] = useState(false);
 
   // Fetch destination details
   const { data: destination, isLoading: destinationLoading } = useQuery({
@@ -44,6 +53,30 @@ export default function DestinationDetail() {
     enabled: !!(destination as any)?.id,
     retry: false,
   });
+
+  // Filter festivals based on user's travel period
+  const filteredFestivals = festivals.filter((festival: any) => {
+    if (!travelPeriod) return true; // Show all if no travel period set
+    
+    const travelStartDate = new Date(travelPeriod.startDate);
+    const travelEndDate = new Date(travelPeriod.endDate);
+    const travelStartMonth = travelStartDate.getMonth() + 1; // JavaScript months are 0-indexed
+    const travelEndMonth = travelEndDate.getMonth() + 1;
+    
+    // Check if festival overlaps with travel period
+    return (festival.startMonth <= travelEndMonth && festival.endMonth >= travelStartMonth);
+  });
+
+  // Modal handlers
+  const handleFestivalClick = (festival: any) => {
+    setSelectedFestival(festival);
+    setIsFestivalModalOpen(true);
+  };
+
+  const handleRestaurantClick = (restaurant: any) => {
+    setSelectedRestaurant(restaurant);
+    setIsRestaurantModalOpen(true);
+  };
 
   if (destinationLoading) {
     return (
@@ -188,12 +221,18 @@ export default function DestinationDetail() {
             ))}
           </div>
         </div>
-      ) : (festivals as any[]).length > 0 && (
+      ) : filteredFestivals.length > 0 && (
         <div className="mb-6">
-          <h3 className="font-bold text-darkText mb-3">🎉 Local Festivals</h3>
+          <h3 className="font-bold text-darkText mb-3">
+            🎉 Festivals During Your Visit {travelPeriod && `(${new Date(travelPeriod.startDate).toLocaleDateString()} - ${new Date(travelPeriod.endDate).toLocaleDateString()})`}
+          </h3>
           <div className="space-y-4">
-            {(festivals as any[]).map((festival: any) => (
-              <Card key={festival.id} className="bg-white shadow-sm border border-gray-100">
+            {filteredFestivals.map((festival: any) => (
+              <Card 
+                key={festival.id} 
+                className="bg-white shadow-sm border border-gray-100 cursor-pointer hover:shadow-md transition-shadow"
+                onClick={() => handleFestivalClick(festival)}
+              >
                 <CardContent className="p-4">
                   <div className="flex justify-between items-start mb-2">
                     <h4 className="font-semibold text-darkText">{festival.nameKey}</h4>
@@ -281,7 +320,11 @@ export default function DestinationDetail() {
           <h3 className="font-bold text-darkText mb-3">🍜 Local Restaurants</h3>
           <div className="space-y-4">
             {restaurants.map((restaurant: any) => (
-              <Card key={restaurant.id} className="bg-white shadow-sm border border-gray-100">
+              <Card 
+                key={restaurant.id} 
+                className="bg-white shadow-sm border border-gray-100 cursor-pointer hover:shadow-md transition-shadow"
+                onClick={() => handleRestaurantClick(restaurant)}
+              >
                 <CardContent className="p-4">
                   <div className="flex justify-between items-start mb-2">
                     <h4 className="font-semibold text-darkText">{restaurant.nameKey || restaurant.name_key}</h4>
@@ -381,6 +424,19 @@ export default function DestinationDetail() {
           Back to All Destinations
         </Button>
       </div>
+
+      {/* Modals */}
+      <FestivalModal
+        festival={selectedFestival}
+        isOpen={isFestivalModalOpen}
+        onClose={() => setIsFestivalModalOpen(false)}
+      />
+      
+      <RestaurantModal
+        restaurant={selectedRestaurant}
+        isOpen={isRestaurantModalOpen}
+        onClose={() => setIsRestaurantModalOpen(false)}
+      />
     </div>
   );
 }
