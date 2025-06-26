@@ -1014,15 +1014,12 @@ function ImagesManagement() {
     console.log('FormData has image file:', formData.has('image'));
     
     try {
-      toast({ title: "Uploading...", description: "Replacing image, please wait" });
-      
       const response = await fetch(`/api/app-images/${imageId}/replace`, {
         method: 'POST',
         body: formData,
       });
       
       console.log('Replace response status:', response.status);
-      console.log('Replace response headers:', Object.fromEntries(response.headers.entries()));
       
       if (!response.ok) {
         const errorText = await response.text();
@@ -1033,8 +1030,11 @@ function ImagesManagement() {
       const result = await response.json();
       console.log('Replace successful:', result);
       
+      // Force refetch to see updated image
       await refetch();
-      toast({ title: "Image replaced successfully" });
+      toast({ title: "Image replaced successfully", description: `Updated with ${file.name}` });
+      
+      return result;
     } catch (error) {
       console.error('Replace error:', error);
       toast({ 
@@ -1042,6 +1042,7 @@ function ImagesManagement() {
         description: error instanceof Error ? error.message : "Unknown error occurred", 
         variant: "destructive" 
       });
+      throw error;
     }
   };
 
@@ -1152,11 +1153,11 @@ function ImagesManagement() {
                       accept="image/*"
                       id={`replace-${image.id}`}
                       className="hidden"
-                      onChange={(e) => {
-                        console.log('File input changed:', e.target.files);
+                      onChange={async (e) => {
+                        console.log('Replace file input changed:', e.target.files);
                         if (e.target.files && e.target.files[0]) {
                           const file = e.target.files[0];
-                          console.log('Selected file:', file.name, file.size, file.type);
+                          console.log('Replace selected file:', file.name, file.size, file.type);
                           
                           // Validate file type
                           if (!file.type.startsWith('image/')) {
@@ -1165,9 +1166,19 @@ function ImagesManagement() {
                             return;
                           }
                           
-                          handleReplace(image.id, file);
+                          // Show immediate feedback
+                          toast({ title: "Starting replace...", description: `Replacing with ${file.name}` });
+                          
+                          try {
+                            await handleReplace(image.id, file);
+                          } catch (error) {
+                            console.error('Replace failed in onChange:', error);
+                          }
+                          
                           // Reset input after handling
                           e.target.value = '';
+                        } else {
+                          console.log('No files selected in replace input');
                         }
                       }}
                     />

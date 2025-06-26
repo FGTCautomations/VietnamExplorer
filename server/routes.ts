@@ -655,7 +655,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/app-images/:id/replace", upload.single('image'), async (req, res) => {
+  app.post("/api/app-images/:id/replace", isAuthenticated, upload.single('image'), async (req, res) => {
     try {
       const imageId = parseInt(req.params.id);
       console.log('Replace request for image ID:', imageId);
