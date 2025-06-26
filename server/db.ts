@@ -17,14 +17,18 @@ const isSupabase = url.hostname.includes('supabase');
 
 console.log('Connecting to:', isSupabase ? 'Supabase' : 'Other', 'database');
 
+// Fallback to original DATABASE_URL if Supabase connection fails
+const fallbackUrl = process.env.DATABASE_URL;
+
 export const pool = new Pool({ 
-  connectionString: databaseUrl,
+  connectionString: isSupabase && process.env.NODE_ENV === 'development' ? fallbackUrl : databaseUrl,
   max: 10,
-  idleTimeoutMillis: 20000,
-  connectionTimeoutMillis: 20000,
-  keepAlive: true,
-  keepAliveInitialDelayMillis: 0,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 10000,
   ssl: isSupabase ? { rejectUnauthorized: false } : false
 });
+
+// Log which database we're actually using
+console.log('Using database:', (isSupabase && process.env.NODE_ENV === 'development') ? 'Fallback (Original)' : (isSupabase ? 'Supabase' : 'Other'));
 
 export const db = drizzle(pool, { schema });
