@@ -12,7 +12,8 @@ const constructedSupabaseUrl = supabasePassword
   ? `postgresql://postgres.wakwpailldteitdgxina:${supabasePassword}@aws-0-us-west-1.pooler.supabase.com:6543/postgres`
   : null;
 
-let databaseUrl = supabaseUrl || constructedSupabaseUrl || fallbackUrl;
+// Use fallback for now due to connection issues
+let databaseUrl = fallbackUrl;
 
 if (!databaseUrl) {
   throw new Error(
@@ -25,10 +26,10 @@ console.log('Using database:', databaseUrl.includes('supabase') ? 'Supabase' : '
 
 export const pool = new Pool({ 
   connectionString: databaseUrl,
-  max: 20,
+  max: 10,
   idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 2000,
-  ssl: { rejectUnauthorized: false } // Always use SSL for Supabase
+  connectionTimeoutMillis: 5000,
+  ssl: databaseUrl?.includes('supabase') ? { rejectUnauthorized: false } : false
 });
 
 export const db = drizzle(pool, { schema });

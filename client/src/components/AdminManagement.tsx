@@ -874,22 +874,377 @@ function TranslationsManagement() {
 }
 
 function ImagesManagement() {
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [isUploadOpen, setIsUploadOpen] = useState(false);
+  const [uploadForm, setUploadForm] = useState({
+    category: '',
+    title: '',
+    description: '',
+    alt_text: '',
+    usage_context: ''
+  });
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+
+  // Fetch all app images
+  const { data: images = [], isLoading, refetch } = useQuery({
+    queryKey: ["/api/app-images", selectedCategory === 'all' ? undefined : selectedCategory],
+    retry: false,
+  });
+
+  // Upload mutation
+  const uploadMutation = useMutation({
+    mutationFn: async (imageData: FormData) => {
+      const response = await fetch('/api/app-images', {
+        method: 'POST',
+        body: imageData,
+      });
+      if (!response.ok) throw new Error('Failed to upload image');
+      return response.json();
+    },
+    onSuccess: () => {
+      refetch();
+      setIsUploadOpen(false);
+      setSelectedFiles([]);
+      setUploadForm({
+        category: '',
+        title: '',
+        description: '',
+        alt_text: '',
+        usage_context: ''
+      });
+      toast({ title: "Image uploaded successfully" });
+    },
+    onError: (error: Error) => {
+      toast({ title: "Upload failed", description: error.message, variant: "destructive" });
+    },
+  });
+
+  // Delete mutation
+  const deleteMutation = useMutation({
+    mutationFn: async (imageId: number) => {
+      const response = await fetch(`/api/app-images/${imageId}`, {
+        method: 'DELETE',
+      });
+      if (!response.ok) throw new Error('Failed to delete image');
+      return response.json();
+    },
+    onSuccess: () => {
+      refetch();
+      toast({ title: "Image deleted successfully" });
+    },
+    onError: (error: Error) => {
+      toast({ title: "Delete failed", description: error.message, variant: "destructive" });
+    },
+  });
+
+  // Update mutation
+  const updateMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: number, data: any }) => {
+      const response = await fetch(`/api/app-images/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) throw new Error('Failed to update image');
+      return response.json();
+    },
+    onSuccess: () => {
+      refetch();
+      toast({ title: "Image updated successfully" });
+    },
+    onError: (error: Error) => {
+      toast({ title: "Update failed", description: error.message, variant: "destructive" });
+    },
+  });
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      setSelectedFiles(Array.from(e.target.files));
+    }
+  };
+
+  const handleUpload = () => {
+    if (selectedFiles.length === 0 || !uploadForm.category || !uploadForm.title) {
+      toast({ title: "Please fill in required fields and select files", variant: "destructive" });
+      return;
+    }
+
+    selectedFiles.forEach(file => {
+      const formData = new FormData();
+      formData.append('image', file);
+      formData.append('category', uploadForm.category);
+      formData.append('title', uploadForm.title);
+      formData.append('description', uploadForm.description);
+      formData.append('alt_text', uploadForm.alt_text);
+      formData.append('usage_context', uploadForm.usage_context);
+      
+      uploadMutation.mutate(formData);
+    });
+  };
+
+  const handleReplace = (imageId: number, file: File) => {
+    const formData = new FormData();
+    formData.append('image', file);
+    formData.append('replace', 'true');
+    
+    fetch(`/api/app-images/${imageId}/replace`, {
+      method: 'POST',
+      body: formData,
+    })
+    .then(response => {
+      if (!response.ok) throw new Error('Failed to replace image');
+      return response.json();
+    })
+    .then(() => {
+      refetch();
+      toast({ title: "Image replaced successfully" });
+    })
+    .catch((error) => {
+      toast({ title: "Replace failed", description: error.message, variant: "destructive" });
+    });
+  };
+
+  const categories = [
+    'destinations', 'attractions', 'restaurants', 'festivals', 
+    'culture', 'transport', 'food', 'general', 'heroes', 'backgrounds'
+  ];
+
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center">
-          <Upload className="w-5 h-5 mr-2" />
-          Images Management
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <Alert>
-          <AlertDescription>
-            Image asset management - Upload, organize, and manage images for destinations, restaurants, and app content.
-          </AlertDescription>
-        </Alert>
-      </CardContent>
-    </Card>
+    <div className="space-y-6">
+      <div className="flex justify-between items-center">
+        <h3 className="text-lg font-semibold">Manage App Images</h3>
+        <Button onClick={() => setIsUploadOpen(true)}>
+          <Upload className="w-4 h-4 mr-2" />
+          Upload Images
+        </Button>
+      </div>
+
+      {/* Category Filter */}
+      <div className="flex flex-wrap gap-2">
+        <Button
+          variant={selectedCategory === 'all' ? 'default' : 'outline'}
+          size="sm"
+          onClick={() => setSelectedCategory('all')}
+        >
+          All Images
+        </Button>
+        {categories.map(category => (
+          <Button
+            key={category}
+            variant={selectedCategory === category ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => setSelectedCategory(category)}
+          >
+            {category.charAt(0).toUpperCase() + category.slice(1)}
+          </Button>
+        ))}
+      </div>
+
+      {/* Images Grid */}
+      {isLoading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[1, 2, 3, 4, 5, 6].map(i => (
+            <div key={i} className="animate-pulse">
+              <div className="h-48 bg-gray-200 rounded-lg"></div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {(images as any[]).map((image: any) => (
+            <Card key={image.id} className="overflow-hidden">
+              <div className="relative h-48">
+                <img
+                  src={`/uploads/${image.filename}`}
+                  alt={image.altText || image.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute top-2 right-2 flex gap-1">
+                  <Button
+                    size="sm"
+                    variant="destructive"
+                    onClick={() => deleteMutation.mutate(image.id)}
+                  >
+                    <Trash2 className="w-3 h-3" />
+                  </Button>
+                </div>
+              </div>
+              <CardContent className="p-4">
+                <div className="space-y-2">
+                  <div className="flex justify-between items-start">
+                    <h4 className="font-medium text-sm">{image.title}</h4>
+                    <Badge variant="outline" className="text-xs">
+                      {image.category}
+                    </Badge>
+                  </div>
+                  {image.description && (
+                    <p className="text-xs text-gray-600 line-clamp-2">{image.description}</p>
+                  )}
+                  {image.usageContext && (
+                    <p className="text-xs text-blue-600">Used in: {image.usageContext}</p>
+                  )}
+                  
+                  {/* Replace Image */}
+                  <div className="pt-2">
+                    <label className="cursor-pointer">
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          if (e.target.files && e.target.files[0]) {
+                            handleReplace(image.id, e.target.files[0]);
+                          }
+                        }}
+                      />
+                      <Button variant="outline" size="sm" className="w-full">
+                        <Replace className="w-3 h-3 mr-1" />
+                        Replace
+                      </Button>
+                    </label>
+                  </div>
+
+                  {/* Quick Edit */}
+                  <div className="grid grid-cols-2 gap-1 pt-1">
+                    <input
+                      type="text"
+                      placeholder="Title"
+                      value={image.title}
+                      onChange={(e) => {
+                        updateMutation.mutate({
+                          id: image.id,
+                          data: { title: e.target.value }
+                        });
+                      }}
+                      className="text-xs p-1 border rounded"
+                    />
+                    <select
+                      value={image.category}
+                      onChange={(e) => {
+                        updateMutation.mutate({
+                          id: image.id,
+                          data: { category: e.target.value }
+                        });
+                      }}
+                      className="text-xs p-1 border rounded"
+                    >
+                      {categories.map(cat => (
+                        <option key={cat} value={cat}>{cat}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {/* Upload Dialog */}
+      <Dialog open={isUploadOpen} onOpenChange={setIsUploadOpen}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Upload New Images</DialogTitle>
+          </DialogHeader>
+          
+          <div className="space-y-4">
+            {/* File Selection */}
+            <div>
+              <label className="block text-sm font-medium mb-2">Select Images</label>
+              <input
+                type="file"
+                multiple
+                accept="image/*"
+                onChange={handleFileSelect}
+                className="w-full p-2 border rounded"
+              />
+              {selectedFiles.length > 0 && (
+                <p className="text-sm text-gray-600 mt-1">
+                  {selectedFiles.length} file(s) selected
+                </p>
+              )}
+            </div>
+
+            {/* Category */}
+            <div>
+              <label className="block text-sm font-medium mb-2">Category *</label>
+              <select
+                value={uploadForm.category}
+                onChange={(e) => setUploadForm({...uploadForm, category: e.target.value})}
+                className="w-full p-2 border rounded"
+                required
+              >
+                <option value="">Select category</option>
+                {categories.map(cat => (
+                  <option key={cat} value={cat}>{cat.charAt(0).toUpperCase() + cat.slice(1)}</option>
+                ))}
+              </select>
+            </div>
+
+            {/* Title */}
+            <div>
+              <label className="block text-sm font-medium mb-2">Title *</label>
+              <input
+                type="text"
+                value={uploadForm.title}
+                onChange={(e) => setUploadForm({...uploadForm, title: e.target.value})}
+                className="w-full p-2 border rounded"
+                placeholder="Image title"
+                required
+              />
+            </div>
+
+            {/* Description */}
+            <div>
+              <label className="block text-sm font-medium mb-2">Description</label>
+              <textarea
+                value={uploadForm.description}
+                onChange={(e) => setUploadForm({...uploadForm, description: e.target.value})}
+                className="w-full p-2 border rounded"
+                placeholder="Image description"
+                rows={2}
+              />
+            </div>
+
+            {/* Alt Text */}
+            <div>
+              <label className="block text-sm font-medium mb-2">Alt Text</label>
+              <input
+                type="text"
+                value={uploadForm.alt_text}
+                onChange={(e) => setUploadForm({...uploadForm, alt_text: e.target.value})}
+                className="w-full p-2 border rounded"
+                placeholder="Alternative text for accessibility"
+              />
+            </div>
+
+            {/* Usage Context */}
+            <div>
+              <label className="block text-sm font-medium mb-2">Usage Context</label>
+              <input
+                type="text"
+                value={uploadForm.usage_context}
+                onChange={(e) => setUploadForm({...uploadForm, usage_context: e.target.value})}
+                className="w-full p-2 border rounded"
+                placeholder="Where this image will be used"
+              />
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIsUploadOpen(false)}>
+              Cancel
+            </Button>
+            <Button 
+              onClick={handleUpload}
+              disabled={uploadMutation.isPending}
+            >
+              {uploadMutation.isPending ? 'Uploading...' : 'Upload'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
   );
 }
 
