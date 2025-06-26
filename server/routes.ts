@@ -572,6 +572,119 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // App Images endpoints
+  app.get("/api/app-images", async (req, res) => {
+    try {
+      const category = req.query.category as string;
+      const images = await storage.getAppImages(category);
+      res.json(images);
+    } catch (error) {
+      console.error("Error fetching app images:", error);
+      res.status(500).json({ message: "Failed to fetch images" });
+    }
+  });
+
+  app.post("/api/app-images", upload.single('image'), async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: "No image file provided" });
+      }
+
+      const { category, title, description, alt_text, usage_context } = req.body;
+      
+      if (!category || !title) {
+        return res.status(400).json({ message: "Category and title are required" });
+      }
+
+      const imageData = {
+        filename: req.file.filename,
+        originalName: req.file.originalname,
+        category,
+        title,
+        description: description || null,
+        altText: alt_text || null,
+        usageContext: usage_context || null,
+        fileSize: req.file.size,
+        mimeType: req.file.mimetype
+      };
+
+      const newImage = await storage.createAppImage(imageData);
+      res.status(201).json(newImage);
+    } catch (error) {
+      console.error("Error uploading app image:", error);
+      res.status(500).json({ message: "Failed to upload image" });
+    }
+  });
+
+  app.patch("/api/app-images/:id", async (req, res) => {
+    try {
+      const imageId = parseInt(req.params.id);
+      const updateData = req.body;
+      
+      const updatedImage = await storage.updateAppImage(imageId, updateData);
+      res.json(updatedImage);
+    } catch (error) {
+      console.error("Error updating app image:", error);
+      res.status(500).json({ message: "Failed to update image" });
+    }
+  });
+
+  app.delete("/api/app-images/:id", async (req, res) => {
+    try {
+      const imageId = parseInt(req.params.id);
+      await storage.deleteAppImage(imageId);
+      res.json({ message: "Image deleted successfully" });
+    } catch (error) {
+      console.error("Error deleting app image:", error);
+      res.status(500).json({ message: "Failed to delete image" });
+    }
+  });
+
+  app.post("/api/app-images/:id/replace", upload.single('image'), async (req, res) => {
+    try {
+      const imageId = parseInt(req.params.id);
+      
+      if (!req.file) {
+        return res.status(400).json({ message: "No replacement image file provided" });
+      }
+
+      // Get the existing image to delete the old file
+      const existingImages = await storage.getAppImages();
+      const existingImage = existingImages.find((img: any) => img.id === imageId);
+      
+      if (!existingImage) {
+        return res.status(404).json({ message: "Image not found" });
+      }
+
+      // Delete old file
+      const fs = require('fs');
+      const path = require('path');
+      const oldFilePath = path.join(process.cwd(), 'uploads', existingImage.filename);
+      
+      try {
+        if (fs.existsSync(oldFilePath)) {
+          fs.unlinkSync(oldFilePath);
+        }
+      } catch (fileError) {
+        console.warn("Warning: Could not delete old image file:", fileError);
+      }
+
+      // Update with new file
+      const updateData = {
+        filename: req.file.filename,
+        originalName: req.file.originalname,
+        fileSize: req.file.size,
+        mimeType: req.file.mimetype
+      };
+
+      const updatedImage = await storage.updateAppImage(imageId, updateData);
+      res.json(updatedImage);
+    } catch (error) {
+      console.error("Error replacing app image:", error);
+      res.status(500).json({ message: "Failed to replace image" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
