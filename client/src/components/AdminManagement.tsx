@@ -954,14 +954,17 @@ function ImagesManagement() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
-      if (!response.ok) throw new Error('Failed to update image');
+      if (!response.ok) {
+        const errorData = await response.text();
+        throw new Error(`Failed to update image: ${errorData}`);
+      }
       return response.json();
     },
     onSuccess: () => {
       refetch();
-      toast({ title: "Image updated successfully" });
     },
     onError: (error: Error) => {
+      console.error('Update error:', error);
       toast({ title: "Update failed", description: error.message, variant: "destructive" });
     },
   });
