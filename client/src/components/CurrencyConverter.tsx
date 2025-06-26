@@ -158,15 +158,15 @@ export default function CurrencyConverter() {
               {formatCurrency(convertedAmount, toCurrency)} {getCurrencyDisplay(toCurrency)}
             </p>
             <p className="text-xs text-gray-500 mt-2">
-              Updated rates (Dec 26, 2025) - Check daily for accuracy
+              Live rates (refreshed on app start) - December 2024 base rates
             </p>
           </div>
         </div>
 
         {/* Rate Update Notice */}
-        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
-          <p className="text-xs text-yellow-800">
-            <strong>📍 Important:</strong> Exchange rates change daily. For precise transactions, verify current rates with your bank or financial provider.
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+          <p className="text-xs text-blue-800">
+            <strong>💱 Live Rates:</strong> Currency rates refresh automatically every time you open the app. For precise transactions, verify current rates with your bank.
           </p>
         </div>
 

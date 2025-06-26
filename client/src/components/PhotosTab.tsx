@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Camera, Plus, Trash2, Upload, X, ExternalLink, Smartphone } from "lucide-react";
+import { Camera, Plus, Trash2, Upload, X, ExternalLink } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
@@ -405,52 +405,7 @@ export default function PhotosTab() {
         </CardContent>
       </Card>
 
-      {/* Grab Transportation Links */}
-      <Card className="bg-white shadow-sm border border-gray-100 mb-4">
-        <CardContent className="p-4">
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="font-bold text-darkText flex items-center">
-              <Smartphone className="text-green-600 w-5 h-5 mr-2" />
-              Transportation in Vietnam
-            </h3>
-          </div>
-          
-          <div className="bg-green-50 border border-green-200 rounded-xl p-4">
-            <div className="flex items-center mb-3">
-              <div className="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center mr-3">
-                <span className="text-white font-bold text-lg">G</span>
-              </div>
-              <div>
-                <h4 className="font-semibold text-darkText">Grab - Southeast Asia's Super App</h4>
-                <p className="text-sm text-gray-600">Safe, reliable transportation & food delivery</p>
-              </div>
-            </div>
-            
-            <div className="grid grid-cols-2 gap-3">
-              <Button
-                className="bg-gray-900 hover:bg-gray-800 text-white"
-                onClick={() => window.open('https://apps.apple.com/app/grab-app/id647268330', '_blank')}
-              >
-                <ExternalLink className="w-4 h-4 mr-2" />
-                App Store
-              </Button>
-              <Button
-                className="bg-green-600 hover:bg-green-700 text-white"
-                onClick={() => window.open('https://play.google.com/store/apps/details?id=com.grabtaxi.passenger', '_blank')}
-              >
-                <ExternalLink className="w-4 h-4 mr-2" />
-                Google Play
-              </Button>
-            </div>
-            
-            <div className="mt-3 text-xs text-gray-600 space-y-1">
-              <p>• Available in Ho Chi Minh City, Hanoi, Da Nang & more</p>
-              <p>• Book rides, order food, and make payments</p>
-              <p>• Supports English language for tourists</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+
 
       {/* Photo Detail Modal */}
       {selectedPhoto && (

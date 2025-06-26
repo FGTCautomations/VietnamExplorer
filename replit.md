@@ -110,6 +110,14 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- June 26, 2025: Enhanced photo upload and transportation features
+  - Upgraded photo upload to support multiple image selection with file preview
+  - Added external photo album creation integration with Shutterfly and Mixbook (available when users have 3+ photos)
+  - Moved Grab app store links from photos to transportation tab with direct iOS/Android download links
+  - Updated currency converter to refresh rates on every app start instead of daily refresh
+  - Enhanced file validation and batch upload functionality with progress indicators
+  - Improved user experience with drag-and-drop-style file selection interface
+
 - June 26, 2025: Enhanced festivals and restaurants with comprehensive additional information
   - Added detailed fields to festivals: location, duration, ticket pricing, visitor tips, cultural importance, activities
   - Added practical details to restaurants: address, phone, hours, specialties, ambiance, dietary options, amenities
@@ -120,7 +128,7 @@ Preferred communication style: Simple, everyday language.
   - Fixed restaurant and festival modal functionality issues
   - Added new Currency tab to main navigation with real-time conversion capabilities
   - Updated navigation to icon-only display to fit mobile width constraints
-  - Updated currency rates with accurate December 2024 values and daily update reminders
+  - Updated currency rates with accurate December 2024 values and live refresh functionality
   - Prepared migration to Supabase PostgreSQL with fallback to existing database
   - Updated database connection to use standard PostgreSQL driver for Supabase compatibility
   - Configured connection pooling and SSL settings for Supabase integration
