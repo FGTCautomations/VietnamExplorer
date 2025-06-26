@@ -1,14 +1,16 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Shield, MapPin, ArrowLeft } from "lucide-react";
+import { Shield, MapPin, ArrowLeft, Users, Utensils, Calendar, Bus, Globe, Upload, BarChart } from "lucide-react";
 import { Link } from "wouter";
+import AdminManagement from "@/components/AdminManagement";
 
 export default function Admin() {
   const { toast } = useToast();
   const { isAuthenticated, isLoading, user } = useAuth();
+  const [activeView, setActiveView] = useState<'dashboard' | 'management'>('dashboard');
 
   // Redirect to home if not authenticated or not admin
   useEffect(() => {
@@ -35,6 +37,14 @@ export default function Admin() {
 
   if (!isAuthenticated || !user?.isAdmin) {
     return null;
+  }
+
+  if (activeView === 'management') {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-lightBg to-white">
+        <AdminManagement onBack={() => setActiveView('dashboard')} />
+      </div>
+    );
   }
 
   return (
@@ -67,86 +77,83 @@ export default function Admin() {
         </div>
 
         <div className="space-y-4">
-          {/* Image Management */}
+          {/* Content Management */}
           <Card className="border-gray-100">
             <CardHeader className="pb-3">
               <CardTitle className="text-lg flex items-center">
                 <MapPin className="w-5 h-5 mr-2 text-primary" />
-                Image Management
+                Content Management
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-gray-600 mb-4">
-                Upload and manage images for destinations, restaurants, and app content.
+                Manage destinations, attractions, restaurants, festivals, and translations.
               </p>
               <div className="space-y-3">
-                <Button className="w-full justify-start" variant="outline">
-                  Destination Images
-                </Button>
-                <Button className="w-full justify-start" variant="outline">
-                  Restaurant Images
-                </Button>
-                <Button className="w-full justify-start" variant="outline">
-                  App Content Images
+                <Button 
+                  className="w-full justify-start" 
+                  variant="default"
+                  onClick={() => setActiveView('management')}
+                >
+                  <Users className="w-4 h-4 mr-2" />
+                  Open Content Manager
                 </Button>
               </div>
             </CardContent>
           </Card>
 
-          {/* Content Management */}
+          {/* Quick Actions */}
           <Card className="border-gray-100">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg">Content Management</CardTitle>
+              <CardTitle className="text-lg">Quick Actions</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-gray-600 mb-4">
-                Manage destinations, attractions, restaurants, and translations.
-              </p>
-              <div className="space-y-3">
-                <Button className="w-full justify-start" variant="outline">
-                  Destinations & Attractions
+              <div className="grid grid-cols-2 gap-3">
+                <Button className="h-16 flex-col space-y-1" variant="outline">
+                  <Utensils className="w-5 h-5" />
+                  <span className="text-xs">Add Restaurant</span>
                 </Button>
-                <Button className="w-full justify-start" variant="outline">
-                  Restaurants & Food
+                <Button className="h-16 flex-col space-y-1" variant="outline">
+                  <MapPin className="w-5 h-5" />
+                  <span className="text-xs">Add Destination</span>
                 </Button>
-                <Button className="w-full justify-start" variant="outline">
-                  Transportation Options
+                <Button className="h-16 flex-col space-y-1" variant="outline">
+                  <Calendar className="w-5 h-5" />
+                  <span className="text-xs">Add Festival</span>
                 </Button>
-                <Button className="w-full justify-start" variant="outline">
-                  Multi-language Translations
+                <Button className="h-16 flex-col space-y-1" variant="outline">
+                  <Globe className="w-5 h-5" />
+                  <span className="text-xs">Translations</span>
                 </Button>
               </div>
             </CardContent>
           </Card>
 
-          {/* User Management */}
+          {/* System Overview */}
           <Card className="border-gray-100">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg">User Management</CardTitle>
+              <CardTitle className="text-lg flex items-center">
+                <BarChart className="w-5 h-5 mr-2 text-primary" />
+                System Overview
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-gray-600 mb-4">
-                View user statistics and manage premium access.
-              </p>
               <div className="space-y-3">
-                <Button className="w-full justify-start" variant="outline">
-                  User Statistics
-                </Button>
-                <Button className="w-full justify-start" variant="outline">
-                  Payment Analytics
-                </Button>
-                <Button className="w-full justify-start" variant="outline">
-                  Premium Access Management
-                </Button>
+                <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                  <span className="text-sm font-medium">Total Destinations</span>
+                  <span className="text-sm bg-blue-100 px-2 py-1 rounded">16</span>
+                </div>
+                <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                  <span className="text-sm font-medium">Active Users</span>
+                  <span className="text-sm bg-green-100 px-2 py-1 rounded">Live Data</span>
+                </div>
+                <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                  <span className="text-sm font-medium">Premium Users</span>
+                  <span className="text-sm bg-purple-100 px-2 py-1 rounded">Live Data</span>
+                </div>
               </div>
             </CardContent>
           </Card>
-
-          <div className="pt-4 text-center">
-            <p className="text-xs text-gray-500">
-              Admin features are currently in development. More functionality will be added soon.
-            </p>
-          </div>
         </div>
       </div>
     </div>

@@ -3,7 +3,15 @@ import { createServer, type Server } from "http";
 import Stripe from "stripe";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertItineraryEntrySchema, insertUserPhotoSchema } from "@shared/schema";
+import { 
+  insertItineraryEntrySchema, 
+  insertUserPhotoSchema,
+  insertDestinationSchema,
+  insertAttractionSchema,
+  insertRestaurantSchema,
+  insertFestivalSchema,
+  insertTransportOptionSchema
+} from "@shared/schema";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
@@ -418,8 +426,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Admin routes
-  app.get('/api/admin/images', isAuthenticated, async (req: any, res) => {
+  // Admin middleware
+  const requireAdmin = async (req: any, res: any, next: any) => {
     try {
       const userId = req.user.claims.sub;
       const user = await storage.getUser(userId);
@@ -427,13 +435,140 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!user?.isAdmin) {
         return res.status(403).json({ message: "Admin access required" });
       }
+      
+      req.adminUser = user;
+      next();
+    } catch (error) {
+      console.error("Admin middleware error:", error);
+      res.status(500).json({ message: "Authorization error" });
+    }
+  };
 
+  // Admin - Destinations Management
+  app.post('/api/admin/destinations', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const validatedData = insertDestinationSchema.parse(req.body);
+      const destination = await storage.createDestination(validatedData);
+      res.json(destination);
+    } catch (error) {
+      console.error("Error creating destination:", error);
+      res.status(500).json({ message: "Failed to create destination" });
+    }
+  });
+
+  // Admin - Attractions Management
+  app.post('/api/admin/attractions', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const validatedData = insertAttractionSchema.parse(req.body);
+      const attraction = await storage.createAttraction(validatedData);
+      res.json(attraction);
+    } catch (error) {
+      console.error("Error creating attraction:", error);
+      res.status(500).json({ message: "Failed to create attraction" });
+    }
+  });
+
+  // Admin - Restaurants Management
+  app.post('/api/admin/restaurants', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const validatedData = insertRestaurantSchema.parse(req.body);
+      const restaurant = await storage.createRestaurant(validatedData);
+      res.json(restaurant);
+    } catch (error) {
+      console.error("Error creating restaurant:", error);
+      res.status(500).json({ message: "Failed to create restaurant" });
+    }
+  });
+
+  // Admin - Festivals Management
+  app.post('/api/admin/festivals', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const validatedData = insertFestivalSchema.parse(req.body);
+      const festival = await storage.createFestival(validatedData);
+      res.json(festival);
+    } catch (error) {
+      console.error("Error creating festival:", error);
+      res.status(500).json({ message: "Failed to create festival" });
+    }
+  });
+
+  // Admin - Transport Management
+  app.post('/api/admin/transport', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const validatedData = insertTransportOptionSchema.parse(req.body);
+      const transport = await storage.createTransportOption(validatedData);
+      res.json(transport);
+    } catch (error) {
+      console.error("Error creating transport option:", error);
+      res.status(500).json({ message: "Failed to create transport option" });
+    }
+  });
+
+  // Admin - Translations Management
+  app.post('/api/admin/translations', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const { key, language, value } = req.body;
+      const translation = await storage.createTranslation(key, language, value);
+      res.json(translation);
+    } catch (error) {
+      console.error("Error creating translation:", error);
+      res.status(500).json({ message: "Failed to create translation" });
+    }
+  });
+
+  app.put('/api/admin/translations', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const { key, language, value } = req.body;
+      const translation = await storage.updateTranslation(key, language, value);
+      res.json(translation);
+    } catch (error) {
+      console.error("Error updating translation:", error);
+      res.status(500).json({ message: "Failed to update translation" });
+    }
+  });
+
+  // Admin - Images Management
+  app.get('/api/admin/images', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
       const { category } = req.query;
       const images = await storage.getAppImages(category as string);
       res.json(images);
     } catch (error) {
       console.error("Error fetching admin images:", error);
       res.status(500).json({ message: "Failed to fetch images" });
+    }
+  });
+
+  app.post('/api/admin/images', isAuthenticated, requireAdmin, upload.single('image'), async (req: any, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: "No image file provided" });
+      }
+
+      const { category, title, description } = req.body;
+      const imageData = {
+        filename: req.file.filename,
+        originalName: req.file.originalname,
+        category: category || 'general',
+        title: title || null,
+        description: description || null,
+      };
+
+      const image = await storage.createAppImage(imageData);
+      res.json(image);
+    } catch (error) {
+      console.error("Error uploading admin image:", error);
+      res.status(500).json({ message: "Failed to upload image" });
+    }
+  });
+
+  app.delete('/api/admin/images/:id', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      await storage.deleteAppImage(parseInt(req.params.id));
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting admin image:", error);
+      res.status(500).json({ message: "Failed to delete image" });
     }
   });
 
