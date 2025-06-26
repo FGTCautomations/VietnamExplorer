@@ -55,11 +55,11 @@ export default function DestinationDetail() {
   });
 
   // Filter festivals based on user's travel period
-  const filteredFestivals = festivals.filter((festival: any) => {
-    if (!travelPeriod) return true; // Show all if no travel period set
+  const filteredFestivals = (festivals as any[]).filter((festival: any) => {
+    if (!travelPeriod || !(travelPeriod as any)?.startDate) return true; // Show all if no travel period set
     
-    const travelStartDate = new Date(travelPeriod.startDate);
-    const travelEndDate = new Date(travelPeriod.endDate);
+    const travelStartDate = new Date((travelPeriod as any).startDate);
+    const travelEndDate = new Date((travelPeriod as any).endDate);
     const travelStartMonth = travelStartDate.getMonth() + 1; // JavaScript months are 0-indexed
     const travelEndMonth = travelEndDate.getMonth() + 1;
     
@@ -74,10 +74,8 @@ export default function DestinationDetail() {
   };
 
   const handleRestaurantClick = (restaurant: any) => {
-    console.log('Restaurant clicked:', restaurant);
     setSelectedRestaurant(restaurant);
     setIsRestaurantModalOpen(true);
-    console.log('Modal should be open now');
   };
 
   if (destinationLoading) {
@@ -223,13 +221,11 @@ export default function DestinationDetail() {
             ))}
           </div>
         </div>
-      ) : filteredFestivals.length > 0 && (
+      ) : (festivals as any[]).length > 0 && (
         <div className="mb-6">
-          <h3 className="font-bold text-darkText mb-3">
-            🎉 Festivals During Your Visit {travelPeriod && `(${new Date(travelPeriod.startDate).toLocaleDateString()} - ${new Date(travelPeriod.endDate).toLocaleDateString()})`}
-          </h3>
+          <h3 className="font-bold text-darkText mb-3">🎉 Local Festivals</h3>
           <div className="space-y-4">
-            {filteredFestivals.map((festival: any) => (
+            {(festivals as any[]).map((festival: any) => (
               <Card 
                 key={festival.id} 
                 className="bg-white shadow-sm border border-gray-100 cursor-pointer hover:shadow-md transition-shadow"
