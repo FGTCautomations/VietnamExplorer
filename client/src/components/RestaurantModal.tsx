@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Star, MapPin, Clock, Phone, ExternalLink, X, Wifi, Car } from "lucide-react";
+import { Star, MapPin, Clock, Phone, ExternalLink, X, Wifi, Car, Globe } from "lucide-react";
 
 interface Restaurant {
   id: number;
@@ -22,6 +22,7 @@ interface Restaurant {
   reservationRequired?: boolean;
   wifiAvailable?: boolean;
   parkingAvailable?: boolean;
+  website?: string;
 }
 
 interface RestaurantModalProps {
@@ -200,6 +201,17 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
               >
                 <Phone className="w-4 h-4 mr-2" />
                 Call Restaurant
+              </Button>
+            )}
+            
+            {restaurant.website && (
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={() => window.open(restaurant.website!, '_blank')}
+              >
+                <Globe className="w-4 h-4 mr-2" />
+                Visit Website
               </Button>
             )}
           </div>

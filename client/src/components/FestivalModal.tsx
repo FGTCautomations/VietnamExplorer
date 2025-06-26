@@ -81,7 +81,15 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
           </Badge>
 
           {/* Description */}
-          <p className="text-sm text-gray-600">{festival.descriptionKey}</p>
+          <p className="text-sm text-gray-600 leading-relaxed">{festival.descriptionKey}</p>
+          
+          {/* What is this festival for */}
+          {festival.significance && (
+            <div className="bg-purple-50 p-3 rounded-lg">
+              <h4 className="font-semibold text-purple-800 mb-1">What is this festival for?</h4>
+              <p className="text-sm text-purple-700">{festival.significance}</p>
+            </div>
+          )}
 
           {/* Festival Details */}
           <div className="space-y-3">

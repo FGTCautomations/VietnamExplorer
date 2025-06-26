@@ -124,6 +124,7 @@ export const restaurants = pgTable("restaurants", {
   reservationRequired: boolean("reservation_required").default(false),
   wifiAvailable: boolean("wifi_available").default(true),
   parkingAvailable: boolean("parking_available").default(false),
+  website: varchar("website", { length: 500 }),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
