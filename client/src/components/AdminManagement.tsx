@@ -888,7 +888,15 @@ function ImagesManagement() {
 
   // Fetch all app images
   const { data: images = [], isLoading, refetch } = useQuery({
-    queryKey: ["/api/app-images", selectedCategory === 'all' ? undefined : selectedCategory],
+    queryKey: ["/api/app-images", selectedCategory],
+    queryFn: async () => {
+      const url = selectedCategory === 'all' 
+        ? '/api/app-images' 
+        : `/api/app-images/${selectedCategory}`;
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Failed to fetch images');
+      return response.json();
+    },
     retry: false,
   });
 

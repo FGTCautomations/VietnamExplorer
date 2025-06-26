@@ -576,7 +576,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/app-images", async (req, res) => {
     try {
       const category = req.query.category as string;
+      console.log('Fetching images for category:', category);
       const images = await storage.getAppImages(category);
+      console.log('Found images:', images.length);
+      res.json(images);
+    } catch (error) {
+      console.error("Error fetching app images:", error);
+      res.status(500).json({ message: "Failed to fetch images" });
+    }
+  });
+
+  app.get("/api/app-images/:category", async (req, res) => {
+    try {
+      const category = req.params.category;
+      console.log('Fetching images for category (params):', category);
+      const images = await storage.getAppImages(category);
+      console.log('Found images:', images.length);
       res.json(images);
     } catch (error) {
       console.error("Error fetching app images:", error);
