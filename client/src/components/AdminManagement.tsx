@@ -993,36 +993,59 @@ function ImagesManagement() {
     });
   };
 
-  const handleReplace = (imageId: number, file: File) => {
+  const handleReplace = async (imageId: number, file: File) => {
     if (!file) {
       toast({ title: "No file selected", variant: "destructive" });
       return;
     }
 
+    console.log('Starting replace for image ID:', imageId);
+    console.log('File details:', {
+      name: file.name,
+      size: file.size,
+      type: file.type,
+      lastModified: file.lastModified
+    });
+
     const formData = new FormData();
     formData.append('image', file);
-    formData.append('replace', 'true');
     
-    console.log('Replacing image with ID:', imageId, 'File:', file.name);
+    // Log FormData contents
+    console.log('FormData entries:');
+    for (let [key, value] of formData.entries()) {
+      console.log(key, value);
+    }
     
-    fetch(`/api/app-images/${imageId}/replace`, {
-      method: 'POST',
-      body: formData,
-    })
-    .then(response => {
+    try {
+      toast({ title: "Uploading...", description: "Replacing image, please wait" });
+      
+      const response = await fetch(`/api/app-images/${imageId}/replace`, {
+        method: 'POST',
+        body: formData,
+      });
+      
       console.log('Replace response status:', response.status);
-      if (!response.ok) throw new Error(`Failed to replace image: ${response.status}`);
-      return response.json();
-    })
-    .then((result) => {
+      console.log('Replace response headers:', Object.fromEntries(response.headers.entries()));
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('Replace error response:', errorText);
+        throw new Error(`Failed to replace image: ${response.status} - ${errorText}`);
+      }
+      
+      const result = await response.json();
       console.log('Replace successful:', result);
-      refetch();
+      
+      await refetch();
       toast({ title: "Image replaced successfully" });
-    })
-    .catch((error) => {
+    } catch (error) {
       console.error('Replace error:', error);
-      toast({ title: "Replace failed", description: error.message, variant: "destructive" });
-    });
+      toast({ 
+        title: "Replace failed", 
+        description: error instanceof Error ? error.message : "Unknown error occurred", 
+        variant: "destructive" 
+      });
+    }
   };
 
   const categories = [
@@ -1136,7 +1159,15 @@ function ImagesManagement() {
                         console.log('File input changed:', e.target.files);
                         if (e.target.files && e.target.files[0]) {
                           const file = e.target.files[0];
-                          console.log('Selected file:', file.name, file.size);
+                          console.log('Selected file:', file.name, file.size, file.type);
+                          
+                          // Validate file type
+                          if (!file.type.startsWith('image/')) {
+                            toast({ title: "Invalid file type", description: "Please select an image file", variant: "destructive" });
+                            e.target.value = '';
+                            return;
+                          }
+                          
                           handleReplace(image.id, file);
                           // Reset input after handling
                           e.target.value = '';

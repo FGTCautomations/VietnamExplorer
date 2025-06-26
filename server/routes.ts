@@ -658,6 +658,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const imageId = parseInt(req.params.id);
       console.log('Replace request for image ID:', imageId);
+      console.log('Request body:', req.body);
+      console.log('Request file:', req.file);
       
       if (!req.file) {
         console.log('No file provided in replace request');
