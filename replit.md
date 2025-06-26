@@ -108,6 +108,14 @@ This is a premium mobile-first Vietnam travel application built with a modern fu
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes
+
+- June 26, 2025: Enhanced festivals and restaurants with comprehensive additional information
+  - Added detailed fields to festivals: location, duration, ticket pricing, visitor tips, cultural importance, activities
+  - Added practical details to restaurants: address, phone, hours, specialties, ambiance, dietary options, amenities
+  - Expanded database schema to support richer content for both content types
+  - Added 4 new festivals and 6 new restaurants for Ho Chi Minh City with authentic Vietnamese data
+
 ## Changelog
 
 Changelog:
