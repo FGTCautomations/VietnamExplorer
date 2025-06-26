@@ -8,13 +8,17 @@ export default function Landing() {
   const [, setLocation] = useLocation();
   const handleGetStarted = () => {
     // Check if user is already logged in
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) {
-        setLocation('/');
-      } else {
-        setLocation('/signup');
-      }
-    });
+    if (supabase) {
+      supabase.auth.getSession().then(({ data: { session } }) => {
+        if (session) {
+          setLocation('/');
+        } else {
+          setLocation('/signup');
+        }
+      });
+    } else {
+      setLocation('/signup');
+    }
   };
 
   return (
