@@ -1011,10 +1011,7 @@ function ImagesManagement() {
     formData.append('image', file);
     
     // Log FormData contents
-    console.log('FormData entries:');
-    for (let [key, value] of formData.entries()) {
-      console.log(key, value);
-    }
+    console.log('FormData has image file:', formData.has('image'));
     
     try {
       toast({ title: "Uploading...", description: "Replacing image, please wait" });
@@ -1175,7 +1172,7 @@ function ImagesManagement() {
                       }}
                     />
                     <label htmlFor={`replace-${image.id}`} className="cursor-pointer block">
-                      <Button variant="outline" size="sm" className="w-full h-6 text-xs">
+                      <Button variant="outline" size="sm" className="w-full h-6 text-xs" type="button">
                         <Upload className="w-3 h-3 mr-1" />
                         Replace
                       </Button>
