@@ -27,23 +27,16 @@ function Router() {
 
   return (
     <Switch>
-      {/* Public routes */}
-      <Route path="/login" component={Login} />
-      <Route path="/signup" component={Signup} />
-      <Route path="/payment" component={Payment} />
-      
-      {/* Protected routes */}
       {!isAuthenticated ? (
-        <>
-          <Route path="/" component={Landing} />
-          <Route component={Landing} />
-        </>
+        <Route path="/" component={Landing} />
+      ) : !user?.hasPaidAccess ? (
+        <Route path="/" component={Payment} />
       ) : (
         <>
           <Route path="/" component={Home} />
-          <Route path="/destinations/:slug" component={DestinationDetail} />
-          <Route path="/attractions/:id" component={AttractionDetail} />
-          {user?.isAdmin && <Route path="/admin" component={Admin} />}
+          <Route path="/destination/:slug" component={DestinationDetail} />
+          <Route path="/attraction/:id" component={AttractionDetail} />
+          <Route path="/admin" component={Admin} />
         </>
       )}
       <Route component={NotFound} />
