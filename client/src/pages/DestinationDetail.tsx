@@ -142,26 +142,24 @@ export default function DestinationDetail() {
           </div>
 
           {/* All Attractions Dropdown */}
-          {(attractions as any[]).length > 2 && (
-            <div className="mb-4">
-              <select 
-                className="w-full p-3 border border-gray-200 rounded-xl bg-white text-sm"
-                onChange={(e) => {
-                  if (e.target.value) {
-                    setLocation(`/attraction/${e.target.value}`);
-                  }
-                }}
-                defaultValue=""
-              >
-                <option value="" disabled>View all {(attractions as any[]).length} attractions</option>
-                {(attractions as any[]).map((attraction: any) => (
-                  <option key={attraction.id} value={attraction.id}>
-                    {attraction.nameKey || attraction.name_key} - {attraction.price || 'Free'}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
+          <div className="mb-4">
+            <select 
+              className="w-full p-3 border border-gray-200 rounded-xl bg-white text-sm"
+              onChange={(e) => {
+                if (e.target.value) {
+                  setLocation(`/attraction/${e.target.value}`);
+                }
+              }}
+              defaultValue=""
+            >
+              <option value="" disabled>View all {(attractions as any[]).length} attractions</option>
+              {(attractions as any[]).map((attraction: any) => (
+                <option key={attraction.id} value={attraction.id}>
+                  {attraction.nameKey || attraction.name_key} - {attraction.price || 'Free'}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
       )}
 

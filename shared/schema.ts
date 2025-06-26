@@ -200,3 +200,28 @@ export type InsertItineraryEntry = z.infer<typeof insertItineraryEntrySchema>;
 export type InsertRestaurant = z.infer<typeof insertRestaurantSchema>;
 export type InsertTransportOption = z.infer<typeof insertTransportOptionSchema>;
 export type InsertAppImage = z.infer<typeof insertAppImageSchema>;
+
+export const festivals = pgTable("festivals", {
+  id: serial("id").primaryKey(),
+  nameKey: varchar("name_key", { length: 200 }).notNull(),
+  descriptionKey: varchar("description_key", { length: 1000 }),
+  startMonth: integer("start_month").notNull(), // 1-12
+  endMonth: integer("end_month").notNull(), // 1-12
+  startDay: integer("start_day"), // null for lunar calendar
+  endDay: integer("end_day"), // null for lunar calendar
+  isLunar: boolean("is_lunar").default(false),
+  lunarDate: varchar("lunar_date", { length: 50 }), // e.g., "1st day of 1st lunar month"
+  destinationId: integer("destination_id").references(() => destinations.id),
+  category: varchar("category", { length: 50 }).default("traditional"), // traditional, modern, religious
+  imageUrl: varchar("image_url", { length: 500 }),
+  significance: varchar("significance", { length: 200 }),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertFestivalSchema = createInsertSchema(festivals).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type Festival = typeof festivals.$inferSelect;
+export type InsertFestival = z.infer<typeof insertFestivalSchema>;

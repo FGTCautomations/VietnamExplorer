@@ -83,6 +83,11 @@ export interface IStorage {
   getTranslation(key: string, language: string): Promise<Translation | undefined>;
   createTranslation(key: string, language: string, value: string): Promise<Translation>;
   updateTranslation(key: string, language: string, value: string): Promise<Translation>;
+  
+  // Festivals
+  getFestivalsByDestination(destinationId: number): Promise<Festival[]>;
+  getFestivalsByDateRange(destinationId: number | null, startMonth: number, endMonth: number): Promise<Festival[]>;
+  createFestival(festival: InsertFestival): Promise<Festival>;
 }
 
 export class DatabaseStorage implements IStorage {
