@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Camera, Plus, Trash2, Upload, X } from "lucide-react";
+import { Camera, Plus, Trash2, Upload, X, ExternalLink, Smartphone } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
@@ -31,6 +31,7 @@ export default function PhotosTab() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [selectedPhoto, setSelectedPhoto] = useState<UserPhoto | null>(null);
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [uploadData, setUploadData] = useState({
     caption: "",
     destinationId: "",
@@ -136,18 +137,23 @@ export default function PhotosTab() {
   });
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
+    const files = Array.from(event.target.files || []);
+    if (files.length === 0) return;
 
     const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
-    if (!allowedTypes.includes(file.type)) {
+    const validFiles = files.filter(file => allowedTypes.includes(file.type));
+    
+    if (validFiles.length !== files.length) {
       toast({
         title: "Invalid File Type",
-        description: "Please select a JPEG, PNG, or WebP image.",
+        description: "Some files were skipped. Only JPEG, PNG, or WebP images are allowed.",
         variant: "destructive",
       });
-      return;
     }
+
+    if (validFiles.length === 0) return;
+
+    setSelectedFiles(validFiles);
 
     if (file.size > 10 * 1024 * 1024) {
       toast({
@@ -211,7 +217,7 @@ export default function PhotosTab() {
               </DialogTrigger>
               <DialogContent className="max-w-sm">
                 <DialogHeader>
-                  <DialogTitle>Upload Photo</DialogTitle>
+                  <DialogTitle>Upload Photos</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
@@ -230,20 +236,64 @@ export default function PhotosTab() {
                   </div>
                   <div>
                     <Label htmlFor="photo-file" className="text-sm font-medium">
-                      Select Photo
+                      Select Photos
                     </Label>
                     <Input
                       id="photo-file"
                       ref={fileInputRef}
                       type="file"
                       accept="image/jpeg,image/png,image/webp"
+                      multiple
                       onChange={handleFileSelect}
                       disabled={isUploading}
                       className="mt-1"
                     />
                     <p className="text-xs text-gray-500 mt-1">
-                      JPEG, PNG, or WebP up to 10MB
+                      Select multiple JPEG, PNG, or WebP files up to 5MB each
                     </p>
+                    
+                    {/* Selected Files Preview */}
+                    {selectedFiles.length > 0 && (
+                      <div className="mt-3 space-y-2">
+                        <Label className="text-xs font-medium text-gray-600">
+                          Selected files ({selectedFiles.length}):
+                        </Label>
+                        <div className="max-h-32 overflow-y-auto space-y-1">
+                          {selectedFiles.map((file, index) => (
+                            <div key={index} className="flex items-center justify-between text-xs bg-gray-50 p-2 rounded">
+                              <span className="truncate">{file.name}</span>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => setSelectedFiles(files => files.filter((_, i) => i !== index))}
+                                className="h-6 w-6 p-0"
+                              >
+                                <X className="h-3 w-3" />
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                        <Button
+                          type="button"
+                          onClick={handleUploadSelected}
+                          disabled={isUploading}
+                          className="w-full bg-primary hover:bg-blue-600 text-white"
+                        >
+                          {isUploading ? (
+                            <div className="flex items-center">
+                              <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent mr-2"></div>
+                              Uploading...
+                            </div>
+                          ) : (
+                            <>
+                              <Upload className="w-4 h-4 mr-2" />
+                              Upload {selectedFiles.length} Photo{selectedFiles.length > 1 ? 's' : ''}
+                            </>
+                          )}
+                        </Button>
+                      </div>
+                    )}
                   </div>
                 </div>
               </DialogContent>
