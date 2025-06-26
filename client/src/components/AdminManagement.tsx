@@ -874,6 +874,7 @@ function TranslationsManagement() {
 }
 
 function ImagesManagement() {
+  const { toast } = useToast();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [isUploadOpen, setIsUploadOpen] = useState(false);
   const [uploadForm, setUploadForm] = useState({
@@ -1098,7 +1099,7 @@ function ImagesManagement() {
                         }}
                       />
                       <Button variant="outline" size="sm" className="w-full">
-                        <Replace className="w-3 h-3 mr-1" />
+                        <Upload className="w-3 h-3 mr-1" />
                         Replace
                       </Button>
                     </label>
@@ -1140,12 +1141,16 @@ function ImagesManagement() {
         </div>
       )}
 
-      {/* Upload Dialog */}
-      <Dialog open={isUploadOpen} onOpenChange={setIsUploadOpen}>
-        <DialogContent className="max-w-md">
-          <DialogHeader>
-            <DialogTitle>Upload New Images</DialogTitle>
-          </DialogHeader>
+      {/* Upload Modal */}
+      {isUploadOpen && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-lg font-semibold">Upload New Images</h3>
+              <Button variant="outline" size="sm" onClick={() => setIsUploadOpen(false)}>
+                ×
+              </Button>
+            </div>
           
           <div className="space-y-4">
             {/* File Selection */}
@@ -1231,19 +1236,20 @@ function ImagesManagement() {
             </div>
           </div>
 
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setIsUploadOpen(false)}>
-              Cancel
-            </Button>
-            <Button 
-              onClick={handleUpload}
-              disabled={uploadMutation.isPending}
-            >
-              {uploadMutation.isPending ? 'Uploading...' : 'Upload'}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+            <div className="flex justify-end gap-2 mt-6">
+              <Button variant="outline" onClick={() => setIsUploadOpen(false)}>
+                Cancel
+              </Button>
+              <Button 
+                onClick={handleUpload}
+                disabled={uploadMutation.isPending}
+              >
+                {uploadMutation.isPending ? 'Uploading...' : 'Upload'}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
