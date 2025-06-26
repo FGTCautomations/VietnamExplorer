@@ -1,85 +1,59 @@
+import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Star, Utensils } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Star, Utensils, MapPin, ExternalLink } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import RestaurantModal from "./RestaurantModal";
 
 export default function FoodTab() {
+  const [selectedRestaurant, setSelectedRestaurant] = useState<any>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   // Fetch restaurants
-  const { data: restaurants = [], isLoading } = useQuery({
+  const { data: allRestaurants = [], isLoading } = useQuery({
     queryKey: ["/api/restaurants"],
     retry: false,
   });
 
-  // Mock food data with authentic Vietnamese dishes
-  const mockStreetFood = [
-    {
-      id: 1,
-      name: "Phở",
-      description: "Traditional noodle soup",
-      price: "₫50,000 - ₫80,000",
-      imageUrl: "https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100",
-      category: "Soup"
-    },
-    {
-      id: 2,
-      name: "Bánh Mì",
-      description: "Vietnamese sandwich",
-      price: "₫20,000 - ₫40,000",
-      imageUrl: "https://images.unsplash.com/photo-1552611052-33e04de081de?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100",
-      category: "Sandwich"
-    },
-    {
-      id: 3,
-      name: "Gỏi Cuốn",
-      description: "Fresh spring rolls",
-      price: "₫30,000 - ₫60,000",
-      imageUrl: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100",
-      category: "Appetizer"
-    },
-    {
-      id: 4,
-      name: "Bún Chả",
-      description: "Grilled pork with vermicelli",
-      price: "₫60,000 - ₫90,000",
-      imageUrl: "https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100",
-      category: "Main Course"
-    }
-  ];
+  // Get top 10 highest-rated restaurants based on Google and TripAdvisor ratings
+  const topRestaurants = allRestaurants
+    .filter(restaurant => restaurant.googleRating || restaurant.tripadvisorRating)
+    .sort((a, b) => {
+      const getRatingScore = (restaurant) => {
+        const google = parseFloat(restaurant.googleRating) || 0;
+        const tripadvisor = parseFloat(restaurant.tripadvisorRating) || 0;
+        // Calculate average if both exist, otherwise use the available one
+        if (google && tripadvisor) return (google + tripadvisor) / 2;
+        return google || tripadvisor;
+      };
+      return getRatingScore(b) - getRatingScore(a);
+    })
+    .slice(0, 10);
 
-  const mockRestaurants = [
-    {
-      id: 1,
-      name: "Ben Thanh Market",
-      description: "Ho Chi Minh City • Food court with authentic local dishes",
-      rating: 4.5,
-      category: "Street Food",
-      city: "Ho Chi Minh City"
-    },
-    {
-      id: 2,
-      name: "Green Tangerine",
-      description: "Hanoi • French-Vietnamese fusion in colonial villa",
-      rating: 4.7,
-      category: "Fine Dining",
-      city: "Hanoi"
-    },
-    {
-      id: 3,
-      name: "Madame Hiên",
-      description: "Hanoi • Traditional Vietnamese in beautiful setting",
-      rating: 4.6,
-      category: "Traditional",
-      city: "Hanoi"
-    },
-    {
-      id: 4,
-      name: "The Deck Saigon",
-      description: "Ho Chi Minh City • Riverside dining with city views",
-      rating: 4.4,
-      category: "International",
-      city: "Ho Chi Minh City"
+  const getGoogleMapsUrl = (address) => {
+    if (!address) return null;
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+  };
+
+  const handleRestaurantClick = (restaurant) => {
+    setSelectedRestaurant(restaurant);
+    setIsModalOpen(true);
+  };
+
+  const getRatingDisplay = (restaurant) => {
+    const google = parseFloat(restaurant.googleRating);
+    const tripadvisor = parseFloat(restaurant.tripadvisorRating);
+    
+    if (google && tripadvisor) {
+      return `${google}/5 (Google) • ${tripadvisor}/5 (TripAdvisor)`;
+    } else if (google) {
+      return `${google}/5 (Google)`;
+    } else if (tripadvisor) {
+      return `${tripadvisor}/5 (TripAdvisor)`;
     }
-  ];
+    return null;
+  };
 
   const getCategoryColor = (category: string) => {
     const colors: Record<string, string> = {
