@@ -1,0 +1,200 @@
+import { useRoute } from "wouter";
+import { useQuery } from "@tanstack/react-query";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { ArrowLeft, Star, MapPin, Clock, DollarSign } from "lucide-react";
+import { useLocation } from "wouter";
+
+export default function DestinationDetail() {
+  const [, params] = useRoute("/destination/:slug");
+  const [, setLocation] = useLocation();
+  const slug = params?.slug;
+
+  // Fetch destination details
+  const { data: destination, isLoading: destinationLoading } = useQuery({
+    queryKey: ["/api/destinations", slug],
+    enabled: !!slug,
+    retry: false,
+  });
+
+  // Fetch attractions for this destination
+  const { data: attractions = [], isLoading: attractionsLoading } = useQuery({
+    queryKey: ["/api/attractions", destination?.id],
+    enabled: !!destination?.id,
+    retry: false,
+  });
+
+  // Fetch restaurants for this destination
+  const { data: restaurants = [], isLoading: restaurantsLoading } = useQuery({
+    queryKey: ["/api/restaurants", destination?.id],
+    enabled: !!destination?.id,
+    retry: false,
+  });
+
+  if (destinationLoading) {
+    return (
+      <div className="max-w-md mx-auto px-4 py-4">
+        <div className="animate-pulse space-y-4">
+          <div className="h-48 bg-gray-200 rounded-2xl"></div>
+          <div className="h-8 bg-gray-200 rounded"></div>
+          <div className="h-20 bg-gray-200 rounded"></div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!destination) {
+    return (
+      <div className="max-w-md mx-auto px-4 py-8 text-center">
+        <h2 className="text-xl font-bold text-gray-800 mb-4">Destination Not Found</h2>
+        <Button onClick={() => setLocation("/")} className="bg-vietnamRed text-white">
+          Back to Home
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-md mx-auto px-4 py-4">
+      {/* Header with back button */}
+      <div className="flex items-center mb-4">
+        <Button 
+          variant="ghost" 
+          size="sm"
+          onClick={() => setLocation("/")}
+          className="mr-2"
+        >
+          <ArrowLeft className="w-4 h-4" />
+        </Button>
+        <h1 className="text-lg font-bold text-darkText">Destination Details</h1>
+      </div>
+
+      {/* Hero Image and Title */}
+      <div className="mb-6">
+        <img 
+          src={destination.imageUrl || destination.image_url} 
+          alt={destination.nameKey || destination.name_key}
+          className="w-full h-48 object-cover rounded-2xl mb-4"
+          onError={(e) => {
+            const target = e.target as HTMLImageElement;
+            target.src = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400";
+          }}
+        />
+        <div className="flex items-center justify-between mb-2">
+          <h2 className="text-2xl font-bold text-darkText">{destination.nameKey || destination.name_key}</h2>
+          <div className="flex items-center">
+            <Star className="text-yellow-400 w-5 h-5 mr-1" />
+            <span className="font-medium">{destination.rating}</span>
+          </div>
+        </div>
+        <p className="text-gray-600 mb-4">{destination.descriptionKey || destination.description_key}</p>
+        <div className="flex items-center text-sm text-gray-500">
+          <MapPin className="w-4 h-4 mr-1" />
+          <span>{destination.attractionCount || destination.attraction_count} attractions available</span>
+        </div>
+      </div>
+
+      {/* Attractions Section */}
+      {attractionsLoading ? (
+        <div className="mb-6">
+          <h3 className="font-bold text-darkText mb-3">🎯 Top Attractions</h3>
+          <div className="space-y-3">
+            {[1, 2, 3].map(i => (
+              <div key={i} className="animate-pulse">
+                <div className="h-20 bg-gray-200 rounded-xl"></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : attractions.length > 0 && (
+        <div className="mb-6">
+          <h3 className="font-bold text-darkText mb-3">🎯 Top Attractions</h3>
+          <div className="space-y-3">
+            {attractions.map((attraction: any) => (
+              <Card key={attraction.id} className="bg-white shadow-sm border border-gray-100">
+                <CardContent className="p-4">
+                  <div className="flex justify-between items-start mb-2">
+                    <h4 className="font-semibold text-darkText">{attraction.nameKey || attraction.name_key}</h4>
+                    <div className="flex items-center">
+                      <Star className="text-yellow-400 w-4 h-4 mr-1" />
+                      <span className="text-xs font-medium">{attraction.rating}</span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-gray-600 mb-2">{attraction.descriptionKey || attraction.description_key}</p>
+                  <div className="flex items-center justify-between">
+                    <Badge className="px-2 py-1 text-xs bg-blue-100 text-blue-700">
+                      {attraction.category}
+                    </Badge>
+                    {attraction.price && (
+                      <span className="text-xs text-vietnamRed font-medium">{attraction.price}</span>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Restaurants Section */}
+      {restaurantsLoading ? (
+        <div className="mb-6">
+          <h3 className="font-bold text-darkText mb-3">🍜 Local Restaurants</h3>
+          <div className="space-y-3">
+            {[1, 2].map(i => (
+              <div key={i} className="animate-pulse">
+                <div className="h-20 bg-gray-200 rounded-xl"></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : restaurants.length > 0 && (
+        <div className="mb-6">
+          <h3 className="font-bold text-darkText mb-3">🍜 Local Restaurants</h3>
+          <div className="space-y-3">
+            {restaurants.map((restaurant: any) => (
+              <Card key={restaurant.id} className="bg-white shadow-sm border border-gray-100">
+                <CardContent className="p-4">
+                  <div className="flex justify-between items-start mb-2">
+                    <h4 className="font-semibold text-darkText">{restaurant.nameKey || restaurant.name_key}</h4>
+                    <div className="flex items-center">
+                      <Star className="text-yellow-400 w-4 h-4 mr-1" />
+                      <span className="text-xs font-medium">{restaurant.rating}</span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-gray-600 mb-2">{restaurant.descriptionKey || restaurant.description_key}</p>
+                  <div className="flex items-center justify-between">
+                    <Badge className="px-2 py-1 text-xs bg-orange-100 text-orange-700">
+                      {restaurant.category}
+                    </Badge>
+                    {restaurant.priceRange && (
+                      <span className="text-xs text-vietnamRed font-medium">{restaurant.priceRange}</span>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Action Buttons */}
+      <div className="space-y-3 mt-8">
+        <Button 
+          className="w-full bg-vietnamRed text-white"
+          onClick={() => setLocation("/")}
+        >
+          Plan Your Visit
+        </Button>
+        <Button 
+          variant="outline" 
+          className="w-full"
+          onClick={() => setLocation("/")}
+        >
+          Back to All Destinations
+        </Button>
+      </div>
+    </div>
+  );
+}

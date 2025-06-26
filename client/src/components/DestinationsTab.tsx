@@ -4,9 +4,11 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Search, Star, MapPin } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 
 export default function DestinationsTab() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [, setLocation] = useLocation();
 
   // Fetch destinations
   const { data: destinations = [], isLoading } = useQuery({
@@ -19,6 +21,10 @@ export default function DestinationsTab() {
     queryKey: ["/api/destinations/featured"],
     retry: false,
   });
+
+  const handleDestinationClick = (destination: any) => {
+    setLocation(`/destination/${destination.slug}`);
+  };
 
   // Mock data for now since we don't have real destination data yet
   const mockFeaturedDestinations = [
@@ -93,6 +99,20 @@ export default function DestinationsTab() {
     return colors[category] || "bg-gray-100 text-gray-700";
   };
 
+  const getGradientColor = (index: number) => {
+    const gradients = [
+      "from-blue-400 to-blue-600",
+      "from-green-400 to-green-600", 
+      "from-purple-400 to-purple-600",
+      "from-orange-400 to-orange-600",
+      "from-teal-400 to-teal-600",
+      "from-pink-400 to-pink-600",
+      "from-indigo-400 to-indigo-600",
+      "from-red-400 to-red-600"
+    ];
+    return gradients[index % gradients.length];
+  };
+
   if (isLoading) {
     return (
       <div className="max-w-md mx-auto px-4 py-4">
@@ -124,11 +144,15 @@ export default function DestinationsTab() {
         <h3 className="font-bold text-darkText mb-3">🌟 Top Destinations</h3>
         
         <div className="space-y-4">
-          {filteredDestinations.map((destination) => (
-            <Card key={destination.id} className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all transform hover:-translate-y-1 cursor-pointer">
+          {((featuredDestinations as any[]).length > 0 ? (featuredDestinations as any[]) : filteredDestinations).map((destination: any) => (
+            <Card 
+              key={destination.id} 
+              className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all transform hover:-translate-y-1 cursor-pointer"
+              onClick={() => handleDestinationClick(destination)}
+            >
               <img 
-                src={destination.imageUrl} 
-                alt={destination.nameKey}
+                src={destination.imageUrl || destination.image_url} 
+                alt={destination.nameKey || destination.name_key}
                 className="w-full h-32 object-cover"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;
@@ -137,22 +161,20 @@ export default function DestinationsTab() {
               />
               <CardContent className="p-4">
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="font-semibold text-darkText">{destination.nameKey}</h4>
+                  <h4 className="font-semibold text-darkText">{destination.nameKey || destination.name_key}</h4>
                   <div className="flex items-center">
                     <Star className="text-yellow-400 w-4 h-4 mr-1" />
                     <span className="text-xs font-medium">{destination.rating}</span>
                   </div>
                 </div>
-                <p className="text-xs text-gray-600 mb-3">{destination.descriptionKey}</p>
+                <p className="text-xs text-gray-600 mb-3">{destination.descriptionKey || destination.description_key}</p>
                 <div className="flex items-center justify-between">
                   <div className="flex space-x-1">
-                    {destination.categories.map((category) => (
-                      <Badge key={category} className={`px-2 py-1 text-xs ${getCategoryColor(category)}`}>
-                        {category}
-                      </Badge>
-                    ))}
+                    <Badge className="px-2 py-1 text-xs bg-blue-100 text-blue-700">
+                      Featured
+                    </Badge>
                   </div>
-                  <span className="text-xs text-gray-500">{destination.attractionCount} attractions</span>
+                  <span className="text-xs text-gray-500">{destination.attractionCount || destination.attraction_count} attractions</span>
                 </div>
               </CardContent>
             </Card>
@@ -164,14 +186,18 @@ export default function DestinationsTab() {
       <div className="mb-6">
         <h3 className="font-bold text-darkText mb-3">🗺️ All Destinations</h3>
         <div className="grid grid-cols-2 gap-3">
-          {mockOtherDestinations.map((destination) => (
-            <Card key={destination.id} className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all cursor-pointer">
-              <div className={`h-20 bg-gradient-to-br ${destination.color} flex items-center justify-center`}>
+          {(destinations as any[]).filter((dest: any) => !dest.featured).map((destination: any, index: number) => (
+            <Card 
+              key={destination.id} 
+              className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all cursor-pointer"
+              onClick={() => handleDestinationClick(destination)}
+            >
+              <div className={`h-20 bg-gradient-to-br ${getGradientColor(index)} flex items-center justify-center`}>
                 <MapPin className="text-white w-6 h-6" />
               </div>
               <CardContent className="p-3">
-                <h5 className="font-medium text-darkText text-sm">{destination.name}</h5>
-                <p className="text-xs text-gray-600">{destination.attractions} attractions</p>
+                <h5 className="font-medium text-darkText text-sm">{destination.nameKey || destination.name_key}</h5>
+                <p className="text-xs text-gray-600">{destination.attractionCount || destination.attraction_count} attractions</p>
               </CardContent>
             </Card>
           ))}
