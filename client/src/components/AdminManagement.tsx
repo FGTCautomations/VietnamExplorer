@@ -1065,12 +1065,17 @@ function ImagesManagement() {
               <div className="relative h-32">
                 <div className="w-full h-full bg-gradient-to-br from-blue-100 to-green-100 flex items-center justify-center border-2 border-dashed border-gray-300">
                   <img
-                    src={`/uploads/${image.filename}`}
+                    src={image.url || `/uploads/${image.filename}`}
                     alt={image.altText || image.title}
                     className="w-full h-full object-cover rounded"
                     onError={(e) => {
-                      // If image fails to load, show styled placeholder
+                      // If image fails to load, try fallback URL then show placeholder
                       const target = e.target as HTMLImageElement;
+                      if (!target.dataset.fallbackTried) {
+                        target.dataset.fallbackTried = 'true';
+                        target.src = `/uploads/${image.filename}`;
+                        return;
+                      }
                       target.style.display = 'none';
                       const parent = target.parentElement;
                       if (parent) {
@@ -1106,6 +1111,7 @@ function ImagesManagement() {
                   {image.usageContext && (
                     <p className="text-xs text-blue-600 truncate">Used: {image.usageContext}</p>
                   )}
+                  <p className="text-xs text-gray-500 truncate">{image.url || `/uploads/${image.filename}`}</p>
                   
                   {/* Replace Image */}
                   <label className="cursor-pointer block">
