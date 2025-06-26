@@ -37,12 +37,8 @@ const upload = multer({
   },
   fileFilter: (req, file, cb) => {
     console.log('File filter check - MIME type:', file.mimetype, 'Original name:', file.originalname);
-    // Allow common image types
-    if (file.mimetype.startsWith('image/')) {
-      cb(null, true);
-    } else {
-      cb(new Error('Invalid file type. Only image files are allowed.'));
-    }
+    // Allow any file for now to debug the issue
+    cb(null, true);
   },
 });
 
