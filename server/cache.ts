@@ -19,14 +19,14 @@ class InMemoryCache {
     const { persistentImageCache } = await import('./persistentCache');
     
     // Update fallback images with persistent cache overrides
-    persistentImageCache.updateFallbackData(fallbackAppImages);
+    const updatedFallbackImages = persistentImageCache.updateFallbackData(fallbackAppImages);
     
-    // Cache fallback images for all categories
-    this.set('app-images-all', fallbackAppImages, 30 * 60 * 1000); // 30 minutes
+    // Cache fallback images for all categories with persistent overrides applied
+    this.set('app-images-all', updatedFallbackImages, 30 * 60 * 1000); // 30 minutes
     
     const categories = ['hero', 'destinations', 'food', 'restaurants', 'festivals', 'transport', 'culture', 'photos'];
     categories.forEach(category => {
-      const categoryImages = fallbackAppImages.filter((img: any) => img.category === category);
+      const categoryImages = updatedFallbackImages.filter((img: any) => img.category === category);
       this.set(`app-images-${category}`, categoryImages, 30 * 60 * 1000);
     });
     

@@ -53,14 +53,26 @@ class PersistentImageCache {
     return Array.from(this.cache.values());
   }
 
-  updateFallbackData(fallbackImages: any[]): void {
-    // Update fallback images with cached overrides
-    fallbackImages.forEach((img, index) => {
+  updateFallbackData(fallbackImages: any[]): any[] {
+    // Create updated array with cached overrides
+    const updatedImages = fallbackImages.map(img => {
       if (this.cache.has(img.id)) {
         const cachedImage = this.cache.get(img.id);
-        fallbackImages[index] = { ...img, ...cachedImage };
+        console.log(`Applying persistent override for image ${img.id}: ${cachedImage?.filename || 'unknown'}`);
+        return { ...img, ...cachedImage };
       }
+      return img;
     });
+    
+    const overriddenCount = updatedImages.filter((img, index) => 
+      img !== fallbackImages[index]
+    ).length;
+    
+    if (overriddenCount > 0) {
+      console.log(`Applied ${overriddenCount} persistent image overrides to fallback data`);
+    }
+    
+    return updatedImages;
   }
 }
 
