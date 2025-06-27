@@ -751,14 +751,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Admin middleware
   const requireAdmin = async (req: any, res: any, next: any) => {
     try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      
-      if (!user?.isAdmin) {
+      if (!req.user || !req.user.isAdmin) {
         return res.status(403).json({ message: "Admin access required" });
       }
       
-      req.adminUser = user;
       next();
     } catch (error) {
       console.error("Admin middleware error:", error);
