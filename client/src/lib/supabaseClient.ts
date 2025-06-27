@@ -11,9 +11,20 @@ export const supabase = supabaseAnonKey ? createClient(supabaseUrl, supabaseAnon
   auth: {
     persistSession: true,
     autoRefreshToken: true,
-    detectSessionInUrl: true
+    detectSessionInUrl: false
+  },
+  global: {
+    headers: {
+      'Access-Control-Allow-Origin': '*'
+    }
   }
 }) : null;
+
+console.log('Supabase client initialized:', {
+  url: supabaseUrl,
+  hasKey: !!supabaseAnonKey,
+  client: !!supabase
+});
 
 export interface AuthUser {
   id: string;

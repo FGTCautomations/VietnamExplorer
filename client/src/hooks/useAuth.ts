@@ -8,23 +8,49 @@ export function useAuth() {
   const queryClient = useQueryClient();
 
   useEffect(() => {
-    if (!supabase) {
-      setIsLoading(false);
-      return;
-    }
-
-    // Get initial session
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session?.user) {
-        fetchUserProfile(session.user.id);
-      } else {
-        setIsLoading(false);
+    let mounted = true;
+    
+    const initAuth = async () => {
+      if (!supabase) {
+        console.log('Supabase not available, setting loading to false');
+        if (mounted) setIsLoading(false);
+        return;
       }
-    });
+
+      try {
+        console.log('Getting initial session...');
+        const { data: { session }, error } = await supabase.auth.getSession();
+        
+        if (!mounted) return;
+        
+        if (error) {
+          console.error('Session error:', error);
+          setIsLoading(false);
+          return;
+        }
+
+        console.log('Initial session result:', session);
+        
+        if (session?.user) {
+          await fetchUserProfile(session.user.id);
+        } else {
+          console.log('No session found, user not authenticated');
+          setIsLoading(false);
+        }
+      } catch (error) {
+        console.error('Auth initialization error:', error);
+        if (mounted) setIsLoading(false);
+      }
+    };
+
+    initAuth();
 
     // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+    const { data: { subscription } } = supabase?.auth.onAuthStateChange(
       async (event, session) => {
+        console.log('Auth state change:', event, session);
+        if (!mounted) return;
+        
         if (session?.user) {
           await fetchUserProfile(session.user.id);
         } else {
@@ -32,13 +58,22 @@ export function useAuth() {
           setIsLoading(false);
         }
       }
-    );
+    ) || { data: { subscription: { unsubscribe: () => {} } } };
 
-    return () => subscription.unsubscribe();
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
   const fetchUserProfile = async (userId: string) => {
-    if (!supabase) return;
+    if (!supabase) {
+      console.log('No supabase client available');
+      setIsLoading(false);
+      return;
+    }
+    
+    console.log('Fetching profile for user:', userId);
     
     try {
       const { data: profile, error } = await supabase
@@ -47,17 +82,18 @@ export function useAuth() {
         .eq('id', userId)
         .single();
 
+      console.log('Profile query result:', { profile, error });
+
       if (error && error.code !== 'PGRST116') {
         console.error('Error fetching user profile:', error);
-        setUser(null);
-        setIsLoading(false);
-        return;
+        // Even if profile fetch fails, still create user from auth data
       }
 
       const { data: { user: authUser } } = await supabase.auth.getUser();
+      console.log('Auth user:', authUser);
       
       if (authUser) {
-        setUser({
+        const userData = {
           id: authUser.id,
           email: authUser.email || '',
           isAdmin: profile?.is_admin || false,
@@ -65,12 +101,18 @@ export function useAuth() {
           stripeCustomerId: profile?.stripe_customer_id,
           stripePaymentIntentId: profile?.stripe_payment_intent_id,
           createdAt: new Date(authUser.created_at)
-        });
+        };
+        console.log('Setting user data:', userData);
+        setUser(userData);
+      } else {
+        console.log('No auth user found');
+        setUser(null);
       }
     } catch (error) {
       console.error('Error in fetchUserProfile:', error);
       setUser(null);
     } finally {
+      console.log('Setting loading to false');
       setIsLoading(false);
     }
   };
