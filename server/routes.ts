@@ -60,6 +60,54 @@ export async function registerRoutes(app: Express): Promise<Server> {
     next();
   });
 
+  // Admin user creation endpoint (for testing)
+  app.post('/api/create-admin', async (req, res) => {
+    try {
+      const { email, password } = req.body;
+      
+      if (!email || !password) {
+        return res.status(400).json({ message: 'Email and password required' });
+      }
+
+      // Create user in Supabase Auth
+      const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
+        email,
+        password,
+        email_confirm: true,
+      });
+
+      if (authError) {
+        console.error('Error creating auth user:', authError);
+        return res.status(500).json({ message: 'Failed to create auth user' });
+      }
+
+      // Create user profile with admin privileges
+      const { error: profileError } = await supabaseAdmin
+        .from('user_profiles')
+        .insert({
+          id: authData.user.id,
+          email: email.toLowerCase(),
+          is_admin: true,
+          has_paid_access: true,
+          created_at: new Date().toISOString()
+        });
+
+      if (profileError) {
+        console.error('Error creating user profile:', profileError);
+        return res.status(500).json({ message: 'Failed to create user profile' });
+      }
+
+      res.json({ 
+        message: 'Admin user created successfully',
+        userId: authData.user.id,
+        email: authData.user.email
+      });
+    } catch (error) {
+      console.error('Error in create-admin:', error);
+      res.status(500).json({ message: 'Internal server error' });
+    }
+  });
+
   // Supabase Auth routes
   app.post('/api/auth/login-code', async (req, res) => {
     try {
