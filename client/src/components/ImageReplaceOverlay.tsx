@@ -64,8 +64,18 @@ export default function ImageReplaceOverlay({
       toast({ title: "Image replaced successfully" });
       setIsOpen(false);
       setSelectedFile(null);
+      
+      // Force complete cache invalidation
+      queryClient.clear();
       queryClient.invalidateQueries({ queryKey: ['/api/app-images'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/app-images', category] });
+      
       onImageReplaced?.(data.url);
+      
+      // Force page reload to ensure new image is visible
+      setTimeout(() => {
+        window.location.reload();
+      }, 1000);
     },
     onError: (error: any) => {
       toast({ title: "Upload failed", description: error.message, variant: "destructive" });

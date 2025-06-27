@@ -23,18 +23,30 @@ export default function DestinationsTab() {
     retry: false,
   });
 
+  // Fetch destination images from API
+  const { data: destinationImages = [] } = useQuery({
+    queryKey: ["/api/app-images", "destinations"],
+    retry: false,
+  });
+
   const handleDestinationClick = (destination: any) => {
     setLocation(`/destinations/${destination.slug}`);
   };
 
-  // Mock data for now since we don't have real destination data yet
+  // Get image URL for destination by ID
+  const getDestinationImageUrl = (destinationId: number) => {
+    const image = (destinationImages as any[]).find((img: any) => img.id === destinationId);
+    return image?.url || '';
+  };
+
+  // Enhanced destinations with API images
   const mockFeaturedDestinations = [
     {
       id: 1,
       slug: "ho-chi-minh-city",
       nameKey: "Ho Chi Minh City",
       descriptionKey: "Vietnam's bustling economic center with modern skyscrapers, historic landmarks, and vibrant street life.",
-      imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
+      imageUrl: getDestinationImageUrl(1) || "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
       rating: "4.7",
       attractionCount: 15,
       categories: ["Culture", "History"]
@@ -44,7 +56,7 @@ export default function DestinationsTab() {
       slug: "hanoi",
       nameKey: "Hanoi",
       descriptionKey: "Vietnam's capital city blending ancient traditions with French colonial architecture and modern development.",
-      imageUrl: "https://images.unsplash.com/photo-1509114397022-ed747cca3f65?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
+      imageUrl: getDestinationImageUrl(2) || "https://images.unsplash.com/photo-1509114397022-ed747cca3f65?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
       rating: "4.8",
       attractionCount: 18,
       categories: ["Historic", "Food"]
