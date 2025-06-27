@@ -18,13 +18,16 @@ export default function Login() {
     setError('');
 
     try {
+      console.log('Form submission:', { email: formData.email, hasPassword: !!formData.password, isLoginCodeMode });
+      
       if (isLoginCodeMode) {
         await signIn(formData.email, '', formData.loginCode);
       } else {
         await signIn(formData.email, formData.password);
       }
-      setLocation('/home');
+      setLocation('/');
     } catch (error: any) {
+      console.error('Login form error:', error);
       setError(error.message || 'Login failed. Please try again.');
     }
   };

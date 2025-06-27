@@ -91,8 +91,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signIn = async (email: string, password?: string, loginCode?: string) => {
     setLoading(true);
     try {
+      console.log('SignIn attempt:', { email, hasPassword: !!password, hasLoginCode: !!loginCode });
+      
       if (loginCode) {
         // Handle login with code (custom implementation)
+        console.log('Attempting login with code...');
         const response = await fetch('/api/auth/login-code', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -101,6 +104,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         if (!response.ok) {
           const errorData = await response.json();
+          console.error('Login code error:', errorData);
           throw new Error(errorData.error || 'Login failed');
         }
 
@@ -108,16 +112,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(userData);
       } else if (password) {
         // Regular email/password sign in
+        console.log('Attempting Supabase password login...');
         const { data, error } = await supabase.auth.signInWithPassword({
           email,
           password,
         });
 
-        if (error) throw error;
-        if (!data.user) throw new Error('Sign in failed');
+        console.log('Supabase response:', { data, error });
+        if (error) {
+          console.error('Supabase auth error:', error);
+          throw error;
+        }
+        if (!data.user) {
+          console.error('No user data returned from Supabase');
+          throw new Error('Sign in failed');
+        }
+        console.log('Login successful, user:', data.user);
       } else {
         throw new Error('Password or login code required');
       }
+    } catch (error) {
+      console.error('SignIn error:', error);
+      throw error;
     } finally {
       setLoading(false);
     }
