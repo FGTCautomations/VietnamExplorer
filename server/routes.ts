@@ -485,47 +485,116 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/destinations/:slug', async (req, res) => {
     try {
-      const destination = await storage.getDestinationBySlug(req.params.slug);
+      const slug = req.params.slug;
+      const cacheKey = `destination-${slug}`;
+      
+      let destination = appCache.get(cacheKey);
+      if (!destination) {
+        try {
+          destination = await storage.getDestinationBySlug(slug);
+          if (destination) {
+            appCache.set(cacheKey, destination, 5 * 60 * 1000); // Cache for 5 minutes
+          }
+        } catch (dbError) {
+          console.log("Database unavailable, using fallback destination for slug:", slug);
+          destination = fallbackDestinations.find(d => d.slug === slug);
+          if (destination) {
+            appCache.set(cacheKey, destination, 60 * 1000); // Short cache for fallback
+          }
+        }
+      }
+      
       if (!destination) {
         return res.status(404).json({ message: "Destination not found" });
       }
+      
       res.json(destination);
     } catch (error) {
       console.error("Error fetching destination:", error);
-      res.status(500).json({ message: "Failed to fetch destination" });
+      // Try fallback data as last resort
+      const destination = fallbackDestinations.find(d => d.slug === req.params.slug);
+      if (destination) {
+        res.json(destination);
+      } else {
+        res.status(404).json({ message: "Destination not found" });
+      }
     }
   });
 
   app.get('/api/destinations/:id/attractions', async (req, res) => {
     try {
-      const attractions = await storage.getAttractionsByDestination(parseInt(req.params.id));
+      const destinationId = parseInt(req.params.id);
+      const cacheKey = `attractions-dest-${destinationId}`;
+      
+      let attractions = appCache.get(cacheKey);
+      if (!attractions) {
+        try {
+          attractions = await storage.getAttractionsByDestination(destinationId);
+          appCache.set(cacheKey, attractions, 3 * 60 * 1000);
+        } catch (dbError) {
+          console.log("Database unavailable, using empty attractions array");
+          attractions = [];
+          appCache.set(cacheKey, attractions, 30 * 1000);
+        }
+      }
+      
       res.json(attractions);
     } catch (error) {
       console.error("Error fetching attractions:", error);
-      res.status(500).json({ message: "Failed to fetch attractions" });
+      res.json([]);
     }
   });
 
   app.get('/api/destinations/:id/restaurants', async (req, res) => {
     try {
-      const restaurants = await storage.getRestaurantsByDestination(parseInt(req.params.id));
+      const destinationId = parseInt(req.params.id);
+      const cacheKey = `restaurants-dest-${destinationId}`;
+      
+      let restaurants = appCache.get(cacheKey);
+      if (!restaurants) {
+        try {
+          restaurants = await storage.getRestaurantsByDestination(destinationId);
+          appCache.set(cacheKey, restaurants, 3 * 60 * 1000);
+        } catch (dbError) {
+          console.log("Database unavailable, using fallback restaurants for destination:", destinationId);
+          restaurants = fallbackRestaurants.filter(r => r.destinationId === destinationId);
+          appCache.set(cacheKey, restaurants, 30 * 1000);
+        }
+      }
+      
       res.json(restaurants);
     } catch (error) {
       console.error("Error fetching restaurants:", error);
-      res.status(500).json({ message: "Failed to fetch restaurants" });
+      res.json(fallbackRestaurants.filter(r => r.destinationId === parseInt(req.params.id)));
     }
   });
 
   app.get('/api/attractions/:id', async (req, res) => {
     try {
-      const attraction = await storage.getAttractionById(parseInt(req.params.id));
+      const attractionId = parseInt(req.params.id);
+      const cacheKey = `attraction-${attractionId}`;
+      
+      let attraction = appCache.get(cacheKey);
+      if (!attraction) {
+        try {
+          attraction = await storage.getAttractionById(attractionId);
+          if (attraction) {
+            appCache.set(cacheKey, attraction, 5 * 60 * 1000);
+          }
+        } catch (dbError) {
+          console.log("Database unavailable, attraction not found:", attractionId);
+          attraction = null;
+        }
+      }
+      
       if (!attraction) {
         return res.status(404).json({ message: "Attraction not found" });
       }
+      
       res.json(attraction);
     } catch (error) {
       console.error("Error fetching attraction:", error);
-      res.status(500).json({ message: "Failed to fetch attraction" });
+      res.status(404).json({ message: "Attraction not found" });
     }
   });
 
