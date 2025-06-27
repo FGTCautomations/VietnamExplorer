@@ -6,6 +6,7 @@ import { Search, Star, MapPin } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
+import { getDestinationImageUrl } from "@/lib/imageUrls";
 
 export default function DestinationsTab() {
   const [searchQuery, setSearchQuery] = useState("");

@@ -10,6 +10,7 @@ import { useLocation } from "wouter";
 import FestivalModal from "@/components/FestivalModal";
 import RestaurantModal from "@/components/RestaurantModal";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
+import { getDestinationImageUrl } from "@/lib/imageUrls";
 
 const getMonthName = (month: number): string => {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -65,17 +66,7 @@ export default function DestinationDetail() {
     retry: false,
   });
 
-  // Fetch destination images from API
-  const { data: destinationImages = [] } = useQuery({
-    queryKey: ["/api/app-images", "destinations"],
-    retry: false,
-  });
-
-  // Get image URL for destination by ID
-  const getDestinationImageUrl = (destinationId: number) => {
-    const image = (destinationImages as any[]).find((img: any) => img.id === destinationId);
-    return image?.url || '';
-  };
+  // Using hardcoded image URLs from imageUrls.ts
 
   // Filter festivals based on user's travel period
   const filteredFestivals = (festivals as any[]).filter((festival: any) => {
@@ -143,13 +134,13 @@ export default function DestinationDetail() {
       <div className="mb-6">
         <AdminImageWrapper
           imageId={(destination as any)?.id}
-          imageUrl={getDestinationImageUrl((destination as any)?.id) || destination.imageUrl || destination.image_url}
+          imageUrl={getDestinationImageUrl((destination as any)?.id) || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"}
           category="destinations"
           className="w-full h-48 overflow-hidden rounded-2xl mb-4"
         >
           <img 
-            src={getDestinationImageUrl((destination as any)?.id) || destination.imageUrl || destination.image_url} 
-            alt={destination.nameKey || destination.name_key}
+            src={getDestinationImageUrl((destination as any)?.id) || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"} 
+            alt={(destination as any)?.nameKey || (destination as any)?.name_key}
             className="w-full h-48 object-cover rounded-2xl"
             onError={(e) => {
               const target = e.target as HTMLImageElement;

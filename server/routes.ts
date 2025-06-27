@@ -1331,82 +1331,102 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Update image with URL (PATCH /api/app-images/:id/update-url)
+  // Update image with URL and hardcode into source (PATCH /api/app-images/:id/update-url)
   app.patch('/api/app-images/:id/update-url', supabaseAuth, requireAdmin, async (req, res) => {
     try {
       const imageId = parseInt(req.params.id);
-      const { url } = req.body;
+      const { url, category } = req.body;
 
       if (!url || typeof url !== 'string') {
         return res.status(400).json({ message: "URL is required" });
       }
 
-      console.log(`Updating image ${imageId} with URL: ${url}`);
+      console.log(`Hardcoding image ${imageId} with URL: ${url} in category: ${category}`);
 
-      // Get existing image data from cache to preserve metadata
-      let existingImageData = null;
-      const allImagesCache = appCache.get('app-images-all');
-      if (allImagesCache && Array.isArray(allImagesCache)) {
-        existingImageData = allImagesCache.find((img: any) => img.id === imageId);
+      // Determine the key for hardcoded URL mapping
+      let imageKey = '';
+      if (category === 'destinations') {
+        imageKey = `destination-${imageId}`;
+      } else if (category === 'restaurants') {
+        imageKey = `restaurant-${imageId}`;
+      } else if (category === 'hero') {
+        imageKey = `hero-${imageId}`;
+      } else if (category === 'festivals') {
+        imageKey = `festival-${imageId}`;
+      } else if (category === 'food') {
+        imageKey = `food-${imageId}`;
+      } else if (category === 'transport') {
+        imageKey = `transport-${imageId}`;
+      } else {
+        imageKey = `image-${imageId}`;
       }
 
-      // Create updated image data preserving existing metadata
-      const updateData = {
-        url: url,
+      // Read current imageUrls.ts file
+      const imageUrlsPath = path.join(process.cwd(), 'client/src/lib/imageUrls.ts');
+      let fileContent = '';
+      try {
+        fileContent = fs.readFileSync(imageUrlsPath, 'utf8');
+      } catch (error) {
+        console.log('imageUrls.ts file not found, creating new one');
+        fileContent = `// Hardcoded image URLs - Updated when admin changes images
+export const HARDCODED_IMAGE_URLS: Record<string, string> = {
+};
+
+export function getHardcodedImageUrl(key: string): string {
+  return HARDCODED_IMAGE_URLS[key] || '';
+}
+
+export function getDestinationImageUrl(destinationId: number): string {
+  return HARDCODED_IMAGE_URLS[\`destination-\${destinationId}\`] || '';
+}
+
+export function getRestaurantImageUrl(restaurantId: number): string {
+  return HARDCODED_IMAGE_URLS[\`restaurant-\${restaurantId}\`] || '';
+}`;
+      }
+
+      // Update the URL in the file content
+      const keyPattern = new RegExp(`'${imageKey}':\\s*'[^']*'`, 'g');
+      const newEntry = `'${imageKey}': '${url}'`;
+      
+      if (fileContent.includes(`'${imageKey}':`)) {
+        // Replace existing entry
+        fileContent = fileContent.replace(keyPattern, newEntry);
+      } else {
+        // Add new entry
+        const insertPoint = fileContent.indexOf('};');
+        if (insertPoint !== -1) {
+          const beforeClosing = fileContent.substring(0, insertPoint);
+          const afterClosing = fileContent.substring(insertPoint);
+          const hasExistingEntries = beforeClosing.includes(': \'');
+          const prefix = hasExistingEntries ? ',\n  ' : '\n  ';
+          fileContent = beforeClosing + prefix + newEntry + '\n' + afterClosing;
+        }
+      }
+
+      // Write updated content back to file
+      fs.writeFileSync(imageUrlsPath, fileContent, 'utf8');
+      console.log(`Successfully hardcoded image URL for key: ${imageKey}`);
+
+      // Create response data
+      const updatedImage = {
+        id: imageId,
         filename: url.split('/').pop() || `image-${imageId}`,
         originalName: url.split('/').pop() || `image-${imageId}`,
+        url: url,
+        category: category || 'general',
+        title: `Image ${imageId}`,
+        description: null,
+        altText: null,
+        usageContext: null,
+        createdAt: new Date(),
+        updatedAt: new Date()
       };
-
-      // Try to update database, but don't fail if database is unavailable
-      let updatedImage = null;
-      try {
-        updatedImage = await Promise.race([
-          storage.updateAppImage(imageId, updateData),
-          new Promise((_, reject) => setTimeout(() => reject(new Error('Database timeout')), 3000))
-        ]);
-        console.log('Image updated successfully in database:', updatedImage);
-      } catch (dbError) {
-        console.log('Database update failed, creating fallback response:', dbError);
-        
-        // Create updated image data preserving existing metadata
-        updatedImage = {
-          id: imageId,
-          filename: updateData.filename,
-          originalName: updateData.originalName,
-          url: url,
-          category: existingImageData?.category || 'general',
-          title: existingImageData?.title || `Image ${imageId}`,
-          description: existingImageData?.description || null,
-          altText: existingImageData?.altText || null,
-          usageContext: existingImageData?.usageContext || null,
-          createdAt: existingImageData?.createdAt || new Date(),
-          updatedAt: new Date()
-        };
-      }
-
-      // Update cache with new image data
-      appCache.updateImageInAllCaches(imageId, updatedImage);
-      console.log('Updated image in all caches for ID:', imageId);
-
-      // Save to persistent cache
-      persistentImageCache.setImage(imageId, updatedImage);
-      console.log('Cached image persistently for ID:', imageId);
-
-      // Update fallback data and refresh category caches
-      const updatedFallbackImages = persistentImageCache.updateFallbackData(fallbackAppImages);
-      appCache.set('app-images-all', updatedFallbackImages, 5 * 60 * 1000);
-      
-      // Update category-specific caches
-      const categories = ['hero', 'destinations', 'food', 'restaurants', 'festivals', 'transport', 'culture', 'photos'];
-      categories.forEach(cat => {
-        const categoryImages = updatedFallbackImages.filter((img: any) => img.category === cat);
-        appCache.set(`app-images-${cat}`, categoryImages, 5 * 60 * 1000);
-      });
       
       res.json(updatedImage);
     } catch (error) {
-      console.error("Error updating image URL:", error);
-      res.status(500).json({ message: "Failed to update image URL", error: error instanceof Error ? error.message : String(error) });
+      console.error("Error hardcoding image URL:", error);
+      res.status(500).json({ message: "Failed to hardcode image URL", error: error instanceof Error ? error.message : String(error) });
     }
   });
 

@@ -50,7 +50,7 @@ export default function ImageReplaceOverlay({
       const response = await fetch(`/api/app-images/${imageId}/update-url`, {
         method: 'PATCH',
         headers,
-        body: JSON.stringify({ url }),
+        body: JSON.stringify({ url, category: imageCategory }),
       });
       
       if (!response.ok) {
