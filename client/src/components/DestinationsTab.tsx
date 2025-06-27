@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Search, Star, MapPin } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
+import AdminImageWrapper from "@/components/AdminImageWrapper";
 
 export default function DestinationsTab() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -150,15 +151,21 @@ export default function DestinationsTab() {
               className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all transform hover:-translate-y-1 cursor-pointer"
               onClick={() => handleDestinationClick(destination)}
             >
-              <img 
-                src={destination.imageUrl || destination.image_url} 
-                alt={destination.nameKey || destination.name_key}
-                className="w-full h-32 object-cover"
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  target.src = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200";
-                }}
-              />
+              <AdminImageWrapper
+                imageId={destination.id}
+                imageUrl={destination.imageUrl || destination.image_url}
+                category="destinations"
+              >
+                <img 
+                  src={destination.imageUrl || destination.image_url} 
+                  alt={destination.nameKey || destination.name_key}
+                  className="w-full h-32 object-cover"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.src = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200";
+                  }}
+                />
+              </AdminImageWrapper>
               <CardContent className="p-4">
                 <div className="flex items-center justify-between mb-2">
                   <h4 className="font-semibold text-darkText">{destination.nameKey || destination.name_key}</h4>

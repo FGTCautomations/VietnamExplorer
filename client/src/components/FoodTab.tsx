@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Star, Utensils, MapPin, ExternalLink } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import RestaurantModal from "./RestaurantModal";
+import AdminImageWrapper from "@/components/AdminImageWrapper";
 
 // Vietnamese street food data
 const mockStreetFood = [
@@ -123,15 +124,21 @@ export default function FoodTab() {
             <div className="space-y-3">
               {mockStreetFood.map((food) => (
                 <div key={food.id} className="flex items-center space-x-3 p-3 border border-gray-100 rounded-xl hover:shadow-sm transition-shadow">
-                  <img 
-                    src={food.imageUrl} 
-                    alt={food.name}
-                    className="w-16 h-16 rounded-lg object-cover"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      target.src = "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100";
-                    }}
-                  />
+                  <AdminImageWrapper
+                    imageId={food.id + 100} // Offset to avoid conflicts
+                    imageUrl={food.imageUrl}
+                    category="food"
+                  >
+                    <img 
+                      src={food.imageUrl} 
+                      alt={food.name}
+                      className="w-16 h-16 rounded-lg object-cover"
+                      onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        target.src = "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100";
+                      }}
+                    />
+                  </AdminImageWrapper>
                   <div className="flex-1">
                     <h5 className="font-medium text-darkText">{food.name}</h5>
                     <p className="text-xs text-gray-600">{food.description}</p>
