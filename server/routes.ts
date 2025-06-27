@@ -1018,7 +1018,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     const category = req.query.category as string;
     const cacheKey = `app-images-${category || 'all'}`;
     
-    // Disable HTTP caching for admin users to ensure fresh data
+    // Disable HTTP caching to ensure fresh data
     res.set({
       'Cache-Control': 'no-cache, no-store, must-revalidate',
       'Pragma': 'no-cache',
@@ -1026,14 +1026,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
     
     // Check cache first for instant response
-    let images = appCache.get(cacheKey);
-    if (images) {
+    const cachedImages = appCache.get(cacheKey);
+    if (cachedImages && Array.isArray(cachedImages)) {
       // Apply persistent cache overrides
-      images = images.map((img: any) => {
+      const updatedImages = cachedImages.map((img: any) => {
         const persistentImage = persistentImageCache.getImage(img.id);
         return persistentImage ? { ...img, ...persistentImage } : img;
       });
-      return res.json(images);
+      return res.json(updatedImages);
     }
     
     // Use fallback data for immediate response
@@ -1061,13 +1061,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
           new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2000))
         ]);
         
-        // Apply persistent overrides to database data too
-        const updatedDbImages = dbImages.map((img: any) => {
-          const persistentImage = persistentImageCache.getImage(img.id);
-          return persistentImage ? { ...img, ...persistentImage } : img;
-        });
-        
-        appCache.set(cacheKey, updatedDbImages, 5 * 60 * 1000);
+        // Apply persistent overrides to database data if it's an array
+        if (Array.isArray(dbImages)) {
+          const updatedDbImages = (dbImages as any[]).map((img: any) => {
+            const persistentImage = persistentImageCache.getImage(img.id);
+            return persistentImage ? { ...img, ...persistentImage } : img;
+          });
+          appCache.set(cacheKey, updatedDbImages, 5 * 60 * 1000);
+        }
       } catch (error) {
         // Silent fail, keep using fallback
       }
@@ -1086,14 +1087,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
     
     // Check cache first for instant response
-    let images = appCache.get(cacheKey);
-    if (images) {
+    const cachedImages = appCache.get<any[]>(cacheKey);
+    if (cachedImages && Array.isArray(cachedImages)) {
       // Apply persistent cache overrides
-      images = images.map((img: any) => {
+      const updatedImages = cachedImages.map((img: any) => {
         const persistentImage = persistentImageCache.getImage(img.id);
         return persistentImage ? { ...img, ...persistentImage } : img;
       });
-      return res.json(images);
+      return res.json(updatedImages);
     }
     
     // Use fallback data for immediate response
@@ -1119,13 +1120,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
           new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2000))
         ]);
         
-        // Apply persistent overrides to database data too
-        const updatedDbImages = dbImages.map((img: any) => {
-          const persistentImage = persistentImageCache.getImage(img.id);
-          return persistentImage ? { ...img, ...persistentImage } : img;
-        });
-        
-        appCache.set(cacheKey, updatedDbImages, 5 * 60 * 1000);
+        // Apply persistent overrides to database data if it's an array
+        if (Array.isArray(dbImages)) {
+          const updatedDbImages = (dbImages as any[]).map((img: any) => {
+            const persistentImage = persistentImageCache.getImage(img.id);
+            return persistentImage ? { ...img, ...persistentImage } : img;
+          });
+          appCache.set(cacheKey, updatedDbImages, 5 * 60 * 1000);
+        }
       } catch (error) {
         // Silent fail, keep using fallback
       }
