@@ -1,12 +1,6 @@
 import { useState } from 'react';
 import { useLocation } from 'wouter';
 import { useAuth } from '../hooks/useAuth';
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Loader2, ArrowLeft } from "lucide-react";
 
 export default function Login() {
   const [, setLocation] = useLocation();
@@ -45,42 +39,40 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
-        <Button
-          variant="ghost"
+        <button
           onClick={() => setLocation('/')}
-          className="mb-4 text-gray-600 hover:text-gray-800"
+          className="mb-4 text-gray-600 hover:text-gray-800 flex items-center gap-2 bg-transparent border-none cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to Home
-        </Button>
+          ← Back to Home
+        </button>
 
-        <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-          <CardHeader className="text-center space-y-2">
+        <div className="bg-white/80 backdrop-blur-sm rounded-lg shadow-lg border p-6">
+          <div className="text-center space-y-2 mb-6">
             <div className="mx-auto w-12 h-12 bg-gradient-to-r from-blue-500 to-green-500 rounded-full flex items-center justify-center mb-4">
               <span className="text-white text-xl font-bold">🇻🇳</span>
             </div>
-            <CardTitle className="text-2xl font-bold text-gray-800">
+            <h1 className="text-2xl font-bold text-gray-800">
               Welcome Back
-            </CardTitle>
-            <CardDescription className="text-gray-600">
+            </h1>
+            <p className="text-gray-600">
               {isLoginCodeMode 
                 ? 'Enter your login code to access your account'
                 : 'Sign in to your Vietnam Travel Guide account'
               }
-            </CardDescription>
-          </CardHeader>
+            </p>
+          </div>
 
-          <CardContent className="space-y-4">
+          <div className="space-y-4">
             {error && (
-              <Alert variant="destructive">
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
+              <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded">
+                {error}
+              </div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input
+                <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email</label>
+                <input
                   id="email"
                   name="email"
                   type="email"
@@ -88,14 +80,14 @@ export default function Login() {
                   value={formData.email}
                   onChange={handleInputChange}
                   required
-                  className="h-11"
+                  className="w-full h-11 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
               {isLoginCodeMode ? (
                 <div className="space-y-2">
-                  <Label htmlFor="loginCode">Login Code</Label>
-                  <Input
+                  <label htmlFor="loginCode" className="block text-sm font-medium text-gray-700">Login Code</label>
+                  <input
                     id="loginCode"
                     name="loginCode"
                     type="text"
@@ -104,7 +96,7 @@ export default function Login() {
                     onChange={handleInputChange}
                     required
                     maxLength={6}
-                    className="h-11 text-center text-lg tracking-widest"
+                    className="w-full h-11 px-3 py-2 border border-gray-300 rounded-md text-center text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   <p className="text-sm text-gray-500">
                     Check your email for the login code sent after payment
@@ -112,8 +104,8 @@ export default function Login() {
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <Label htmlFor="password">Password</Label>
-                  <Input
+                  <label htmlFor="password" className="block text-sm font-medium text-gray-700">Password</label>
+                  <input
                     id="password"
                     name="password"
                     type="password"
@@ -121,48 +113,44 @@ export default function Login() {
                     value={formData.password}
                     onChange={handleInputChange}
                     required
-                    className="h-11"
+                    className="w-full h-11 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
               )}
 
-              <Button
+              <button
                 type="submit"
-                className="w-full h-11 bg-gradient-to-r from-blue-500 to-green-500 hover:from-blue-600 hover:to-green-600 text-white font-medium"
+                className="w-full h-11 bg-gradient-to-r from-blue-500 to-green-500 hover:from-blue-600 hover:to-green-600 text-white font-medium rounded-md disabled:opacity-50"
                 disabled={loading}
               >
-                {loading ? (
-                  <Loader2 className="w-4 h-4 animate-spin mr-2" />
-                ) : null}
+                {loading ? '⏳ ' : ''}
                 {isLoginCodeMode ? 'Sign In with Code' : 'Sign In'}
-              </Button>
+              </button>
             </form>
 
             <div className="text-center space-y-3">
-              <Button
-                variant="link"
+              <button
                 onClick={() => setIsLoginCodeMode(!isLoginCodeMode)}
-                className="text-blue-600 hover:text-blue-700"
+                className="text-blue-600 hover:text-blue-700 bg-transparent border-none cursor-pointer underline"
               >
                 {isLoginCodeMode 
                   ? 'Sign in with password instead'
                   : 'Have a login code? Use it here'
                 }
-              </Button>
+              </button>
 
               <div className="text-sm text-gray-600">
                 Don't have an account?{' '}
-                <Button
-                  variant="link"
+                <button
                   onClick={() => setLocation('/signup')}
-                  className="text-blue-600 hover:text-blue-700 p-0 h-auto"
+                  className="text-blue-600 hover:text-blue-700 bg-transparent border-none cursor-pointer underline"
                 >
                   Sign up here
-                </Button>
+                </button>
               </div>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
     </div>
   );
