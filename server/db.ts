@@ -6,14 +6,8 @@ import * as schema from "@shared/schema";
 const supabaseUrl = process.env.SUPABASE_DATABASE_URL || process.env.SUPABASE_CONNECTION_STRING;
 const fallbackUrl = process.env.DATABASE_URL;
 
-// Construct Supabase URL with provided password
-const supabasePassword = process.env.SUPABASE_DATABASE_PASSWORD;
-const constructedSupabaseUrl = supabasePassword 
-  ? `postgresql://postgres.wakwpailldteitdgxina:${supabasePassword}@aws-0-us-west-1.pooler.supabase.com:6543/postgres`
-  : null;
-
-// Use Supabase database for authentication support
-let databaseUrl = constructedSupabaseUrl || supabaseUrl || fallbackUrl;
+// Use the provided Supabase database URL directly
+let databaseUrl = supabaseUrl || fallbackUrl;
 
 if (!databaseUrl) {
   throw new Error(
