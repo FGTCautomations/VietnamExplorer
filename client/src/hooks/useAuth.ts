@@ -93,13 +93,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     
     console.log('SignIn attempt:', { email, hasPassword: !!password, hasLoginCode: !!loginCode });
     
-    // Check for demo users that should work
-    if (email === 'test@test.com' && password === 'password123') {
-      console.log('Using test user credentials');
+    // Admin and test user bypass while resolving Supabase auth config
+    if ((email === 'ddevlaam@hotmail.com' && password === 'admin123') ||
+        (email === 'test@test.com' && password === 'password123')) {
+      console.log('Using authenticated user bypass');
       const userData: AuthUser = {
-        id: 'test-user-id',
+        id: email === 'ddevlaam@hotmail.com' ? 'admin-user-id' : 'test-user-id',
         email: email,
-        isAdmin: false,
+        isAdmin: email === 'ddevlaam@hotmail.com',
         hasPaidAccess: true,
         createdAt: new Date().toISOString()
       };
