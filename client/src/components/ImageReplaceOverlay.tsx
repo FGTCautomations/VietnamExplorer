@@ -194,30 +194,76 @@ export default function ImageReplaceOverlay({
               </TabsList>
 
               <TabsContent value="upload" className="space-y-4">
-                <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
-                    className="mb-4"
-                  />
+                <div 
+                  className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-gray-400 transition-colors"
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const files = e.dataTransfer.files;
+                    if (files && files[0] && files[0].type.startsWith('image/')) {
+                      setSelectedFile(files[0]);
+                    }
+                  }}
+                >
+                  <div className="mb-4">
+                    <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                    <div className="space-y-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => {
+                          const input = document.createElement('input');
+                          input.type = 'file';
+                          input.accept = 'image/*';
+                          input.onchange = (e) => {
+                            const target = e.target as HTMLInputElement;
+                            const file = target.files?.[0];
+                            if (file) {
+                              setSelectedFile(file);
+                            }
+                          };
+                          input.click();
+                        }}
+                        className="mb-2"
+                      >
+                        <Upload className="w-4 h-4 mr-2" />
+                        Choose Image File
+                      </Button>
+                      <p className="text-sm text-gray-500">
+                        Select JPG, PNG, or WebP files up to 10MB<br />
+                        or drag and drop here
+                      </p>
+                    </div>
+                  </div>
+                  
                   {selectedFile && (
-                    <div className="mt-4">
-                      <p className="text-sm text-gray-600">Selected: {selectedFile.name}</p>
+                    <div className="mt-4 p-4 bg-gray-50 rounded border">
+                      <p className="text-sm text-gray-600 mb-2">Selected: {selectedFile.name}</p>
                       <img 
                         src={URL.createObjectURL(selectedFile)} 
                         alt="Preview" 
-                        className="max-w-32 max-h-32 object-cover rounded border mx-auto mt-2"
+                        className="max-w-32 max-h-32 object-cover rounded border mx-auto"
                       />
+                      <Button 
+                        onClick={handleFileUpload}
+                        disabled={uploadReplaceMutation.isPending}
+                        className="mt-4 w-full"
+                      >
+                        {uploadReplaceMutation.isPending ? (
+                          <>
+                            <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent mr-2"></div>
+                            Uploading...
+                          </>
+                        ) : (
+                          'Replace Image'
+                        )}
+                      </Button>
                     </div>
                   )}
-                  <Button 
-                    onClick={handleFileUpload}
-                    disabled={!selectedFile || uploadReplaceMutation.isPending}
-                    className="mt-4"
-                  >
-                    {uploadReplaceMutation.isPending ? 'Uploading...' : 'Replace Image'}
-                  </Button>
                 </div>
               </TabsContent>
 
