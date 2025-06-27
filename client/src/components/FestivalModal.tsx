@@ -42,6 +42,18 @@ interface FestivalModalProps {
 export default function FestivalModal({ festival, isOpen, onClose }: FestivalModalProps) {
   if (!festival) return null;
 
+  // Fetch festival images from API
+  const { data: festivalImages = [] } = useQuery({
+    queryKey: ["/api/app-images", "festivals"],
+    retry: false,
+  });
+
+  // Get image URL for festival by ID
+  const getFestivalImageUrl = (festivalId: number) => {
+    const image = (festivalImages as any[]).find((img: any) => img.id === festivalId + 400); // Offset for festival IDs
+    return image?.url || '';
+  };
+
   const getGoogleMapsUrl = (location: string) => {
     const encodedLocation = encodeURIComponent(location);
     return `https://www.google.com/maps/search/?api=1&query=${encodedLocation}`;
@@ -75,11 +87,11 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
             <div className="w-full h-48 overflow-hidden rounded-lg">
               <AdminImageWrapper
                 imageId={festival.id + 400} // Offset to avoid conflicts
-                imageUrl={festival.imageUrl}
+                imageUrl={getFestivalImageUrl(festival.id) || festival.imageUrl}
                 category="festivals"
               >
                 <img
-                  src={festival.imageUrl}
+                  src={getFestivalImageUrl(festival.id) || festival.imageUrl}
                   alt={festival.nameKey}
                   className="w-full h-full object-cover"
                   onError={(e) => {

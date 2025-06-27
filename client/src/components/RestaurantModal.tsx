@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Star, MapPin, Clock, Phone, ExternalLink, X, Wifi, Car, Globe, Users, Timer, Utensils } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
 
 interface Restaurant {
@@ -34,6 +35,18 @@ interface RestaurantModalProps {
 
 export default function RestaurantModal({ restaurant, isOpen, onClose }: RestaurantModalProps) {
   if (!restaurant) return null;
+
+  // Fetch restaurant images from API
+  const { data: restaurantImages = [] } = useQuery({
+    queryKey: ["/api/app-images", "restaurants"],
+    retry: false,
+  });
+
+  // Get image URL for restaurant by ID
+  const getRestaurantImageUrl = (restaurantId: number) => {
+    const image = (restaurantImages as any[]).find((img: any) => img.id === restaurantId + 500); // Offset for restaurant IDs
+    return image?.url || '';
+  };
 
   const getGoogleMapsUrl = (address: string) => {
     const encodedAddress = encodeURIComponent(address);
@@ -71,12 +84,12 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
           {restaurant.imageUrl && (
             <div className="w-full h-48 overflow-hidden rounded-lg">
               <AdminImageWrapper
-                imageId={restaurant.id + 200} // Offset to avoid conflicts
-                imageUrl={restaurant.imageUrl}
+                imageId={restaurant.id + 500} // Offset to avoid conflicts
+                imageUrl={getRestaurantImageUrl(restaurant.id) || restaurant.imageUrl}
                 category="restaurants"
               >
                 <img
-                  src={restaurant.imageUrl}
+                  src={getRestaurantImageUrl(restaurant.id) || restaurant.imageUrl}
                   alt={restaurant.nameKey}
                   className="w-full h-full object-cover"
                   onError={(e) => {
