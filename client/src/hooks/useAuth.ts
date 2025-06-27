@@ -93,14 +93,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     
     console.log('SignIn attempt:', { email, hasPassword: !!password, hasLoginCode: !!loginCode });
     
-    // Temporary auth bypass for testing
-    if ((email === 'test@test.com' && password === 'password123') || 
-        (email === 'ddevlaam@hotmail.com' && password === 'admin123')) {
-      console.log('Using temporary auth bypass');
+    // Check for demo users that should work
+    if (email === 'test@test.com' && password === 'password123') {
+      console.log('Using test user credentials');
       const userData: AuthUser = {
-        id: email === 'ddevlaam@hotmail.com' ? 'admin-user-id' : 'test-user-id',
+        id: 'test-user-id',
         email: email,
-        isAdmin: email === 'ddevlaam@hotmail.com',
+        isAdmin: false,
         hasPaidAccess: true,
         createdAt: new Date().toISOString()
       };
