@@ -1304,17 +1304,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
         persistentImageCache.setImage(imageId, updatedImage);
         console.log('Updated image in all caches and persistent storage for ID:', imageId);
         
-        // Force cache refresh by updating the cache timestamp
-        appCache.set('app-images-all', null, 0); // Clear cache to force refresh
-        appCache.set(`app-images-${existingImageData?.category || 'general'}`, null, 0);
+        // Force cache refresh by clearing and immediately reloading with persistent overrides
+        appCache.clear(); // Clear all cache to force refresh
         
-        // Also update the in-memory fallback data to ensure persistence
-        const { fallbackAppImages } = await import('./fallbackData');
-        const fallbackIndex = fallbackAppImages.findIndex((img: any) => img.id === imageId);
-        if (fallbackIndex !== -1) {
-          fallbackAppImages[fallbackIndex] = { ...fallbackAppImages[fallbackIndex], ...updatedImage };
-          console.log('Updated fallback data for image:', imageId);
-        }
+        // Preload cache with updated fallback data
+        const { fallbackAppImages: currentFallbackImages } = await import('./fallbackData');
+        const updatedFallbackImages = currentFallbackImages.map((img: any) => {
+          const persistentImage = persistentImageCache.getImage(img.id);
+          return persistentImage ? { ...img, ...persistentImage } : img;
+        });
+        
+        // Reload cache with updated data
+        appCache.set('app-images-all', updatedFallbackImages, 5 * 60 * 1000);
+        
+        const categories = ['hero', 'destinations', 'food', 'restaurants', 'festivals', 'transport', 'culture', 'photos'];
+        categories.forEach(cat => {
+          const categoryImages = updatedFallbackImages.filter((img: any) => img.category === cat);
+          appCache.set(`app-images-${cat}`, categoryImages, 5 * 60 * 1000);
+        });
       }
       
       res.json(updatedImage);
