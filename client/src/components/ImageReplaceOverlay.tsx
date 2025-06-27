@@ -64,17 +64,21 @@ export default function ImageReplaceOverlay({
       setIsOpen(false);
       setImageUrl('');
       
-      // Force complete cache invalidation
+      // Clear all caches and invalidate all related queries
       queryClient.clear();
       queryClient.invalidateQueries({ queryKey: ['/api/app-images'] });
       queryClient.invalidateQueries({ queryKey: ['/api/app-images', imageCategory] });
+      queryClient.invalidateQueries({ queryKey: ['/api/app-images', 'destinations'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/app-images', 'restaurants'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/app-images', 'festivals'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/app-images', 'hero'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/app-images', 'food'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/app-images', 'photos'] });
       
       onImageReplaced?.(data.url);
       
-      // Force page reload to ensure new image is visible
-      setTimeout(() => {
-        window.location.reload();
-      }, 1000);
+      // Force immediate page reload to ensure all components refresh
+      window.location.reload();
     },
     onError: (error: any) => {
       console.error('URL replace error:', error);
