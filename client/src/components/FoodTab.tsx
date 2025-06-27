@@ -6,6 +6,45 @@ import { Star, Utensils, MapPin, ExternalLink } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import RestaurantModal from "./RestaurantModal";
 
+// Vietnamese street food data
+const mockStreetFood = [
+  {
+    id: 1,
+    name: "Bánh Mì",
+    description: "Vietnamese baguette sandwich with meat and vegetables",
+    price: "15,000 - 30,000 VND",
+    imageUrl: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200"
+  },
+  {
+    id: 2,
+    name: "Phở",
+    description: "Traditional Vietnamese noodle soup with beef or chicken",
+    price: "30,000 - 50,000 VND",
+    imageUrl: "https://images.unsplash.com/photo-1555126634-323283e090fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200"
+  },
+  {
+    id: 3,
+    name: "Bánh Xèo",
+    description: "Vietnamese savory crepe with shrimp, pork, and bean sprouts",
+    price: "25,000 - 40,000 VND",
+    imageUrl: "https://images.unsplash.com/photo-1559847844-5315695e6932?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200"
+  },
+  {
+    id: 4,
+    name: "Bánh Tráng Nướng",
+    description: "Grilled rice paper with egg, green onions, and chili sauce",
+    price: "10,000 - 20,000 VND",
+    imageUrl: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200"
+  },
+  {
+    id: 5,
+    name: "Cơm Tấm",
+    description: "Broken rice with grilled pork, egg, and pickled vegetables",
+    price: "35,000 - 55,000 VND",
+    imageUrl: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200"
+  }
+];
+
 export default function FoodTab() {
   const [selectedRestaurant, setSelectedRestaurant] = useState<any>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -107,7 +146,7 @@ export default function FoodTab() {
           <div className="space-y-3">
             <h4 className="font-semibold text-darkText">Top Restaurants</h4>
             
-            {mockRestaurants.map((restaurant) => (
+            {topRestaurants.map((restaurant) => (
               <div key={restaurant.id} className="p-3 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-medium text-darkText">{restaurant.name}</span>
