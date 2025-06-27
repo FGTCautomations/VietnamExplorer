@@ -94,6 +94,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Reset admin password endpoint
+  app.post('/api/reset-admin-password', async (req, res) => {
+    try {
+      const email = 'ddevlaam@hotmail.com';
+      const newPassword = 'admin123';
+
+      console.log('Resetting admin password...');
+      
+      // Update user password in Supabase Auth
+      const { data, error } = await supabaseAdmin.auth.admin.updateUserById(
+        // First find the user by email
+        (await supabaseAdmin.auth.admin.listUsers()).data.users.find(u => u.email === email)?.id || '',
+        { password: newPassword }
+      );
+
+      if (error) {
+        console.error('Error resetting password:', error);
+        return res.status(500).json({ message: error.message });
+      }
+
+      console.log('Admin password reset successfully');
+      res.json({ 
+        message: 'Admin password reset - you can now login with ddevlaam@hotmail.com / admin123',
+        email: 'ddevlaam@hotmail.com',
+        password: 'admin123'
+      });
+    } catch (error) {
+      console.error('Error resetting admin password:', error);
+      res.status(500).json({ message: 'Internal server error' });
+    }
+  });
+
   // Admin user creation endpoint (for testing)
   app.post('/api/create-admin', async (req, res) => {
     try {
