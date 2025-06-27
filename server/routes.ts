@@ -62,6 +62,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
     next();
   });
 
+  // Test user creation endpoint
+  app.get('/api/create-test-user', async (req, res) => {
+    try {
+      const email = 'test@test.com';
+      const password = 'password123';
+
+      console.log('Creating test user...');
+      
+      // Create user in Supabase Auth
+      const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
+        email,
+        password,
+        email_confirm: true
+      });
+
+      if (authError) {
+        console.error('Error creating test user:', authError);
+        return res.status(500).json({ message: authError.message });
+      }
+
+      console.log('Test user created successfully');
+      res.json({ 
+        message: 'Test user created - you can now login with test@test.com / password123',
+        email: 'test@test.com',
+        password: 'password123'
+      });
+    } catch (error) {
+      console.error('Error creating test user:', error);
+      res.status(500).json({ message: 'Internal server error' });
+    }
+  });
+
   // Admin user creation endpoint (for testing)
   app.post('/api/create-admin', async (req, res) => {
     try {

@@ -5,10 +5,10 @@ const supabaseUrl = process.env.SUPABASE_URL || process.env.SUPABASE_DATABASE_UR
   ? `https://${process.env.SUPABASE_DATABASE_URL.replace('postgresql://', '').split('@')[1].split('/')[0].split('.')[0]}.supabase.co`
   : 'https://wakwpailldteitdgxina.supabase.co';
 
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const supabaseServiceKey = process.env.SUPABASE_SERVICE_KEY;
 
 if (!supabaseServiceKey) {
-  throw new Error('Missing SUPABASE_SERVICE_ROLE_KEY environment variable');
+  throw new Error('Missing SUPABASE_SERVICE_KEY environment variable');
 }
 
 // Admin client with service role for user management
