@@ -16,7 +16,7 @@ const getMonthName = (month: number): string => {
 };
 
 export default function DestinationDetail() {
-  const [, params] = useRoute("/destination/:slug");
+  const [, params] = useRoute("/destinations/:slug");
   const [, setLocation] = useLocation();
   const slug = params?.slug;
   

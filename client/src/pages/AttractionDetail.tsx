@@ -70,7 +70,7 @@ export default function AttractionDetail() {
         <Button 
           variant="ghost" 
           size="sm"
-          onClick={() => setLocation(`/destination/${destinationData?.slug || ''}`)}
+          onClick={() => setLocation(`/destinations/${destinationData?.slug || ''}`)}
           className="mr-2"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -209,7 +209,7 @@ export default function AttractionDetail() {
         <Button 
           variant="ghost" 
           className="w-full"
-          onClick={() => setLocation(`/destination/${destinationData?.slug || ''}`)}
+          onClick={() => setLocation(`/destinations/${destinationData?.slug || ''}`)}
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Back to {destinationData?.nameKey || destinationData?.name_key}

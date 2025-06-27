@@ -24,7 +24,7 @@ export default function DestinationsTab() {
   });
 
   const handleDestinationClick = (destination: any) => {
-    setLocation(`/destination/${destination.slug}`);
+    setLocation(`/destinations/${destination.slug}`);
   };
 
   // Mock data for now since we don't have real destination data yet
