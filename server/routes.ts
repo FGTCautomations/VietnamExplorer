@@ -1012,53 +1012,87 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // App Images endpoints with fast caching
+  // App Images endpoints with immediate fallback response
   app.get("/api/app-images", async (req, res) => {
-    try {
-      const category = req.query.category as string;
-      const cacheKey = `app-images-${category || 'all'}`;
-      
-      let images = appCache.get(cacheKey);
-      if (!images) {
-        try {
-          images = await storage.getAppImages(category);
-          appCache.set(cacheKey, images, 2 * 60 * 1000); // Cache for 2 minutes
-        } catch (dbError) {
-          console.log("Database unavailable, using fallback images");
-          images = category ? fallbackAppImages.filter(img => img.category === category) : fallbackAppImages;
-          appCache.set(cacheKey, images, 30 * 1000); // Short cache for fallback
-        }
-      }
-      
-      res.json(images);
-    } catch (error) {
-      console.error("Error fetching app images:", error);
-      res.json(fallbackAppImages);
+    const category = req.query.category as string;
+    const cacheKey = `app-images-${category || 'all'}`;
+    
+    // Set aggressive HTTP caching headers
+    res.set({
+      'Cache-Control': 'public, max-age=300, stale-while-revalidate=600', // 5min cache, 10min stale
+      'ETag': `"${cacheKey}-${Date.now()}"`,
+      'Vary': 'Accept-Encoding'
+    });
+    
+    // Check cache first for instant response
+    let images = appCache.get(cacheKey);
+    if (images) {
+      return res.json(images);
     }
+    
+    // Use fallback data for immediate response
+    const fallbackImages = category 
+      ? fallbackAppImages.filter(img => img.category === category) 
+      : fallbackAppImages;
+    
+    // Set fallback in cache immediately
+    appCache.set(cacheKey, fallbackImages, 5 * 60 * 1000); // 5 minute cache
+    
+    // Send immediate response with fallback
+    res.json(fallbackImages);
+    
+    // Try to update cache with database data in background (non-blocking)
+    setTimeout(async () => {
+      try {
+        const dbImages = await Promise.race([
+          storage.getAppImages(category),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2000))
+        ]);
+        appCache.set(cacheKey, dbImages, 5 * 60 * 1000);
+      } catch (error) {
+        // Silent fail, keep using fallback
+      }
+    }, 0);
   });
 
   app.get("/api/app-images/:category", async (req, res) => {
-    try {
-      const category = req.params.category;
-      const cacheKey = `app-images-${category}`;
-      
-      let images = appCache.get(cacheKey);
-      if (!images) {
-        try {
-          images = await storage.getAppImages(category);
-          appCache.set(cacheKey, images, 2 * 60 * 1000);
-        } catch (dbError) {
-          console.log("Database unavailable, using fallback images for category:", category);
-          images = fallbackAppImages.filter(img => img.category === category);
-          appCache.set(cacheKey, images, 30 * 1000);
-        }
-      }
-      
-      res.json(images);
-    } catch (error) {
-      console.error("Error fetching app images:", error);
-      res.json(fallbackAppImages.filter(img => img.category === req.params.category));
+    const category = req.params.category;
+    const cacheKey = `app-images-${category}`;
+    
+    // Set aggressive HTTP caching headers
+    res.set({
+      'Cache-Control': 'public, max-age=300, stale-while-revalidate=600', // 5min cache, 10min stale
+      'ETag': `"${cacheKey}-${Date.now()}"`,
+      'Vary': 'Accept-Encoding'
+    });
+    
+    // Check cache first for instant response
+    let images = appCache.get(cacheKey);
+    if (images) {
+      return res.json(images);
     }
+    
+    // Use fallback data for immediate response
+    const fallbackImages = fallbackAppImages.filter(img => img.category === category);
+    
+    // Set fallback in cache immediately
+    appCache.set(cacheKey, fallbackImages, 5 * 60 * 1000); // 5 minute cache
+    
+    // Send immediate response with fallback
+    res.json(fallbackImages);
+    
+    // Try to update cache with database data in background (non-blocking)
+    setTimeout(async () => {
+      try {
+        const dbImages = await Promise.race([
+          storage.getAppImages(category),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2000))
+        ]);
+        appCache.set(cacheKey, dbImages, 5 * 60 * 1000);
+      } catch (error) {
+        // Silent fail, keep using fallback
+      }
+    }, 0);
   });
 
   app.post("/api/app-images", upload.single('image'), async (req, res) => {

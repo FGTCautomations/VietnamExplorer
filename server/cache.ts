@@ -8,6 +8,29 @@ interface CacheEntry<T> {
 class InMemoryCache {
   private cache = new Map<string, CacheEntry<any>>();
   private defaultTTL = 5 * 60 * 1000; // 5 minutes
+  
+  constructor() {
+    // Pre-populate cache with fallback data for instant responses
+    this.preloadFallbackData().catch(console.error);
+  }
+  
+  private async preloadFallbackData() {
+    const { fallbackAppImages, fallbackDestinations, fallbackRestaurants } = await import('./fallbackData.js');
+    
+    // Cache fallback images for all categories
+    this.set('app-images-all', fallbackAppImages, 30 * 60 * 1000); // 30 minutes
+    
+    const categories = ['hero', 'destinations', 'food', 'restaurants', 'festivals', 'transport', 'culture', 'photos'];
+    categories.forEach(category => {
+      const categoryImages = fallbackAppImages.filter((img: any) => img.category === category);
+      this.set(`app-images-${category}`, categoryImages, 30 * 60 * 1000);
+    });
+    
+    // Cache destinations and restaurants
+    this.set('destinations', fallbackDestinations, 30 * 60 * 1000);
+    this.set('featured-destinations', fallbackDestinations.filter((d: any) => d.isFeatured), 30 * 60 * 1000);
+    this.set('restaurants', fallbackRestaurants, 30 * 60 * 1000);
+  }
 
   set<T>(key: string, data: T, ttl: number = this.defaultTTL): void {
     this.cache.set(key, {
@@ -56,6 +79,46 @@ class InMemoryCache {
     if (itemIndex !== -1) {
       entry.data[itemIndex] = { ...entry.data[itemIndex], ...updatedItem };
       entry.timestamp = Date.now(); // Refresh cache timestamp
+    }
+  }
+
+  // Update image across all relevant cache entries
+  updateImageInAllCaches(imageId: number, updatedImage: any): void {
+    const allCacheKeys = Array.from(this.cache.keys());
+    
+    allCacheKeys.forEach(key => {
+      if (key.startsWith('app-images')) {
+        const entry = this.cache.get(key);
+        if (entry && Array.isArray(entry.data)) {
+          const index = entry.data.findIndex((item: any) => item.id === imageId);
+          if (index !== -1) {
+            entry.data[index] = { ...entry.data[index], ...updatedImage };
+            entry.timestamp = Date.now();
+            console.log(`Updated image ${imageId} in cache: ${key}`);
+          }
+        }
+      }
+    });
+  }
+
+  // Add new image to relevant cache entries
+  addImageToCache(newImage: any): void {
+    const category = newImage.category;
+    
+    // Add to 'all' cache
+    const allEntry = this.cache.get('app-images-all');
+    if (allEntry && Array.isArray(allEntry.data)) {
+      allEntry.data.unshift(newImage);
+      allEntry.timestamp = Date.now();
+    }
+    
+    // Add to category-specific cache
+    if (category) {
+      const categoryEntry = this.cache.get(`app-images-${category}`);
+      if (categoryEntry && Array.isArray(categoryEntry.data)) {
+        categoryEntry.data.unshift(newImage);
+        categoryEntry.timestamp = Date.now();
+      }
     }
   }
 }
