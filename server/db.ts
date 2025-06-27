@@ -12,8 +12,8 @@ const constructedSupabaseUrl = supabasePassword
   ? `postgresql://postgres.wakwpailldteitdgxina:${supabasePassword}@aws-0-us-west-1.pooler.supabase.com:6543/postgres`
   : null;
 
-// Use fallback for now due to connection issues
-let databaseUrl = fallbackUrl;
+// Use Supabase database for authentication support
+let databaseUrl = constructedSupabaseUrl || supabaseUrl || fallbackUrl;
 
 if (!databaseUrl) {
   throw new Error(

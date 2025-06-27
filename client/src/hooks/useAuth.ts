@@ -92,6 +92,28 @@ export function useAuth() {
       email,
       password,
     });
+
+    // Create user profile after successful signup
+    if (data?.user && !error) {
+      try {
+        const { error: profileError } = await supabase
+          .from('user_profiles')
+          .insert({
+            id: data.user.id,
+            email: email.toLowerCase(),
+            is_admin: false,
+            has_paid_access: false,
+            created_at: new Date().toISOString()
+          });
+
+        if (profileError) {
+          console.error('Error creating user profile:', profileError);
+        }
+      } catch (profileErr) {
+        console.error('Profile creation failed:', profileErr);
+      }
+    }
+
     return { data, error };
   };
 
