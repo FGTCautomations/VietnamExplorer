@@ -68,7 +68,7 @@ export default function ImageReplaceOverlay({
       // Force complete cache invalidation
       queryClient.clear();
       queryClient.invalidateQueries({ queryKey: ['/api/app-images'] });
-      queryClient.invalidateQueries({ queryKey: ['/api/app-images', category] });
+      queryClient.invalidateQueries({ queryKey: ['/api/app-images', imageCategory] });
       
       onImageReplaced?.(data.url);
       

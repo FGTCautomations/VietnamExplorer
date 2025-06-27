@@ -9,6 +9,7 @@ import { ArrowLeft, Star, MapPin, Clock, DollarSign, Calendar, ChevronDown, Chev
 import { useLocation } from "wouter";
 import FestivalModal from "@/components/FestivalModal";
 import RestaurantModal from "@/components/RestaurantModal";
+import AdminImageWrapper from "@/components/AdminImageWrapper";
 
 const getMonthName = (month: number): string => {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -63,6 +64,18 @@ export default function DestinationDetail() {
     enabled: !!(destination as any)?.id,
     retry: false,
   });
+
+  // Fetch destination images from API
+  const { data: destinationImages = [] } = useQuery({
+    queryKey: ["/api/app-images", "destinations"],
+    retry: false,
+  });
+
+  // Get image URL for destination by ID
+  const getDestinationImageUrl = (destinationId: number) => {
+    const image = (destinationImages as any[]).find((img: any) => img.id === destinationId);
+    return image?.url || '';
+  };
 
   // Filter festivals based on user's travel period
   const filteredFestivals = (festivals as any[]).filter((festival: any) => {
@@ -128,15 +141,22 @@ export default function DestinationDetail() {
 
       {/* Hero Image and Title */}
       <div className="mb-6">
-        <img 
-          src={destination.imageUrl || destination.image_url} 
-          alt={destination.nameKey || destination.name_key}
-          className="w-full h-48 object-cover rounded-2xl mb-4"
-          onError={(e) => {
-            const target = e.target as HTMLImageElement;
-            target.src = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400";
-          }}
-        />
+        <AdminImageWrapper
+          imageId={(destination as any)?.id}
+          imageUrl={getDestinationImageUrl((destination as any)?.id) || destination.imageUrl || destination.image_url}
+          category="destinations"
+          className="w-full h-48 overflow-hidden rounded-2xl mb-4"
+        >
+          <img 
+            src={getDestinationImageUrl((destination as any)?.id) || destination.imageUrl || destination.image_url} 
+            alt={destination.nameKey || destination.name_key}
+            className="w-full h-48 object-cover rounded-2xl"
+            onError={(e) => {
+              const target = e.target as HTMLImageElement;
+              target.src = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400";
+            }}
+          />
+        </AdminImageWrapper>
         <div className="flex items-center justify-between mb-2">
           <h2 className="text-2xl font-bold text-darkText">{destination.nameKey || destination.name_key}</h2>
           <div className="flex items-center">

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Star, MapPin, Clock, DollarSign, ExternalLink, Navigation } from "lucide-react";
 import { useLocation } from "wouter";
+import AdminImageWrapper from "@/components/AdminImageWrapper";
 
 export default function AttractionDetail() {
   const [, params] = useRoute("/attraction/:id");
@@ -24,6 +25,18 @@ export default function AttractionDetail() {
     enabled: !!(attraction as any)?.destinationId,
     retry: false,
   });
+
+  // Fetch attraction images from API
+  const { data: attractionImages = [] } = useQuery({
+    queryKey: ["/api/app-images", "attractions"],
+    retry: false,
+  });
+
+  // Get image URL for attraction by ID
+  const getAttractionImageUrl = (attractionId: number) => {
+    const image = (attractionImages as any[]).find((img: any) => img.id === attractionId + 1000); // Offset for attraction IDs
+    return image?.url || '';
+  };
 
   const handleGoogleMapsNavigation = (attractionName: string, destinationName: string) => {
     const query = encodeURIComponent(`${attractionName}, ${destinationName}, Vietnam`);
