@@ -703,33 +703,58 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Restaurants routes
+  // Restaurants routes with caching
   app.get('/api/restaurants', async (req, res) => {
     try {
       const { destinationId } = req.query;
-      let restaurants;
+      const cacheKey = destinationId ? `restaurants-dest-${destinationId}` : 'restaurants-all';
       
-      if (destinationId) {
-        restaurants = await storage.getRestaurantsByDestination(parseInt(destinationId as string));
-      } else {
-        restaurants = await storage.getAllRestaurants();
+      let restaurants = appCache.get(cacheKey);
+      if (!restaurants) {
+        try {
+          if (destinationId) {
+            restaurants = await storage.getRestaurantsByDestination(parseInt(destinationId as string));
+          } else {
+            restaurants = await storage.getAllRestaurants();
+          }
+          appCache.set(cacheKey, restaurants, 2 * 60 * 1000);
+        } catch (dbError) {
+          console.log("Database unavailable, using fallback restaurants");
+          restaurants = destinationId ? 
+            fallbackRestaurants.filter(r => r.destinationId === parseInt(destinationId as string)) : 
+            fallbackRestaurants;
+          appCache.set(cacheKey, restaurants, 30 * 1000);
+        }
       }
       
       res.json(restaurants);
     } catch (error) {
       console.error("Error fetching restaurants:", error);
-      res.status(500).json({ message: "Failed to fetch restaurants" });
+      res.json(fallbackRestaurants);
     }
   });
 
-  // Transport routes
+  // Transport routes with caching
   app.get('/api/transport', async (req, res) => {
     try {
-      const options = await storage.getTransportOptions();
+      const cacheKey = 'transport-options';
+      let options = appCache.get(cacheKey);
+      
+      if (!options) {
+        try {
+          options = await storage.getTransportOptions();
+          appCache.set(cacheKey, options, 5 * 60 * 1000); // Cache for 5 minutes
+        } catch (dbError) {
+          console.log("Database unavailable, using fallback transport options");
+          options = fallbackTransportOptions;
+          appCache.set(cacheKey, options, 60 * 1000);
+        }
+      }
+      
       res.json(options);
     } catch (error) {
       console.error("Error fetching transport options:", error);
-      res.status(500).json({ message: "Failed to fetch transport options" });
+      res.json(fallbackTransportOptions);
     }
   });
 
