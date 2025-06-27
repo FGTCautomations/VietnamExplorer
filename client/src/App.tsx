@@ -4,6 +4,7 @@ import { AuthProvider } from "./hooks/useAuth";
 import { Toaster } from "@/components/ui/toaster";
 import Login from "./pages/Login";
 import Landing from "./pages/Landing";
+import Home from "./pages/Home";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -19,6 +20,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Landing} />
       <Route path="/login" component={Login} />
+      <Route path="/home" component={Home} />
       <Route>
         <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white flex items-center justify-center">
           <div className="text-center">

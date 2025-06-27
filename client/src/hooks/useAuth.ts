@@ -106,6 +106,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       };
       setUser(userData);
       setLoading(false);
+      
+      // Force navigation to home after successful auth
+      setTimeout(() => {
+        window.location.href = '/home';
+      }, 100);
       return;
     }
 

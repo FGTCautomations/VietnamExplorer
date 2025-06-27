@@ -25,7 +25,9 @@ export default function Login() {
       } else {
         await signIn(formData.email, formData.password);
       }
-      setLocation('/');
+      
+      console.log('Login successful, redirecting to /home');
+      setLocation('/home');
     } catch (error: any) {
       console.error('Login form error:', error);
       setError(error.message || 'Login failed. Please try again.');
