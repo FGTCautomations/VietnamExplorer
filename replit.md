@@ -111,6 +111,21 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- June 27, 2025: **Complete 3-Dot Admin Image Management System**
+  - Implemented comprehensive AdminImageWrapper component with 3-dot overlay functionality
+  - Added admin image replacement capabilities to all image components throughout the app:
+    * DestinationsTab: destination card images with category-based replacement
+    * FoodTab: restaurant images in food section with restaurant category filtering
+    * RestaurantModal: detailed restaurant images with unique ID offsets
+    * PhotosTab: user photo gallery images with photos category
+    * FestivalModal: festival celebration images with festivals category
+  - Created ImageReplaceOverlay component for seamless image replacement workflow
+  - Integrated with existing Supabase Storage for cloud-based image hosting
+  - Added proper image ID management with category-based offsets to prevent conflicts
+  - Admin users (like ddevlaam@hotmail.com) can now click 3-dot menu on any image to replace it
+  - System provides real-time image updates across all users when admins make changes
+  - Enhanced user experience with intuitive admin controls visible only to authorized users
+
 - June 26, 2025: **Complete Supabase Authentication System with Stripe Payments**
   - Replaced Replit Auth with comprehensive Supabase Authentication system
   - Implemented user signup/login with email and password authentication

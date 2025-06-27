@@ -8,6 +8,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { isUnauthorizedError } from "@/lib/authUtils";
+import AdminImageWrapper from "@/components/AdminImageWrapper";
 import {
   Dialog,
   DialogContent,
@@ -333,16 +334,22 @@ export default function PhotosTab() {
               <div className="grid grid-cols-2 gap-3 mb-4">
                 {photos.map((photo: UserPhoto) => (
                   <div key={photo.id} className="relative group">
-                    <img
-                      src={getPhotoUrl(photo.filename)}
-                      alt={photo.caption || photo.originalName}
-                      className="w-full h-24 object-cover rounded-lg cursor-pointer hover:opacity-75 transition-opacity"
-                      onClick={() => setSelectedPhoto(photo)}
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.src = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200";
-                      }}
-                    />
+                    <AdminImageWrapper
+                      imageId={photo.id + 300} // Offset to avoid conflicts
+                      imageUrl={getPhotoUrl(photo.filename)}
+                      category="photos"
+                    >
+                      <img
+                        src={getPhotoUrl(photo.filename)}
+                        alt={photo.caption || photo.originalName}
+                        className="w-full h-24 object-cover rounded-lg cursor-pointer hover:opacity-75 transition-opacity"
+                        onClick={() => setSelectedPhoto(photo)}
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.src = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200";
+                        }}
+                      />
+                    </AdminImageWrapper>
                     <Button
                       variant="destructive"
                       size="sm"

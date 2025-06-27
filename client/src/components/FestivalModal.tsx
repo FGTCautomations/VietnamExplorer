@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Clock, ExternalLink, X } from "lucide-react";
+import AdminImageWrapper from "@/components/AdminImageWrapper";
 
 const getMonthName = (month: number): string => {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -71,15 +72,21 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
           {/* Festival Image */}
           {festival.imageUrl && (
             <div className="w-full h-48 overflow-hidden rounded-lg">
-              <img
-                src={festival.imageUrl}
-                alt={festival.nameKey}
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  target.src = "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300";
-                }}
-              />
+              <AdminImageWrapper
+                imageId={festival.id + 400} // Offset to avoid conflicts
+                imageUrl={festival.imageUrl}
+                category="festivals"
+              >
+                <img
+                  src={festival.imageUrl}
+                  alt={festival.nameKey}
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.src = "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300";
+                  }}
+                />
+              </AdminImageWrapper>
             </div>
           )}
 

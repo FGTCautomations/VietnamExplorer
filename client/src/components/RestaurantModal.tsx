@@ -70,15 +70,21 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
           {/* Restaurant Image */}
           {restaurant.imageUrl && (
             <div className="w-full h-48 overflow-hidden rounded-lg">
-              <img
-                src={restaurant.imageUrl}
-                alt={restaurant.nameKey}
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  target.src = "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300";
-                }}
-              />
+              <AdminImageWrapper
+                imageId={restaurant.id + 200} // Offset to avoid conflicts
+                imageUrl={restaurant.imageUrl}
+                category="restaurants"
+              >
+                <img
+                  src={restaurant.imageUrl}
+                  alt={restaurant.nameKey}
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.src = "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300";
+                  }}
+                />
+              </AdminImageWrapper>
             </div>
           )}
 
