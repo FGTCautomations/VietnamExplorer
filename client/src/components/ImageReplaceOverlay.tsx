@@ -108,18 +108,13 @@ export default function ImageReplaceOverlay({
       toast({ title: "Image replaced successfully" });
       setIsOpen(false);
       
-      // Clear all React Query caches
+      // Clear all caches and force immediate refresh
       queryClient.clear();
       
-      // Add cache-busting parameter to force browser refresh
-      const cacheBustUrl = data.url + '?v=' + Date.now();
+      onImageReplaced?.(data.url);
       
-      onImageReplaced?.(cacheBustUrl);
-      
-      // Refresh the page after a short delay to show the new image
-      setTimeout(() => {
-        window.location.reload();
-      }, 1000);
+      // Immediate page refresh to show new image
+      window.location.reload();
     },
     onError: (error: any) => {
       toast({ title: "Replace failed", description: error.message, variant: "destructive" });

@@ -1034,15 +1034,13 @@ function ImagesManagement() {
       const result = await response.json();
       console.log('Replace successful:', result);
       
-      // Force complete cache clear and page reload for persistence
+      // Force complete cache clear and immediate refresh
       queryClient.clear();
       
       toast({ title: "Image replaced successfully", description: `Updated with ${file.name}` });
       
-      // Force page reload to ensure all images refresh
-      setTimeout(() => {
-        window.location.reload();
-      }, 1000);
+      // Immediate page refresh to show new image
+      window.location.reload();
       
       return result;
     } catch (error) {

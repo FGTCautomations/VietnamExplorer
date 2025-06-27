@@ -1018,23 +1018,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
     const category = req.query.category as string;
     const cacheKey = `app-images-${category || 'all'}`;
     
-    // Set aggressive HTTP caching headers
+    // Disable HTTP caching for admin users to ensure fresh data
     res.set({
-      'Cache-Control': 'public, max-age=300, stale-while-revalidate=600', // 5min cache, 10min stale
-      'ETag': `"${cacheKey}-${Date.now()}"`,
-      'Vary': 'Accept-Encoding'
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0'
     });
     
     // Check cache first for instant response
     let images = appCache.get(cacheKey);
     if (images) {
+      // Apply persistent cache overrides
+      images = images.map((img: any) => {
+        const persistentImage = persistentImageCache.getImage(img.id);
+        return persistentImage ? { ...img, ...persistentImage } : img;
+      });
       return res.json(images);
     }
     
     // Use fallback data for immediate response
-    const fallbackImages = category 
+    let fallbackImages = category 
       ? fallbackAppImages.filter(img => img.category === category) 
-      : fallbackAppImages;
+      : [...fallbackAppImages];
+    
+    // Apply persistent cache overrides to fallback data
+    fallbackImages = fallbackImages.map((img: any) => {
+      const persistentImage = persistentImageCache.getImage(img.id);
+      return persistentImage ? { ...img, ...persistentImage } : img;
+    });
     
     // Set fallback in cache immediately
     appCache.set(cacheKey, fallbackImages, 5 * 60 * 1000); // 5 minute cache
@@ -1049,7 +1060,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
           storage.getAppImages(category),
           new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2000))
         ]);
-        appCache.set(cacheKey, dbImages, 5 * 60 * 1000);
+        
+        // Apply persistent overrides to database data too
+        const updatedDbImages = dbImages.map((img: any) => {
+          const persistentImage = persistentImageCache.getImage(img.id);
+          return persistentImage ? { ...img, ...persistentImage } : img;
+        });
+        
+        appCache.set(cacheKey, updatedDbImages, 5 * 60 * 1000);
       } catch (error) {
         // Silent fail, keep using fallback
       }
@@ -1060,21 +1078,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
     const category = req.params.category;
     const cacheKey = `app-images-${category}`;
     
-    // Set aggressive HTTP caching headers
+    // Disable HTTP caching for admin users to ensure fresh data
     res.set({
-      'Cache-Control': 'public, max-age=300, stale-while-revalidate=600', // 5min cache, 10min stale
-      'ETag': `"${cacheKey}-${Date.now()}"`,
-      'Vary': 'Accept-Encoding'
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0'
     });
     
     // Check cache first for instant response
     let images = appCache.get(cacheKey);
     if (images) {
+      // Apply persistent cache overrides
+      images = images.map((img: any) => {
+        const persistentImage = persistentImageCache.getImage(img.id);
+        return persistentImage ? { ...img, ...persistentImage } : img;
+      });
       return res.json(images);
     }
     
     // Use fallback data for immediate response
-    const fallbackImages = fallbackAppImages.filter(img => img.category === category);
+    let fallbackImages = fallbackAppImages.filter(img => img.category === category);
+    
+    // Apply persistent cache overrides to fallback data
+    fallbackImages = fallbackImages.map((img: any) => {
+      const persistentImage = persistentImageCache.getImage(img.id);
+      return persistentImage ? { ...img, ...persistentImage } : img;
+    });
     
     // Set fallback in cache immediately
     appCache.set(cacheKey, fallbackImages, 5 * 60 * 1000); // 5 minute cache
@@ -1089,7 +1118,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
           storage.getAppImages(category),
           new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2000))
         ]);
-        appCache.set(cacheKey, dbImages, 5 * 60 * 1000);
+        
+        // Apply persistent overrides to database data too
+        const updatedDbImages = dbImages.map((img: any) => {
+          const persistentImage = persistentImageCache.getImage(img.id);
+          return persistentImage ? { ...img, ...persistentImage } : img;
+        });
+        
+        appCache.set(cacheKey, updatedDbImages, 5 * 60 * 1000);
       } catch (error) {
         // Silent fail, keep using fallback
       }
@@ -1265,6 +1301,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         appCache.updateImageInAllCaches(imageId, updatedImage);
         persistentImageCache.setImage(imageId, updatedImage);
         console.log('Updated image in all caches and persistent storage for ID:', imageId);
+        
+        // Force cache refresh by updating the cache timestamp
+        appCache.set('app-images-all', null, 0); // Clear cache to force refresh
+        appCache.set(`app-images-${existingImageData?.category || 'general'}`, null, 0);
         
         // Also update the in-memory fallback data to ensure persistence
         const { fallbackAppImages } = await import('./fallbackData');
