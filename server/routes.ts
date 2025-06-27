@@ -952,7 +952,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/app-images/:id", async (req, res) => {
+  app.patch("/api/app-images/:id", supabaseAuth, requireAdmin, async (req, res) => {
     try {
       const imageId = parseInt(req.params.id);
       const updateData = req.body;
@@ -976,7 +976,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/app-images/:id/replace", isAuthenticated, upload.single('image'), async (req, res) => {
+  app.post("/api/app-images/:id/replace", supabaseAuth, requireAdmin, upload.single('image'), async (req, res) => {
     try {
       const imageId = parseInt(req.params.id);
       console.log('Replace request for image ID:', imageId);

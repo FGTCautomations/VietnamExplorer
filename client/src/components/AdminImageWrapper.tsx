@@ -35,7 +35,16 @@ export default function AdminImageWrapper({
   }
 
   return (
-    <div className={`relative group ${className}`}>
+    <div 
+      className={`relative group ${className}`}
+      onClick={(e) => {
+        // Prevent navigation when admin overlay is visible
+        if (isAdmin && imageId) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+    >
       {enhancedChild}
       <ImageReplaceOverlay
         imageId={imageId}

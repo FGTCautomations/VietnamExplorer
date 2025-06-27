@@ -40,12 +40,24 @@ export default function ImageReplaceOverlay({
       const formData = new FormData();
       formData.append('image', file);
       
+      // Get Supabase session token
+      const { data: { session } } = await (await import('@/lib/supabaseClient')).supabase.auth.getSession();
+      
+      const headers: Record<string, string> = {};
+      if (session?.access_token) {
+        headers['Authorization'] = `Bearer ${session.access_token}`;
+      }
+      
       const response = await fetch(`/api/app-images/${imageId}/replace`, {
         method: 'POST',
+        headers,
         body: formData,
       });
       
-      if (!response.ok) throw new Error('Upload failed');
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`Upload failed: ${errorText}`);
+      }
       return response.json();
     },
     onSuccess: (data) => {
@@ -66,9 +78,15 @@ export default function ImageReplaceOverlay({
       const existingImage = (allImages as any[])?.find(img => img.id === existingImageId);
       if (!existingImage) throw new Error('Image not found');
       
+      // Get Supabase session token
+      const { data: { session } } = await (await import('@/lib/supabaseClient')).supabase.auth.getSession();
+      
       const response = await fetch(`/api/app-images/${imageId}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${session?.access_token}`
+        },
         body: JSON.stringify({
           filename: existingImage.filename,
           originalName: existingImage.originalName,
@@ -76,7 +94,10 @@ export default function ImageReplaceOverlay({
         }),
       });
       
-      if (!response.ok) throw new Error('Replace failed');
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`Replace failed: ${errorText}`);
+      }
       return response.json();
     },
     onSuccess: (data) => {
@@ -110,13 +131,28 @@ export default function ImageReplaceOverlay({
 
   return (
     <>
-      <div className={`absolute top-2 right-2 ${className}`}>
+      <div 
+        className={`absolute top-2 right-2 ${className}`}
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+        onMouseDown={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+      >
         <Button
           size="sm"
           variant="secondary"
           onClick={(e) => {
+            e.preventDefault();
             e.stopPropagation();
             setIsOpen(true);
+          }}
+          onMouseDown={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
           }}
           className="h-8 w-8 p-0 bg-black/50 hover:bg-black/70 border-none text-white rounded-full"
         >
