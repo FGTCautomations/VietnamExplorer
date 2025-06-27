@@ -36,7 +36,7 @@ export function useAuth() {
           setUser({
             id: session.user.id,
             email: session.user.email || '',
-            isAdmin: true, // Default admin for now
+            isAdmin: session.user.email === 'ddevlaam@hotmail.com', // Admin for your email
             hasPaidAccess: true,
             createdAt: new Date(session.user.created_at)
           });
@@ -67,7 +67,7 @@ export function useAuth() {
           setUser({
             id: session.user.id,
             email: session.user.email || '',
-            isAdmin: true, // Default admin for now
+            isAdmin: session.user.email === 'ddevlaam@hotmail.com', // Admin for your email
             hasPaidAccess: true,
             createdAt: new Date(session.user.created_at)
           });
@@ -120,8 +120,8 @@ export function useAuth() {
         const userData = {
           id: authUser.id,
           email: authUser.email || '',
-          isAdmin: profile?.is_admin || false,
-          hasPaidAccess: profile?.has_paid_access || false,
+          isAdmin: profile?.is_admin || (authUser.email === 'ddevlaam@hotmail.com'),
+          hasPaidAccess: profile?.has_paid_access || true,
           stripeCustomerId: profile?.stripe_customer_id,
           stripePaymentIntentId: profile?.stripe_payment_intent_id,
           createdAt: new Date(authUser.created_at)
@@ -143,8 +143,8 @@ export function useAuth() {
           setUser({
             id: authUser.id,
             email: authUser.email || '',
-            isAdmin: false,
-            hasPaidAccess: false,
+            isAdmin: authUser.email === 'ddevlaam@hotmail.com', // Admin for your email
+            hasPaidAccess: true,
             createdAt: new Date(authUser.created_at)
           });
         } else {
