@@ -107,7 +107,15 @@ export default function ImageReplaceOverlay({
     onSuccess: (data) => {
       toast({ title: "Image replaced successfully" });
       setIsOpen(false);
+      
+      // Invalidate all image-related queries to ensure UI refreshes everywhere
       queryClient.invalidateQueries({ queryKey: ['/api/app-images'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/destinations'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/restaurants'] });
+      
+      // Force refresh by clearing all cached data
+      queryClient.removeQueries({ queryKey: ['/api/app-images'] });
+      
       onImageReplaced?.(data.url);
     },
     onError: (error: any) => {

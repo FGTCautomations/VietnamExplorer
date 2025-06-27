@@ -875,6 +875,7 @@ function TranslationsManagement() {
 
 function ImagesManagement() {
   const { toast } = useToast();
+  const queryClient = useQueryClient();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [isUploadOpen, setIsUploadOpen] = useState(false);
   const [uploadForm, setUploadForm] = useState({
@@ -1033,7 +1034,12 @@ function ImagesManagement() {
       const result = await response.json();
       console.log('Replace successful:', result);
       
-      // Force refetch to see updated image
+      // Force comprehensive cache invalidation to ensure persistence
+      queryClient.removeQueries({ queryKey: ['/api/app-images'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/app-images'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/destinations'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/restaurants'] });
+      
       await refetch();
       toast({ title: "Image replaced successfully", description: `Updated with ${file.name}` });
       

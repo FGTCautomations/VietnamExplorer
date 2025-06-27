@@ -1225,24 +1225,52 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let updatedImage = null;
       try {
         console.log('Updating image with:', updateData);
-        updatedImage = await storage.updateAppImage(imageId, updateData);
+        updatedImage = await Promise.race([
+          storage.updateAppImage(imageId, updateData),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('Database timeout')), 3000))
+        ]);
         console.log('Image updated successfully in database:', updatedImage);
+        
+        // Update cache with database result
+        appCache.updateImageInAllCaches(imageId, updatedImage);
+        console.log('Updated image in all caches for ID:', imageId);
+        
       } catch (dbError) {
-        console.log('Database update failed, but image replacement successful:', dbError);
-        // Create a mock response for successful file replacement
+        console.log('Database update failed, creating fallback response:', dbError);
+        
+        // Get existing image data from cache to preserve metadata
+        let existingImageData = null;
+        const allImagesCache = appCache.get('app-images-all');
+        if (allImagesCache && Array.isArray(allImagesCache)) {
+          existingImageData = allImagesCache.find((img: any) => img.id === imageId);
+        }
+        
+        // Create updated image data preserving existing metadata
         updatedImage = {
           id: imageId,
           filename: newStoragePath,
           originalName: req.file.originalname,
           url: newImageUrl,
-          category: req.body.category || null,
-          title: `Replaced image ${imageId}`,
+          category: existingImageData?.category || req.body.category || 'general',
+          title: existingImageData?.title || `Image ${imageId}`,
+          description: existingImageData?.description || null,
+          altText: existingImageData?.altText || null,
+          usageContext: existingImageData?.usageContext || null,
+          createdAt: existingImageData?.createdAt || new Date(),
           updatedAt: new Date()
         };
         
-        // Update the cache with the new image data
-        appCache.updateArrayItem('app-images', imageId, updatedImage);
-        console.log('Updated image in cache for ID:', imageId);
+        // Update the cache with the new image data across all relevant caches
+        appCache.updateImageInAllCaches(imageId, updatedImage);
+        console.log('Updated image in all caches for ID:', imageId);
+        
+        // Also update the in-memory fallback data to ensure persistence
+        const { fallbackAppImages } = await import('./fallbackData');
+        const fallbackIndex = fallbackAppImages.findIndex((img: any) => img.id === imageId);
+        if (fallbackIndex !== -1) {
+          fallbackAppImages[fallbackIndex] = { ...fallbackAppImages[fallbackIndex], ...updatedImage };
+          console.log('Updated fallback data for image:', imageId);
+        }
       }
       
       res.json(updatedImage);

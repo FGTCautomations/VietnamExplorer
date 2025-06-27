@@ -15,7 +15,7 @@ class InMemoryCache {
   }
   
   private async preloadFallbackData() {
-    const { fallbackAppImages, fallbackDestinations, fallbackRestaurants } = await import('./fallbackData.js');
+    const { fallbackAppImages, fallbackDestinations, fallbackRestaurants } = await import('./fallbackData');
     
     // Cache fallback images for all categories
     this.set('app-images-all', fallbackAppImages, 30 * 60 * 1000); // 30 minutes
