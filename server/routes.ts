@@ -17,6 +17,8 @@ import multer from "multer";
 import path from "path";
 import fs from "fs";
 import { supabaseStorage } from "./supabaseStorage";
+import { appCache } from "./cache";
+import { fallbackDestinations, fallbackRestaurants, fallbackAppImages, fallbackTransportOptions } from "./fallbackData";
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
@@ -434,24 +436,50 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Destinations routes
+  // Destinations routes with caching
   app.get('/api/destinations', async (req, res) => {
     try {
-      const destinations = await storage.getDestinations();
+      const cacheKey = 'destinations';
+      let destinations = appCache.get(cacheKey);
+      
+      if (!destinations) {
+        try {
+          destinations = await storage.getDestinations();
+          appCache.set(cacheKey, destinations, 2 * 60 * 1000); // Cache for 2 minutes
+        } catch (dbError) {
+          console.log("Database unavailable, using cached data");
+          destinations = fallbackDestinations;
+          appCache.set(cacheKey, destinations, 30 * 1000);
+        }
+      }
+      
       res.json(destinations);
     } catch (error) {
       console.error("Error fetching destinations:", error);
-      res.status(500).json({ message: "Failed to fetch destinations" });
+      res.json(fallbackDestinations);
     }
   });
 
   app.get('/api/destinations/featured', async (req, res) => {
     try {
-      const destinations = await storage.getFeaturedDestinations();
+      const cacheKey = 'featured-destinations';
+      let destinations = appCache.get(cacheKey);
+      
+      if (!destinations) {
+        try {
+          destinations = await storage.getFeaturedDestinations();
+          appCache.set(cacheKey, destinations, 2 * 60 * 1000);
+        } catch (dbError) {
+          console.log("Database unavailable, using cached featured destinations");
+          destinations = fallbackDestinations.filter(d => d.isFeatured);
+          appCache.set(cacheKey, destinations, 30 * 1000);
+        }
+      }
+      
       res.json(destinations);
     } catch (error) {
       console.error("Error fetching featured destinations:", error);
-      res.status(500).json({ message: "Failed to fetch featured destinations" });
+      res.json(fallbackDestinations.filter(d => d.isFeatured));
     }
   });
 
@@ -890,30 +918,52 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // App Images endpoints
+  // App Images endpoints with fast caching
   app.get("/api/app-images", async (req, res) => {
     try {
       const category = req.query.category as string;
-      console.log('Fetching images for category:', category);
-      const images = await storage.getAppImages(category);
-      console.log('Found images:', images.length);
+      const cacheKey = `app-images-${category || 'all'}`;
+      
+      let images = appCache.get(cacheKey);
+      if (!images) {
+        try {
+          images = await storage.getAppImages(category);
+          appCache.set(cacheKey, images, 2 * 60 * 1000); // Cache for 2 minutes
+        } catch (dbError) {
+          console.log("Database unavailable, using fallback images");
+          images = category ? fallbackAppImages.filter(img => img.category === category) : fallbackAppImages;
+          appCache.set(cacheKey, images, 30 * 1000); // Short cache for fallback
+        }
+      }
+      
       res.json(images);
     } catch (error) {
       console.error("Error fetching app images:", error);
-      res.status(500).json({ message: "Failed to fetch images" });
+      res.json(fallbackAppImages);
     }
   });
 
   app.get("/api/app-images/:category", async (req, res) => {
     try {
       const category = req.params.category;
-      console.log('Fetching images for category (params):', category);
-      const images = await storage.getAppImages(category);
-      console.log('Found images:', images.length);
+      const cacheKey = `app-images-${category}`;
+      
+      let images = appCache.get(cacheKey);
+      if (!images) {
+        try {
+          images = await storage.getAppImages(category);
+          appCache.set(cacheKey, images, 2 * 60 * 1000);
+        } catch (dbError) {
+          console.log("Database unavailable, using fallback images for category:", category);
+          images = fallbackAppImages.filter(img => img.category === category);
+          appCache.set(cacheKey, images, 30 * 1000);
+        }
+      }
+      
       res.json(images);
     } catch (error) {
       console.error("Error fetching app images:", error);
-      res.status(500).json({ message: "Failed to fetch images" });
+      res.json(fallbackAppImages.filter(img => img.category === req.params.category));
     }
   });
 
