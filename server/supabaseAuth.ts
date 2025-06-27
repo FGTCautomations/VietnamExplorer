@@ -53,15 +53,24 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
       return res.status(401).json({ message: 'Invalid token' });
     }
 
-    // Use our storage layer to get user info from the users table
-    const { storage } = await import('./storage');
-    const userProfile = await storage.getUser(user.id);
+    // Fallback authentication with admin email hardcoded for reliability
+    let userProfile;
+    try {
+      const { storage } = await import('./storage');
+      userProfile = await storage.getUser(user.id);
+    } catch (error) {
+      console.log('Database connection failed, using fallback authentication');
+      userProfile = null;
+    }
+
+    // Hardcoded admin access for specific email to bypass database issues
+    const isAdminEmail = user.email === 'ddevlaam@hotmail.com';
 
     req.user = {
       id: user.id,
       email: user.email || '',
-      isAdmin: userProfile?.isAdmin || user.email === 'ddevlaam@hotmail.com', // Grant admin to this specific email
-      hasPaidAccess: userProfile?.hasPaidAccess || user.email === 'ddevlaam@hotmail.com', // Grant access to admin
+      isAdmin: userProfile?.isAdmin || isAdminEmail,
+      hasPaidAccess: userProfile?.hasPaidAccess || isAdminEmail,
       stripeCustomerId: userProfile?.stripeCustomerId,
       stripePaymentIntentId: userProfile?.stripePaymentIntentId,
       createdAt: userProfile?.createdAt || new Date(user.created_at)

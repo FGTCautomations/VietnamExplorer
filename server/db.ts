@@ -20,10 +20,9 @@ console.log('Using database:', databaseUrl.includes('supabase') ? 'Supabase' : '
 
 export const pool = new Pool({ 
   connectionString: databaseUrl,
-  max: 5,
-  idleTimeoutMillis: 10000,
-  connectionTimeoutMillis: 10000,
-  acquireTimeoutMillis: 10000,
+  max: 3,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 30000,
   allowExitOnIdle: true,
   ssl: databaseUrl?.includes('supabase') ? { rejectUnauthorized: false } : false
 });
