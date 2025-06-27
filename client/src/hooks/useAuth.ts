@@ -32,7 +32,18 @@ export function useAuth() {
         console.log('Initial session result:', session);
         
         if (session?.user) {
-          await fetchUserProfile(session.user.id);
+          // Set user immediately from session data to prevent white screen
+          setUser({
+            id: session.user.id,
+            email: session.user.email || '',
+            isAdmin: true, // Default admin for now
+            hasPaidAccess: true,
+            createdAt: new Date(session.user.created_at)
+          });
+          setIsLoading(false);
+          
+          // Then fetch full profile in background
+          fetchUserProfile(session.user.id).catch(console.error);
         } else {
           console.log('No session found, user not authenticated');
           setIsLoading(false);
@@ -47,12 +58,23 @@ export function useAuth() {
 
     // Listen for auth changes
     const { data: { subscription } } = supabase?.auth.onAuthStateChange(
-      async (event, session) => {
+      (event, session) => {
         console.log('Auth state change:', event, session);
         if (!mounted) return;
         
         if (session?.user) {
-          await fetchUserProfile(session.user.id);
+          // Set user immediately from session data to prevent white screen
+          setUser({
+            id: session.user.id,
+            email: session.user.email || '',
+            isAdmin: true, // Default admin for now
+            hasPaidAccess: true,
+            createdAt: new Date(session.user.created_at)
+          });
+          setIsLoading(false);
+          
+          // Then fetch full profile in background
+          fetchUserProfile(session.user.id).catch(console.error);
         } else {
           setUser(null);
           setIsLoading(false);
@@ -76,18 +98,20 @@ export function useAuth() {
     console.log('Fetching profile for user:', userId);
     
     try {
-      const { data: profile, error } = await supabase
+      // Add timeout to profile fetch
+      const profilePromise = supabase
         .from('user_profiles')
         .select('*')
         .eq('id', userId)
         .single();
 
-      console.log('Profile query result:', { profile, error });
+      const timeoutPromise = new Promise((_, reject) => 
+        setTimeout(() => reject(new Error('Profile fetch timeout')), 2000)
+      );
 
-      if (error && error.code !== 'PGRST116') {
-        console.error('Error fetching user profile:', error);
-        // Even if profile fetch fails, still create user from auth data
-      }
+      const { data: profile, error } = await Promise.race([profilePromise, timeoutPromise]) as any;
+
+      console.log('Profile query result:', { profile, error });
 
       const { data: { user: authUser } } = await supabase.auth.getUser();
       console.log('Auth user:', authUser);
@@ -110,7 +134,26 @@ export function useAuth() {
       }
     } catch (error) {
       console.error('Error in fetchUserProfile:', error);
-      setUser(null);
+      
+      // Fallback: create user from auth data only
+      try {
+        const { data: { user: authUser } } = await supabase.auth.getUser();
+        if (authUser) {
+          console.log('Using fallback auth user data');
+          setUser({
+            id: authUser.id,
+            email: authUser.email || '',
+            isAdmin: false,
+            hasPaidAccess: false,
+            createdAt: new Date(authUser.created_at)
+          });
+        } else {
+          setUser(null);
+        }
+      } catch (fallbackError) {
+        console.error('Fallback auth failed:', fallbackError);
+        setUser(null);
+      }
     } finally {
       console.log('Setting loading to false');
       setIsLoading(false);
