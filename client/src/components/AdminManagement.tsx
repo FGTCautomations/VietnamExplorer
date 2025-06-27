@@ -1034,14 +1034,15 @@ function ImagesManagement() {
       const result = await response.json();
       console.log('Replace successful:', result);
       
-      // Force comprehensive cache invalidation to ensure persistence
-      queryClient.removeQueries({ queryKey: ['/api/app-images'] });
-      queryClient.invalidateQueries({ queryKey: ['/api/app-images'] });
-      queryClient.invalidateQueries({ queryKey: ['/api/destinations'] });
-      queryClient.invalidateQueries({ queryKey: ['/api/restaurants'] });
+      // Force complete cache clear and page reload for persistence
+      queryClient.clear();
       
-      await refetch();
       toast({ title: "Image replaced successfully", description: `Updated with ${file.name}` });
+      
+      // Force page reload to ensure all images refresh
+      setTimeout(() => {
+        window.location.reload();
+      }, 1000);
       
       return result;
     } catch (error) {

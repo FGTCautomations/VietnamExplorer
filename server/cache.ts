@@ -16,6 +16,10 @@ class InMemoryCache {
   
   private async preloadFallbackData() {
     const { fallbackAppImages, fallbackDestinations, fallbackRestaurants } = await import('./fallbackData');
+    const { persistentImageCache } = await import('./persistentCache');
+    
+    // Update fallback images with persistent cache overrides
+    persistentImageCache.updateFallbackData(fallbackAppImages);
     
     // Cache fallback images for all categories
     this.set('app-images-all', fallbackAppImages, 30 * 60 * 1000); // 30 minutes

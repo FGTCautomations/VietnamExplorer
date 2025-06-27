@@ -108,15 +108,18 @@ export default function ImageReplaceOverlay({
       toast({ title: "Image replaced successfully" });
       setIsOpen(false);
       
-      // Invalidate all image-related queries to ensure UI refreshes everywhere
-      queryClient.invalidateQueries({ queryKey: ['/api/app-images'] });
-      queryClient.invalidateQueries({ queryKey: ['/api/destinations'] });
-      queryClient.invalidateQueries({ queryKey: ['/api/restaurants'] });
+      // Clear all React Query caches
+      queryClient.clear();
       
-      // Force refresh by clearing all cached data
-      queryClient.removeQueries({ queryKey: ['/api/app-images'] });
+      // Add cache-busting parameter to force browser refresh
+      const cacheBustUrl = data.url + '?v=' + Date.now();
       
-      onImageReplaced?.(data.url);
+      onImageReplaced?.(cacheBustUrl);
+      
+      // Refresh the page after a short delay to show the new image
+      setTimeout(() => {
+        window.location.reload();
+      }, 1000);
     },
     onError: (error: any) => {
       toast({ title: "Replace failed", description: error.message, variant: "destructive" });

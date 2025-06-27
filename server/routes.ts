@@ -18,6 +18,7 @@ import path from "path";
 import fs from "fs";
 import { supabaseStorage } from "./supabaseStorage";
 import { appCache } from "./cache";
+import { persistentImageCache } from "./persistentCache";
 import { fallbackDestinations, fallbackRestaurants, fallbackAppImages, fallbackTransportOptions } from "./fallbackData";
 
 if (!process.env.STRIPE_SECRET_KEY) {
@@ -1260,9 +1261,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
           updatedAt: new Date()
         };
         
-        // Update the cache with the new image data across all relevant caches
+        // Update all caches including persistent storage
         appCache.updateImageInAllCaches(imageId, updatedImage);
-        console.log('Updated image in all caches for ID:', imageId);
+        persistentImageCache.setImage(imageId, updatedImage);
+        console.log('Updated image in all caches and persistent storage for ID:', imageId);
         
         // Also update the in-memory fallback data to ensure persistence
         const { fallbackAppImages } = await import('./fallbackData');
