@@ -1332,7 +1332,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Update image with URL (PATCH /api/app-images/:id/update-url)
-  app.patch('/api/app-images/:id/update-url', supabaseAuth, async (req: any, res: any) => {
+  app.patch('/api/app-images/:id/update-url', supabaseAuth, requireAdmin, async (req, res) => {
     try {
       const imageId = parseInt(req.params.id);
       const { url } = req.body;
