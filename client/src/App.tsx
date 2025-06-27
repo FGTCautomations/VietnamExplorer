@@ -1,34 +1,52 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Route, Switch } from "wouter";
-import { AuthProvider } from "./hooks/useAuth";
+import { Switch, Route } from "wouter";
+import { queryClient } from "./lib/queryClient";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
-import Login from "./pages/Login";
-import Landing from "./pages/Landing";
-import Home from "./pages/Home";
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      retry: 1,
-      refetchOnWindowFocus: false,
-    },
-  },
-});
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { useAuth } from "@/hooks/useAuth";
+import Landing from "@/pages/Landing";
+import Login from "@/pages/Login";
+import Signup from "@/pages/Signup";
+import Home from "@/pages/Home";
+import Payment from "@/pages/Payment";
+import Admin from "@/pages/Admin";
+import DestinationDetail from "@/pages/DestinationDetail";
+import AttractionDetail from "@/pages/AttractionDetail";
+import NotFound from "@/pages/not-found";
 
 function Router() {
+  const { isAuthenticated, isLoading, user } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-lightBg to-white">
+        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
+      </div>
+    );
+  }
+
   return (
     <Switch>
-      <Route path="/" component={Landing} />
+      {/* Public routes */}
       <Route path="/login" component={Login} />
-      <Route path="/home" component={Home} />
-      <Route>
-        <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white flex items-center justify-center">
-          <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-800 mb-4">Page Not Found</h1>
-            <p className="text-gray-600">The page you're looking for doesn't exist.</p>
-          </div>
-        </div>
-      </Route>
+      <Route path="/signup" component={Signup} />
+      <Route path="/payment" component={Payment} />
+      
+      {/* Protected routes */}
+      {!isAuthenticated ? (
+        <>
+          <Route path="/" component={Landing} />
+          <Route component={Landing} />
+        </>
+      ) : (
+        <>
+          <Route path="/" component={Home} />
+          <Route path="/destinations/:slug" component={DestinationDetail} />
+          <Route path="/attractions/:id" component={AttractionDetail} />
+          {user?.isAdmin && <Route path="/admin" component={Admin} />}
+        </>
+      )}
+      <Route component={NotFound} />
     </Switch>
   );
 }
@@ -36,10 +54,10 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <Router />
+      <TooltipProvider>
         <Toaster />
-      </AuthProvider>
+        <Router />
+      </TooltipProvider>
     </QueryClientProvider>
   );
 }
