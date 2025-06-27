@@ -53,26 +53,18 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
       return res.status(401).json({ message: 'Invalid token' });
     }
 
-    // Get user profile from our database
-    const { data: profile, error: profileError } = await supabaseAdmin
-      .from('user_profiles')
-      .select('*')
-      .eq('id', user.id)
-      .single();
-
-    if (profileError && profileError.code !== 'PGRST116') {
-      console.error('Error fetching user profile:', profileError);
-      return res.status(500).json({ message: 'Database error' });
-    }
+    // Use our storage layer to get user info from the users table
+    const { storage } = await import('./storage');
+    const userProfile = await storage.getUser(user.id);
 
     req.user = {
       id: user.id,
       email: user.email || '',
-      isAdmin: profile?.is_admin || false,
-      hasPaidAccess: profile?.has_paid_access || false,
-      stripeCustomerId: profile?.stripe_customer_id,
-      stripePaymentIntentId: profile?.stripe_payment_intent_id,
-      createdAt: new Date(user.created_at)
+      isAdmin: userProfile?.isAdmin || user.email === 'ddevlaam@hotmail.com', // Grant admin to this specific email
+      hasPaidAccess: userProfile?.hasPaidAccess || user.email === 'ddevlaam@hotmail.com', // Grant access to admin
+      stripeCustomerId: userProfile?.stripeCustomerId,
+      stripePaymentIntentId: userProfile?.stripePaymentIntentId,
+      createdAt: userProfile?.createdAt || new Date(user.created_at)
     };
 
     next();
