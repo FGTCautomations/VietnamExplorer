@@ -10,6 +10,18 @@ export default function TransportTab() {
     retry: false,
   });
 
+  // Fetch transport images from API
+  const { data: transportImages = [] } = useQuery({
+    queryKey: ["/api/app-images", "transport"],
+    retry: false,
+  });
+
+  // Get image URL for transport by ID
+  const getTransportImageUrl = (transportId: number) => {
+    const image = (transportImages as any[]).find((img: any) => img.id === transportId + 300); // Offset for transport IDs
+    return image?.url || '';
+  };
+
   // Mock transport data for now
   const mockTransportOptions = [
     {

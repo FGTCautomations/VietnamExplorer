@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Clock, ExternalLink, X } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
 
 const getMonthName = (month: number): string => {

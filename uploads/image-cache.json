@@ -11,5 +11,18 @@
     "usageContext": null,
     "createdAt": "2024-01-01T00:00:00.000Z",
     "updatedAt": "2025-06-27T11:13:33.040Z"
+  },
+  "3": {
+    "id": 3,
+    "filename": "1751023131225-download.jpeg",
+    "originalName": "download.jpeg",
+    "url": "https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images/1751023131225-download.jpeg",
+    "category": "destinations",
+    "title": "Ho Chi Minh City",
+    "description": "Modern skyline of Ho Chi Minh City",
+    "altText": null,
+    "usageContext": null,
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2025-06-27T11:18:55.294Z"
   }
 }

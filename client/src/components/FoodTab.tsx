@@ -48,6 +48,18 @@ const mockStreetFood = [
 
 export default function FoodTab() {
   const [selectedRestaurant, setSelectedRestaurant] = useState<any>(null);
+
+  // Fetch food images from API
+  const { data: foodImages = [] } = useQuery({
+    queryKey: ["/api/app-images", "food"],
+    retry: false,
+  });
+
+  // Get image URL for food item by ID
+  const getFoodImageUrl = (foodId: number) => {
+    const image = (foodImages as any[]).find((img: any) => img.id === foodId + 10); // Offset for food IDs
+    return image?.url || mockStreetFood.find(f => f.id === foodId)?.imageUrl || '';
+  };
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   // Fetch restaurants
@@ -126,11 +138,11 @@ export default function FoodTab() {
                 <div key={food.id} className="flex items-center space-x-3 p-3 border border-gray-100 rounded-xl hover:shadow-sm transition-shadow">
                   <AdminImageWrapper
                     imageId={food.id + 100} // Offset to avoid conflicts
-                    imageUrl={food.imageUrl}
+                    imageUrl={getFoodImageUrl(food.id) || food.imageUrl}
                     category="food"
                   >
                     <img 
-                      src={food.imageUrl} 
+                      src={getFoodImageUrl(food.id) || food.imageUrl} 
                       alt={food.name}
                       className="w-16 h-16 rounded-lg object-cover"
                       onError={(e) => {

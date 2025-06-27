@@ -38,6 +38,18 @@ export default function PhotosTab() {
     destinationId: "",
   });
 
+  // Fetch photo images from API
+  const { data: photoImages = [] } = useQuery({
+    queryKey: ["/api/app-images", "photos"],
+    retry: false,
+  });
+
+  // Get image URL for sample photos by ID
+  const getPhotoImageUrl = (photoId: number) => {
+    const image = (photoImages as any[]).find((img: any) => img.id === photoId + 200); // Offset for photo IDs
+    return image?.url || '';
+  };
+
   // Fetch user photos
   const { data: photos = [], isLoading } = useQuery<UserPhoto[]>({
     queryKey: ["/api/photos"],
