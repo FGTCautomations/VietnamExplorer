@@ -1,13 +1,33 @@
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { MapPin, Shield } from "lucide-react";
+import { MapPin, Shield, LogOut } from "lucide-react";
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Header() {
-  const { user } = useAuth();
+  const { user, signOut, isAuthenticated } = useAuth();
   const [language, setLanguage] = useState("en");
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
+
+  const handleSignOut = async () => {
+    const { error } = await signOut();
+    if (error) {
+      toast({
+        title: "Error",
+        description: "Failed to sign out",
+        variant: "destructive",
+      });
+    } else {
+      toast({
+        title: "Signed out",
+        description: "You have been successfully signed out",
+      });
+      setLocation('/');
+    }
+  };
 
   const languages = [
     { value: "en", label: "🇺🇸 EN", name: "English" },
@@ -61,13 +81,17 @@ export default function Header() {
               </span>
             </div>
 
-            {/* Admin Link */}
-            {user?.isAdmin && (
-              <Link href="/admin">
-                <Button variant="ghost" size="sm" className="p-1">
-                  <Shield className="w-4 h-4 text-primary" />
-                </Button>
-              </Link>
+            {/* Logout Button */}
+            {isAuthenticated && (
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={handleSignOut}
+                className="h-8 px-2 text-gray-600 hover:text-gray-900"
+              >
+                <LogOut className="w-3 h-3 mr-1" />
+                Sign Out
+              </Button>
             )}
           </div>
         </div>

@@ -32,6 +32,13 @@ export default function Landing() {
             </div>
             <h1 className="text-lg font-bold text-darkText">Vietnam Guide</h1>
           </div>
+          <Button 
+            variant="outline" 
+            onClick={() => setLocation('/login')}
+            className="text-sm"
+          >
+            Sign In
+          </Button>
         </div>
       </header>
 
