@@ -24,20 +24,8 @@ export default function DestinationsTab() {
     retry: false,
   });
 
-  // Fetch destination images from API
-  const { data: destinationImages = [] } = useQuery({
-    queryKey: ["/api/app-images", "destinations"],
-    retry: false,
-  });
-
   const handleDestinationClick = (destination: any) => {
     setLocation(`/destinations/${destination.slug}`);
-  };
-
-  // Get image URL for destination by ID
-  const getDestinationImageUrl = (destinationId: number) => {
-    const image = (destinationImages as any[]).find((img: any) => img.id === destinationId);
-    return image?.url || '';
   };
 
   // Enhanced destinations with API images

@@ -64,21 +64,9 @@ export default function ImageReplaceOverlay({
       setIsOpen(false);
       setImageUrl('');
       
-      // Clear all caches and invalidate all related queries
-      queryClient.clear();
-      queryClient.invalidateQueries({ queryKey: ['/api/app-images'] });
-      queryClient.invalidateQueries({ queryKey: ['/api/app-images', imageCategory] });
-      queryClient.invalidateQueries({ queryKey: ['/api/app-images', 'destinations'] });
-      queryClient.invalidateQueries({ queryKey: ['/api/app-images', 'restaurants'] });
-      queryClient.invalidateQueries({ queryKey: ['/api/app-images', 'festivals'] });
-      queryClient.invalidateQueries({ queryKey: ['/api/app-images', 'hero'] });
-      queryClient.invalidateQueries({ queryKey: ['/api/app-images', 'food'] });
-      queryClient.invalidateQueries({ queryKey: ['/api/app-images', 'photos'] });
-      
       onImageReplaced?.(data.url);
       
-      // Force immediate page reload to ensure all components refresh
-      window.location.reload();
+      // No need to reload - hardcoded URLs update automatically with Vite HMR
     },
     onError: (error: any) => {
       console.error('URL replace error:', error);
