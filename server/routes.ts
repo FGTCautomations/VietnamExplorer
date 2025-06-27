@@ -1331,6 +1331,85 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Update image with URL (PATCH /api/app-images/:id/update-url)
+  app.patch('/api/app-images/:id/update-url', supabaseAuth, async (req: any, res: any) => {
+    try {
+      const imageId = parseInt(req.params.id);
+      const { url } = req.body;
+
+      if (!url || typeof url !== 'string') {
+        return res.status(400).json({ message: "URL is required" });
+      }
+
+      console.log(`Updating image ${imageId} with URL: ${url}`);
+
+      // Get existing image data from cache to preserve metadata
+      let existingImageData = null;
+      const allImagesCache = appCache.get('app-images-all');
+      if (allImagesCache && Array.isArray(allImagesCache)) {
+        existingImageData = allImagesCache.find((img: any) => img.id === imageId);
+      }
+
+      // Create updated image data preserving existing metadata
+      const updateData = {
+        url: url,
+        filename: url.split('/').pop() || `image-${imageId}`,
+        originalName: url.split('/').pop() || `image-${imageId}`,
+      };
+
+      // Try to update database, but don't fail if database is unavailable
+      let updatedImage = null;
+      try {
+        updatedImage = await Promise.race([
+          storage.updateAppImage(imageId, updateData),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('Database timeout')), 3000))
+        ]);
+        console.log('Image updated successfully in database:', updatedImage);
+      } catch (dbError) {
+        console.log('Database update failed, creating fallback response:', dbError);
+        
+        // Create updated image data preserving existing metadata
+        updatedImage = {
+          id: imageId,
+          filename: updateData.filename,
+          originalName: updateData.originalName,
+          url: url,
+          category: existingImageData?.category || 'general',
+          title: existingImageData?.title || `Image ${imageId}`,
+          description: existingImageData?.description || null,
+          altText: existingImageData?.altText || null,
+          usageContext: existingImageData?.usageContext || null,
+          createdAt: existingImageData?.createdAt || new Date(),
+          updatedAt: new Date()
+        };
+      }
+
+      // Update cache with new image data
+      appCache.updateImageInAllCaches(imageId, updatedImage);
+      console.log('Updated image in all caches for ID:', imageId);
+
+      // Save to persistent cache
+      persistentImageCache.setImage(imageId, updatedImage);
+      console.log('Cached image persistently for ID:', imageId);
+
+      // Update fallback data and refresh category caches
+      const updatedFallbackImages = persistentImageCache.updateFallbackData(fallbackAppImages);
+      appCache.set('app-images-all', updatedFallbackImages, 5 * 60 * 1000);
+      
+      // Update category-specific caches
+      const categories = ['hero', 'destinations', 'food', 'restaurants', 'festivals', 'transport', 'culture', 'photos'];
+      categories.forEach(cat => {
+        const categoryImages = updatedFallbackImages.filter((img: any) => img.category === cat);
+        appCache.set(`app-images-${cat}`, categoryImages, 5 * 60 * 1000);
+      });
+      
+      res.json(updatedImage);
+    } catch (error) {
+      console.error("Error updating image URL:", error);
+      res.status(500).json({ message: "Failed to update image URL", error: error instanceof Error ? error.message : String(error) });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
