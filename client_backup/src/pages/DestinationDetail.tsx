@@ -1,0 +1,410 @@
+import { useState } from "react";
+import { useRoute } from "wouter";
+import { useQuery } from "@tanstack/react-query";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { ArrowLeft, Star, MapPin, Clock, DollarSign, Calendar, ChevronDown, ChevronUp, ExternalLink, Utensils, PartyPopper } from "lucide-react";
+import { useLocation } from "wouter";
+import FestivalModal from "@/components/FestivalModal";
+import RestaurantModal from "@/components/RestaurantModal";
+
+const getMonthName = (month: number): string => {
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return months[month - 1] || '';
+};
+
+export default function DestinationDetail() {
+  const [, params] = useRoute("/destinations/:slug");
+  const [, setLocation] = useLocation();
+  const slug = params?.slug;
+  
+  // Modal state
+  const [selectedFestival, setSelectedFestival] = useState<any>(null);
+  const [selectedRestaurant, setSelectedRestaurant] = useState<any>(null);
+  const [isFestivalModalOpen, setIsFestivalModalOpen] = useState(false);
+  const [isRestaurantModalOpen, setIsRestaurantModalOpen] = useState(false);
+  
+  // Collapsible state
+  const [isFestivalsOpen, setIsFestivalsOpen] = useState(false);
+  const [isRestaurantsOpen, setIsRestaurantsOpen] = useState(false);
+
+  // Fetch destination details
+  const { data: destination, isLoading: destinationLoading } = useQuery({
+    queryKey: ["/api/destinations", slug],
+    enabled: !!slug,
+    retry: false,
+  });
+
+  // Fetch attractions for this destination
+  const { data: attractions = [], isLoading: attractionsLoading } = useQuery({
+    queryKey: ["/api/destinations", (destination as any)?.id, "attractions"],
+    enabled: !!(destination as any)?.id,
+    retry: false,
+  });
+
+  // Fetch restaurants for this destination
+  const { data: restaurants = [], isLoading: restaurantsLoading } = useQuery({
+    queryKey: ["/api/destinations", (destination as any)?.id, "restaurants"],
+    enabled: !!(destination as any)?.id,
+    retry: false,
+  });
+
+  // Fetch user travel period
+  const { data: travelPeriod } = useQuery({
+    queryKey: ["/api/travel-period"],
+    retry: false,
+  });
+
+  // Fetch festivals for this destination
+  const { data: festivals = [], isLoading: festivalsLoading } = useQuery({
+    queryKey: ["/api/destinations", (destination as any)?.id, "festivals"],
+    enabled: !!(destination as any)?.id,
+    retry: false,
+  });
+
+  // Filter festivals based on user's travel period
+  const filteredFestivals = (festivals as any[]).filter((festival: any) => {
+    if (!travelPeriod || !(travelPeriod as any)?.startDate) return true; // Show all if no travel period set
+    
+    const travelStartDate = new Date((travelPeriod as any).startDate);
+    const travelEndDate = new Date((travelPeriod as any).endDate);
+    const travelStartMonth = travelStartDate.getMonth() + 1; // JavaScript months are 0-indexed
+    const travelEndMonth = travelEndDate.getMonth() + 1;
+    
+    // Check if festival overlaps with travel period
+    return (festival.startMonth <= travelEndMonth && festival.endMonth >= travelStartMonth);
+  });
+
+  // Modal handlers
+  const handleFestivalClick = (festival: any) => {
+    setSelectedFestival(festival);
+    setIsFestivalModalOpen(true);
+  };
+
+  const handleRestaurantClick = (restaurant: any) => {
+    setSelectedRestaurant(restaurant);
+    setIsRestaurantModalOpen(true);
+  };
+
+  if (destinationLoading) {
+    return (
+      <div className="max-w-md mx-auto px-4 py-4">
+        <div className="animate-pulse space-y-4">
+          <div className="h-48 bg-gray-200 rounded-2xl"></div>
+          <div className="h-8 bg-gray-200 rounded"></div>
+          <div className="h-20 bg-gray-200 rounded"></div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!destination) {
+    return (
+      <div className="max-w-md mx-auto px-4 py-8 text-center">
+        <h2 className="text-xl font-bold text-gray-800 mb-4">Destination Not Found</h2>
+        <Button onClick={() => setLocation("/")} className="bg-vietnamRed text-white">
+          Back to Home
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-md mx-auto px-4 py-4">
+      {/* Header with back button */}
+      <div className="flex items-center mb-4">
+        <Button 
+          variant="ghost" 
+          size="sm"
+          onClick={() => setLocation("/")}
+          className="mr-2"
+        >
+          <ArrowLeft className="w-4 h-4" />
+        </Button>
+        <h1 className="text-lg font-bold text-darkText">Destination Details</h1>
+      </div>
+
+      {/* Hero Image and Title */}
+      <div className="mb-6">
+        <img 
+          src={destination.imageUrl || destination.image_url} 
+          alt={destination.nameKey || destination.name_key}
+          className="w-full h-48 object-cover rounded-2xl mb-4"
+          onError={(e) => {
+            const target = e.target as HTMLImageElement;
+            target.src = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400";
+          }}
+        />
+        <div className="flex items-center justify-between mb-2">
+          <h2 className="text-2xl font-bold text-darkText">{destination.nameKey || destination.name_key}</h2>
+          <div className="flex items-center">
+            <Star className="text-yellow-400 w-5 h-5 mr-1" />
+            <span className="font-medium">{destination.rating}</span>
+          </div>
+        </div>
+        <p className="text-gray-600 mb-4">{destination.descriptionKey || destination.description_key}</p>
+        <div className="flex items-center text-sm text-gray-500">
+          <MapPin className="w-4 h-4 mr-1" />
+          <span>{destination.attractionCount || destination.attraction_count} attractions available</span>
+        </div>
+      </div>
+
+      {/* Attractions Section */}
+      {attractionsLoading ? (
+        <div className="mb-6">
+          <h3 className="font-bold text-darkText mb-3">🎯 Top Attractions</h3>
+          <div className="space-y-3">
+            {[1, 2].map(i => (
+              <div key={i} className="animate-pulse">
+                <div className="h-20 bg-gray-200 rounded-xl"></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (attractions as any[]).length > 0 && (
+        <div className="mb-6">
+          <h3 className="font-bold text-darkText mb-3">🎯 Top Attractions</h3>
+          
+          {/* Top 2 Attractions */}
+          <div className="space-y-3 mb-4">
+            {(attractions as any[]).slice(0, 2).map((attraction: any) => (
+              <Card 
+                key={attraction.id} 
+                className="bg-white shadow-sm border border-gray-100 cursor-pointer hover:shadow-md transition-all"
+                onClick={() => setLocation(`/attraction/${attraction.id}`)}
+              >
+                <CardContent className="p-4">
+                  <div className="flex justify-between items-start mb-2">
+                    <h4 className="font-semibold text-darkText">{attraction.nameKey || attraction.name_key}</h4>
+                    <div className="flex items-center">
+                      <Star className="text-yellow-400 w-4 h-4 mr-1" />
+                      <span className="text-xs font-medium">{attraction.rating}</span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-gray-600 mb-2">{attraction.descriptionKey || attraction.description_key}</p>
+                  <div className="flex items-center justify-between">
+                    <Badge className="px-2 py-1 text-xs bg-blue-100 text-blue-700">
+                      {attraction.category}
+                    </Badge>
+                    {attraction.price && (
+                      <span className="text-xs text-vietnamRed font-medium">{attraction.price}</span>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* All Attractions Dropdown */}
+          <div className="mb-4">
+            <select 
+              className="w-full p-3 border border-gray-200 rounded-xl bg-white text-sm"
+              onChange={(e) => {
+                if (e.target.value) {
+                  setLocation(`/attraction/${e.target.value}`);
+                }
+              }}
+              defaultValue=""
+            >
+              <option value="" disabled>View all {(attractions as any[]).length} attractions</option>
+              {(attractions as any[]).map((attraction: any) => (
+                <option key={attraction.id} value={attraction.id}>
+                  {attraction.nameKey || attraction.name_key} - {attraction.price || 'Free'}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      )}
+
+      {/* Festivals Section */}
+      <Card className="mb-6">
+        <Collapsible open={isFestivalsOpen} onOpenChange={setIsFestivalsOpen}>
+          <CollapsibleTrigger asChild>
+            <CardHeader className="cursor-pointer hover:bg-gray-50 transition-colors">
+              <CardTitle className="flex items-center justify-between text-lg">
+                <div className="flex items-center">
+                  <PartyPopper className="w-5 h-5 mr-2 text-purple-600" />
+                  🎉 Local Festivals
+                </div>
+                {isFestivalsOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+              </CardTitle>
+            </CardHeader>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <CardContent>
+              {festivalsLoading ? (
+                <div className="space-y-3">
+                  {[1, 2].map(i => (
+                    <div key={i} className="animate-pulse">
+                      <div className="h-20 bg-gray-200 rounded-xl"></div>
+                    </div>
+                  ))}
+                </div>
+              ) : (festivals as any[]) && (festivals as any[]).length > 0 ? (
+                <div className="grid gap-4">
+                  {(festivals as any[]).map((festival: any) => (
+                    <div 
+                      key={festival.id} 
+                      className="border rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer"
+                      onClick={() => {
+                        setSelectedFestival(festival);
+                        setIsFestivalModalOpen(true);
+                      }}
+                    >
+                      <div className="flex justify-between items-start mb-2">
+                        <h3 className="font-semibold text-gray-800">{festival.nameKey}</h3>
+                        <Badge variant="secondary" className="ml-2">
+                          {festival.category}
+                        </Badge>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{festival.descriptionKey}</p>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center text-sm text-gray-500">
+                          <Calendar className="w-4 h-4 mr-1" />
+                          <span>
+                            {festival.isLunar && festival.lunarDate ? 
+                              `Lunar: ${festival.lunarDate}` : 
+                              `${getMonthName(festival.startMonth)}${festival.endMonth !== festival.startMonth ? ` - ${getMonthName(festival.endMonth)}` : ''}`
+                            }
+                          </span>
+                        </div>
+                        <Button variant="link" size="sm" className="text-blue-600 hover:text-blue-800 p-0">
+                          View Details
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-gray-500 text-center py-4">No festivals available for this destination.</p>
+              )}
+            </CardContent>
+          </CollapsibleContent>
+        </Collapsible>
+      </Card>
+
+      {/* Restaurants Section */}
+      <Card className="mb-6">
+        <Collapsible open={isRestaurantsOpen} onOpenChange={setIsRestaurantsOpen}>
+          <CollapsibleTrigger asChild>
+            <CardHeader className="cursor-pointer hover:bg-gray-50 transition-colors">
+              <CardTitle className="flex items-center justify-between text-lg">
+                <div className="flex items-center">
+                  <Utensils className="w-5 h-5 mr-2 text-orange-600" />
+                  🍜 Local Restaurants
+                </div>
+                {isRestaurantsOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+              </CardTitle>
+            </CardHeader>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <CardContent>
+              {restaurantsLoading ? (
+                <div className="space-y-3">
+                  {[1, 2].map(i => (
+                    <div key={i} className="animate-pulse">
+                      <div className="h-20 bg-gray-200 rounded-xl"></div>
+                    </div>
+                  ))}
+                </div>
+              ) : (restaurants as any[]) && (restaurants as any[]).length > 0 ? (
+                <div className="grid gap-4">
+                  {(restaurants as any[]).slice(0, 10).map((restaurant: any) => (
+                    <div 
+                      key={restaurant.id} 
+                      className="border rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer"
+                      onClick={() => {
+                        setSelectedRestaurant(restaurant);
+                        setIsRestaurantModalOpen(true);
+                      }}
+                    >
+                      <div className="flex justify-between items-start mb-2">
+                        <h3 className="font-semibold text-gray-800">{restaurant.nameKey}</h3>
+                        <div className="flex items-center ml-2">
+                          {restaurant.googleRating && (
+                            <>
+                              <Star className="w-4 h-4 text-yellow-500 mr-1" />
+                              <span className="text-sm">{restaurant.googleRating}/5</span>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{restaurant.descriptionKey}</p>
+                      <div className="flex items-center justify-between">
+                        <div className="flex space-x-2">
+                          <Badge variant="outline" className="text-xs">
+                            {restaurant.category}
+                          </Badge>
+                          {restaurant.priceRange && (
+                            <Badge variant="secondary" className="text-xs">
+                              {restaurant.priceRange}
+                            </Badge>
+                          )}
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          {restaurant.address && (
+                            <Button
+                              variant="link" 
+                              size="sm"
+                              className="text-blue-600 hover:text-blue-800 p-0 text-xs"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                const mapsUrl = restaurant.googleMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(restaurant.address)}`;
+                                window.open(mapsUrl, '_blank');
+                              }}
+                            >
+                              <ExternalLink className="w-3 h-3 mr-1" />
+                              Maps
+                            </Button>
+                          )}
+                          <Button variant="link" size="sm" className="text-blue-600 hover:text-blue-800 p-0">
+                            View Details
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-gray-500 text-center py-4">No restaurants available for this destination.</p>
+              )}
+            </CardContent>
+          </CollapsibleContent>
+        </Collapsible>
+      </Card>
+
+      {/* Action Buttons */}
+      <div className="space-y-3 mt-8">
+        <Button 
+          className="w-full bg-vietnamRed text-white"
+          onClick={() => setLocation("/")}
+        >
+          Plan Your Visit
+        </Button>
+        <Button 
+          variant="outline" 
+          className="w-full"
+          onClick={() => setLocation("/")}
+        >
+          Back to All Destinations
+        </Button>
+      </div>
+
+      {/* Modals */}
+      <FestivalModal
+        festival={selectedFestival}
+        isOpen={isFestivalModalOpen}
+        onClose={() => setIsFestivalModalOpen(false)}
+      />
+      
+      <RestaurantModal
+        restaurant={selectedRestaurant}
+        isOpen={isRestaurantModalOpen}
+        onClose={() => setIsRestaurantModalOpen(false)}
+      />
+    </div>
+  );
+}

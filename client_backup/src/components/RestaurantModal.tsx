@@ -1,0 +1,310 @@
+import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Star, MapPin, Clock, Phone, ExternalLink, X, Wifi, Car, Globe, Users, Timer, Utensils } from "lucide-react";
+import AdminImageWrapper from "@/components/AdminImageWrapper";
+
+interface Restaurant {
+  id: number;
+  nameKey: string;
+  descriptionKey: string;
+  category: string;
+  priceRange?: string;
+  rating?: string;
+  imageUrl?: string;
+  address?: string;
+  phone?: string;
+  openingHours?: string;
+  specialties?: string;
+  ambiance?: string;
+  dietaryOptions?: string;
+  averageMealDuration?: number;
+  reservationRequired?: boolean;
+  wifiAvailable?: boolean;
+  parkingAvailable?: boolean;
+  website?: string;
+}
+
+interface RestaurantModalProps {
+  restaurant: Restaurant | null;
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export default function RestaurantModal({ restaurant, isOpen, onClose }: RestaurantModalProps) {
+  if (!restaurant) return null;
+
+  const getGoogleMapsUrl = (address: string) => {
+    const encodedAddress = encodeURIComponent(address);
+    return `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
+  };
+
+  const getPhoneUrl = (phone: string) => {
+    return `tel:${phone.replace(/\s+/g, '')}`;
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-md mx-auto max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <div className="flex items-center justify-between">
+            <DialogTitle className="text-lg font-bold text-darkText pr-8">
+              {restaurant.nameKey}
+            </DialogTitle>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onClose}
+              className="h-6 w-6 p-0"
+            >
+              <X className="h-4 w-4" />
+            </Button>
+          </div>
+          <DialogDescription className="sr-only">
+            Restaurant information and details
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="space-y-4">
+          {/* Restaurant Image */}
+          {restaurant.imageUrl && (
+            <div className="w-full h-48 overflow-hidden rounded-lg">
+              <AdminImageWrapper
+                imageId={restaurant.id + 200} // Offset to avoid conflicts
+                imageUrl={restaurant.imageUrl}
+                category="restaurants"
+              >
+                <img
+                  src={restaurant.imageUrl}
+                  alt={restaurant.nameKey}
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.src = "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300";
+                  }}
+                />
+              </AdminImageWrapper>
+            </div>
+          )}
+
+          {/* Rating and Category */}
+          <div className="flex items-center justify-between">
+            <Badge className="px-3 py-1 text-sm bg-orange-100 text-orange-700">
+              {restaurant.category}
+            </Badge>
+            {restaurant.rating && (
+              <div className="flex items-center">
+                <Star className="text-yellow-400 w-4 h-4 mr-1" />
+                <span className="text-sm font-medium">{restaurant.rating}</span>
+              </div>
+            )}
+          </div>
+
+          {/* Description */}
+          <p className="text-sm text-gray-600">{restaurant.descriptionKey}</p>
+
+          {/* Price Range */}
+          {restaurant.priceRange && (
+            <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+              <div className="flex items-center">
+                <span className="text-green-600 text-lg mr-2">💰</span>
+                <span className="text-sm font-medium text-green-800">{restaurant.priceRange}</span>
+              </div>
+            </div>
+          )}
+
+          {/* Specialties */}
+          {restaurant.specialties && (
+            <div className="bg-orange-50 border border-orange-200 rounded-lg p-3">
+              <h4 className="text-sm font-semibold text-orange-800 mb-2 flex items-center">
+                <Utensils className="w-4 h-4 mr-2" />
+                Must-Try Specialties
+              </h4>
+              <p className="text-sm text-orange-700">{restaurant.specialties}</p>
+            </div>
+          )}
+
+          {/* Contact Information - Only show if any contact info exists */}
+          {(restaurant.address || restaurant.phone || restaurant.openingHours || restaurant.website) && (
+            <div className="space-y-3">
+              <h4 className="text-sm font-semibold text-gray-700">Contact Information</h4>
+              
+              {restaurant.address && (
+                <div className="flex items-start space-x-3">
+                  <MapPin className="text-gray-500 w-4 h-4 mt-0.5 flex-shrink-0" />
+                  <div className="flex-1">
+                    <p className="text-sm text-gray-600 mb-1">{restaurant.address}</p>
+                    <Button
+                      variant="link"
+                      size="sm"
+                      className="p-0 h-auto text-blue-600 hover:text-blue-800 text-xs"
+                      onClick={() => window.open(getGoogleMapsUrl(restaurant.address!), '_blank')}
+                    >
+                      <ExternalLink className="w-3 h-3 mr-1" />
+                      View on Maps
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {restaurant.phone && (
+                <div className="flex items-start space-x-3">
+                  <Phone className="text-gray-500 w-4 h-4 mt-0.5 flex-shrink-0" />
+                  <div className="flex-1">
+                    <p className="text-sm text-gray-600 mb-1">{restaurant.phone}</p>
+                    <Button
+                      variant="link"
+                      size="sm"
+                      className="p-0 h-auto text-blue-600 hover:text-blue-800 text-xs"
+                      onClick={() => window.open(getPhoneUrl(restaurant.phone!), '_blank')}
+                    >
+                      Call Restaurant
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {restaurant.openingHours && (
+                <div className="flex items-start space-x-3">
+                  <Clock className="text-gray-500 w-4 h-4 mt-0.5 flex-shrink-0" />
+                  <div className="flex-1">
+                    <p className="text-sm text-gray-600">{restaurant.openingHours}</p>
+                  </div>
+                </div>
+              )}
+
+              {restaurant.website && (
+                <div className="flex items-start space-x-3">
+                  <Globe className="text-gray-500 w-4 h-4 mt-0.5 flex-shrink-0" />
+                  <div className="flex-1">
+                    <Button
+                      variant="link"
+                      size="sm"
+                      className="p-0 h-auto text-blue-600 hover:text-blue-800 text-xs"
+                      onClick={() => window.open(restaurant.website!, '_blank')}
+                    >
+                      <ExternalLink className="w-3 h-3 mr-1" />
+                      Visit Website
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Restaurant Details - Only show if any details exist */}
+          {(restaurant.ambiance || restaurant.dietaryOptions || restaurant.averageMealDuration) && (
+            <div className="space-y-3">
+              <h4 className="text-sm font-semibold text-gray-700">Restaurant Details</h4>
+              
+              {restaurant.ambiance && (
+                <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
+                  <h5 className="text-sm font-medium text-purple-800 mb-1">Atmosphere</h5>
+                  <p className="text-sm text-purple-700">{restaurant.ambiance}</p>
+                </div>
+              )}
+
+              {restaurant.dietaryOptions && (
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                  <h5 className="text-sm font-medium text-blue-800 mb-1">Dietary Options</h5>
+                  <p className="text-sm text-blue-700">{restaurant.dietaryOptions}</p>
+                </div>
+              )}
+
+              {restaurant.averageMealDuration && (
+                <div className="flex items-center space-x-2 p-2 bg-gray-50 rounded-lg">
+                  <Timer className="text-gray-500 w-4 h-4" />
+                  <span className="text-sm text-gray-700">
+                    Average dining time: {restaurant.averageMealDuration} minutes
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Amenities & Services - Only show if any amenities exist */}
+          {(restaurant.reservationRequired || restaurant.wifiAvailable || restaurant.parkingAvailable) && (
+            <div className="space-y-2">
+              <h4 className="text-sm font-semibold text-gray-700">Amenities & Services</h4>
+              <div className="flex flex-wrap gap-2">
+                {restaurant.reservationRequired && (
+                  <Badge className="text-xs bg-red-100 text-red-700 hover:bg-red-200">
+                    <Users className="w-3 h-3 mr-1" />
+                    Reservations Required
+                  </Badge>
+                )}
+                {restaurant.wifiAvailable && (
+                  <Badge className="text-xs bg-green-100 text-green-700 hover:bg-green-200">
+                    <Wifi className="w-3 h-3 mr-1" />
+                    Free WiFi
+                  </Badge>
+                )}
+                {restaurant.parkingAvailable && (
+                  <Badge className="text-xs bg-blue-100 text-blue-700 hover:bg-blue-200">
+                    <Car className="w-3 h-3 mr-1" />
+                    Parking Available
+                  </Badge>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Show a note if no additional details are available */}
+          {!restaurant.address && !restaurant.phone && !restaurant.openingHours && !restaurant.website && 
+           !restaurant.ambiance && !restaurant.dietaryOptions && !restaurant.averageMealDuration &&
+           !restaurant.reservationRequired && !restaurant.wifiAvailable && !restaurant.parkingAvailable && (
+            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+              <p className="text-sm text-yellow-800">
+                Additional restaurant details are not available at this time. Please contact the restaurant directly for more information.
+              </p>
+            </div>
+          )}
+
+          {/* Average Meal Duration */}
+          {restaurant.averageMealDuration && (
+            <div className="flex items-center text-sm text-gray-600">
+              <Timer className="w-4 h-4 mr-2" />
+              Average meal duration: {restaurant.averageMealDuration} minutes
+            </div>
+          )}
+
+          {/* Action Buttons */}
+          <div className="space-y-2">
+            {restaurant.address && (
+              <Button
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                onClick={() => window.open(getGoogleMapsUrl(restaurant.address!), '_blank')}
+              >
+                <ExternalLink className="w-4 h-4 mr-2" />
+                View on Google Maps
+              </Button>
+            )}
+
+            {restaurant.phone && (
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={() => window.open(getPhoneUrl(restaurant.phone!), '_self')}
+              >
+                <Phone className="w-4 h-4 mr-2" />
+                Call Restaurant
+              </Button>
+            )}
+            
+            {restaurant.website && (
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={() => window.open(restaurant.website!, '_blank')}
+              >
+                <Globe className="w-4 h-4 mr-2" />
+                Visit Website
+              </Button>
+            )}
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
