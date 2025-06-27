@@ -3,7 +3,7 @@ import { useLocation } from 'wouter';
 import { useEffect } from 'react';
 
 export default function Home() {
-  const { user, loading } = useAuth();
+  const { user, loading, signOut } = useAuth();
   const [, setLocation] = useLocation();
 
   useEffect(() => {
@@ -112,8 +112,8 @@ export default function Home() {
 
         <div className="mt-8 text-center">
           <button 
-            onClick={() => {
-              // Add sign out functionality
+            onClick={async () => {
+              await signOut();
               setLocation('/login');
             }}
             className="text-gray-600 hover:text-gray-800 underline"

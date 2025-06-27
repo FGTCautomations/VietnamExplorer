@@ -24,6 +24,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Check for stored user session first
+    const storedUser = localStorage.getItem('vietnam-travel-user');
+    if (storedUser) {
+      try {
+        const userData = JSON.parse(storedUser);
+        setUser(userData);
+        setLoading(false);
+        return;
+      } catch (error) {
+        localStorage.removeItem('vietnam-travel-user');
+      }
+    }
+
     // Get initial session
     supabase.auth.getSession().then(({ data: { session }, error }) => {
       if (session?.user && !error) {
@@ -104,6 +117,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         hasPaidAccess: true,
         createdAt: new Date().toISOString()
       };
+      
+      // Store user session in localStorage for persistence
+      localStorage.setItem('vietnam-travel-user', JSON.stringify(userData));
       setUser(userData);
       setLoading(false);
       
@@ -166,6 +182,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
+      
+      // Clear stored session
+      localStorage.removeItem('vietnam-travel-user');
       setUser(null);
     } finally {
       setLoading(false);
