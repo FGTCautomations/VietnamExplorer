@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { supabase } from '../lib/supabaseClient';
 
 interface AuthUser {
@@ -24,11 +24,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    console.log('Getting initial session...');
-    
     // Get initial session
     supabase.auth.getSession().then(({ data: { session }, error }) => {
-      console.log('Initial session result:', { session, error });
       if (session?.user && !error) {
         fetchUserProfile(session.user.id);
       } else {
@@ -38,8 +35,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
-      console.log('Auth state change:', event, session);
-      
       if (session?.user) {
         await fetchUserProfile(session.user.id);
       } else {
@@ -53,40 +48,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const fetchUserProfile = async (userId: string) => {
     try {
-      console.log('Fetching profile for user:', userId);
+      // Get auth user data
+      const { data: { user: authUserData }, error: authError } = await supabase.auth.getUser();
       
-      // Try to get user profile from custom table
-      const { data: profile, error } = await supabase
-        .from('user_profiles')
-        .select('*')
-        .eq('id', userId)
-        .single();
+      if (authUserData && !authError) {
+        const userData: AuthUser = {
+          id: authUserData.id,
+          email: authUserData.email || '',
+          isAdmin: authUserData.email === 'ddevlaam@hotmail.com',
+          hasPaidAccess: true,
+          createdAt: authUserData.created_at || new Date().toISOString()
+        };
 
-      console.log('Profile query result:', { profile, error });
-
-      // If profile doesn't exist in custom table, use auth user data
-      const authUser = supabase.auth.getUser();
+        setUser(userData);
+      }
       
-      authUser.then(({ data: { user: authUserData }, error: authError }) => {
-        console.log('Auth user:', authUserData);
-        
-        if (authUserData && !authError) {
-          const userData: AuthUser = {
-            id: authUserData.id,
-            email: authUserData.email || '',
-            isAdmin: authUserData.email === 'ddevlaam@hotmail.com', // Admin check
-            hasPaidAccess: true, // Default to true for now
-            createdAt: authUserData.created_at || new Date().toISOString()
-          };
-
-          console.log('Setting user data:', userData);
-          setUser(userData);
-        }
-        
-        console.log('Setting loading to false');
-        setLoading(false);
-      });
-
+      setLoading(false);
     } catch (error) {
       console.error('Error fetching user profile:', error);
       setLoading(false);
@@ -165,11 +142,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     signOut
   };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return React.createElement(AuthContext.Provider, { value }, children);
 }
 
 export function useAuth() {
