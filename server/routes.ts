@@ -1205,12 +1205,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
           title: `Replaced image ${imageId}`,
           updatedAt: new Date()
         };
+        
+        // Update the cache with the new image data
+        appCache.updateArrayItem('app-images', imageId, updatedImage);
+        console.log('Updated image in cache for ID:', imageId);
       }
       
       res.json(updatedImage);
     } catch (error) {
       console.error("Error replacing app image:", error);
-      res.status(500).json({ message: "Failed to replace image", error: error.message });
+      res.status(500).json({ message: "Failed to replace image", error: error instanceof Error ? error.message : String(error) });
     }
   });
 

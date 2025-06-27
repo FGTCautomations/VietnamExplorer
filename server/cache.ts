@@ -46,6 +46,18 @@ class InMemoryCache {
 
     return true;
   }
+
+  // Update specific item in cached array
+  updateArrayItem<T>(key: string, itemId: number, updatedItem: T): void {
+    const entry = this.cache.get(key);
+    if (!entry || !Array.isArray(entry.data)) return;
+
+    const itemIndex = entry.data.findIndex((item: any) => item.id === itemId);
+    if (itemIndex !== -1) {
+      entry.data[itemIndex] = { ...entry.data[itemIndex], ...updatedItem };
+      entry.timestamp = Date.now(); // Refresh cache timestamp
+    }
+  }
 }
 
 export const appCache = new InMemoryCache();

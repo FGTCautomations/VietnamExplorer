@@ -34,6 +34,22 @@ export const fallbackDestinations = [
   },
   {
     id: 3,
+    nameKey: "Hoi An",
+    descriptionKey: "Ancient trading port with well-preserved architecture and lantern-lit streets",
+    slug: "hoi-an",
+    imageUrl: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=800&q=80",
+    category: "cultural",
+    isFeatured: true,
+    bestTimeToVisit: "February to August",
+    averageTemperature: "26°C",
+    timeZone: "GMT+7",
+    currency: "VND",
+    language: "Vietnamese",
+    createdAt: new Date('2024-01-01'),
+    updatedAt: new Date('2024-01-01')
+  },
+  {
+    id: 4,
     nameKey: "Ha Long Bay",
     descriptionKey: "UNESCO World Heritage site with stunning limestone karsts",
     slug: "ha-long-bay",
@@ -84,14 +100,14 @@ export const fallbackAppImages = [
   },
   {
     id: 2,
-    filename: "hanoi-street.jpg",
-    originalName: "hanoi-street.jpg", 
-    url: "https://images.unsplash.com/photo-1509463382043-47c8b04fa8a9?auto=format&fit=crop&w=800&q=80",
+    filename: "1751015223956-hanoi.jpg",
+    originalName: "hanoi.jpg", 
+    url: "https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images/1751015223956-hanoi.jpg",
     category: "destinations",
     title: "Hanoi Street Scene",
     description: "Traditional street in Hanoi",
     createdAt: new Date('2024-01-01'),
-    updatedAt: new Date('2024-01-01')
+    updatedAt: new Date('2025-06-27')
   }
 ];
 
