@@ -163,7 +163,7 @@ export default function DestinationsTab() {
               >
                 <img 
                   src={getDestinationImageUrl(destination.id) || destination.imageUrl || destination.image_url} 
-                  alt={destination.nameKey || destination.name_key}
+                  alt={translateDestination(destination).translatedName}
                   className="w-full h-32 object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
@@ -179,7 +179,7 @@ export default function DestinationsTab() {
                     <span className="text-xs font-medium">{destination.rating}</span>
                   </div>
                 </div>
-                <p className="text-xs text-gray-600 mb-3">{destination.descriptionKey || destination.description_key}</p>
+                <p className="text-xs text-gray-600 mb-3">{translateDestination(destination).translatedDescription}</p>
                 <div className="flex items-center justify-between">
                   <div className="flex space-x-1">
                     <Badge className="px-2 py-1 text-xs bg-blue-100 text-blue-700">

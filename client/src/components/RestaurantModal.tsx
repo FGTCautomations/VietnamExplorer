@@ -109,7 +109,7 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
               >
                 <img
                   src={getRestaurantImageUrl(restaurant.id) || restaurant.imageUrl}
-                  alt={restaurant.nameKey}
+                  alt={translateRestaurant(restaurant).translatedName}
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
@@ -134,7 +134,7 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
           </div>
 
           {/* Description */}
-          <p className="text-sm text-muted-foreground">{restaurant.descriptionKey}</p>
+          <p className="text-sm text-muted-foreground">{translateRestaurant(restaurant).translatedDescription}</p>
 
           {/* Price Range */}
           {restaurant.priceRange && (
