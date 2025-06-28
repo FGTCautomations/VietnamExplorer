@@ -111,6 +111,15 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- June 28, 2025: **Simplified Authentication to Email/Password Only - Login Code System Removed**
+  - Completely removed login code authentication system per user request
+  - Simplified login page to show only email/password fields without tabs
+  - Removed all backend login code routes and functionality (/api/auth/login-code)
+  - Cleaned up authentication components and hooks
+  - Authentication now uses standard Supabase email/password flow only
+  - Maintained all existing user data and premium access functionality
+  - System is now simpler and more straightforward for users
+
 - June 28, 2025: **Fixed Stripe Payment Processing System - Complete Payment Flow Operational**
   - Successfully resolved "failed to generate code" error in payment processing
   - Fixed payment success API route to properly generate 6-character login codes
