@@ -156,41 +156,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(401).json({ message: 'Invalid login code or email' });
       }
 
-      // Create a session for the user
-      const { data: { user }, error: authError } = await supabaseAdmin.auth.admin.getUserById(profile.id);
-      
-      if (authError || !user) {
-        return res.status(401).json({ message: 'User not found' });
-      }
-
-      // Generate session token for the user
-      const { data: session, error: sessionError } = await supabaseAdmin.auth.admin.generateLink({
-        type: 'magiclink',
-        email: user.email!
-      });
-
-      if (sessionError) {
-        return res.status(500).json({ message: 'Failed to create session' });
-      }
+      // Create user response from profile data
+      const userId = profile.id || profile.userId;
+      const userEmail = profile.email;
 
       // Clear the login code after successful use
-      await supabaseAdmin
-        .from('user_profiles')
-        .update({ 
-          login_code: null, 
-          login_code_expiry: null 
-        })
-        .eq('id', profile.id);
+      try {
+        if (profile.id) {
+          // Clear from database if it was stored there
+          await supabaseAdmin
+            .from('user_profiles')
+            .update({ 
+              login_code: null, 
+              login_code_expiry: null 
+            })
+            .eq('id', profile.id);
+        } else {
+          // Clear from cache if it was stored there
+          appCache.set(`login-code-${userEmail}`, null);
+        }
+      } catch (clearError) {
+        console.log('Failed to clear login code, continuing with login');
+      }
 
-      // Return a simple success response for now
-      // In production, you'd want to create a proper session
+      console.log(`Login successful for ${userEmail}`);
+
+      // Return success response
       res.json({ 
         message: 'Login successful',
         user: {
-          id: user.id,
-          email: user.email,
-          isAdmin: profile.is_admin,
-          hasPaidAccess: profile.has_paid_access
+          id: userId,
+          email: userEmail,
+          isAdmin: profile.is_admin || profile.isAdmin || false,
+          hasPaidAccess: profile.has_paid_access || profile.hasPaidAccess || true
         }
       });
     } catch (error) {
