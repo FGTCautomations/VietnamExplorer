@@ -209,14 +209,7 @@ export const baseTranslations: Record<string, Translation> = {
     es: "Iniciar Sesión",
     fr: "Connexion"
   },
-  logout: {
-    key: "logout",
-    en: "Logout",
-    vi: "Đăng Xuất",
-    zh: "退出登录",
-    es: "Cerrar Sesión",
-    fr: "Déconnexion"
-  },
+
   signup: {
     key: "signup",
     en: "Sign Up",
@@ -432,14 +425,6 @@ export const baseTranslations: Record<string, Translation> = {
     zh: "联合国教科文组织世界遗产",
     es: "Sitio Patrimonio Mundial UNESCO",
     fr: "Site du patrimoine mondial UNESCO"
-  },
-  admin: {
-    key: "admin",
-    en: "Admin",
-    vi: "Quản Trị",
-    zh: "管理员",
-    es: "Administrador",
-    fr: "Administrateur"
   },
   premium: {
     key: "premium",
