@@ -30,6 +30,8 @@ export const HARDCODED_IMAGE_URLS: Record<string, string> = {
   'transport-motorbike': 'https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400',
   'transport-boat': 'https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400',
   'transport-bus': 'https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400',
+,
+  'festival-405': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//ChatGPT%20Image%2027%20mei%202025,%2016_48_41.png'
 };
 
 // Helper function to get hardcoded image URL by key
