@@ -154,11 +154,11 @@ export default function DestinationsTab() {
             >
               <AdminImageWrapper
                 imageId={destination.id}
-                imageUrl={destination.imageUrl || destination.image_url}
+                imageUrl={getDestinationImageUrl(destination.id) || destination.imageUrl || destination.image_url}
                 category="destinations"
               >
                 <img 
-                  src={destination.imageUrl || destination.image_url} 
+                  src={getDestinationImageUrl(destination.id) || destination.imageUrl || destination.image_url} 
                   alt={destination.nameKey || destination.name_key}
                   className="w-full h-32 object-cover"
                   onError={(e) => {
@@ -200,19 +200,26 @@ export default function DestinationsTab() {
               className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all cursor-pointer"
               onClick={() => handleDestinationClick(destination)}
             >
-              <div 
+              <AdminImageWrapper
+                imageId={destination.id}
+                imageUrl={getDestinationImageUrl(destination.id) || destination.imageUrl}
+                category="destinations"
                 className="h-20 relative overflow-hidden flex items-center justify-center p-4"
-                style={{
-                  backgroundImage: `url(${destination.imageUrl})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center'
-                }}
               >
-                <div className="absolute inset-0 bg-black bg-opacity-40"></div>
-                <h4 className="relative z-10 font-bold text-white text-center text-lg leading-tight drop-shadow-lg">
-                  {destination.name}
-                </h4>
-              </div>
+                <div 
+                  className="h-20 relative overflow-hidden flex items-center justify-center p-4"
+                  style={{
+                    backgroundImage: `url(${getDestinationImageUrl(destination.id) || destination.imageUrl})`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center'
+                  }}
+                >
+                  <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+                  <h4 className="relative z-10 font-bold text-white text-center text-lg leading-tight drop-shadow-lg">
+                    {destination.name}
+                  </h4>
+                </div>
+              </AdminImageWrapper>
               <CardContent className="p-3">
                 <p className="text-xs text-gray-600 text-center">{destination.attractions} attractions</p>
               </CardContent>

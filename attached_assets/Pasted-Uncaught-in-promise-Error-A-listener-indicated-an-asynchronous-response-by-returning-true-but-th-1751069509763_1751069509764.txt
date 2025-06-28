@@ -1,0 +1,110 @@
+Uncaught (in promise) Error: A listener indicated an asynchronous response by returning true, but the message channel closed before a response was receivedUnderstand this error
+queryClient.ts:44 
+            
+            
+           GET https://f6579c85-caba-45ba-99d3-881a8fa04f6c-00-301mj3v73zytq.kirk.replit.dev/api/travel-period 401 (Unauthorized)
+window.fetch @ Network.js:219
+(anonymous) @ queryClient.ts:44
+fetchFn @ @tanstack_react-query.js?v=547089f8:840
+run @ @tanstack_react-query.js?v=547089f8:494
+start @ @tanstack_react-query.js?v=547089f8:536
+fetch @ @tanstack_react-query.js?v=547089f8:926
+executeFetch_fn @ @tanstack_react-query.js?v=547089f8:2211
+onSubscribe @ @tanstack_react-query.js?v=547089f8:1898
+subscribe @ @tanstack_react-query.js?v=547089f8:24
+(anonymous) @ @tanstack_react-query.js?v=547089f8:3022
+subscribeToStore @ chunk-UPELNCPK.js?v=547089f8:11984
+commitHookEffectListMount @ chunk-UPELNCPK.js?v=547089f8:16915
+commitPassiveMountOnFiber @ chunk-UPELNCPK.js?v=547089f8:18156
+commitPassiveMountEffects_complete @ chunk-UPELNCPK.js?v=547089f8:18129
+commitPassiveMountEffects_begin @ chunk-UPELNCPK.js?v=547089f8:18119
+commitPassiveMountEffects @ chunk-UPELNCPK.js?v=547089f8:18109
+flushPassiveEffectsImpl @ chunk-UPELNCPK.js?v=547089f8:19490
+flushPassiveEffects @ chunk-UPELNCPK.js?v=547089f8:19447
+commitRootImpl @ chunk-UPELNCPK.js?v=547089f8:19416
+commitRoot @ chunk-UPELNCPK.js?v=547089f8:19277
+performSyncWorkOnRoot @ chunk-UPELNCPK.js?v=547089f8:18895
+flushSyncCallbacks @ chunk-UPELNCPK.js?v=547089f8:9119
+(anonymous) @ chunk-UPELNCPK.js?v=547089f8:18627Understand this error
+ 
+            
+            
+           GET https://f6579c85-caba-45ba-99d3-881a8fa04f6c-00-301mj3v73zytq.kirk.replit.dev/api/travel-period 401 (Unauthorized)
+window.fetch @ eruda.js:2
+(anonymous) @ queryClient.ts:29
+fetchFn @ @tanstack_react-query.js:840
+run @ @tanstack_react-query.js:494
+start @ @tanstack_react-query.js:536
+fetch @ @tanstack_react-query.js:926
+executeFetch_fn @ @tanstack_react-query.js:2211
+onSubscribe @ @tanstack_react-query.js:1898
+subscribe @ @tanstack_react-query.js:24
+(anonymous) @ @tanstack_react-query.js:3022
+subscribeToStore @ chunk-UPELNCPK.js:11984
+commitHookEffectListMount @ chunk-UPELNCPK.js:16915
+commitPassiveMountOnFiber @ chunk-UPELNCPK.js:18156
+commitPassiveMountEffects_complete @ chunk-UPELNCPK.js:18129
+commitPassiveMountEffects_begin @ chunk-UPELNCPK.js:18119
+commitPassiveMountEffects @ chunk-UPELNCPK.js:18109
+flushPassiveEffectsImpl @ chunk-UPELNCPK.js:19490
+flushPassiveEffects @ chunk-UPELNCPK.js:19447
+commitRootImpl @ chunk-UPELNCPK.js:19416
+commitRoot @ chunk-UPELNCPK.js:19277
+performSyncWorkOnRoot @ chunk-UPELNCPK.js:18895
+flushSyncCallbacks @ chunk-UPELNCPK.js:9119
+(anonymous) @ chunk-UPELNCPK.js:18627Understand this error
+Console.js:61 Getting initial session...
+Console.js:61 Initial session result: {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IndpWVVqSFl2a2dDNVVRLz…xzZX0.6kDRDEqw_wL1U9Fpv3RTC91DTTpL0QP_3msQNADg3-8', token_type: 'bearer', expires_in: 3600, expires_at: 1751071711, refresh_token: 'u4vww5fjd5z3', …}
+Console.js:61 Auth state change: INITIAL_SESSION {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IndpWVVqSFl2a2dDNVVRLz…xzZX0.6kDRDEqw_wL1U9Fpv3RTC91DTTpL0QP_3msQNADg3-8', token_type: 'bearer', expires_in: 3600, expires_at: 1751071711, refresh_token: 'u4vww5fjd5z3', …}
+Console.js:61 Supabase client initialized: {url: 'https://wakwpailldteitdgxina.supabase.co', hasKey: true, client: true}
+Console.js:61 Getting initial session...
+Console.js:61 Auth state change: SIGNED_IN {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IndpWVVqSFl2a2dDNVVRLz…xzZX0.6kDRDEqw_wL1U9Fpv3RTC91DTTpL0QP_3msQNADg3-8', token_type: 'bearer', expires_in: 3600, expires_at: 1751071711, refresh_token: 'u4vww5fjd5z3', …}
+2Console.js:61 Getting initial session...
+Console.js:61 Initial session result: {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IndpWVVqSFl2a2dDNVVRLz…xzZX0.6kDRDEqw_wL1U9Fpv3RTC91DTTpL0QP_3msQNADg3-8', token_type: 'bearer', expires_in: 3600, expires_at: 1751071711, refresh_token: 'u4vww5fjd5z3', …}
+Console.js:61 Auth state change: INITIAL_SESSION {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IndpWVVqSFl2a2dDNVVRLz…xzZX0.6kDRDEqw_wL1U9Fpv3RTC91DTTpL0QP_3msQNADg3-8', token_type: 'bearer', expires_in: 3600, expires_at: 1751071711, refresh_token: 'u4vww5fjd5z3', …}
+Console.js:61 Initial session result: {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IndpWVVqSFl2a2dDNVVRLz…xzZX0.6kDRDEqw_wL1U9Fpv3RTC91DTTpL0QP_3msQNADg3-8', token_type: 'bearer', expires_in: 3600, expires_at: 1751071711, refresh_token: 'u4vww5fjd5z3', …}
+Console.js:61 Auth state change: INITIAL_SESSION {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IndpWVVqSFl2a2dDNVVRLz…xzZX0.6kDRDEqw_wL1U9Fpv3RTC91DTTpL0QP_3msQNADg3-8', token_type: 'bearer', expires_in: 3600, expires_at: 1751071711, refresh_token: 'u4vww5fjd5z3', …}
+Console.js:61 Initial session result: {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IndpWVVqSFl2a2dDNVVRLz…xzZX0.6kDRDEqw_wL1U9Fpv3RTC91DTTpL0QP_3msQNADg3-8', token_type: 'bearer', expires_in: 3600, expires_at: 1751071711, refresh_token: 'u4vww5fjd5z3', …}
+Console.js:61 Auth state change: INITIAL_SESSION {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IndpWVVqSFl2a2dDNVVRLz…xzZX0.6kDRDEqw_wL1U9Fpv3RTC91DTTpL0QP_3msQNADg3-8', token_type: 'bearer', expires_in: 3600, expires_at: 1751071711, refresh_token: 'u4vww5fjd5z3', …}
+4Console.js:61 Getting initial session...
+Console.js:61 Initial session result: {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IndpWVVqSFl2a2dDNVVRLz…xzZX0.6kDRDEqw_wL1U9Fpv3RTC91DTTpL0QP_3msQNADg3-8', token_type: 'bearer', expires_in: 3600, expires_at: 1751071711, refresh_token: 'u4vww5fjd5z3', …}
+Console.js:61 Auth state change: INITIAL_SESSION {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IndpWVVqSFl2a2dDNVVRLz…xzZX0.6kDRDEqw_wL1U9Fpv3RTC91DTTpL0QP_3msQNADg3-8', token_type: 'bearer', expires_in: 3600, expires_at: 1751071711, refresh_token: 'u4vww5fjd5z3', …}
+Console.js:61 Initial session result: {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IndpWVVqSFl2a2dDNVVRLz…xzZX0.6kDRDEqw_wL1U9Fpv3RTC91DTTpL0QP_3msQNADg3-8', token_type: 'bearer', expires_in: 3600, expires_at: 1751071711, refresh_token: 'u4vww5fjd5z3', …}
+Console.js:61 Auth state change: INITIAL_SESSION {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IndpWVVqSFl2a2dDNVVRLz…xzZX0.6kDRDEqw_wL1U9Fpv3RTC91DTTpL0QP_3msQNADg3-8', token_type: 'bearer', expires_in: 3600, expires_at: 1751071711, refresh_token: 'u4vww5fjd5z3', …}
+Console.js:61 Initial session result: {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IndpWVVqSFl2a2dDNVVRLz…xzZX0.6kDRDEqw_wL1U9Fpv3RTC91DTTpL0QP_3msQNADg3-8', token_type: 'bearer', expires_in: 3600, expires_at: 1751071711, refresh_token: 'u4vww5fjd5z3', …}
+Console.js:61 Auth state change: INITIAL_SESSION {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IndpWVVqSFl2a2dDNVVRLz…xzZX0.6kDRDEqw_wL1U9Fpv3RTC91DTTpL0QP_3msQNADg3-8', token_type: 'bearer', expires_in: 3600, expires_at: 1751071711, refresh_token: 'u4vww5fjd5z3', …}
+Console.js:61 Initial session result: {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IndpWVVqSFl2a2dDNVVRLz…xzZX0.6kDRDEqw_wL1U9Fpv3RTC91DTTpL0QP_3msQNADg3-8', token_type: 'bearer', expires_in: 3600, expires_at: 1751071711, refresh_token: 'u4vww5fjd5z3', …}
+Console.js:61 Auth state change: INITIAL_SESSION {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IndpWVVqSFl2a2dDNVVRLz…xzZX0.6kDRDEqw_wL1U9Fpv3RTC91DTTpL0QP_3msQNADg3-8', token_type: 'bearer', expires_in: 3600, expires_at: 1751071711, refresh_token: 'u4vww5fjd5z3', …}
+queryClient.ts:44 
+            
+            
+           GET https://f6579c85-caba-45ba-99d3-881a8fa04f6c-00-301mj3v73zytq.kirk.replit.dev/api/travel-period 401 (Unauthorized)
+window.fetch @ Network.js:219
+(anonymous) @ queryClient.ts:44
+fetchFn @ @tanstack_react-query.js?v=547089f8:840
+run @ @tanstack_react-query.js?v=547089f8:494
+start @ @tanstack_react-query.js?v=547089f8:536
+fetch @ @tanstack_react-query.js?v=547089f8:926
+executeFetch_fn @ @tanstack_react-query.js?v=547089f8:2211
+onSubscribe @ @tanstack_react-query.js?v=547089f8:1898
+subscribe @ @tanstack_react-query.js?v=547089f8:24
+(anonymous) @ @tanstack_react-query.js?v=547089f8:3022
+subscribeToStore @ chunk-UPELNCPK.js?v=547089f8:11984
+commitHookEffectListMount @ chunk-UPELNCPK.js?v=547089f8:16915
+commitPassiveMountOnFiber @ chunk-UPELNCPK.js?v=547089f8:18156
+commitPassiveMountEffects_complete @ chunk-UPELNCPK.js?v=547089f8:18129
+commitPassiveMountEffects_begin @ chunk-UPELNCPK.js?v=547089f8:18119
+commitPassiveMountEffects @ chunk-UPELNCPK.js?v=547089f8:18109
+flushPassiveEffectsImpl @ chunk-UPELNCPK.js?v=547089f8:19490
+flushPassiveEffects @ chunk-UPELNCPK.js?v=547089f8:19447
+performSyncWorkOnRoot @ chunk-UPELNCPK.js?v=547089f8:18868
+flushSyncCallbacks @ chunk-UPELNCPK.js?v=547089f8:9119
+commitRootImpl @ chunk-UPELNCPK.js?v=547089f8:19432
+commitRoot @ chunk-UPELNCPK.js?v=547089f8:19277
+finishConcurrentRender @ chunk-UPELNCPK.js?v=547089f8:18805
+performConcurrentWorkOnRoot @ chunk-UPELNCPK.js?v=547089f8:18718
+workLoop @ chunk-UPELNCPK.js?v=547089f8:197
+flushWork @ chunk-UPELNCPK.js?v=547089f8:176
+performWorkUntilDeadline @ chunk-UPELNCPK.js?v=547089f8:384Understand this error
+web-client-content-script.js:2 Uncaught TypeError: Failed to execute 'observe' on 'MutationObserver': parameter 1 is not of type 'Node'.
+    at HTMLIFrameElement.<anonymous> (web-client-content-script.js:2:400799)
