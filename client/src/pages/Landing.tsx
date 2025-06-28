@@ -5,6 +5,8 @@ import { supabase } from "@/lib/supabaseClient";
 import { useLocation } from "wouter";
 import { getDestinationImageUrl } from "@/lib/imageUrls";
 import { Footer } from "@/components/Footer";
+import LanguageSelector from "@/components/LanguageSelector";
+import { useTranslation } from "@/lib/translations";
 import stackLogo from "@assets/stack_1751097093903.png";
 
 export default function Landing() {
