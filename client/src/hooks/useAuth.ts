@@ -173,9 +173,19 @@ export function useAuth() {
   const signUp = async (email: string, password: string) => {
     if (!supabase) return { data: null, error: new Error('Supabase not configured') };
     
+    // Get current domain for proper redirect
+    const currentDomain = window.location.origin;
+    
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
+      options: {
+        emailRedirectTo: `${currentDomain}/login?verified=true`,
+        data: {
+          app_name: 'Vietnam Travel Guide',
+          welcome_message: 'Welcome to Vietnam Travel Guide! Please verify your email to complete your registration.'
+        }
+      }
     });
 
     // Create user profile after successful signup

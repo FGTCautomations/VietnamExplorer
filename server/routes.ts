@@ -121,6 +121,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: 'Email and login code required' });
       }
 
+      console.log(`Looking for login code ${loginCode.toUpperCase()} for email ${email.toLowerCase()}`);
       let profile = null;
 
       try {
@@ -133,26 +134,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
           .gte('login_code_expiry', new Date().toISOString())
           .single();
 
+        console.log(`Database query result:`, { data, error });
         if (!error && data) {
           profile = data;
           console.log(`Found login code in database for ${email}`);
         }
       } catch (dbError) {
-        console.log(`Database lookup failed for ${email}, checking cache`);
+        console.log(`Database lookup failed for ${email}, checking cache:`, dbError);
       }
 
       // If not found in database, check fallback cache
       if (!profile) {
+        console.log(`Checking cache for login-code-${email.toLowerCase()}`);
         const cachedData = appCache.get(`login-code-${email.toLowerCase()}`) as any;
+        console.log(`Cache data:`, cachedData);
         if (cachedData && 
             cachedData.loginCode === loginCode.toUpperCase() && 
             new Date(cachedData.loginCodeExpiry) > new Date()) {
           profile = cachedData;
           console.log(`Found login code in cache for ${email}`);
+        } else if (cachedData) {
+          console.log(`Cache data invalid - code: ${cachedData.loginCode} vs ${loginCode.toUpperCase()}, expiry: ${cachedData.loginCodeExpiry} vs now: ${new Date().toISOString()}`);
         }
       }
 
       if (!profile) {
+        console.log(`❌ No profile found for ${email} with code ${loginCode.toUpperCase()}`);
+        // Debug: Check the exact cache key we're looking for
+        const cacheKey = `login-code-${email.toLowerCase()}`;
+        console.log(`🔍 Looking for cache key: ${cacheKey}`);
+        const cachedData = appCache.get(cacheKey);
+        console.log(`🔍 Cache data for key: ${JSON.stringify(cachedData)}`);
+        
         return res.status(401).json({ message: 'Invalid login code or email' });
       }
 
@@ -287,7 +300,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             throw upsertError;
           }
 
-          console.log(`Stored login code ${loginCode} for user ${userId} in user_profiles table`);
+          console.log(`✅ Stored login code ${loginCode} for user ${userId} in user_profiles table`);
         } catch (supabaseError) {
           console.error('Supabase storage failed, using in-memory cache:', supabaseError);
           
@@ -301,7 +314,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             isAdmin: false
           }, 7 * 24 * 60 * 60 * 1000); // 7 days
           
-          console.log(`Stored login code ${loginCode} for ${email} in fallback cache`);
+          console.log(`✅ Stored login code ${loginCode} for ${email} in fallback cache`);
         }
 
         res.json({ loginCode, message: 'Payment processed successfully' });
