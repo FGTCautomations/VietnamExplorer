@@ -158,13 +158,13 @@ function DestinationsManagement() {
       setFormData({ slug: '', nameKey: '', descriptionKey: '', imageUrl: '', attractionCount: 0, isFeatured: false });
       queryClient.invalidateQueries({ queryKey: ['/api/destinations'] });
       toast({
-        title: "Success",
-        description: "Destination created successfully",
+        title: t('common.success'),
+        description: t('admin.destination_created'),
       });
     },
     onError: (error: Error) => {
       toast({
-        title: "Error",
+        title: t('common.error'),
         description: error.message,
         variant: "destructive",
       });
@@ -338,7 +338,7 @@ function AttractionsManagement() {
     },
     onError: (error: Error) => {
       toast({
-        title: "Error",
+        title: t('common.error'),
         description: error.message,
         variant: "destructive",
       });
@@ -349,7 +349,7 @@ function AttractionsManagement() {
     e.preventDefault();
     if (!selectedDestination) {
       toast({
-        title: "Error",
+        title: t('common.error'),
         description: "Please select a destination first",
         variant: "destructive",
       });
@@ -536,7 +536,7 @@ function RestaurantsManagement() {
     },
     onError: (error: Error) => {
       toast({
-        title: "Error",
+        title: t('common.error'),
         description: error.message,
         variant: "destructive",
       });
@@ -547,7 +547,7 @@ function RestaurantsManagement() {
     e.preventDefault();
     if (!selectedDestination) {
       toast({
-        title: "Error",
+        title: t('common.error'),
         description: "Please select a destination first",
         variant: "destructive",
       });
@@ -781,7 +781,7 @@ function TranslationsManagement() {
     },
     onError: (error: Error) => {
       toast({
-        title: "Error",
+        title: t('common.error'),
         description: error.message,
         variant: "destructive",
       });

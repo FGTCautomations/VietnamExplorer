@@ -74,7 +74,7 @@ export default function CalendarTab() {
       }
       
       toast({
-        title: "Error",
+        title: t('common.error'),
         description: "Failed to add itinerary entry. Please try again.",
         variant: "destructive",
       });
@@ -107,7 +107,7 @@ export default function CalendarTab() {
       }
       
       toast({
-        title: "Error",
+        title: t('common.error'),
         description: "Failed to delete entry. Please try again.",
         variant: "destructive",
       });

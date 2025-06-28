@@ -578,6 +578,80 @@ export const baseTranslations: Record<string, Translation> = {
     es: "Restaurante creado exitosamente",
     fr: "Restaurant créé avec succès"
   },
+
+  // Payment Modal Text
+  "payment.unlock_premium": {
+    key: "payment.unlock_premium",
+    en: "Unlock Premium Access",
+    vi: "Mở Khóa Truy Cập Cao Cấp",
+    zh: "解锁高级访问",
+    es: "Desbloquear Acceso Premium",
+    fr: "Débloquer l'Accès Premium"
+  },
+  "payment.lifetime_access": {
+    key: "payment.lifetime_access",
+    en: "Get lifetime access to all features for just $5",
+    vi: "Truy cập trọn đời với tất cả tính năng chỉ $5",
+    zh: "仅需$5即可获得所有功能的终身访问权",
+    es: "Obtén acceso de por vida a todas las funciones por solo $5",
+    fr: "Obtenez un accès à vie à toutes les fonctionnalités pour seulement 5$"
+  },
+  "payment.premium_features": {
+    key: "payment.premium_features",
+    en: "Premium Features Include:",
+    vi: "Tính Năng Cao Cấp Bao Gồm:",
+    zh: "高级功能包括：",
+    es: "Las Funciones Premium Incluyen:",
+    fr: "Les Fonctionnalités Premium Incluent :"
+  },
+  "payment.complete_guides": {
+    key: "payment.complete_guides",
+    en: "Complete guides for 16 Vietnam destinations",
+    vi: "Hướng dẫn đầy đủ cho 16 điểm đến Việt Nam",
+    zh: "16个越南目的地的完整指南",
+    es: "Guías completas para 16 destinos de Vietnam",
+    fr: "Guides complets pour 16 destinations du Vietnam"
+  },
+  "payment.personalized_itinerary": {
+    key: "payment.personalized_itinerary",
+    en: "Personalized itinerary planner with PDF upload",
+    vi: "Lập kế hoạch hành trình cá nhân với tải lên PDF",
+    zh: "个性化行程规划器，支持PDF上传",
+    es: "Planificador de itinerario personalizado con carga de PDF",
+    fr: "Planificateur d'itinéraire personnalisé avec téléchargement PDF"
+  },
+  "payment.photo_album": {
+    key: "payment.photo_album",
+    en: "Photo album with unlimited uploads",
+    vi: "Album ảnh với tải lên không giới hạn",
+    zh: "无限上传的相册",
+    es: "Álbum de fotos con cargas ilimitadas",
+    fr: "Album photo avec téléchargements illimités"
+  },
+  "payment.multi_language": {
+    key: "payment.multi_language",
+    en: "Multi-language support (EN, VI, ZH)",
+    vi: "Hỗ trợ đa ngôn ngữ (EN, VI, ZH)",
+    zh: "多语言支持 (EN, VI, ZH)",
+    es: "Soporte multiidioma (EN, VI, ZH)",
+    fr: "Support multilingue (EN, VI, ZH)"
+  },
+  "payment.seasonal_recommendations": {
+    key: "payment.seasonal_recommendations",
+    en: "Seasonal travel recommendations",
+    vi: "Khuyến nghị du lịch theo mùa",
+    zh: "季节性旅行推荐",
+    es: "Recomendaciones de viaje estacionales",
+    fr: "Recommandations de voyage saisonnières"
+  },
+  "payment.premium_guides": {
+    key: "payment.premium_guides",
+    en: "Premium restaurant and transport guides",
+    vi: "Hướng dẫn nhà hàng và giao thông cao cấp",
+    zh: "高级餐厅和交通指南",
+    es: "Guías premium de restaurantes y transporte",
+    fr: "Guides premium de restaurants et transport"
+  },
   admin: {
     key: "admin",
     en: "Admin",
