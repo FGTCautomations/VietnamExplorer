@@ -13,6 +13,8 @@ import AdminImageWrapper from "@/components/AdminImageWrapper";
 import { getDestinationImageUrl } from "@/lib/imageUrls";
 import { Footer } from "@/components/Footer";
 import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
+import { useTranslation } from "@/lib/translationSystem";
+import { useDatabaseTranslation } from "@/lib/databaseTranslationService";
 
 const getMonthName = (month: number): string => {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -23,6 +25,8 @@ export default function DestinationDetail() {
   const [, params] = useRoute("/destinations/:slug");
   const [, setLocation] = useLocation();
   const slug = params?.slug;
+  const { t } = useTranslation();
+  const { translateDestination, translateAttraction, translateRestaurant, translateFestival } = useDatabaseTranslation();
   
   // Modal state
   const [selectedFestival, setSelectedFestival] = useState<any>(null);

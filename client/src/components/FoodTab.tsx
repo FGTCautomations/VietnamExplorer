@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import RestaurantModal from "./RestaurantModal";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
 import { useTranslation } from "@/lib/translationSystem";
+import { useDatabaseTranslation } from "@/lib/databaseTranslationService";
 
 // Vietnamese street food data
 const mockStreetFood = [
@@ -50,6 +51,7 @@ const mockStreetFood = [
 export default function FoodTab() {
   const [selectedRestaurant, setSelectedRestaurant] = useState<any>(null);
   const { t } = useTranslation();
+  const { translateRestaurant } = useDatabaseTranslation();
 
   // Fetch food images from API
   const { data: foodImages = [] } = useQuery({
@@ -174,7 +176,7 @@ export default function FoodTab() {
                 onClick={() => handleRestaurantClick(restaurant)}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-medium text-darkText">{restaurant.nameKey}</span>
+                  <span className="font-medium text-darkText">{translateRestaurant(restaurant).translatedName}</span>
                   {getRatingDisplay(restaurant) && (
                     <div className="flex items-center">
                       <Star className="text-yellow-400 w-4 h-4 mr-1" />
