@@ -1,10 +1,1 @@
-{
-  "login-code-test.user@example.com": {
-    "userId": "59d39f56-692e-4ad9-bb5f-6f3554059927",
-    "loginCode": "89MDE4",
-    "loginCodeExpiry": "2025-07-05T07:28:13.294Z",
-    "email": "test.user@example.com",
-    "hasPaidAccess": true,
-    "isAdmin": false
-  }
-}
+{}
