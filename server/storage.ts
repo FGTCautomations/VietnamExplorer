@@ -32,7 +32,7 @@ import {
   type InsertAppImage,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, desc, like, or, gte, lte, isNull } from "drizzle-orm";
+import { eq, and, desc, like, or, gte, lte, isNull, sql } from "drizzle-orm";
 
 export interface IStorage {
   // User operations (mandatory for Replit Auth)
@@ -246,7 +246,13 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getAllRestaurants(): Promise<Restaurant[]> {
-    return await db.select().from(restaurants).orderBy(restaurants.nameKey);
+    try {
+      return await db.select().from(restaurants).orderBy(desc(sql`CAST(${restaurants.rating} AS NUMERIC)`));
+    } catch (error) {
+      console.log(`Database unavailable, using fallback restaurants`);
+      const { fallbackRestaurants } = await import('./fallbackData');
+      return fallbackRestaurants.sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
+    }
   }
 
   async createRestaurant(restaurant: InsertRestaurant): Promise<Restaurant> {
