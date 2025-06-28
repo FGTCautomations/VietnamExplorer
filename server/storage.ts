@@ -243,7 +243,26 @@ export class DatabaseStorage implements IStorage {
         .where(eq(restaurants.destinationId, destinationId))
         .orderBy(desc(restaurants.rating));
     } catch (error) {
-      console.log(`Database unavailable, using Google restaurants for destination: ${destinationId}`);
+      console.log(`Database unavailable, fetching real Google Places data for destination: ${destinationId}`);
+      
+      // Import Google Places service and fetch real data
+      const { googlePlacesService } = await import('./googlePlacesService');
+      const { fallbackDestinations } = await import('./fallbackData');
+      
+      const destination = fallbackDestinations.find(d => d.id === destinationId);
+      if (!destination) return [];
+      
+      const cityName = destination.nameKey;
+      const googlePlaces = await googlePlacesService.searchRestaurants(cityName);
+      
+      if (googlePlaces.length > 0) {
+        console.log(`Found ${googlePlaces.length} real Google restaurants for ${cityName}`);
+        return googlePlaces.map((place, index) => 
+          googlePlacesService.convertToRestaurant(place, destinationId, index)
+        );
+      }
+      
+      // Fallback to static data only if Google API fails
       const { googleTopRestaurants } = await import('./newRestaurantData');
       return googleTopRestaurants
         .filter(restaurant => restaurant.destinationId === destinationId)
@@ -266,12 +285,37 @@ export class DatabaseStorage implements IStorage {
     try {
       return await db.select().from(restaurants).orderBy(desc(restaurants.rating));
     } catch (error) {
-      console.log(`Database unavailable, using Google restaurants`);
+      console.log(`Database unavailable, fetching real Google Places data for all restaurants`);
+      
+      // Import Google Places service and fetch real data for major cities
+      const { googlePlacesService } = await import('./googlePlacesService');
+      const { fallbackDestinations } = await import('./fallbackData');
+      
+      const allRestaurants = [];
+      const majorCities = ['Ho Chi Minh City', 'Hanoi', 'Da Nang', 'Hoi An'];
+      
+      for (const destination of fallbackDestinations.filter(d => majorCities.includes(d.nameKey))) {
+        const googlePlaces = await googlePlacesService.searchRestaurants(destination.nameKey);
+        if (googlePlaces.length > 0) {
+          const restaurants = googlePlaces.slice(0, 5).map((place, index) => 
+            googlePlacesService.convertToRestaurant(place, destination.id, index + destination.id * 100)
+          );
+          allRestaurants.push(...restaurants);
+        }
+      }
+      
+      if (allRestaurants.length > 0) {
+        console.log(`Found ${allRestaurants.length} real Google restaurants across major cities`);
+        return allRestaurants.sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
+      }
+      
+      // Fallback to static data only if Google API fails
       const { googleTopRestaurants } = await import('./newRestaurantData');
       return googleTopRestaurants
         .map(restaurant => ({ 
           ...restaurant, 
           googleMapsUrl: restaurant.googleMapsUrl || null,
+          website: restaurant.websiteUrl || null,
           createdAt: null,
           averageMealDuration: null,
           reservationRequired: null,

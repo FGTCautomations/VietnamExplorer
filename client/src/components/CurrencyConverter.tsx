@@ -133,6 +133,9 @@ export default function CurrencyConverter() {
             Updated: {lastUpdated.toLocaleTimeString()}
           </div>
         </CardTitle>
+        <div className="text-xs text-gray-400">
+          Exchange rates from European Central Bank & Bank of Vietnam
+        </div>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* From Currency */}

@@ -68,7 +68,7 @@ export default function DestinationDetail() {
 
   // Filter festivals based on user's travel period
   const filteredFestivals = (festivals as any[]).filter((festival: any) => {
-    if (!travelPeriod || !(travelPeriod as any)?.startDate) return false; // Hide all if no travel period set
+    if (!travelPeriod || !(travelPeriod as any)?.startDate) return true; // Show all if no travel period set
     
     const travelStartDate = new Date((travelPeriod as any).startDate);
     const travelEndDate = new Date((travelPeriod as any).endDate);

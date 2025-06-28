@@ -1,0 +1,138 @@
+interface GooglePlacePhoto {
+  photo_reference: string;
+  height: number;
+  width: number;
+}
+
+interface GooglePlace {
+  place_id: string;
+  name: string;
+  rating: number;
+  user_ratings_total: number;
+  vicinity: string;
+  formatted_address: string;
+  photos?: GooglePlacePhoto[];
+  types: string[];
+  price_level?: number;
+  website?: string;
+  url: string;
+}
+
+interface GooglePlacesResponse {
+  results: GooglePlace[];
+  status: string;
+  next_page_token?: string;
+}
+
+class GooglePlacesService {
+  private apiKey: string;
+  private baseUrl = 'https://maps.googleapis.com/maps/api/place';
+
+  constructor() {
+    this.apiKey = process.env.GOOGLE_PLACES_API_KEY || '';
+    if (!this.apiKey) {
+      console.warn('Google Places API key not found');
+    }
+  }
+
+  async searchRestaurants(city: string, latitude?: number, longitude?: number): Promise<GooglePlace[]> {
+    if (!this.apiKey) {
+      console.log('No Google Places API key, skipping restaurant search');
+      return [];
+    }
+
+    try {
+      let query = `restaurants in ${city}, Vietnam`;
+      let url = `${this.baseUrl}/textsearch/json?query=${encodeURIComponent(query)}&key=${this.apiKey}`;
+
+      // Use location bias if coordinates are provided
+      if (latitude && longitude) {
+        url += `&location=${latitude},${longitude}&radius=10000`;
+      }
+
+      const response = await fetch(url);
+      const data: GooglePlacesResponse = await response.json();
+
+      if (data.status !== 'OK') {
+        console.error('Google Places API error:', data.status);
+        return [];
+      }
+
+      // Filter for restaurants only and get top rated ones
+      return data.results
+        .filter(place => 
+          place.rating >= 4.0 && 
+          place.user_ratings_total >= 50 &&
+          place.types.some(type => 
+            ['restaurant', 'food', 'meal_takeaway', 'meal_delivery'].includes(type)
+          )
+        )
+        .sort((a, b) => b.rating - a.rating)
+        .slice(0, 10);
+
+    } catch (error) {
+      console.error('Error fetching Google Places data:', error);
+      return [];
+    }
+  }
+
+  async getPlaceDetails(placeId: string): Promise<any> {
+    if (!this.apiKey) return null;
+
+    try {
+      const url = `${this.baseUrl}/details/json?place_id=${placeId}&fields=name,rating,formatted_phone_number,formatted_address,website,opening_hours,photos,url&key=${this.apiKey}`;
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (data.status === 'OK') {
+        return data.result;
+      }
+      return null;
+    } catch (error) {
+      console.error('Error fetching place details:', error);
+      return null;
+    }
+  }
+
+  getPhotoUrl(photoReference: string, maxWidth: number = 400): string {
+    if (!this.apiKey) return '';
+    return `${this.baseUrl}/photo?maxwidth=${maxWidth}&photoreference=${photoReference}&key=${this.apiKey}`;
+  }
+
+  // Convert Google Place to our restaurant format
+  convertToRestaurant(place: GooglePlace, destinationId: number, index: number): any {
+    const priceRange = place.price_level ? '$'.repeat(place.price_level) : '$$';
+    const imageUrl = place.photos && place.photos[0] 
+      ? this.getPhotoUrl(place.photos[0].photo_reference)
+      : '';
+
+    return {
+      id: 1000 + index, // High ID to avoid conflicts
+      nameKey: place.name,
+      descriptionKey: `Authentic ${place.name} in ${place.vicinity || 'Vietnam'}. Rated ${place.rating}/5 by ${place.user_ratings_total} Google users.`,
+      destinationId,
+      category: 'Vietnamese',
+      priceRange,
+      rating: place.rating.toString(),
+      imageUrl,
+      address: place.formatted_address || place.vicinity,
+      phone: '',
+      hours: '',
+      specialties: 'Vietnamese cuisine',
+      ambiance: 'Local restaurant',
+      dietaryOptions: 'Traditional Vietnamese',
+      amenities: 'Dine-in',
+      googleMapsUrl: place.url || `https://www.google.com/maps/place/?q=place_id:${place.place_id}`,
+      website: place.website || null,
+      websiteUrl: place.website || null,
+      createdAt: null,
+      averageMealDuration: null,
+      reservationRequired: null,
+      wifiAvailable: null,
+      parkingAvailable: null,
+      acceptsCreditCards: null
+    };
+  }
+}
+
+export const googlePlacesService = new GooglePlacesService();
