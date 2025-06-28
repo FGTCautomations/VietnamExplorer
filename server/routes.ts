@@ -144,29 +144,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.log(`Database lookup failed for ${email}, checking cache:`, dbError);
       }
 
-      // If not found in database, check fallback cache
+      // If not found in database, check persistent cache
       if (!profile) {
-        console.log(`Checking cache for login-code-${email.toLowerCase()}`);
-        const cachedData = appCache.get(`login-code-${email.toLowerCase()}`) as any;
-        console.log(`Cache data:`, cachedData);
-        if (cachedData && 
-            cachedData.loginCode === loginCode.toUpperCase() && 
-            new Date(cachedData.loginCodeExpiry) > new Date()) {
+        console.log(`Checking persistent cache for ${email.toLowerCase()}`);
+        const cachedData = persistentLoginCodeCache.getLoginCode(email.toLowerCase());
+        console.log(`Persistent cache data:`, cachedData);
+        if (cachedData && cachedData.loginCode === loginCode.toUpperCase()) {
           profile = cachedData;
-          console.log(`Found login code in cache for ${email}`);
-        } else if (cachedData) {
-          console.log(`Cache data invalid - code: ${cachedData.loginCode} vs ${loginCode.toUpperCase()}, expiry: ${cachedData.loginCodeExpiry} vs now: ${new Date().toISOString()}`);
+          console.log(`Found login code in persistent cache for ${email}`);
         }
       }
 
       if (!profile) {
         console.log(`❌ No profile found for ${email} with code ${loginCode.toUpperCase()}`);
-        // Debug: Check the exact cache key we're looking for
-        const cacheKey = `login-code-${email.toLowerCase()}`;
-        console.log(`🔍 Looking for cache key: ${cacheKey}`);
-        const cachedData = appCache.get(cacheKey);
-        console.log(`🔍 Cache data for key: ${JSON.stringify(cachedData)}`);
-        
         return res.status(401).json({ message: 'Invalid login code or email' });
       }
 
@@ -185,10 +175,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
               login_code_expiry: null 
             })
             .eq('id', profile.id);
-        } else {
-          // Clear from cache if it was stored there
-          appCache.set(`login-code-${userEmail}`, null);
         }
+        // Always clear from persistent cache as well
+        persistentLoginCodeCache.clearLoginCode(userEmail);
       } catch (clearError) {
         console.log('Failed to clear login code, continuing with login');
       }

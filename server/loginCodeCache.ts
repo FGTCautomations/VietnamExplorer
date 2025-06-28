@@ -17,6 +17,7 @@ class PersistentLoginCodeCache {
   constructor() {
     this.cacheFile = path.join(process.cwd(), 'uploads', 'login-codes.json');
     this.loadCache();
+    console.log(`Initialized persistent login code cache with ${this.cache.size} entries`);
   }
 
   private loadCache(): void {
@@ -99,7 +100,8 @@ class PersistentLoginCodeCache {
     const now = new Date();
     let cleaned = 0;
     
-    for (const [key, entry] of this.cache.entries()) {
+    const entries = Array.from(this.cache.entries());
+    for (const [key, entry] of entries) {
       if (new Date(entry.loginCodeExpiry) <= now) {
         this.cache.delete(key);
         cleaned++;
@@ -115,7 +117,8 @@ class PersistentLoginCodeCache {
   // Debug: List all current codes
   debugListCodes(): void {
     console.log('🔍 Current login codes in persistent cache:');
-    for (const [key, entry] of this.cache.entries()) {
+    const entries = Array.from(this.cache.entries());
+    for (const [key, entry] of entries) {
       console.log(`  - ${key}: ${entry.loginCode} (expires: ${entry.loginCodeExpiry})`);
     }
   }
