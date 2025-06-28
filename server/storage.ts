@@ -247,7 +247,7 @@ export class DatabaseStorage implements IStorage {
 
   async getAllRestaurants(): Promise<Restaurant[]> {
     try {
-      return await db.select().from(restaurants).orderBy(desc(sql`CAST(${restaurants.rating} AS NUMERIC)`));
+      return await db.select().from(restaurants).orderBy(desc(restaurants.rating));
     } catch (error) {
       console.log(`Database unavailable, using fallback restaurants`);
       const { fallbackRestaurants } = await import('./fallbackData');
