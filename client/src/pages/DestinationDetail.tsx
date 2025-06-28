@@ -361,10 +361,10 @@ export default function DestinationDetail() {
                       <div className="flex justify-between items-start mb-2">
                         <h3 className="font-semibold text-gray-800">{restaurant.nameKey}</h3>
                         <div className="flex items-center ml-2">
-                          {restaurant.googleRating && (
+                          {restaurant.rating && parseFloat(restaurant.rating) > 0 && (
                             <>
                               <Star className="w-4 h-4 text-yellow-500 mr-1" />
-                              <span className="text-sm">{restaurant.googleRating}/5</span>
+                              <span className="text-sm">{restaurant.rating}/5</span>
                             </>
                           )}
                         </div>
