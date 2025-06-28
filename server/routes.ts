@@ -226,18 +226,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Admin user management routes (temporarily disabled for compilation)
+  // Admin user management routes
   app.get('/api/admin/users', isAuthenticated, async (req, res) => {
     try {
-      const { data: users, error } = await supabaseAdmin
-        .from('user_profiles')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        throw error;
-      }
-
+      const users = await storage.getAllUsers();
       res.json(users);
     } catch (error) {
       console.error('Error fetching users:', error);
@@ -247,42 +239,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/admin/users', isAuthenticated, async (req, res) => {
     try {
-      const { email, password, isAdmin, hasPaidAccess } = req.body;
-
-      // Create user in Supabase Auth
-      const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
+      const { email, password, firstName, lastName, isAdmin, hasPaidAccess } = req.body;
+      
+      const newUser = await storage.createUser({
         email,
         password,
-        email_confirm: true
+        firstName,
+        lastName,
+        isAdmin: isAdmin || false,
+        hasPaidAccess: hasPaidAccess || false,
       });
-
-      if (authError) {
-        throw authError;
-      }
-
-      // Update user profile
-      const { error: profileError } = await supabaseAdmin
-        .from('user_profiles')
-        .update({
-          is_admin: isAdmin || false,
-          has_paid_access: hasPaidAccess || false
-        })
-        .eq('id', authData.user.id);
-
-      if (profileError) {
-        throw profileError;
-      }
-
-      const { data: profile } = await supabaseAdmin
-        .from('user_profiles')
-        .select('*')
-        .eq('id', authData.user.id)
-        .single();
-
-      res.status(201).json(profile);
-    } catch (error: any) {
+      
+      res.json(newUser);
+    } catch (error) {
       console.error('Error creating user:', error);
-      res.status(500).json({ message: error.message || 'Failed to create user' });
+      res.status(500).json({ message: 'Failed to create user' });
+    }
+  });
+
+  app.put('/api/admin/users/:id', isAuthenticated, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const userData = req.body;
+      
+      const updatedUser = await storage.updateUser(id, userData);
+      res.json(updatedUser);
+    } catch (error) {
+      console.error('Error updating user:', error);
+      res.status(500).json({ message: 'Failed to update user' });
+    }
+  });
+
+  app.delete('/api/admin/users/:id', isAuthenticated, async (req, res) => {
+    try {
+      const { id } = req.params;
+      await storage.deleteUser(id);
+      res.json({ message: 'User deleted successfully' });
+    } catch (error) {
+      console.error('Error deleting user:', error);
+      res.status(500).json({ message: 'Failed to delete user' });
     }
   });
 

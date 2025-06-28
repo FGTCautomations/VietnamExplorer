@@ -33,12 +33,17 @@ import {
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc, like, or, gte, lte, isNull, sql } from "drizzle-orm";
+import { nanoid } from "nanoid";
 
 export interface IStorage {
   // User operations (mandatory for Replit Auth)
   getUser(id: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
   updateUserPaymentStatus(userId: string, hasPaidAccess: boolean, stripePaymentIntentId?: string): Promise<User>;
+  getAllUsers(): Promise<User[]>;
+  createUser(userData: Omit<UpsertUser, 'id'> & { password: string }): Promise<User>;
+  updateUser(id: string, userData: Partial<UpsertUser>): Promise<User>;
+  deleteUser(id: string): Promise<void>;
   
   // Destinations
   getDestinations(): Promise<Destination[]>;
@@ -129,6 +134,43 @@ export class DatabaseStorage implements IStorage {
       .where(eq(users.id, userId))
       .returning();
     return user;
+  }
+
+  async getAllUsers(): Promise<User[]> {
+    return await db.select().from(users).orderBy(desc(users.createdAt));
+  }
+
+  async createUser(userData: Omit<UpsertUser, 'id'> & { password: string }): Promise<User> {
+    const userId = nanoid();
+    const [user] = await db
+      .insert(users)
+      .values({
+        id: userId,
+        email: userData.email,
+        firstName: userData.firstName,
+        lastName: userData.lastName,
+        profileImageUrl: userData.profileImageUrl,
+        isAdmin: userData.isAdmin || false,
+        hasPaidAccess: userData.hasPaidAccess || false,
+      })
+      .returning();
+    return user;
+  }
+
+  async updateUser(id: string, userData: Partial<UpsertUser>): Promise<User> {
+    const [user] = await db
+      .update(users)
+      .set({
+        ...userData,
+        updatedAt: new Date(),
+      })
+      .where(eq(users.id, id))
+      .returning();
+    return user;
+  }
+
+  async deleteUser(id: string): Promise<void> {
+    await db.delete(users).where(eq(users.id, id));
   }
 
   // Destinations
