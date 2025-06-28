@@ -296,6 +296,158 @@ export const baseTranslations: Record<string, Translation> = {
     zh: "保存中...",
     es: "Guardando...",
     fr: "Enregistrement..."
+  },
+  featured_destinations: {
+    key: "featured_destinations",
+    en: "Featured Destinations",
+    vi: "Điểm Đến Nổi Bật",
+    zh: "精选目的地",
+    es: "Destinos Destacados",
+    fr: "Destinations Vedettes"
+  },
+  ready_to_explore: {
+    key: "ready_to_explore",
+    en: "Ready to Explore Vietnam?",
+    vi: "Sẵn Sàng Khám Phá Việt Nam?",
+    zh: "准备探索越南了吗？",
+    es: "¿Listo para Explorar Vietnam?",
+    fr: "Prêt à Explorer le Vietnam ?"
+  },
+  lifetime_access: {
+    key: "lifetime_access",
+    en: "Get Started - $5 Lifetime Access",
+    vi: "Bắt Đầu - $5 Truy Cập Trọn Đời",
+    zh: "开始 - $5 终身访问",
+    es: "Comenzar - Acceso de por Vida $5",
+    fr: "Commencer - Accès à Vie 5$"
+  },
+  what_youll_get: {
+    key: "what_youll_get",
+    en: "What you'll get:",
+    vi: "Bạn sẽ nhận được:",
+    zh: "您将获得：",
+    es: "Lo que obtendrás:",
+    fr: "Ce que vous obtiendrez :"
+  },
+  detailed_guides: {
+    key: "detailed_guides",
+    en: "Detailed guides for 16 major destinations",
+    vi: "Hướng dẫn chi tiết cho 16 điểm đến chính",
+    zh: "16个主要目的地的详细指南",
+    es: "Guías detalladas para 16 destinos principales",
+    fr: "Guides détaillés pour 16 destinations principales"
+  },
+  multilingual_support: {
+    key: "multilingual_support",
+    en: "Multi-language support (5 languages)",
+    vi: "Hỗ trợ đa ngôn ngữ (5 ngôn ngữ)",
+    zh: "多语言支持（5种语言）",
+    es: "Soporte multiidioma (5 idiomas)",
+    fr: "Support multilingue (5 langues)"
+  },
+  personalized_recommendations: {
+    key: "personalized_recommendations",
+    en: "Personalized travel period recommendations",
+    vi: "Đề xuất thời gian du lịch cá nhân hóa",
+    zh: "个性化旅行时期推荐",
+    es: "Recomendaciones personalizadas de período de viaje",
+    fr: "Recommandations personnalisées de période de voyage"
+  },
+  offline_premium: {
+    key: "offline_premium",
+    en: "Offline access and premium features",
+    vi: "Truy cập ngoại tuyến và tính năng cao cấp",
+    zh: "离线访问和高级功能",
+    es: "Acceso sin conexión y características premium",
+    fr: "Accès hors ligne et fonctionnalités premium"
+  },
+  join_travelers: {
+    key: "join_travelers",
+    en: "Join thousands of travelers who trust our comprehensive guide for their Vietnam adventures.",
+    vi: "Tham gia cùng hàng nghìn du khách tin tưởng hướng dẫn toàn diện của chúng tôi cho cuộc phiêu lưu Việt Nam.",
+    zh: "加入数千名信任我们全面指南的旅行者，开始您的越南冒险。",
+    es: "Únete a miles de viajeros que confían en nuestra guía completa para sus aventuras en Vietnam.",
+    fr: "Rejoignez des milliers de voyageurs qui font confiance à notre guide complet pour leurs aventures au Vietnam."
+  },
+  sixteen_destinations: {
+    key: "sixteen_destinations",
+    en: "16 Destinations",
+    vi: "16 Điểm Đến",
+    zh: "16个目的地",
+    es: "16 Destinos",
+    fr: "16 Destinations"
+  },
+  ho_chi_minh_hanoi: {
+    key: "ho_chi_minh_hanoi",
+    en: "Ho Chi Minh City, Hanoi, Halong Bay & more",
+    vi: "TP. Hồ Chí Minh, Hà Nội, Vịnh Hạ Long & hơn thế nữa",
+    zh: "胡志明市、河内、下龙湾等",
+    es: "Ciudad Ho Chi Minh, Hanoi, Bahía de Halong y más",
+    fr: "Hô Chi Minh-Ville, Hanoi, Baie d'Ha Long et plus"
+  },
+  smart_planning: {
+    key: "smart_planning",
+    en: "Smart Planning",
+    vi: "Lập Kế Hoạch Thông Minh",
+    zh: "智能规划",
+    es: "Planificación Inteligente",
+    fr: "Planification Intelligente"
+  },
+  seasonal_recommendations: {
+    key: "seasonal_recommendations",
+    en: "Seasonal recommendations & itineraries",
+    vi: "Đề xuất theo mùa & lịch trình",
+    zh: "季节性推荐和行程",
+    es: "Recomendaciones estacionales e itinerarios",
+    fr: "Recommandations saisonnières et itinéraires"
+  },
+  local_cuisine: {
+    key: "local_cuisine",
+    en: "Local Cuisine",
+    vi: "Ẩm Thực Địa Phương",
+    zh: "当地美食",
+    es: "Cocina Local",
+    fr: "Cuisine Locale"
+  },
+  authentic_restaurants: {
+    key: "authentic_restaurants",
+    en: "Authentic restaurants & street food",
+    vi: "Nhà hàng chính thống & ẩm thực đường phố",
+    zh: "正宗餐厅和街头美食",
+    es: "Restaurantes auténticos y comida callejera",
+    fr: "Restaurants authentiques et street food"
+  },
+  transport_guide: {
+    key: "transport_guide",
+    en: "Transport Guide",
+    vi: "Hướng Dẫn Giao Thông",
+    zh: "交通指南",
+    es: "Guía de Transporte",
+    fr: "Guide de Transport"
+  },
+  transport_options: {
+    key: "transport_options",
+    en: "Taxis, buses, motorbikes & more",
+    vi: "Taxi, xe buýt, xe máy & hơn thế nữa",
+    zh: "出租车、公交车、摩托车等",
+    es: "Taxis, autobuses, motocicletas y más",
+    fr: "Taxis, bus, motos et plus"
+  },
+  economic_center: {
+    key: "economic_center",
+    en: "Vietnam's economic center",
+    vi: "Trung tâm kinh tế Việt Nam",
+    zh: "越南的经济中心",
+    es: "Centro económico de Vietnam",
+    fr: "Centre économique du Vietnam"
+  },
+  unesco_heritage: {
+    key: "unesco_heritage",
+    en: "UNESCO World Heritage site",
+    vi: "Di sản thế giới UNESCO",
+    zh: "联合国教科文组织世界遗产",
+    es: "Sitio Patrimonio Mundial UNESCO",
+    fr: "Site du patrimoine mondial UNESCO"
   }
 };
 

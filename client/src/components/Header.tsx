@@ -1,10 +1,10 @@
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { MapPin, Shield, LogOut } from "lucide-react";
-import { useState } from "react";
+import { Shield, LogOut } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
+import LanguageSelector from "@/components/LanguageSelector";
+import { useTranslation } from "@/lib/translations";
 import horizontalLogo from "@assets/horizontal-rec_1751096550002.png";
 
 export default function Header() {

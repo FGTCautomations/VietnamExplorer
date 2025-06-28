@@ -11,6 +11,8 @@ import stackLogo from "@assets/stack_1751097093903.png";
 
 export default function Landing() {
   const [, setLocation] = useLocation();
+  const { t } = useTranslation();
+  
   const handleGetStarted = () => {
     // Check if user is already logged in
     if (supabase) {
@@ -35,15 +37,18 @@ export default function Landing() {
             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
               <MapPin className="text-white w-4 h-4" />
             </div>
-            <h1 className="text-lg font-bold text-darkText">Leo Loves Travel</h1>
+            <h1 className="text-lg font-bold text-darkText">{t('app_title')}</h1>
           </div>
-          <Button 
-            variant="outline" 
-            onClick={() => setLocation('/login')}
-            className="text-sm"
-          >
-            Sign In
-          </Button>
+          <div className="flex items-center space-x-2">
+            <LanguageSelector variant="compact" />
+            <Button 
+              variant="outline" 
+              onClick={() => setLocation('/login')}
+              className="text-sm"
+            >
+              {t('login')}
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -58,10 +63,10 @@ export default function Landing() {
             />
           </div>
           <h2 className="text-3xl font-bold text-darkText mb-4">
-            Your Premium Vietnam Travel Companion
+            {t('welcome')}
           </h2>
           <p className="text-gray-600 text-lg leading-relaxed">
-            Discover 16 amazing destinations with personalized itineraries, authentic local experiences, and expert travel guidance.
+            {t('discover_vietnam')}
           </p>
         </div>
 
@@ -70,39 +75,39 @@ export default function Landing() {
           <Card className="border-gray-100">
             <CardContent className="p-4 text-center">
               <MapPin className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="font-semibold text-darkText text-sm">16 Destinations</h3>
-              <p className="text-xs text-gray-600">Ho Chi Minh City, Hanoi, Halong Bay & more</p>
+              <h3 className="font-semibold text-darkText text-sm">{t('sixteen_destinations')}</h3>
+              <p className="text-xs text-gray-600">{t('ho_chi_minh_hanoi')}</p>
             </CardContent>
           </Card>
 
           <Card className="border-gray-100">
             <CardContent className="p-4 text-center">
               <Calendar className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="font-semibold text-darkText text-sm">Smart Planning</h3>
-              <p className="text-xs text-gray-600">Seasonal recommendations & itineraries</p>
+              <h3 className="font-semibold text-darkText text-sm">{t('smart_planning')}</h3>
+              <p className="text-xs text-gray-600">{t('seasonal_recommendations')}</p>
             </CardContent>
           </Card>
 
           <Card className="border-gray-100">
             <CardContent className="p-4 text-center">
               <Utensils className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="font-semibold text-darkText text-sm">Local Cuisine</h3>
-              <p className="text-xs text-gray-600">Authentic restaurants & street food</p>
+              <h3 className="font-semibold text-darkText text-sm">{t('local_cuisine')}</h3>
+              <p className="text-xs text-gray-600">{t('authentic_restaurants')}</p>
             </CardContent>
           </Card>
 
           <Card className="border-gray-100">
             <CardContent className="p-4 text-center">
               <Bus className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="font-semibold text-darkText text-sm">Transport Guide</h3>
-              <p className="text-xs text-gray-600">Taxis, buses, motorbikes & more</p>
+              <h3 className="font-semibold text-darkText text-sm">{t('transport_guide')}</h3>
+              <p className="text-xs text-gray-600">{t('transport_options')}</p>
             </CardContent>
           </Card>
         </div>
 
         {/* Sample Destinations */}
         <div className="mb-8">
-          <h3 className="font-bold text-darkText mb-4">Featured Destinations</h3>
+          <h3 className="font-bold text-darkText mb-4">{t('featured_destinations')}</h3>
           <div className="space-y-3">
             <Card className="border-gray-100 overflow-hidden">
               <div 
@@ -119,7 +124,7 @@ export default function Landing() {
               <CardContent className="p-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs text-gray-600">Vietnam's economic center</p>
+                    <p className="text-xs text-gray-600">{t('economic_center')}</p>
                   </div>
                   <div className="flex items-center">
                     <Star className="w-3 h-3 text-yellow-400 mr-1" />
@@ -144,7 +149,7 @@ export default function Landing() {
               <CardContent className="p-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs text-gray-600">UNESCO World Heritage site</p>
+                    <p className="text-xs text-gray-600">{t('unesco_heritage')}</p>
                   </div>
                   <div className="flex items-center">
                     <Star className="w-3 h-3 text-yellow-400 mr-1" />
@@ -158,37 +163,37 @@ export default function Landing() {
 
         {/* CTA */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
-          <h3 className="font-bold text-darkText mb-2">Ready to Explore Vietnam?</h3>
+          <h3 className="font-bold text-darkText mb-2">{t('ready_to_explore')}</h3>
           <p className="text-sm text-gray-600 mb-4">
-            Join thousands of travelers who trust our comprehensive guide for their Vietnam adventures.
+            {t('join_travelers')}
           </p>
           <Button 
             onClick={handleGetStarted} 
             className="w-full bg-primary hover:bg-blue-600 text-white py-3 rounded-xl font-semibold"
           >
-            Get Started - $5 Lifetime Access
+            {t('lifetime_access')}
           </Button>
         </div>
 
         {/* Features List */}
         <div className="text-left">
-          <p className="text-xs text-gray-500 mb-2">What you'll get:</p>
+          <p className="text-xs text-gray-500 mb-2">{t('what_youll_get')}</p>
           <div className="space-y-1">
             <div className="flex items-center text-xs text-gray-600">
               <div className="w-1 h-1 bg-primary rounded-full mr-2"></div>
-              <span>Detailed guides for 16 major destinations</span>
+              <span>{t('detailed_guides')}</span>
             </div>
             <div className="flex items-center text-xs text-gray-600">
               <div className="w-1 h-1 bg-primary rounded-full mr-2"></div>
-              <span>Multi-language support (English, Vietnamese, Chinese)</span>
+              <span>{t('multilingual_support')}</span>
             </div>
             <div className="flex items-center text-xs text-gray-600">
               <div className="w-1 h-1 bg-primary rounded-full mr-2"></div>
-              <span>Personalized travel period recommendations</span>
+              <span>{t('personalized_recommendations')}</span>
             </div>
             <div className="flex items-center text-xs text-gray-600">
               <div className="w-1 h-1 bg-primary rounded-full mr-2"></div>
-              <span>Offline access and premium features</span>
+              <span>{t('offline_premium')}</span>
             </div>
           </div>
         </div>
