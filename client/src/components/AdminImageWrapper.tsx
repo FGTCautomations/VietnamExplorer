@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import ImageReplaceOverlay from './ImageReplaceOverlay';
+import { useTranslation } from '@/lib/translationSystem';
 
 interface AdminImageWrapperProps {
   children: React.ReactElement;

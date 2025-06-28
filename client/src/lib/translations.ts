@@ -290,6 +290,88 @@ export const baseTranslations: Record<string, Translation> = {
     es: "Guardando...",
     fr: "Enregistrement..."
   },
+  // Currency converter
+  "currency.converter": {
+    key: "currency.converter",
+    en: "Currency Converter",
+    vi: "Chuyển Đổi Tiền Tệ",
+    zh: "货币转换器",
+    es: "Convertidor de Moneda",
+    fr: "Convertisseur de Devises"
+  },
+  "currency.updated": {
+    key: "currency.updated",
+    en: "Updated",
+    vi: "Đã Cập Nhật",
+    zh: "已更新",
+    es: "Actualizado",
+    fr: "Mis à jour"
+  },
+  "currency.exchange_rates": {
+    key: "currency.exchange_rates",
+    en: "Exchange rates from European Central Bank & Bank of Vietnam",
+    vi: "Tỷ giá hối đoái từ Ngân hàng Trung ương Châu Âu & Ngân hàng Nhà nước Việt Nam",
+    zh: "汇率来自欧洲央行和越南国家银行",
+    es: "Tipos de cambio del Banco Central Europeo y Banco de Vietnam",
+    fr: "Taux de change de la Banque Centrale Européenne et Banque du Vietnam"
+  },
+  "currency.from": {
+    key: "currency.from",
+    en: "From",
+    vi: "Từ",
+    zh: "从",
+    es: "De",
+    fr: "De"
+  },
+  // Photos tab
+  "photos.my_vietnam_photos": {
+    key: "photos.my_vietnam_photos",
+    en: "My Vietnam Photos",
+    vi: "Ảnh Việt Nam Của Tôi",
+    zh: "我的越南照片",
+    es: "Mis Fotos de Vietnam",
+    fr: "Mes Photos du Vietnam"
+  },
+  "photos.add": {
+    key: "photos.add",
+    en: "Add",
+    vi: "Thêm",
+    zh: "添加",
+    es: "Agregar",
+    fr: "Ajouter"
+  },
+  "photos.upload_photos": {
+    key: "photos.upload_photos",
+    en: "Upload Photos",
+    vi: "Tải Lên Ảnh",
+    zh: "上传照片",
+    es: "Subir Fotos",
+    fr: "Télécharger des Photos"
+  },
+  "photos.caption_optional": {
+    key: "photos.caption_optional",
+    en: "Caption (optional)",
+    vi: "Chú Thích (tùy chọn)",
+    zh: "标题（可选）",
+    es: "Leyenda (opcional)",
+    fr: "Légende (optionnel)"
+  },
+  "photos.describe_photo": {
+    key: "photos.describe_photo",
+    en: "Describe your photo...",
+    vi: "Mô tả ảnh của bạn...",
+    zh: "描述你的照片...",
+    es: "Describe tu foto...",
+    fr: "Décris ta photo..."
+  },
+  "photos.select_photos": {
+    key: "photos.select_photos",
+    en: "Select Photos",
+    vi: "Chọn Ảnh",
+    zh: "选择照片",
+    es: "Seleccionar Fotos",
+    fr: "Sélectionner des Photos"
+  },
   featured_destinations: {
     key: "featured_destinations",
     en: "Featured Destinations",

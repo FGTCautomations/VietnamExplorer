@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "@/lib/translationSystem";
 import { 
   Users, 
   AlertTriangle, 
@@ -22,6 +23,7 @@ import {
 } from "lucide-react";
 
 export default function CultureTab() {
+  const { t } = useTranslation();
   const [openSections, setOpenSections] = useState<Set<string>>(new Set(['intro']));
 
   const toggleSection = (sectionId: string) => {

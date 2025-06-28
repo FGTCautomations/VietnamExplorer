@@ -265,7 +265,7 @@ export default function PhotosTab() {
                   </div>
                   <div>
                     <Label htmlFor="photo-file" className="text-sm font-medium">
-                      Select Photos
+                      {t('photos.select_photos')}
                     </Label>
                     <Input
                       id="photo-file"
