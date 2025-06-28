@@ -1374,7 +1374,7 @@ export const fallbackAttractions = [
     category: "Natural Wonder",
     rating: "4.7",
     imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
-    price: "500,000 VND",
+    price: "600,000 VND",
     websiteUrl: null,
     createdAt: new Date('2024-01-01')
   },
@@ -1424,7 +1424,7 @@ export const fallbackAttractions = [
     category: "Mountain",
     rating: "4.6",
     imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
-    price: "700,000 VND cable car",
+    price: "800,000 VND cable car",
     websiteUrl: null,
     createdAt: new Date('2024-01-01')
   },
@@ -1436,7 +1436,7 @@ export const fallbackAttractions = [
     category: "Cultural Village",
     rating: "4.4",
     imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
-    price: "70,000 VND",
+    price: "100,000 VND",
     websiteUrl: null,
     createdAt: new Date('2024-01-01')
   },
