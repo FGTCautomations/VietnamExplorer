@@ -8,7 +8,7 @@ export const HARDCODED_IMAGE_URLS: Record<string, string> = {
   'destination-2': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//hanoi.jpg', // Hanoi
   'destination-3': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//Ha%20long%20bay%20stock.jpg', // Da Nang
   'destination-4': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//Hoi%20An%20Bridge.jpeg', // Hoi An
-  'destination-5': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//ChatGPT%20Image%2027%20mei%202025,%2010_54_29.png', // Nha Trang
+  'destination-5': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//indiginous%20lady%20mountains%202%20AI.png', // Nha Trang
   'destination-6': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//Da%20Nang.png', // Phu Quoc
   
   // Restaurant images

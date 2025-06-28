@@ -525,7 +525,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/destinations/:id/attractions', async (req, res) => {
     try {
-      const destinationId = parseInt(req.params.id);
+      const param = req.params.id;
+      let destinationId: number;
+      
+      // Handle both slug and numeric ID
+      if (isNaN(parseInt(param))) {
+        // It's a slug, look up the destination ID
+        try {
+          const destination = await storage.getDestinationBySlug(param);
+          destinationId = destination?.id;
+        } catch (dbError) {
+          console.log("Database unavailable, using fallback destination for slug:", param);
+          const destination = fallbackDestinations.find(d => d.slug === param);
+          destinationId = destination?.id;
+        }
+      } else {
+        destinationId = parseInt(param);
+      }
+      
+      if (!destinationId) {
+        return res.status(404).json({ message: "Destination not found" });
+      }
+      
       const cacheKey = `attractions-dest-${destinationId}`;
       
       let attractions = appCache.get(cacheKey);
@@ -534,8 +555,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           attractions = await storage.getAttractionsByDestination(destinationId);
           appCache.set(cacheKey, attractions, 3 * 60 * 1000);
         } catch (dbError) {
-          console.log("Database unavailable, using empty attractions array");
-          attractions = [];
+          console.log("Database unavailable, using fallback attractions for destination:", destinationId);
+          attractions = fallbackAttractions.filter(a => a.destinationId === destinationId);
           appCache.set(cacheKey, attractions, 30 * 1000);
         }
       }
