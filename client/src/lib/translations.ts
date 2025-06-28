@@ -268,6 +268,198 @@ export const baseTranslations: Record<string, Translation> = {
     es: "Gestión de Contenido",
     fr: "Gestion de Contenu"
   },
+
+  // Restaurant Categories
+  "restaurant.category.street_food": {
+    key: "restaurant.category.street_food",
+    en: "Street Food",
+    vi: "Ẩm Thực Đường Phố",
+    zh: "街头美食",
+    es: "Comida Callejera",
+    fr: "Street Food"
+  },
+  "restaurant.category.fine_dining": {
+    key: "restaurant.category.fine_dining",
+    en: "Fine Dining",
+    vi: "Nhà Hàng Cao Cấp",
+    zh: "高级餐厅",
+    es: "Alta Cocina",
+    fr: "Gastronomie"
+  },
+  "restaurant.category.traditional": {
+    key: "restaurant.category.traditional",
+    en: "Traditional",
+    vi: "Truyền Thống",
+    zh: "传统",
+    es: "Tradicional",
+    fr: "Traditionnel"
+  },
+  "restaurant.category.international": {
+    key: "restaurant.category.international",
+    en: "International",
+    vi: "Quốc Tế",
+    zh: "国际",
+    es: "Internacional",
+    fr: "International"
+  },
+  "restaurant.category.cafe": {
+    key: "restaurant.category.cafe",
+    en: "Cafe",
+    vi: "Quán Cà Phê",
+    zh: "咖啡厅",
+    es: "Café",
+    fr: "Café"
+  },
+
+  // Food Tab Headers
+  "food.top_restaurants": {
+    key: "food.top_restaurants",
+    en: "Top Restaurants",
+    vi: "Nhà Hàng Hàng Đầu",
+    zh: "顶级餐厅",
+    es: "Mejores Restaurantes",
+    fr: "Meilleurs Restaurants"
+  },
+  "food.dining_culture": {
+    key: "food.dining_culture",
+    en: "🍽️ Dining Culture",
+    vi: "🍽️ Văn Hóa Ẩm Thực",
+    zh: "🍽️ 餐饮文化",
+    es: "🍽️ Cultura Gastronómica",
+    fr: "🍽️ Culture Culinaire"
+  },
+
+  // Dining Culture Tips
+  "food.street_food_etiquette": {
+    key: "food.street_food_etiquette",
+    en: "Street Food Etiquette",
+    vi: "Phép Lịch Sự Ăn Đường Phố",
+    zh: "街头美食礼仪",
+    es: "Etiqueta de Comida Callejera",
+    fr: "Étiquette Street Food"
+  },
+  "food.street_food_tip": {
+    key: "food.street_food_tip",
+    en: "Sit on low plastic stools and eat quickly. It's normal to share tables with strangers.",
+    vi: "Ngồi trên ghế nhựa thấp và ăn nhanh. Bình thường khi chia sẻ bàn với người lạ.",
+    zh: "坐在低矮的塑料凳上快速用餐。与陌生人共桌是正常的。",
+    es: "Siéntate en taburetes de plástico bajos y come rápido. Es normal compartir mesa con extraños.",
+    fr: "Asseyez-vous sur des tabourets en plastique bas et mangez rapidement. Il est normal de partager des tables avec des inconnus."
+  },
+  "food.chopstick_tips": {
+    key: "food.chopstick_tips",
+    en: "Chopstick Tips",
+    vi: "Mẹo Dùng Đũa",
+    zh: "筷子技巧",
+    es: "Consejos para Palillos",
+    fr: "Conseils pour Baguettes"
+  },
+  "food.chopstick_tip": {
+    key: "food.chopstick_tip",
+    en: "Never stick chopsticks upright in rice. Use spoon and chopsticks together for soup dishes.",
+    vi: "Không bao giờ cắm đũa thẳng đứng vào cơm. Dùng thìa và đũa cùng nhau cho món súp.",
+    zh: "永远不要将筷子直立插在米饭中。汤类菜肴要同时使用勺子和筷子。",
+    es: "Nunca claves los palillos verticalmente en el arroz. Usa cuchara y palillos juntos para platos de sopa.",
+    fr: "Ne jamais planter les baguettes droites dans le riz. Utilisez cuillère et baguettes ensemble pour les soupes."
+  },
+  "food.payment": {
+    key: "food.payment",
+    en: "Payment",
+    vi: "Thanh Toán",
+    zh: "付款",
+    es: "Pago",
+    fr: "Paiement"
+  },
+  "food.payment_tip": {
+    key: "food.payment_tip",
+    en: "Many street food vendors only accept cash. Tipping is not required but appreciated.",
+    vi: "Nhiều quầy đường phố chỉ nhận tiền mặt. Không bắt buộc boa nhưng được đánh giá cao.",
+    zh: "许多街头小贩只接受现金。小费不是必需的，但受到赞赏。",
+    es: "Muchos vendedores callejeros solo aceptan efectivo. Las propinas no son obligatorias pero se agradecen.",
+    fr: "Beaucoup de vendeurs de rue n'acceptent que les espèces. Le pourboire n'est pas requis mais apprécié."
+  },
+  "food.best_times": {
+    key: "food.best_times",
+    en: "Best Times",
+    vi: "Thời Gian Tốt Nhất",
+    zh: "最佳时间",
+    es: "Mejores Horarios",
+    fr: "Meilleurs Moments"
+  },
+  "food.best_times_tip": {
+    key: "food.best_times_tip",
+    en: "Street food is freshest in morning and evening. Avoid lunch rush for better service.",
+    vi: "Thức ăn đường phố tươi nhất vào sáng và tối. Tránh giờ ăn trưa để có dịch vụ tốt hơn.",
+    zh: "街头美食在早晨和傍晚最新鲜。避开午餐高峰以获得更好的服务。",
+    es: "La comida callejera está más fresca por la mañana y la tarde. Evita la hora del almuerzo para mejor servicio.",
+    fr: "La street food est plus fraîche le matin et le soir. Évitez l'heure du déjeuner pour un meilleur service."
+  },
+
+  // Admin Section Labels
+  "admin.destinations": {
+    key: "admin.destinations",
+    en: "Destinations",
+    vi: "Điểm Đến",
+    zh: "目的地",
+    es: "Destinos",
+    fr: "Destinations"
+  },
+  "admin.attractions": {
+    key: "admin.attractions",
+    en: "Attractions",
+    vi: "Điểm Tham Quan",
+    zh: "景点",
+    es: "Atracciones",
+    fr: "Attractions"
+  },
+  "admin.restaurants": {
+    key: "admin.restaurants",
+    en: "Restaurants",
+    vi: "Nhà Hàng",
+    zh: "餐厅",
+    es: "Restaurantes",
+    fr: "Restaurants"
+  },
+  "admin.festivals": {
+    key: "admin.festivals",
+    en: "Festivals",
+    vi: "Lễ Hội",
+    zh: "节庆",
+    es: "Festivales",
+    fr: "Festivals"
+  },
+  "admin.transport": {
+    key: "admin.transport",
+    en: "Transport",
+    vi: "Giao Thông",
+    zh: "交通",
+    es: "Transporte",
+    fr: "Transport"
+  },
+  "admin.translations": {
+    key: "admin.translations",
+    en: "Translations",
+    vi: "Dịch Thuật",
+    zh: "翻译",
+    es: "Traducciones",
+    fr: "Traductions"
+  },
+  "admin.images": {
+    key: "admin.images",
+    en: "Images",
+    vi: "Hình Ảnh",
+    zh: "图片",
+    es: "Imágenes",
+    fr: "Images"
+  },
+  "admin.users": {
+    key: "admin.users",
+    en: "Users",
+    vi: "Người Dùng",
+    zh: "用户",
+    es: "Usuarios",
+    fr: "Utilisateurs"
+  },
   admin: {
     key: "admin",
     en: "Admin",

@@ -167,7 +167,7 @@ export default function FoodTab() {
 
           {/* Top Restaurants */}
           <div className="space-y-3">
-            <h4 className="font-semibold text-darkText">Top Restaurants</h4>
+            <h4 className="font-semibold text-darkText">{t('food.top_restaurants')}</h4>
             
             {topRestaurants.map((restaurant) => (
               <div 
@@ -184,9 +184,9 @@ export default function FoodTab() {
                     </div>
                   )}
                 </div>
-                <p className="text-xs text-gray-600 mb-2">{restaurant.descriptionKey}</p>
+                <p className="text-xs text-gray-600 mb-2">{translateRestaurant(restaurant).translatedDescription}</p>
                 <Badge className={`text-xs ${getCategoryColor(restaurant.category)}`}>
-                  {restaurant.category}
+                  {t(`restaurant.category.${restaurant.category.toLowerCase().replace(' ', '_')}`)}
                 </Badge>
               </div>
             ))}
@@ -197,27 +197,27 @@ export default function FoodTab() {
       {/* Food Culture Tips */}
       <Card className="bg-white shadow-sm border border-gray-100 mb-4">
         <CardContent className="p-4">
-          <h3 className="font-bold text-darkText mb-3">🍽️ Dining Culture</h3>
+          <h3 className="font-bold text-darkText mb-3">{t('food.dining_culture')}</h3>
           
           <div className="space-y-3 text-sm">
             <div className="p-3 bg-blue-50 rounded-lg">
-              <h4 className="font-medium text-blue-800 mb-1">Street Food Etiquette</h4>
-              <p className="text-blue-700">Sit on low plastic stools and eat quickly. It's normal to share tables with strangers.</p>
+              <h4 className="font-medium text-blue-800 mb-1">{t('food.street_food_etiquette')}</h4>
+              <p className="text-blue-700">{t('food.street_food_tip')}</p>
             </div>
             
             <div className="p-3 bg-green-50 rounded-lg">
-              <h4 className="font-medium text-green-800 mb-1">Chopstick Tips</h4>
-              <p className="text-green-700">Never stick chopsticks upright in rice. Use spoon and chopsticks together for soup dishes.</p>
+              <h4 className="font-medium text-green-800 mb-1">{t('food.chopstick_tips')}</h4>
+              <p className="text-green-700">{t('food.chopstick_tip')}</p>
             </div>
             
             <div className="p-3 bg-yellow-50 rounded-lg">
-              <h4 className="font-medium text-yellow-800 mb-1">Payment</h4>
-              <p className="text-yellow-700">Many street food vendors only accept cash. Tipping is not required but appreciated.</p>
+              <h4 className="font-medium text-yellow-800 mb-1">{t('food.payment')}</h4>
+              <p className="text-yellow-700">{t('food.payment_tip')}</p>
             </div>
             
             <div className="p-3 bg-purple-50 rounded-lg">
-              <h4 className="font-medium text-purple-800 mb-1">Best Times</h4>
-              <p className="text-purple-700">Street food is freshest in morning and evening. Avoid lunch rush for better service.</p>
+              <h4 className="font-medium text-purple-800 mb-1">{t('food.best_times')}</h4>
+              <p className="text-purple-700">{t('food.best_times_tip')}</p>
             </div>
           </div>
         </CardContent>
