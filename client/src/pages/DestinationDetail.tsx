@@ -11,6 +11,8 @@ import FestivalModal from "@/components/FestivalModal";
 import RestaurantModal from "@/components/RestaurantModal";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
 import { getDestinationImageUrl } from "@/lib/imageUrls";
+import { Footer } from "@/components/Footer";
+import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
 
 const getMonthName = (month: number): string => {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -153,28 +155,35 @@ export default function DestinationDetail() {
   }
 
   return (
-    <div className="max-w-md mx-auto px-4 py-4">
-      {/* Header with back button */}
-      <div className="flex items-center mb-4">
-        <Button 
-          variant="ghost" 
-          size="sm"
-          onClick={() => setLocation("/")}
-          className="mr-2"
-        >
-          <ArrowLeft className="w-4 h-4" />
-        </Button>
-        <h1 className="text-lg font-bold text-darkText">Destination Details</h1>
+    <div className="max-w-md mx-auto">
+      {/* Header with logo and back button */}
+      <div className="bg-white px-4 py-3 border-b border-gray-100">
+        <div className="flex items-center justify-between">
+          <Button 
+            variant="ghost" 
+            size="sm"
+            onClick={() => setLocation("/")}
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </Button>
+          <img 
+            src={horizontalLogo} 
+            alt="Leo Loves Travel" 
+            className="h-6 w-auto object-contain"
+          />
+          <div className="w-10"></div> {/* Spacer for centering */}
+        </div>
       </div>
 
-      {/* Hero Image and Title */}
-      <div className="mb-6">
-        <AdminImageWrapper
-          imageId={(destination as any)?.id}
-          imageUrl={getDestinationImageUrl((destination as any)?.id) || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"}
-          category="destinations"
-          className="w-full h-48 overflow-hidden rounded-2xl mb-4"
-        >
+      <div className="px-4 py-4">
+        {/* Hero Image and Title */}
+        <div className="mb-6">
+          <AdminImageWrapper
+            imageId={(destination as any)?.id}
+            imageUrl={getDestinationImageUrl((destination as any)?.id) || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"}
+            category="destinations"
+            className="w-full h-48 overflow-hidden rounded-2xl mb-4"
+          >
           <img 
             src={getDestinationImageUrl((destination as any)?.id) || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"} 
             alt={(destination as any)?.nameKey || (destination as any)?.name_key}
@@ -448,6 +457,9 @@ export default function DestinationDetail() {
         isOpen={isRestaurantModalOpen}
         onClose={() => setIsRestaurantModalOpen(false)}
       />
+      </div>
+      
+      <Footer />
     </div>
   );
 }
