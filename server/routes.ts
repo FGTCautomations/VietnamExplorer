@@ -646,20 +646,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
               const festivalStartDay = festival.startDay;
               const festivalEndDay = festival.endDay;
               
-              // Simple overlap check: festival starts before user period ends AND festival ends after user period starts
-              if (festivalStartMonth < userStartMonth || festivalEndMonth > userEndMonth) {
-                return false;
-              }
+              // Convert to comparable dates (month * 100 + day for simple comparison)
+              const userStart = userStartMonth * 100 + userStartDay;
+              const userEnd = userEndMonth * 100 + userEndDay;
+              const festivalStart = festivalStartMonth * 100 + festivalStartDay;
+              const festivalEnd = festivalEndMonth * 100 + festivalEndDay;
               
-              if (festivalStartMonth === userStartMonth && festivalStartDay < userStartDay) {
-                return false;
-              }
-              
-              if (festivalEndMonth === userEndMonth && festivalEndDay > userEndDay) {
-                return false;
-              }
-              
-              return true;
+              // Festival overlaps if: festival starts before user period ends AND festival ends after user period starts
+              return festivalStart <= userEnd && festivalEnd >= userStart;
             });
           }
           
