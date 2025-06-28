@@ -97,7 +97,7 @@ export default function TravelPeriodSelector() {
     } else if (month >= 9 && month <= 11) {
       return "🍂 Autumn weather - ideal for trekking and sightseeing!";
     } else {
-      return "❄️ Winter season - perfect for cool mountain escapes!";
+      return t('travel.winter_season');
     }
   };
 
@@ -116,13 +116,13 @@ export default function TravelPeriodSelector() {
         <CardContent className="p-4">
           <h3 className="font-semibold text-darkText mb-3 flex items-center">
             <Calendar className="text-primary w-5 h-5 mr-2" />
-            Your Travel Period
+            {t('travel.your_travel_period')}
           </h3>
           
           <div className="grid grid-cols-2 gap-3 mb-3">
             <div>
               <Label htmlFor="startDate" className="text-xs text-gray-600 mb-1 block">
-                Start Date
+                {t('travel.start_date')}
               </Label>
               <Input
                 id="startDate"
@@ -134,7 +134,7 @@ export default function TravelPeriodSelector() {
             </div>
             <div>
               <Label htmlFor="endDate" className="text-xs text-gray-600 mb-1 block">
-                End Date
+                {t('travel.end_date')}
               </Label>
               <Input
                 id="endDate"

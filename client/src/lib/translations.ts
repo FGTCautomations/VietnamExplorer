@@ -684,6 +684,80 @@ export const baseTranslations: Record<string, Translation> = {
     es: "Pago seguro con tecnología de Stripe. Pago único, acceso de por vida.",
     fr: "Paiement sécurisé par Stripe. Paiement unique, accès à vie."
   },
+
+  // Travel Period Translations
+  "travel.your_travel_period": {
+    key: "travel.your_travel_period",
+    en: "Your Travel Period",
+    vi: "Thời Gian Du Lịch Của Bạn",
+    zh: "您的旅行期间",
+    es: "Tu Período de Viaje",
+    fr: "Votre Période de Voyage"
+  },
+  "travel.start_date": {
+    key: "travel.start_date",
+    en: "Start Date",
+    vi: "Ngày Bắt Đầu",
+    zh: "开始日期",
+    es: "Fecha de Inicio",
+    fr: "Date de Début"
+  },
+  "travel.end_date": {
+    key: "travel.end_date",
+    en: "End Date",
+    vi: "Ngày Kết Thúc",
+    zh: "结束日期",
+    es: "Fecha de Fin",
+    fr: "Date de Fin"
+  },
+  "travel.winter_season": {
+    key: "travel.winter_season",
+    en: "Winter season - perfect for cool mountain escapes!",
+    vi: "Mùa đông - hoàn hảo cho những chuyến đi núi mát mẻ!",
+    zh: "冬季 - 完美的清凉山区度假!",
+    es: "Temporada de invierno - ¡perfecto para escapadas frescas en las montañas!",
+    fr: "Saison d'hiver - parfait pour les escapades fraîches en montagne!"
+  },
+  "search.destinations": {
+    key: "search.destinations",
+    en: "Search destinations...",
+    vi: "Tìm kiếm điểm đến...",
+    zh: "搜索目的地...",
+    es: "Buscar destinos...",
+    fr: "Rechercher des destinations..."
+  },
+  "destinations.featured": {
+    key: "destinations.featured",
+    en: "Featured Destinations",
+    vi: "Điểm Đến Nổi Bật",
+    zh: "精选目的地",
+    es: "Destinos Destacados",
+    fr: "Destinations Vedettes"
+  },
+  "destinations.all": {
+    key: "destinations.all",
+    en: "All Destinations",
+    vi: "Tất Cả Điểm Đến",
+    zh: "所有目的地",
+    es: "Todos los Destinos",
+    fr: "Toutes les Destinations"
+  },
+  "destinations.featured_badge": {
+    key: "destinations.featured_badge",
+    en: "Featured",
+    vi: "Nổi Bật",
+    zh: "精选",
+    es: "Destacado",
+    fr: "Vedette"
+  },
+  "common.attractions": {
+    key: "common.attractions",
+    en: "attractions",
+    vi: "điểm tham quan",
+    zh: "景点",
+    es: "atracciones",
+    fr: "attractions"
+  },
   admin: {
     key: "admin",
     en: "Admin",

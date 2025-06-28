@@ -147,7 +147,7 @@ export default function DestinationsTab() {
 
       {/* Featured Destinations */}
       <div className="mb-6">
-        <h3 className="font-bold text-darkText mb-3">🌟 {t('destinations.top_destinations')}</h3>
+        <h3 className="font-bold text-darkText mb-3">🌟 {t('destinations.featured')}</h3>
         
         <div className="space-y-4">
           {((featuredDestinations as any[]).length > 0 ? (featuredDestinations as any[]) : filteredDestinations).map((destination: any) => (
@@ -196,7 +196,7 @@ export default function DestinationsTab() {
 
       {/* All Destinations Grid */}
       <div className="mb-6">
-        <h3 className="font-bold text-darkText mb-3">🗺️ All Destinations</h3>
+        <h3 className="font-bold text-darkText mb-3">🗺️ {t('destinations.all')}</h3>
         <div className="grid grid-cols-2 gap-3">
           {mockOtherDestinations.map((destination: any, index: number) => (
             <Card 
