@@ -227,7 +227,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Admin user management routes
-  app.get('/api/admin/users', isAuthenticated, async (req, res) => {
+  app.get('/api/admin/users', supabaseAuth, async (req, res) => {
     try {
       const users = await storage.getAllUsers();
       res.json(users);
@@ -237,7 +237,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/admin/users', isAuthenticated, async (req, res) => {
+  app.post('/api/admin/users', supabaseAuth, async (req, res) => {
     try {
       const { email, password, firstName, lastName, isAdmin, hasPaidAccess } = req.body;
       
@@ -257,7 +257,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.put('/api/admin/users/:id', isAuthenticated, async (req, res) => {
+  app.put('/api/admin/users/:id', supabaseAuth, async (req, res) => {
     try {
       const { id } = req.params;
       const userData = req.body;
@@ -270,7 +270,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete('/api/admin/users/:id', isAuthenticated, async (req, res) => {
+  app.delete('/api/admin/users/:id', supabaseAuth, async (req, res) => {
     try {
       const { id } = req.params;
       await storage.deleteUser(id);

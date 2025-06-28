@@ -34,29 +34,8 @@ export default function TabBasedContentManager({ onBack }: Props) {
   });
 
   // Fetch users with proper authentication
-  const { data: users = [], isLoading: usersLoading, error: usersError } = useQuery({
+  const { data: users = [], isLoading: usersLoading, error: usersError } = useQuery<any[]>({
     queryKey: ['/api/admin/users'],
-    queryFn: async () => {
-      if (!supabase) throw new Error('Supabase not configured');
-      
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session?.access_token) throw new Error('No authentication token');
-      
-      const response = await fetch('/api/admin/users', {
-        method: 'GET',
-        headers: {
-          'Authorization': `Bearer ${session.access_token}`,
-          'Content-Type': 'application/json'
-        },
-      });
-      
-      if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(`Failed to fetch users: ${response.status} ${errorText}`);
-      }
-      
-      return response.json();
-    },
     retry: false,
     enabled: activeTab === 'users'
   });
