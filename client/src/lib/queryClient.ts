@@ -14,12 +14,9 @@ async function getAuthHeaders(): Promise<Record<string, string>> {
   try {
     const { data: { session } } = await supabase.auth.getSession();
     if (session?.access_token) {
-      console.log('Adding auth header with token:', session.access_token.substring(0, 20) + '...');
       return {
         'Authorization': `Bearer ${session.access_token}`,
       };
-    } else {
-      console.log('No session or access token found');
     }
   } catch (error) {
     console.error('Error getting auth headers:', error);

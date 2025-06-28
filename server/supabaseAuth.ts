@@ -40,7 +40,7 @@ export interface AuthUser {
 export const isAuthenticated: RequestHandler = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
-    console.log('Auth header received:', authHeader ? 'Bearer token present' : 'No authorization header');
+
     
     if (!authHeader?.startsWith('Bearer ')) {
       return res.status(401).json({ message: 'No token provided' });
