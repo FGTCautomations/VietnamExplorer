@@ -106,7 +106,7 @@ export default function TravelPeriodSelector() {
         <img 
           src="https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images/logo/stack.png"
           alt="Leo Loves Travel"
-          className="w-full max-w-sm h-auto"
+          className="w-full max-w-xs h-auto"
         />
       </div>
       

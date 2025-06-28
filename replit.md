@@ -111,6 +111,13 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- June 28, 2025: **Logo Size Adjustment & Enhanced Travel Period Persistence**
+  - Reduced Leo Loves Travel logo size by half (from max-w-sm to max-w-xs) in travel period component
+  - Enhanced travel period persistence with improved fallback cache system and default dates
+  - Travel dates now automatically save to database with persistent cache backup for reliability
+  - Default dates (Feb 1 - Mar 1, 2026) provide consistent user experience across sessions
+  - Logo positioning remains centered above travel period selector with appropriate spacing
+
 - June 28, 2025: **Complete Tab-Based Content Management System with Database Operations**
   - Created comprehensive TabBasedContentManager component with organized tabs for all content types
   - Implemented complete CRUD operations that connect to actual Supabase database
