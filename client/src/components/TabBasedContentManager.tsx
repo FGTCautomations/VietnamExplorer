@@ -57,7 +57,7 @@ export default function TabBasedContentManager({ onBack }: Props) {
       return response.json();
     },
     retry: false,
-    enabled: activeTab === 'users'
+    enabled: activeTab === 'users' && !!supabase
   });
 
   // Fetch restaurants with destination filter
