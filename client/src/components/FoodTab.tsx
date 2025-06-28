@@ -218,6 +218,18 @@ export default function FoodTab() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Restaurant Modal */}
+      {selectedRestaurant && (
+        <RestaurantModal
+          restaurant={selectedRestaurant}
+          isOpen={isModalOpen}
+          onClose={() => {
+            setIsModalOpen(false);
+            setSelectedRestaurant(null);
+          }}
+        />
+      )}
     </div>
   );
 }

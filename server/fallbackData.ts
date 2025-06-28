@@ -1200,7 +1200,7 @@ export const fallbackAttractions = [
     category: "Historic Site",
     rating: "4.4",
     imageUrl: "https://images.unsplash.com/photo-1588756492515-b8e5c31e82cf?auto=format&fit=crop&w=800&q=80",
-    price: "65,000 VND",
+    price: "30,000 VND",
     websiteUrl: null,
     createdAt: new Date('2024-01-01')
   },
@@ -1212,7 +1212,7 @@ export const fallbackAttractions = [
     category: "Historic Site",
     rating: "4.5",
     imageUrl: "https://images.unsplash.com/photo-1588756492515-b8e5c31e82cf?auto=format&fit=crop&w=800&q=80",
-    price: "150,000 VND",
+    price: "120,000 VND",
     websiteUrl: null,
     createdAt: new Date('2024-01-01')
   },
@@ -1250,7 +1250,7 @@ export const fallbackAttractions = [
     category: "Temple",
     rating: "4.5",
     imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
-    price: "50,000 VND",
+    price: "30,000 VND",
     websiteUrl: null,
     createdAt: new Date('2024-01-01')
   },
@@ -1424,7 +1424,7 @@ export const fallbackAttractions = [
     category: "Mountain",
     rating: "4.6",
     imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
-    price: "800,000 VND cable car",
+    price: "750,000 VND cable car",
     websiteUrl: null,
     createdAt: new Date('2024-01-01')
   },
