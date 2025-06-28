@@ -121,16 +121,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: 'Email and login code required' });
       }
 
-      // Find user with matching email and valid login code
-      const { data: profile, error } = await supabaseAdmin
-        .from('user_profiles')
-        .select('*')
-        .eq('email', email.toLowerCase())
-        .eq('login_code', loginCode.toUpperCase())
-        .gte('login_code_expiry', new Date().toISOString())
-        .single();
+      let profile = null;
 
-      if (error || !profile) {
+      try {
+        // First try to find user in database
+        const { data, error } = await supabaseAdmin
+          .from('user_profiles')
+          .select('*')
+          .eq('email', email.toLowerCase())
+          .eq('login_code', loginCode.toUpperCase())
+          .gte('login_code_expiry', new Date().toISOString())
+          .single();
+
+        if (!error && data) {
+          profile = data;
+          console.log(`Found login code in database for ${email}`);
+        }
+      } catch (dbError) {
+        console.log(`Database lookup failed for ${email}, checking cache`);
+      }
+
+      // If not found in database, check fallback cache
+      if (!profile) {
+        const cachedData = appCache.get(`login-code-${email.toLowerCase()}`) as any;
+        if (cachedData && 
+            cachedData.loginCode === loginCode.toUpperCase() && 
+            new Date(cachedData.loginCodeExpiry) > new Date()) {
+          profile = cachedData;
+          console.log(`Found login code in cache for ${email}`);
+        }
+      }
+
+      if (!profile) {
         return res.status(401).json({ message: 'Invalid login code or email' });
       }
 
@@ -238,15 +260,52 @@ export async function registerRoutes(app: Express): Promise<Server> {
           console.log(`Created new user: ${userId}`);
         }
 
-        // Update user in our users table using storage
-        await storage.upsertUser({
-          id: userId,
-          email: email.toLowerCase(),
-          isAdmin: false,
-          hasPaidAccess: true
-        });
+        // Store login code in user_profiles table for login verification
+        const loginCodeExpiry = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+        
+        try {
+          // Use a shorter timeout for Supabase operations
+          const timeoutPromise = new Promise((_, reject) => 
+            setTimeout(() => reject(new Error('Supabase operation timeout')), 8000)
+          );
+          
+          const upsertPromise = supabaseAdmin
+            .from('user_profiles')
+            .upsert({
+              id: userId,
+              email: email.toLowerCase(),
+              has_paid_access: true,
+              is_admin: false,
+              login_code: loginCode,
+              login_code_expiry: loginCodeExpiry.toISOString(),
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString()
+            });
 
-        console.log(`Updated user ${userId} payment status to true`);
+          const result = await Promise.race([upsertPromise, timeoutPromise]);
+          const upsertError = (result as any)?.error;
+
+          if (upsertError) {
+            throw upsertError;
+          }
+
+          console.log(`Stored login code ${loginCode} for user ${userId} in user_profiles table`);
+        } catch (supabaseError) {
+          console.error('Supabase storage failed, using in-memory cache:', supabaseError);
+          
+          // Store in application cache as fallback
+          appCache.set(`login-code-${email.toLowerCase()}`, {
+            userId,
+            loginCode,
+            loginCodeExpiry: loginCodeExpiry.toISOString(),
+            email: email.toLowerCase(),
+            hasPaidAccess: true,
+            isAdmin: false
+          }, 7 * 24 * 60 * 60 * 1000); // 7 days
+          
+          console.log(`Stored login code ${loginCode} for ${email} in fallback cache`);
+        }
+
         res.json({ loginCode, message: 'Payment processed successfully' });
       } catch (dbError) {
         console.error('Database operation failed:', dbError);
