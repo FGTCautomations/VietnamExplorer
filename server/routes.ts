@@ -20,6 +20,7 @@ import { supabaseStorage } from "./supabaseStorage";
 import { appCache } from "./cache";
 import { persistentImageCache } from "./persistentCache";
 import { fallbackDestinations, fallbackRestaurants, fallbackAppImages, fallbackTransportOptions } from "./fallbackData";
+import { googlePlacesService } from "./googlePlacesService";
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
@@ -585,6 +586,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const attractionId = parseInt(req.params.id);
       const cacheKey = `attraction-${attractionId}`;
+      const googleCacheKey = `attraction-google-${attractionId}`;
       
       let attraction = appCache.get(cacheKey);
       if (!attraction) {
@@ -595,7 +597,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
           }
         } catch (dbError) {
           console.log("Database unavailable, using fallback attraction data for ID:", attractionId);
-          // Use fallback attraction data if database is unavailable
           const { fallbackAttractions } = await import('./fallbackData');
           attraction = fallbackAttractions.find(a => a.id === attractionId);
         }
@@ -604,8 +605,48 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!attraction) {
         return res.status(404).json({ message: "Attraction not found" });
       }
+
+      // Try to get real-time Google Places data
+      let googleData = appCache.get(googleCacheKey);
+      if (!googleData) {
+        try {
+          const attractionName = attraction.nameKey || attraction.name_key;
+          // Get destination info to determine city
+          const destinations = await storage.getDestinations();
+          const destination = destinations.find(d => d.id === attraction.destinationId);
+          const cityName = destination?.nameKey || destination?.name_key || 'Vietnam';
+
+          const googlePlacesResult = await googlePlacesService.searchAttractions(attractionName, cityName);
+          
+          if (googlePlacesResult) {
+            googleData = {
+              website: googlePlacesResult.website,
+              openingHours: googlePlacesResult.opening_hours?.weekday_text,
+              phoneNumber: googlePlacesResult.formatted_phone_number,
+              rating: googlePlacesResult.rating,
+              userRatingsTotal: googlePlacesResult.user_ratings_total,
+              priceLevel: googlePlacesResult.price_level,
+              businessStatus: googlePlacesResult.business_status,
+              googleUrl: googlePlacesResult.url,
+              lastUpdated: new Date().toISOString()
+            };
+            
+            // Cache Google data for 30 minutes
+            appCache.set(googleCacheKey, googleData, 30 * 60 * 1000);
+            console.log(`Enhanced ${attractionName} with Google Places data: ${googleData.website ? 'has website' : 'no website'}, ${googleData.openingHours ? 'has hours' : 'no hours'}`);
+          }
+        } catch (googleError) {
+          console.error('Error fetching Google Places data for attraction:', googleError);
+        }
+      }
+
+      // Merge Google Places data with existing attraction data
+      const enhancedAttraction = googleData ? {
+        ...attraction,
+        googlePlaces: googleData
+      } : attraction;
       
-      res.json(attraction);
+      res.json(enhancedAttraction);
     } catch (error) {
       console.error("Error fetching attraction:", error);
       res.status(404).json({ message: "Attraction not found" });

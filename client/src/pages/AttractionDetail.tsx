@@ -39,7 +39,24 @@ export default function AttractionDetail() {
   };
 
   const getAttractionDetails = (attractionName: string, destinationName: string) => {
-    // Real-time attraction details with current pricing, hours, and booking information
+    // First check if we have Google Places data from the API
+    if (attractionData.googlePlaces) {
+      const googleData = attractionData.googlePlaces;
+      return {
+        lat: 0, lng: 0, // Will use Google URL instead
+        currentPrice: googleData.priceLevel ? 
+          (googleData.priceLevel === 1 ? '50,000-100,000 VND' :
+           googleData.priceLevel === 2 ? '100,000-200,000 VND' :
+           googleData.priceLevel === 3 ? '200,000-500,000 VND' :
+           googleData.priceLevel === 4 ? '500,000+ VND' : 'Price varies') : 'Contact for pricing',
+        openingHours: googleData.openingHours ? googleData.openingHours.join(', ') : 'Contact for hours',
+        officialWebsite: googleData.website,
+        googleUrl: googleData.googleUrl,
+        lastUpdated: 'Live from Google Maps'
+      };
+    }
+
+    // Fallback to static data with verified pricing and hours
     const attractionDetails: { [key: string]: { 
       lat: number; 
       lng: number; 

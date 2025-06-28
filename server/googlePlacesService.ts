@@ -16,6 +16,30 @@ interface GooglePlace {
   price_level?: number;
   website?: string;
   url: string;
+  opening_hours?: {
+    open_now: boolean;
+    weekday_text: string[];
+  };
+  business_status?: string;
+}
+
+interface GooglePlaceDetails {
+  place_id: string;
+  name: string;
+  formatted_address: string;
+  website?: string;
+  url: string;
+  opening_hours?: {
+    open_now: boolean;
+    weekday_text: string[];
+  };
+  formatted_phone_number?: string;
+  international_phone_number?: string;
+  rating: number;
+  user_ratings_total: number;
+  price_level?: number;
+  business_status?: string;
+  types: string[];
 }
 
 interface GooglePlacesResponse {
@@ -76,11 +100,12 @@ class GooglePlacesService {
     }
   }
 
-  async getPlaceDetails(placeId: string): Promise<any> {
+  async getPlaceDetails(placeId: string): Promise<GooglePlaceDetails | null> {
     if (!this.apiKey) return null;
 
     try {
-      const url = `${this.baseUrl}/details/json?place_id=${placeId}&fields=name,rating,formatted_phone_number,formatted_address,website,opening_hours,photos,url&key=${this.apiKey}`;
+      const fields = 'place_id,name,formatted_address,website,url,opening_hours,formatted_phone_number,international_phone_number,rating,user_ratings_total,price_level,business_status,types';
+      const url = `${this.baseUrl}/details/json?place_id=${placeId}&fields=${fields}&key=${this.apiKey}`;
       const response = await fetch(url);
       const data = await response.json();
 
@@ -90,6 +115,40 @@ class GooglePlacesService {
       return null;
     } catch (error) {
       console.error('Error fetching place details:', error);
+      return null;
+    }
+  }
+
+  async searchAttractions(attractionName: string, city: string): Promise<GooglePlaceDetails | null> {
+    if (!this.apiKey) {
+      console.log('No Google Places API key, skipping attraction search');
+      return null;
+    }
+
+    try {
+      // Search for the specific attraction with location context
+      const query = `${attractionName} ${city} Vietnam tourist attraction`;
+      const searchUrl = `${this.baseUrl}/textsearch/json?query=${encodeURIComponent(query)}&key=${this.apiKey}`;
+      
+      const response = await fetch(searchUrl);
+      const data: GooglePlacesResponse = await response.json();
+
+      if (data.status === 'OK' && data.results.length > 0) {
+        // Get the first (most relevant) result and fetch detailed information
+        const place = data.results[0];
+        const details = await this.getPlaceDetails(place.place_id);
+        
+        if (details) {
+          console.log(`Found Google Places data for ${attractionName}: ${details.website ? 'has website' : 'no website'}, ${details.opening_hours ? 'has hours' : 'no hours'}`);
+        }
+        
+        return details;
+      }
+      
+      console.log(`No Google Places results found for ${attractionName} in ${city}`);
+      return null;
+    } catch (error) {
+      console.error('Error searching for attraction:', error);
       return null;
     }
   }
