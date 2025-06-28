@@ -250,6 +250,24 @@ export const baseTranslations: Record<string, Translation> = {
     es: "Comenzar",
     fr: "Commencer"
   },
+
+  // Admin Panel
+  "admin.back_to_dashboard": {
+    key: "admin.back_to_dashboard",
+    en: "Back to Dashboard",
+    vi: "Quay Về Bảng Điều Khiển",
+    zh: "返回仪表板",
+    es: "Volver al Panel",
+    fr: "Retour au Tableau de Bord"
+  },
+  "admin.content_management": {
+    key: "admin.content_management",
+    en: "Content Management",
+    vi: "Quản Lý Nội Dung",
+    zh: "内容管理",
+    es: "Gestión de Contenido",
+    fr: "Gestion de Contenu"
+  },
   admin: {
     key: "admin",
     en: "Admin",

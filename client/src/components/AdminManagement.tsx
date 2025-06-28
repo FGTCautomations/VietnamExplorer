@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { useTranslation } from "@/lib/translationSystem";
 import { 
   Plus, 
   MapPin, 
@@ -38,6 +39,7 @@ export default function AdminManagement({ onBack }: AdminManagementProps) {
   const [isCreating, setIsCreating] = useState(false);
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const { t } = useTranslation();
 
   const sections = [
     { id: 'destinations' as ManagementSection, label: 'Destinations', icon: MapPin },
@@ -84,9 +86,9 @@ export default function AdminManagement({ onBack }: AdminManagementProps) {
           className="flex items-center"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to Dashboard
+          {t('admin.back_to_dashboard')}
         </Button>
-        <h2 className="text-xl font-bold text-darkText">Content Management</h2>
+        <h2 className="text-xl font-bold text-darkText">{t('admin.content_management')}</h2>
       </div>
 
       {/* Section Navigation */}
