@@ -28,7 +28,7 @@ export default function DestinationsTab() {
     setLocation(`/destinations/${destination.slug}`);
   };
 
-  // Enhanced destinations with API images
+  // Enhanced destinations using hardcoded URLs
   const mockFeaturedDestinations = [
     {
       id: 1,
@@ -52,32 +52,32 @@ export default function DestinationsTab() {
     },
     {
       id: 3,
-      slug: "halong-bay",
-      nameKey: "Hạ Long Bay",
-      descriptionKey: "UNESCO World Heritage site featuring thousands of limestone karsts and emerald waters.",
-      imageUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
-      rating: "4.9",
-      attractionCount: 8,
-      categories: ["Nature", "Cruise"]
-    },
-    {
-      id: 4,
       slug: "hoi-an",
       nameKey: "Hội An",
       descriptionKey: "Ancient trading port with well-preserved architecture, colorful lanterns, and riverside charm.",
-      imageUrl: "https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
+      imageUrl: getDestinationImageUrl(3) || "https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
       rating: "4.8",
       attractionCount: 12,
       categories: ["Ancient", "Shopping"]
+    },
+    {
+      id: 4,
+      slug: "halong-bay",
+      nameKey: "Hạ Long Bay",
+      descriptionKey: "UNESCO World Heritage site featuring thousands of limestone karsts and emerald waters.",
+      imageUrl: getDestinationImageUrl(4) || "https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
+      rating: "4.9",
+      attractionCount: 8,
+      categories: ["Nature", "Cruise"]
     }
   ];
 
   const mockOtherDestinations = [
-    { id: 6, name: "Đà Nẵng", slug: "da-nang", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 5, name: "Sapa", slug: "sapa", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 10, name: "Mekong Delta", slug: "mekong-delta", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 7, name: "Huế", slug: "hue", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 9, name: "Cần Thơ", slug: "can-tho", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 5, name: "Sapa", slug: "sapa", attractions: 12, imageUrl: getDestinationImageUrl(5) || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 6, name: "Đà Nẵng", slug: "da-nang", attractions: 12, imageUrl: getDestinationImageUrl(6) || "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 7, name: "Huế", slug: "hue", attractions: 12, imageUrl: getDestinationImageUrl(7) || "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 8, name: "Phú Quốc", slug: "phu-quoc", attractions: 12, imageUrl: getDestinationImageUrl(8) || "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 9, name: "Cần Thơ", slug: "can-tho", attractions: 12, imageUrl: getDestinationImageUrl(9) || "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
     { id: 12, name: "Hải Phòng", slug: "haiphong", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
     { id: 13, name: "Biên Hòa", slug: "bien-hoa", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
     { id: 8, name: "Ninh Bình", slug: "ninh-binh", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
