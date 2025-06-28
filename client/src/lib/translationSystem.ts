@@ -201,6 +201,264 @@ export const translations = {
     fr: 'Annuler'
   },
 
+  // Transport tab
+  'transport.download_grab': {
+    en: 'Download Grab App',
+    vi: 'Tải Ứng Dụng Grab',
+    zh: '下载Grab应用',
+    es: 'Descargar App Grab',
+    fr: 'Télécharger l\'App Grab'
+  },
+  'transport.grab_super_app': {
+    en: 'Grab - Southeast Asia\'s Super App',
+    vi: 'Grab - Siêu Ứng Dụng Đông Nam Á',
+    zh: 'Grab - 东南亚超级应用',
+    es: 'Grab - La Super App del Sudeste Asiático',
+    fr: 'Grab - La Super App de l\'Asie du Sud-Est'
+  },
+  'transport.safe_reliable': {
+    en: 'Safe, reliable transportation & food delivery',
+    vi: 'Giao thông và giao đồ ăn an toàn, đáng tin cậy',
+    zh: '安全可靠的交通和送餐服务',
+    es: 'Transporte y entrega de comida segura y confiable',
+    fr: 'Transport et livraison de nourriture sûrs et fiables'
+  },
+  'transport.app_store': {
+    en: 'App Store',
+    vi: 'App Store',
+    zh: '应用商店',
+    es: 'App Store',
+    fr: 'App Store'
+  },
+  'transport.google_play': {
+    en: 'Google Play',
+    vi: 'Google Play',
+    zh: '谷歌商店',
+    es: 'Google Play',
+    fr: 'Google Play'
+  },
+  'transport.available_cities': {
+    en: '• Available in Ho Chi Minh City, Hanoi, Da Nang & more',
+    vi: '• Có sẵn tại TP. Hồ Chí Minh, Hà Nội, Đà Nẵng và nhiều nơi khác',
+    zh: '• 在胡志明市、河内、岘港等地可用',
+    es: '• Disponible en Ciudad Ho Chi Minh, Hanoi, Da Nang y más',
+    fr: '• Disponible à Ho Chi Minh Ville, Hanoi, Da Nang et plus'
+  },
+  'transport.book_rides': {
+    en: '• Book rides, order food, and make payments',
+    vi: '• Đặt chuyến đi, gọi đồ ăn và thanh toán',
+    zh: '• 预订行程、订餐和付款',
+    es: '• Reservar viajes, pedir comida y hacer pagos',
+    fr: '• Réserver des trajets, commander de la nourriture et effectuer des paiements'
+  },
+  'transport.english_support': {
+    en: '• Supports English language for tourists',
+    vi: '• Hỗ trợ tiếng Anh cho du khách',
+    zh: '• 为游客提供英语支持',
+    es: '• Soporta idioma inglés para turistas',
+    fr: '• Supporte l\'anglais pour les touristes'
+  },
+  'transport.options': {
+    en: 'Transportation Options',
+    vi: 'Các Phương Tiện Giao Thông',
+    zh: '交通选择',
+    es: 'Opciones de Transporte',
+    fr: 'Options de Transport'
+  },
+  'transport.popular_routes': {
+    en: 'Popular Routes',
+    vi: 'Tuyến Đường Phổ Biến',
+    zh: '热门路线',
+    es: 'Rutas Populares',
+    fr: 'Itinéraires Populaires'
+  },
+  'transport.travel_tips': {
+    en: '🚗 Travel Tips',
+    vi: '🚗 Mẹo Du Lịch',
+    zh: '🚗 旅行贴士',
+    es: '🚗 Consejos de Viaje',
+    fr: '🚗 Conseils de Voyage'
+  },
+  'transport.grab_tip': {
+    en: 'Download Grab for convenient rides. Widely available in major cities.',
+    vi: 'Tải Grab để di chuyển thuận tiện. Có sẵn rộng rãi ở các thành phố lớn.',
+    zh: '下载Grab享受便捷出行。在主要城市广泛可用。',
+    es: 'Descarga Grab para viajes convenientes. Ampliamente disponible en ciudades principales.',
+    fr: 'Téléchargez Grab pour des trajets pratiques. Largement disponible dans les grandes villes.'
+  },
+  'transport.motorbike_safety': {
+    en: 'Always wear a helmet and have an international driving permit.',
+    vi: 'Luôn đội mũ bảo hiểm và có giấy phép lái xe quốc tế.',
+    zh: '始终佩戴头盔并持有国际驾驶许可证。',
+    es: 'Siempre usa casco y ten un permiso de conducir internacional.',
+    fr: 'Portez toujours un casque et ayez un permis de conduire international.'
+  },
+  'transport.public_transport': {
+    en: 'Bus routes can be complex. Have your destination written in Vietnamese.',
+    vi: 'Tuyến xe buýt có thể phức tạp. Hãy viết địa điểm đến bằng tiếng Việt.',
+    zh: '公交路线可能复杂。请用越南语写下您的目的地。',
+    es: 'Las rutas de autobús pueden ser complejas. Ten tu destino escrito en vietnamita.',
+    fr: 'Les itinéraires de bus peuvent être complexes. Ayez votre destination écrite en vietnamien.'
+  },
+  'transport.train_travel': {
+    en: 'Book sleeper trains in advance for overnight journeys between cities.',
+    vi: 'Đặt tàu giường nằm trước cho các chuyến đi qua đêm giữa các thành phố.',
+    zh: '提前预订卧铺列车进行城市间过夜旅行。',
+    es: 'Reserva trenes cama con anticipación para viajes nocturnos entre ciudades.',
+    fr: 'Réservez des trains-couchettes à l\'avance pour les voyages de nuit entre les villes.'
+  },
+
+  // Currency tab
+  'currency.converter': {
+    en: 'Currency Converter',
+    vi: 'Chuyển Đổi Tiền Tệ',
+    zh: '货币转换器',
+    es: 'Conversor de Moneda',
+    fr: 'Convertisseur de Devises'
+  },
+  'currency.updated': {
+    en: 'Updated',
+    vi: 'Cập nhật',
+    zh: '更新时间',
+    es: 'Actualizado',
+    fr: 'Mis à jour'
+  },
+  'currency.exchange_rates': {
+    en: 'Exchange rates from European Central Bank & Bank of Vietnam',
+    vi: 'Tỷ giá hối đoái từ Ngân hàng Trung ương Châu Âu & Ngân hàng Việt Nam',
+    zh: '汇率来自欧洲央行和越南银行',
+    es: 'Tipos de cambio del Banco Central Europeo y Banco de Vietnam',
+    fr: 'Taux de change de la Banque Centrale Européenne et Banque du Vietnam'
+  },
+  'currency.from': {
+    en: 'From',
+    vi: 'Từ',
+    zh: '从',
+    es: 'De',
+    fr: 'De'
+  },
+  'currency.to': {
+    en: 'To',
+    vi: 'Đến',
+    zh: '到',
+    es: 'A',
+    fr: 'Vers'
+  },
+  'currency.enter_amount': {
+    en: 'Enter amount',
+    vi: 'Nhập số tiền',
+    zh: '输入金额',
+    es: 'Ingrese cantidad',
+    fr: 'Entrez le montant'
+  },
+  'currency.refresh_rates': {
+    en: 'Refresh Rates',
+    vi: 'Làm Mới Tỷ Giá',
+    zh: '刷新汇率',
+    es: 'Actualizar Tasas',
+    fr: 'Actualiser les Taux'
+  },
+  'currency.quick_convert': {
+    en: 'Quick Convert (VND):',
+    vi: 'Chuyển Đổi Nhanh (VND):',
+    zh: '快速转换 (VND):',
+    es: 'Conversión Rápida (VND):',
+    fr: 'Conversion Rapide (VND):'
+  },
+
+  // Photos tab
+  'photos.my_vietnam_photos': {
+    en: 'My Vietnam Photos',
+    vi: 'Ảnh Việt Nam Của Tôi',
+    zh: '我的越南照片',
+    es: 'Mis Fotos de Vietnam',
+    fr: 'Mes Photos du Vietnam'
+  },
+  'photos.add': {
+    en: 'Add',
+    vi: 'Thêm',
+    zh: '添加',
+    es: 'Agregar',
+    fr: 'Ajouter'
+  },
+  'photos.upload_photos': {
+    en: 'Upload Photos',
+    vi: 'Tải Ảnh Lên',
+    zh: '上传照片',
+    es: 'Subir Fotos',
+    fr: 'Télécharger des Photos'
+  },
+  'photos.caption_optional': {
+    en: 'Caption (optional)',
+    vi: 'Chú thích (tùy chọn)',
+    zh: '标题（可选）',
+    es: 'Título (opcional)',
+    fr: 'Légende (optionnel)'
+  },
+  'photos.describe_photo': {
+    en: 'Describe your photo...',
+    vi: 'Mô tả ảnh của bạn...',
+    zh: '描述您的照片...',
+    es: 'Describe tu foto...',
+    fr: 'Décrivez votre photo...'
+  },
+  'photos.select_photos': {
+    en: 'Select Photos',
+    vi: 'Chọn Ảnh',
+    zh: '选择照片',
+    es: 'Seleccionar Fotos',
+    fr: 'Sélectionner des Photos'
+  },
+  'photos.upload_memories': {
+    en: 'Upload your travel memories',
+    vi: 'Tải lên kỷ niệm du lịch của bạn',
+    zh: '上传您的旅行回忆',
+    es: 'Sube tus recuerdos de viaje',
+    fr: 'Téléchargez vos souvenirs de voyage'
+  },
+  'photos.no_photos': {
+    en: 'No photos yet',
+    vi: 'Chưa có ảnh nào',
+    zh: '还没有照片',
+    es: 'Aún no hay fotos',
+    fr: 'Pas encore de photos'
+  },
+  'photos.upload_first': {
+    en: 'Upload your first travel photo',
+    vi: 'Tải lên ảnh du lịch đầu tiên',
+    zh: '上传您的第一张旅行照片',
+    es: 'Sube tu primera foto de viaje',
+    fr: 'Téléchargez votre première photo de voyage'
+  },
+  'photos.create_album': {
+    en: '📖 Create Photo Album',
+    vi: '📖 Tạo Album Ảnh',
+    zh: '📖 创建相册',
+    es: '📖 Crear Álbum de Fotos',
+    fr: '📖 Créer un Album Photo'
+  },
+  'photos.transform_memories': {
+    en: 'Transform your Vietnam memories into a professional photo book',
+    vi: 'Biến kỷ niệm Việt Nam thành sách ảnh chuyên nghiệp',
+    zh: '将您的越南回忆转化为专业相册',
+    es: 'Transforma tus recuerdos de Vietnam en un libro de fotos profesional',
+    fr: 'Transformez vos souvenirs du Vietnam en livre photo professionnel'
+  },
+  'photos.create_shutterfly': {
+    en: 'Create with Shutterfly',
+    vi: 'Tạo với Shutterfly',
+    zh: '使用Shutterfly创建',
+    es: 'Crear con Shutterfly',
+    fr: 'Créer avec Shutterfly'
+  },
+  'photos.create_mixbook': {
+    en: 'Create with Mixbook',
+    vi: 'Tạo với Mixbook',
+    zh: '使用Mixbook创建',
+    es: 'Crear con Mixbook',
+    fr: 'Créer avec Mixbook'
+  },
+
   // Common UI elements
   'button.login': {
     en: 'Login',
@@ -417,20 +675,7 @@ export const translations = {
     es: 'Cantidad',
     fr: 'Montant'
   },
-  'currency.from': {
-    en: 'From',
-    vi: 'Từ',
-    zh: '从',
-    es: 'De',
-    fr: 'De'
-  },
-  'currency.to': {
-    en: 'To',
-    vi: 'Đến',
-    zh: '到',
-    es: 'A',
-    fr: 'À'
-  },
+
 
   // Admin panel
   'admin.title': {

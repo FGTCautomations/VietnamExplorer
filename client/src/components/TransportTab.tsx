@@ -2,8 +2,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Car, Bike, Bus, Plane, ExternalLink, Smartphone } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "@/lib/translationSystem";
 
 export default function TransportTab() {
+  const { t } = useTranslation();
+  
   // Fetch transport options
   const { data: transportOptions = [], isLoading } = useQuery({
     queryKey: ["/api/transport"],
@@ -118,7 +121,7 @@ export default function TransportTab() {
           <div className="flex items-center justify-between mb-3">
             <h3 className="font-bold text-darkText flex items-center">
               <Smartphone className="text-green-600 w-5 h-5 mr-2" />
-              Download Grab App
+              {t('transport.download_grab')}
             </h3>
           </div>
           
