@@ -215,6 +215,7 @@ export function useAuth() {
 
   const signInWithLoginCode = async (email: string, loginCode: string) => {
     try {
+      console.log(`Attempting login with code for ${email}`);
       const response = await fetch('/api/auth/login-code', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -223,25 +224,34 @@ export function useAuth() {
       
       if (!response.ok) {
         const errorData = await response.json();
+        console.log('Login failed:', errorData.message);
         throw new Error(errorData.message || 'Login failed');
       }
       
       const { user: userData } = await response.json();
+      console.log('Login successful, user data:', userData);
       
       if (userData) {
         // Set user data directly for login code authentication
-        setUser({
+        const newUser = {
           id: userData.id,
           email: userData.email,
           isAdmin: userData.isAdmin,
           hasPaidAccess: userData.hasPaidAccess,
           createdAt: new Date()
-        });
+        };
+        console.log('Setting user state:', newUser);
+        setUser(newUser);
+        
+        // Force a small delay to ensure state is updated
+        await new Promise(resolve => setTimeout(resolve, 100));
+        
         return { error: null };
       }
       
       return { error: new Error('Login failed') };
     } catch (error) {
+      console.error('Login error:', error);
       return { error };
     }
   };

@@ -58,9 +58,11 @@ export default function Login() {
     setIsLoading(true);
 
     try {
+      console.log('Starting login code authentication...');
       const { error } = await signInWithLoginCode(email, loginCode);
 
       if (error) {
+        console.log('Login failed with error:', error.message);
         toast({
           title: "Login failed",
           description: error.message || 'Invalid login code or email',
@@ -69,12 +71,20 @@ export default function Login() {
         return;
       }
 
+      console.log('Login successful, showing success message and navigating...');
       toast({
         title: "Welcome!",
         description: "You've been successfully signed in with your login code.",
       });
-      setLocation('/');
+      
+      // Add a small delay to ensure authentication state is updated before navigation
+      setTimeout(() => {
+        console.log('Navigating to home page...');
+        setLocation('/');
+      }, 300);
+      
     } catch (error: any) {
+      console.error('Login code error:', error);
       toast({
         title: "Login failed",
         description: error.message,
