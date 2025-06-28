@@ -166,7 +166,11 @@ export default function FoodTab() {
             <h4 className="font-semibold text-darkText">Top Restaurants</h4>
             
             {topRestaurants.map((restaurant) => (
-              <div key={restaurant.id} className="p-3 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
+              <div 
+                key={restaurant.id} 
+                className="p-3 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer"
+                onClick={() => handleRestaurantClick(restaurant)}
+              >
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-medium text-darkText">{restaurant.nameKey}</span>
                   {getRatingDisplay(restaurant) && (
