@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
+import { useTranslation } from "@/lib/translationSystem";
 import {
   Dialog,
   DialogContent,
@@ -27,6 +28,7 @@ interface UserPhoto {
 }
 
 export default function PhotosTab() {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -233,27 +235,27 @@ export default function PhotosTab() {
           <div className="flex items-center justify-between mb-3">
             <h3 className="font-bold text-darkText flex items-center">
               <Camera className="text-primary w-5 h-5 mr-2" />
-              My Vietnam Photos
+              {t('photos.my_vietnam_photos')}
             </h3>
             <Dialog>
               <DialogTrigger asChild>
                 <Button className="bg-primary hover:bg-blue-600 text-white px-3 py-1 text-sm">
                   <Plus className="w-4 h-4 mr-1" />
-                  Add
+                  {t('photos.add')}
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-sm">
                 <DialogHeader>
-                  <DialogTitle>Upload Photos</DialogTitle>
+                  <DialogTitle>{t('photos.upload_photos')}</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
                     <Label htmlFor="photo-caption" className="text-sm font-medium">
-                      Caption (optional)
+                      {t('photos.caption_optional')}
                     </Label>
                     <Input
                       id="photo-caption"
-                      placeholder="Describe your photo..."
+                      placeholder={t('photos.describe_photo')}
                       value={uploadData.caption}
                       onChange={(e) =>
                         setUploadData({ ...uploadData, caption: e.target.value })

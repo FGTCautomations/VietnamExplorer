@@ -142,7 +142,7 @@ export default function CurrencyConverter() {
       <CardContent className="space-y-4">
         {/* From Currency */}
         <div className="space-y-2">
-          <label className="text-sm font-medium">From</label>
+          <label className="text-sm font-medium">{t('currency.from')}</label>
           <div className="flex space-x-2">
             <Input
               type="number"
