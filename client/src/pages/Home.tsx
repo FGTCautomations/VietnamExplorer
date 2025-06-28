@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Header from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import TravelPeriodSelector from "@/components/TravelPeriodSelector";
 import TabNavigation from "@/components/TabNavigation";
 import DestinationsTab from "@/components/DestinationsTab";
@@ -50,6 +51,8 @@ export default function Home() {
 
       <FloatingButtons />
       <BottomNavigation />
+      
+      <Footer />
     </div>
   );
 }

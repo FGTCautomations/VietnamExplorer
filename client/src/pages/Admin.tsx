@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Shield, MapPin, ArrowLeft, Users, Utensils, Calendar, Bus, Globe, Upload, BarChart } from "lucide-react";
 import { Link } from "wouter";
 import AdminManagement from "@/components/AdminManagement";
+import { Footer } from "@/components/Footer";
+import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
 
 export default function Admin() {
   const { toast } = useToast();
@@ -49,20 +51,22 @@ export default function Admin() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-lightBg to-white">
-      {/* Header */}
-      <header className="px-4 py-6">
+      {/* Header with logo */}
+      <header className="bg-white px-4 py-3 border-b border-gray-100">
         <div className="max-w-md mx-auto flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <Link href="/">
-              <Button variant="ghost" size="sm">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to App
-              </Button>
-            </Link>
-          </div>
+          <Link href="/">
+            <Button variant="ghost" size="sm">
+              <ArrowLeft className="w-4 h-4" />
+            </Button>
+          </Link>
+          <img 
+            src={horizontalLogo} 
+            alt="Leo Loves Travel" 
+            className="h-6 w-auto object-contain"
+          />
           <div className="flex items-center space-x-2">
-            <Shield className="w-5 h-5 text-primary" />
-            <span className="text-sm font-medium text-darkText">Admin Panel</span>
+            <Shield className="w-4 h-4 text-primary" />
+            <span className="text-xs font-medium text-darkText">Admin</span>
           </div>
         </div>
       </header>
@@ -156,6 +160,8 @@ export default function Admin() {
           </Card>
         </div>
       </div>
+      
+      <Footer />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { MapPin, Star, Camera, Calendar, Bus, Utensils } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
 import { useLocation } from "wouter";
 import { getDestinationImageUrl } from "@/lib/imageUrls";
+import { Footer } from "@/components/Footer";
 import stackLogo from "@assets/stack_1751097093903.png";
 
 export default function Landing() {
@@ -190,6 +191,8 @@ export default function Landing() {
           </div>
         </div>
       </div>
+      
+      <Footer />
     </div>
   );
 }
