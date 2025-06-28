@@ -622,9 +622,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Travel period routes
-  app.get('/api/travel-period', isAuthenticated, async (req: any, res) => {
+  app.get('/api/travel-period', supabaseAuth, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const period = await storage.getUserTravelPeriod(userId);
       res.json(period);
     } catch (error) {
@@ -633,9 +633,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/travel-period', isAuthenticated, async (req: any, res) => {
+  app.post('/api/travel-period', supabaseAuth, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const { startDate, endDate } = req.body;
       
       if (!startDate || !endDate) {
@@ -651,15 +651,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Itinerary routes
-  app.get('/api/itinerary', isAuthenticated, async (req: any, res) => {
+  app.get('/api/itinerary', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      
-      if (!user?.hasPaidAccess) {
-        return res.status(403).json({ message: "Paid access required" });
-      }
-
+      const userId = req.user.id;
       const entries = await storage.getUserItinerary(userId);
       res.json(entries);
     } catch (error) {
@@ -668,15 +662,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/itinerary', isAuthenticated, async (req: any, res) => {
+  app.post('/api/itinerary', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      
-      if (!user?.hasPaidAccess) {
-        return res.status(403).json({ message: "Paid access required" });
-      }
-
+      const userId = req.user.id;
       const validatedData = insertItineraryEntrySchema.parse({
         ...req.body,
         userId,
@@ -690,15 +678,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete('/api/itinerary/:id', isAuthenticated, async (req: any, res) => {
+  app.delete('/api/itinerary/:id', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      
-      if (!user?.hasPaidAccess) {
-        return res.status(403).json({ message: "Paid access required" });
-      }
-
+      const userId = req.user.id;
       await storage.deleteItineraryEntry(userId, parseInt(req.params.id));
       res.json({ success: true });
     } catch (error) {
@@ -708,15 +690,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Photos routes
-  app.get('/api/photos', isAuthenticated, async (req: any, res) => {
+  app.get('/api/photos', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      
-      if (!user?.hasPaidAccess) {
-        return res.status(403).json({ message: "Paid access required" });
-      }
-
+      const userId = req.user.id;
       const photos = await storage.getUserPhotos(userId);
       res.json(photos);
     } catch (error) {
@@ -725,14 +701,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/photos', isAuthenticated, upload.single('photo'), async (req: any, res) => {
+  app.post('/api/photos', supabaseAuth, requirePaidAccess, upload.single('photo'), async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      
-      if (!user?.hasPaidAccess) {
-        return res.status(403).json({ message: "Paid access required" });
-      }
+      const userId = req.user.id;
 
       if (!req.file) {
         return res.status(400).json({ message: "No file uploaded" });
@@ -756,15 +727,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete('/api/photos/:id', isAuthenticated, async (req: any, res) => {
+  app.delete('/api/photos/:id', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      
-      if (!user?.hasPaidAccess) {
-        return res.status(403).json({ message: "Paid access required" });
-      }
-
+      const userId = req.user.id;
       await storage.deleteUserPhoto(userId, parseInt(req.params.id));
       res.json({ success: true });
     } catch (error) {
