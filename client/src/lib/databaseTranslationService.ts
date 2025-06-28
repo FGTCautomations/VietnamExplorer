@@ -1,3 +1,4 @@
+import React from "react";
 import { apiRequest } from "./queryClient";
 
 export type Language = 'en' | 'vi' | 'zh' | 'es' | 'fr';
@@ -12,7 +13,7 @@ interface Translation {
 
 class DatabaseTranslationService {
   private currentLanguage: Language = 'en';
-  private translationsCache: Map<string, Translation[]> = new Map();
+  public translationsCache: Map<string, Translation[]> = new Map();
   private loadingPromises: Map<string, Promise<Translation[]>> = new Map();
 
   async loadTranslations(language: Language): Promise<Translation[]> {
@@ -46,8 +47,9 @@ class DatabaseTranslationService {
 
   private async fetchTranslations(language: Language): Promise<Translation[]> {
     try {
-      const response = await apiRequest(`/api/translations/${language}`);
-      return response || [];
+      const response = await fetch(`/api/translations/${language}`);
+      const data = await response.json();
+      return data || [];
     } catch (error) {
       console.error(`Failed to fetch translations for ${language}:`, error);
       return [];
@@ -97,8 +99,8 @@ class DatabaseTranslationService {
 
   async translateByCategory(category: string): Promise<Record<string, string>> {
     try {
-      const response = await apiRequest(`/api/translations/${this.currentLanguage}/category/${category}`);
-      const translations = response || [];
+      const response = await fetch(`/api/translations/${this.currentLanguage}/category/${category}`);
+      const translations = await response.json() || [];
       
       const result: Record<string, string> = {};
       translations.forEach((t: Translation) => {

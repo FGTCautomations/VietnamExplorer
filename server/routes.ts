@@ -396,6 +396,82 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Translation routes
+  app.get('/api/translations/:language', async (req, res) => {
+    try {
+      const { language } = req.params;
+      const translations = await storage.getTranslations(language);
+      res.json(translations);
+    } catch (error) {
+      console.error("Error fetching translations:", error);
+      res.status(500).json({ message: "Failed to fetch translations" });
+    }
+  });
+
+  app.get('/api/translations/:language/category/:category', async (req, res) => {
+    try {
+      const { language, category } = req.params;
+      const translations = await storage.getTranslationsByCategory(language, category);
+      res.json(translations);
+    } catch (error) {
+      console.error("Error fetching translations by category:", error);
+      res.status(500).json({ message: "Failed to fetch translations" });
+    }
+  });
+
+  app.post('/api/translations', isAuthenticated, async (req, res) => {
+    try {
+      const { key, language, value, category } = req.body;
+      const translation = await storage.createTranslation(key, language, value, category);
+      res.json(translation);
+    } catch (error) {
+      console.error("Error creating translation:", error);
+      res.status(500).json({ message: "Failed to create translation" });
+    }
+  });
+
+  app.put('/api/translations/:key/:language', isAuthenticated, async (req, res) => {
+    try {
+      const { key, language } = req.params;
+      const { value } = req.body;
+      const translation = await storage.updateTranslation(key, language, value);
+      res.json(translation);
+    } catch (error) {
+      console.error("Error updating translation:", error);
+      res.status(500).json({ message: "Failed to update translation" });
+    }
+  });
+
+  app.delete('/api/translations/:key/:language', isAuthenticated, async (req, res) => {
+    try {
+      const { key, language } = req.params;
+      await storage.deleteTranslation(key, language);
+      res.json({ message: "Translation deleted successfully" });
+    } catch (error) {
+      console.error("Error deleting translation:", error);
+      res.status(500).json({ message: "Failed to delete translation" });
+    }
+  });
+
+  // Seed translations endpoint (admin only)
+  app.post('/api/translations/seed', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+
+      const { seedTranslations } = await import('./translationSeeder');
+      await seedTranslations();
+      res.json({ message: "Translations seeded successfully" });
+    } catch (error) {
+      console.error("Error seeding translations:", error);
+      res.status(500).json({ message: "Failed to seed translations" });
+    }
+  });
+
   // Payment routes
   app.post("/api/create-payment-intent", isAuthenticated, async (req: any, res) => {
     try {
