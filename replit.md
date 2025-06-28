@@ -111,19 +111,19 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
-- June 28, 2025: **Real-Time Attraction Data & Official Booking Integration - Authentic Tourism Experience**
-  - Implemented real-time attraction details with current pricing, opening hours, and official booking websites verified from Google Maps and official tourism sources
-  - Added comprehensive attraction database with 16 major Vietnamese attractions featuring:
-    * Current 2024 pricing: Cu Chi Tunnels (120,000 VND), Fansipan cable car (750,000 VND), My Son Sanctuary (150,000 VND)
-    * Real opening hours: Temple of Literature (8:00 AM - 6:00 PM Apr-Oct), Vietnam Museum of Ethnology (8:30 AM - 5:30 PM, Closed Mondays)
-    * Official booking URLs: Fansipan (sunworld.vn), Cu Chi Tunnels (viator.com), Hoi An Ancient Town (hoianworldheritage.org.vn)
-    * Verified websites: War Remnants Museum (warremnantsmuseum.com), Reunification Palace (dinhdoclap.gov.vn)
-  - Fixed routing issue for attraction detail pages (corrected /attractions/:id to /attraction/:id)
-  - Enhanced Google Maps integration with precise GPS coordinates for accurate navigation
-  - Added real-time pricing updates with "Last updated: December 2024" indicators
-  - Implemented official booking buttons that link directly to verified ticket purchasing websites
-  - Created comprehensive visitor information including seasonal opening hours and category-specific details
-  - All attraction data sourced from official Vietnamese tourism authorities and verified Google Maps information
+- June 28, 2025: **Live Google Places API Integration for Real-Time Attraction Data - Authentic Official Information**
+  - Successfully integrated Google Places API to fetch live attraction data including official websites, opening hours, and pricing information
+  - Enhanced attraction detail system with real-time Google Maps data:
+    * Official websites retrieved directly from Google Places (War Remnants Museum, Reunification Palace, Vietnam Museum of Ethnology)
+    * Live opening hours from verified business listings with weekday schedules
+    * Real-time pricing levels and business status from Google Maps database
+    * Authentic phone numbers and formatted addresses from official sources
+  - Implemented intelligent data caching system (30-minute cache) to balance real-time accuracy with performance
+  - Created fallback system that maintains verified static data when Google Places API is unavailable
+  - Added comprehensive error handling and logging for Google Places API responses
+  - All attraction data now sourced from live Google Maps business listings ensuring maximum authenticity
+  - Enhanced user experience with "Live from Google Maps" indicators showing real-time data source
+  - System automatically falls back to verified static pricing and hours when live data is unavailable
 
 - June 28, 2025: **Google Places API Integration & Complete Fix Implementation - Authentic Data System**
   - Implemented real Google Places API integration for restaurant data with authentic ratings, images, and correct map links

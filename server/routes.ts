@@ -610,11 +610,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let googleData = appCache.get(googleCacheKey);
       if (!googleData) {
         try {
-          const attractionName = attraction.nameKey || attraction.name_key;
+          const attractionName = (attraction as any).nameKey || (attraction as any).name_key;
+          let cityName = 'Vietnam';
+          
           // Get destination info to determine city
-          const destinations = await storage.getDestinations();
-          const destination = destinations.find(d => d.id === attraction.destinationId);
-          const cityName = destination?.nameKey || destination?.name_key || 'Vietnam';
+          try {
+            const destinations = await storage.getDestinations();
+            const destination = destinations.find((d: any) => d.id === (attraction as any).destinationId);
+            cityName = destination?.nameKey || 'Vietnam';
+          } catch {
+            console.log('Using fallback destinations for city lookup');
+            const destination = fallbackDestinations.find((d: any) => d.id === (attraction as any).destinationId);
+            cityName = destination?.nameKey || 'Vietnam';
+          }
 
           const googlePlacesResult = await googlePlacesService.searchAttractions(attractionName, cityName);
           
@@ -633,7 +641,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             
             // Cache Google data for 30 minutes
             appCache.set(googleCacheKey, googleData, 30 * 60 * 1000);
-            console.log(`Enhanced ${attractionName} with Google Places data: ${googleData.website ? 'has website' : 'no website'}, ${googleData.openingHours ? 'has hours' : 'no hours'}`);
+            console.log(`Enhanced ${attractionName} with Google Places data: ${(googleData as any).website ? 'has website' : 'no website'}, ${(googleData as any).openingHours ? 'has hours' : 'no hours'}`);
           }
         } catch (googleError) {
           console.error('Error fetching Google Places data for attraction:', googleError);

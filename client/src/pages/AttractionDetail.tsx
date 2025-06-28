@@ -548,11 +548,11 @@ export default function AttractionDetail() {
             destinationData?.nameKey || destinationData?.name_key || ''
           );
           
-          if (details?.bookingUrl) {
+          if (details && 'bookingUrl' in details && details.bookingUrl) {
             return (
               <Button 
                 className="w-full bg-orange-600 hover:bg-orange-700 text-white"
-                onClick={() => window.open(details.bookingUrl, '_blank')}
+                onClick={() => window.open(details.bookingUrl!, '_blank')}
               >
                 <ExternalLink className="w-4 h-4 mr-2" />
                 Book Tickets Online
