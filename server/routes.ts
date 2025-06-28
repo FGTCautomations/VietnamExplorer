@@ -594,8 +594,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
             appCache.set(cacheKey, attraction, 5 * 60 * 1000);
           }
         } catch (dbError) {
-          console.log("Database unavailable, attraction not found:", attractionId);
-          attraction = null;
+          console.log("Database unavailable, using fallback attraction data for ID:", attractionId);
+          // Use fallback attraction data if database is unavailable
+          const { fallbackAttractions } = await import('./fallbackData');
+          attraction = fallbackAttractions.find(a => a.id === attractionId);
         }
       }
       

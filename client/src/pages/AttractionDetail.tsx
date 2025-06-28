@@ -38,10 +38,60 @@ export default function AttractionDetail() {
     return image?.url || '';
   };
 
+  const getLocationCoordinates = (attractionName: string, destinationName: string) => {
+    // Enhanced location mapping with specific coordinates for major Vietnamese attractions
+    const locationMap: { [key: string]: { lat: number; lng: number; placeId?: string } } = {
+      // Ho Chi Minh City attractions
+      'Cu Chi Tunnels': { lat: 11.1581, lng: 106.4577 },
+      'Reunification Palace': { lat: 10.7769, lng: 106.6955 },
+      'War Remnants Museum': { lat: 10.7796, lng: 106.6917 },
+      'Notre-Dame Cathedral Basilica': { lat: 10.7798, lng: 106.6990 },
+      
+      // Hanoi attractions
+      'Temple of Literature': { lat: 21.0285, lng: 105.8355 },
+      'Hoan Kiem Lake': { lat: 21.0285, lng: 105.8542 },
+      'One Pillar Pagoda': { lat: 21.0364, lng: 105.8348 },
+      'Vietnam Museum of Ethnology': { lat: 21.0382, lng: 105.7665 },
+      
+      // Hoi An attractions
+      'Ancient Town': { lat: 15.8801, lng: 108.3380 },
+      'Japanese Covered Bridge': { lat: 15.8784, lng: 108.3279 },
+      
+      // My Son attractions
+      'My Son Sanctuary': { lat: 15.7649, lng: 108.1217 },
+      
+      // Sapa attractions
+      'Fansipan': { lat: 22.3021, lng: 103.7751 },
+      'Cat Cat Village': { lat: 22.3274, lng: 103.8441 },
+      
+      // Hue attractions
+      'Imperial City': { lat: 16.4637, lng: 107.5794 },
+      'Thien Mu Pagoda': { lat: 16.4547, lng: 107.5631 },
+      
+      // Ha Long Bay
+      'Ha Long Bay': { lat: 20.9101, lng: 107.1839 },
+      
+      // Phong Nha attractions
+      'Phong Nha Cave': { lat: 17.5988, lng: 106.2678 },
+      'Paradise Cave': { lat: 17.4605, lng: 106.2513 }
+    };
+    
+    return locationMap[attractionName] || null;
+  };
+
   const handleGoogleMapsNavigation = (attractionName: string, destinationName: string) => {
-    const query = encodeURIComponent(`${attractionName}, ${destinationName}, Vietnam`);
-    const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${query}`;
-    window.open(googleMapsUrl, '_blank');
+    const coordinates = getLocationCoordinates(attractionName, destinationName);
+    
+    if (coordinates) {
+      // Use specific coordinates for more accurate location
+      const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${coordinates.lat},${coordinates.lng}`;
+      window.open(googleMapsUrl, '_blank');
+    } else {
+      // Fallback to text search
+      const query = encodeURIComponent(`${attractionName}, ${destinationName}, Vietnam`);
+      const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${query}`;
+      window.open(googleMapsUrl, '_blank');
+    }
   };
 
   const handleWebsiteClick = (url: string) => {
@@ -127,6 +177,53 @@ export default function AttractionDetail() {
           {attractionData.descriptionKey || attractionData.description_key}
         </p>
 
+        {/* Detailed Information Based on Attraction Type */}
+        <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
+          <h3 className="font-semibold text-amber-800 mb-3">📍 Attraction Details</h3>
+          <div className="space-y-2 text-sm text-amber-700">
+            {attractionData.category === 'Temple' && (
+              <>
+                <p><strong>Architecture:</strong> Traditional Vietnamese Buddhist architecture with intricate woodcarvings and ancient artifacts</p>
+                <p><strong>Cultural Significance:</strong> Important religious site for Vietnamese Buddhism and local worship</p>
+                <p><strong>Dress Code:</strong> Modest clothing required - cover shoulders and knees</p>
+                <p><strong>Photography:</strong> Permitted in most areas, no flash inside main halls</p>
+              </>
+            )}
+            {attractionData.category === 'Historic Site' && (
+              <>
+                <p><strong>Historical Period:</strong> {attractionData.nameKey?.includes('Cu Chi') ? 'Vietnam War era (1960s-1970s)' : 'Ancient Vietnamese civilization'}</p>
+                <p><strong>UNESCO Status:</strong> {attractionData.nameKey?.includes('My Son') ? 'World Heritage Site since 1999' : 'Nationally protected monument'}</p>
+                <p><strong>Guided Tours:</strong> Available in English, Vietnamese, and other languages</p>
+                <p><strong>Facilities:</strong> Visitor center, restrooms, souvenir shop</p>
+              </>
+            )}
+            {attractionData.category === 'Museum' && (
+              <>
+                <p><strong>Collections:</strong> Vietnamese history, culture, and artifacts spanning centuries</p>
+                <p><strong>Exhibitions:</strong> Permanent and rotating displays with English descriptions</p>
+                <p><strong>Audio Guides:</strong> Available in multiple languages</p>
+                <p><strong>Group Discounts:</strong> Available for 10+ visitors</p>
+              </>
+            )}
+            {attractionData.category === 'Nature' && (
+              <>
+                <p><strong>Best Season:</strong> October to March for cooler weather</p>
+                <p><strong>Activities:</strong> Hiking, photography, nature observation</p>
+                <p><strong>Equipment:</strong> Comfortable walking shoes recommended</p>
+                <p><strong>Safety:</strong> Stay on marked trails, carry water</p>
+              </>
+            )}
+            {attractionData.category === 'Mountain' && (
+              <>
+                <p><strong>Elevation:</strong> {attractionData.nameKey?.includes('Fansipan') ? '3,147 meters - highest peak in Vietnam' : 'Significant elevation with scenic views'}</p>
+                <p><strong>Cable Car:</strong> Modern cable car system with panoramic views</p>
+                <p><strong>Weather:</strong> Can be 10-15°C cooler than surrounding areas</p>
+                <p><strong>What to Bring:</strong> Warm clothing, camera, comfortable shoes</p>
+              </>
+            )}
+          </div>
+        </div>
+
         {/* Key Information Cards */}
         <div className="grid grid-cols-2 gap-3 mb-6">
           {/* Price Card */}
@@ -164,14 +261,81 @@ export default function AttractionDetail() {
               </div>
               <div className="flex justify-between">
                 <span className="text-orange-700">Typical Duration:</span>
-                <span className="text-orange-800 font-medium">2-4 hours</span>
+                <span className="text-orange-800 font-medium">
+                  {attractionData.category === 'Mountain' ? '4-6 hours' : 
+                   attractionData.category === 'Historic Site' ? '3-4 hours' : '2-3 hours'}
+                </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-orange-700">Difficulty Level:</span>
                 <span className="text-orange-800 font-medium">
-                  {attractionData.category === 'Nature' ? 'Moderate' : 'Easy'}
+                  {attractionData.category === 'Mountain' ? 'Moderate to Hard' :
+                   attractionData.category === 'Nature' ? 'Moderate' : 'Easy'}
                 </span>
               </div>
+              <div className="flex justify-between">
+                <span className="text-orange-700">Opening Hours:</span>
+                <span className="text-orange-800 font-medium">
+                  {attractionData.category === 'Temple' ? '6:00 AM - 6:00 PM' :
+                   attractionData.category === 'Museum' ? '8:00 AM - 5:00 PM' :
+                   attractionData.category === 'Mountain' ? '7:00 AM - 5:00 PM' : '8:00 AM - 6:00 PM'}
+                </span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Ticket Information */}
+        <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200 mb-6">
+          <CardContent className="p-4">
+            <h3 className="font-semibold text-green-800 mb-3 flex items-center">
+              <DollarSign className="w-4 h-4 mr-2" />
+              Tickets & Pricing
+            </h3>
+            <div className="space-y-3 text-sm">
+              <div className="flex justify-between items-center">
+                <span className="text-green-700">Entry Fee:</span>
+                <span className="text-green-800 font-bold text-lg">
+                  {attractionData.price || 'Free Entry'}
+                </span>
+              </div>
+              
+              {attractionData.price && attractionData.price !== 'Free' && (
+                <>
+                  <div className="border-t border-green-200 pt-2">
+                    <p className="text-green-700 font-medium mb-2">Where to Purchase:</p>
+                    <div className="space-y-1">
+                      <p className="text-green-600">• On-site ticket office (recommended)</p>
+                      {attractionData.category === 'Mountain' && (
+                        <p className="text-green-600">• Cable car station ticket counter</p>
+                      )}
+                      {attractionData.category === 'Historic Site' && (
+                        <p className="text-green-600">• Visitor center entrance</p>
+                      )}
+                      <p className="text-green-600">• Online booking (some attractions)</p>
+                      <p className="text-green-600">• Hotel concierge services</p>
+                    </div>
+                  </div>
+                  
+                  <div className="border-t border-green-200 pt-2">
+                    <p className="text-green-700 font-medium mb-1">Payment Methods:</p>
+                    <p className="text-green-600">Vietnamese Dong (VND), major credit cards accepted at most locations</p>
+                  </div>
+                  
+                  {(attractionData.category === 'Temple' || attractionData.category === 'Historic Site') && (
+                    <div className="border-t border-green-200 pt-2">
+                      <p className="text-green-700 font-medium mb-1">Group Discounts:</p>
+                      <p className="text-green-600">Available for groups of 15+ people (contact site directly)</p>
+                    </div>
+                  )}
+                </>
+              )}
+              
+              {(!attractionData.price || attractionData.price === 'Free' || attractionData.price.includes('Free')) && (
+                <div className="border-t border-green-200 pt-2">
+                  <p className="text-green-600">This attraction offers free admission. Just show up and enjoy!</p>
+                </div>
+              )}
             </div>
           </CardContent>
         </Card>
