@@ -6,6 +6,7 @@ import { Star, MapPin, Clock, Phone, ExternalLink, X, Wifi, Car, Globe, Users, T
 import { useQuery } from "@tanstack/react-query";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
 import horizontalLogo from "@assets/horizontal-rec_1751096550002.png";
+import { useDatabaseTranslation } from "@/lib/databaseTranslationService";
 
 interface Restaurant {
   id: number;
@@ -36,6 +37,8 @@ interface RestaurantModalProps {
 }
 
 export default function RestaurantModal({ restaurant, isOpen, onClose }: RestaurantModalProps) {
+  const { translateRestaurant } = useDatabaseTranslation();
+  
   if (!restaurant) return null;
 
   // Fetch restaurant images from API
@@ -79,7 +82,7 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
           </div>
           <div className="flex items-center justify-between">
             <DialogTitle className="text-lg font-bold text-leo-dark pr-8">
-              {restaurant.nameKey}
+              {translateRestaurant(restaurant).translatedName}
             </DialogTitle>
             <Button
               variant="ghost"

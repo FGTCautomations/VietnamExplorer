@@ -68,7 +68,7 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
         <DialogHeader>
           <div className="flex items-center justify-between">
             <DialogTitle className="text-lg font-bold text-darkText pr-8">
-              {festival.nameKey}
+              {translateFestival(festival).translatedName}
             </DialogTitle>
             <Button
               variant="ghost"
@@ -80,7 +80,7 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
             </Button>
           </div>
           <DialogDescription className="sr-only">
-            Detailed information about {festival.nameKey} including dates, location, cultural significance, and visitor information.
+            Detailed information about {translateFestival(festival).translatedName} including dates, location, cultural significance, and visitor information.
           </DialogDescription>
         </DialogHeader>
 
@@ -95,7 +95,7 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
               >
                 <img
                   src={getFestivalImageUrl(festival.id) || festival.imageUrl}
-                  alt={festival.nameKey}
+                  alt={translateFestival(festival).translatedName}
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
