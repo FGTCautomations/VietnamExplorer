@@ -42,7 +42,7 @@ function Router() {
         <>
           <Route path="/" component={Home} />
           <Route path="/destinations/:slug" component={DestinationDetail} />
-          <Route path="/attractions/:id" component={AttractionDetail} />
+          <Route path="/attraction/:id" component={AttractionDetail} />
           {user?.isAdmin && <Route path="/admin" component={Admin} />}
         </>
       )}
