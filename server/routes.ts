@@ -22,6 +22,7 @@ import { persistentImageCache } from "./persistentCache";
 import { persistentLoginCodeCache } from "./loginCodeCache";
 import { fallbackDestinations, fallbackRestaurants, fallbackAppImages, fallbackTransportOptions, fallbackAttractions, fallbackFestivals } from "./fallbackData";
 import { googlePlacesService } from "./googlePlacesService";
+import { seedContentData } from "./seedData";
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
@@ -1282,6 +1283,146 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin - Populate Content Management with Authentic Data
+  app.post('/api/admin/populate-content', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      // Add authentic Vietnamese restaurants
+      const restaurants = [
+        {
+          nameKey: "Pho 2000",
+          category: "Vietnamese",
+          destinationId: 1,
+          rating: "4.2",
+          priceRange: "30,000 - 80,000 VND",
+          address: "1-3 Phan Chu Trinh, Ben Nghe, District 1, Ho Chi Minh City",
+          phone: "+84 28 3822 2788",
+          descriptionKey: "Famous pho restaurant frequented by President Bill Clinton in 2000",
+          specialties: "Pho Bo, Pho Ga, Vietnamese Coffee",
+          ambiance: "Traditional street-side pho shop with historical significance"
+        },
+        {
+          nameKey: "Quan An Ngon",
+          category: "Vietnamese", 
+          destinationId: 1,
+          rating: "4.3",
+          priceRange: "50,000 - 150,000 VND",
+          address: "138 Nam Ky Khoi Nghia, District 3, Ho Chi Minh City",
+          phone: "+84 28 3933 7200",
+          descriptionKey: "Multi-cuisine Vietnamese restaurant with street food in elegant setting",
+          specialties: "Banh Mi, Bun Bo Hue, Fresh Spring Rolls",
+          ambiance: "Upscale restaurant recreating Vietnamese street food experience"
+        },
+        {
+          nameKey: "Bun Cha Hanoi",
+          category: "Vietnamese",
+          destinationId: 2,
+          rating: "4.4",
+          priceRange: "40,000 - 90,000 VND",
+          address: "67 Hang Quat, Hoan Kiem, Hanoi",
+          phone: "+84 24 3828 9506",
+          descriptionKey: "Authentic Hanoi-style bun cha grilled pork with noodles",
+          specialties: "Bun Cha, Nem Ran, Vietnamese Herbs",
+          ambiance: "Traditional Hanoi street food stall atmosphere"
+        }
+      ];
+
+      // Add authentic Vietnamese attractions
+      const attractions = [
+        {
+          nameKey: "Jade Emperor Pagoda",
+          category: "Temple",
+          destinationId: 1,
+          descriptionKey: "Ancient Taoist temple filled with statues and incense smoke",
+          price: "Free",
+          openingHours: "Daily 6:00 AM - 6:00 PM",
+          address: "73 Mai Thi Luu, District 1, Ho Chi Minh City"
+        },
+        {
+          nameKey: "Temple of Literature",
+          category: "Historical",
+          destinationId: 2,
+          descriptionKey: "Vietnam's first university, dedicated to Confucius and literature",
+          price: "30,000 VND",
+          openingHours: "Daily 8:00 AM - 5:00 PM",
+          address: "58 Quoc Tu Giam, Dong Da, Hanoi"
+        }
+      ];
+
+      // Add authentic Vietnamese festivals
+      const festivals = [
+        {
+          nameKey: "Tet Nguyen Dan",
+          startMonth: 1,
+          endMonth: 2,
+          destinationId: 1,
+          descriptionKey: "Vietnamese New Year celebration, most important holiday",
+          location: "Citywide celebrations",
+          ticketPrice: "Free",
+          duration: "5 days"
+        },
+        {
+          nameKey: "Mid-Autumn Festival", 
+          startMonth: 9,
+          endMonth: 9,
+          destinationId: 1,
+          descriptionKey: "Children's festival with lanterns and moon cake celebrations",
+          location: "Parks and family homes citywide",
+          ticketPrice: "Free",
+          duration: "1 day"
+        }
+      ];
+
+      let added = { restaurants: 0, attractions: 0, festivals: 0 };
+
+      // Add restaurants
+      for (const restaurant of restaurants) {
+        try {
+          await storage.createRestaurant(restaurant);
+          added.restaurants++;
+        } catch (error) {
+          console.log(`Restaurant ${restaurant.nameKey} already exists`);
+        }
+      }
+
+      // Add attractions
+      for (const attraction of attractions) {
+        try {
+          await storage.createAttraction(attraction);
+          added.attractions++;
+        } catch (error) {
+          console.log(`Attraction ${attraction.nameKey} already exists`);
+        }
+      }
+
+      // Add festivals
+      for (const festival of festivals) {
+        try {
+          await storage.createFestival(festival);
+          added.festivals++;
+        } catch (error) {
+          console.log(`Festival ${festival.nameKey} already exists`);
+        }
+      }
+
+      // Clear cache to reflect new data
+      appCache.clear();
+
+      res.json({
+        message: "Content populated successfully",
+        added: added,
+        total: {
+          restaurants: restaurants.length,
+          attractions: attractions.length,
+          festivals: festivals.length
+        }
+      });
+
+    } catch (error) {
+      console.error("Error populating content:", error);
+      res.status(500).json({ message: "Failed to populate content" });
+    }
+  });
+
   // Admin - Translations Management
   app.post('/api/admin/translations', isAuthenticated, requireAdmin, async (req: any, res) => {
     try {
@@ -1351,13 +1492,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Admin User Management Routes
-  app.get("/api/admin/users", supabaseAuth, async (req: any, res) => {
+  app.get("/api/admin/users", isAuthenticated, requireAdmin, async (req: any, res) => {
     try {
-      // Check if user is admin
-      if (!req.user?.isAdmin) {
-        return res.status(403).json({ message: "Admin access required" });
-      }
-
       // Get users from Supabase Auth
       const { data: { users }, error } = await supabaseAdmin.auth.admin.listUsers();
       
@@ -1381,7 +1517,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/admin/users", supabaseAuth, async (req: any, res) => {
+  app.post("/api/admin/users", isAuthenticated, requireAdmin, async (req: any, res) => {
     try {
       // Check if user is admin
       if (!req.user?.isAdmin) {
