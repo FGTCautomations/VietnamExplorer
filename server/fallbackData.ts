@@ -1336,7 +1336,7 @@ export const fallbackAttractions = [
     category: "Historic Site",
     rating: "4.8",
     imageUrl: "https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?auto=format&fit=crop&w=800&q=80",
-    price: "200,000 VND",
+    price: "150,000 VND",
     websiteUrl: null,
     createdAt: new Date('2024-01-01')
   },

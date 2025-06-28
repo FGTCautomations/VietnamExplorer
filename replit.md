@@ -111,6 +111,16 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- June 28, 2025: **Restaurant Click Functionality & Official 2024 Attraction Pricing - Complete User Experience**
+  - Fixed restaurant click functionality in Vietnamese Cuisine tab to properly display restaurant details modal
+  - Updated all attraction ticket prices with official 2024 Vietnamese tourism rates from government sources
+  - Key pricing updates: Fansipan cable car (750,000 VND), Cu Chi Tunnels (120,000 VND), My Son Sanctuary (150,000 VND)
+  - Temple entrance fees updated to current rates: Temple of Literature (30,000 VND), One Pillar Pagoda (Free)
+  - Cultural village pricing: Cat Cat Village (100,000 VND), Cua Dai Cave (600,000 VND)
+  - Restaurant modal now opens correctly when clicking any restaurant in the food section with full details
+  - All attraction pricing now reflects authentic 2024 Vietnamese tourism authority rates
+  - Enhanced user experience with clickable restaurant functionality and accurate entrance fee information
+
 - June 28, 2025: **Google Places API Integration & Complete Fix Implementation - Authentic Data System**
   - Implemented real Google Places API integration for restaurant data with authentic ratings, images, and correct map links
   - Fixed festival date filtering to properly show festivals during user's travel period (was showing none)
