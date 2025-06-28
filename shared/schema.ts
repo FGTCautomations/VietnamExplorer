@@ -49,8 +49,15 @@ export const translations = pgTable("translations", {
   key: varchar("key", { length: 500 }).notNull(),
   language: varchar("language", { length: 10 }).notNull(),
   value: text("value").notNull(),
+  category: varchar("category", { length: 100 }).default("ui"),
+  context: text("context"),
   createdAt: timestamp("created_at").defaultNow(),
-});
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => [
+  index("idx_translations_key_language").on(table.key, table.language),
+  index("idx_translations_language").on(table.language),
+  index("idx_translations_category").on(table.category)
+]);
 
 export const destinations = pgTable("destinations", {
   id: serial("id").primaryKey(),

@@ -90,9 +90,12 @@ export interface IStorage {
   
   // Translations
   getTranslations(language: string): Promise<Translation[]>;
+  getTranslationsByCategory(language: string, category: string): Promise<Translation[]>;
   getTranslation(key: string, language: string): Promise<Translation | undefined>;
-  createTranslation(key: string, language: string, value: string): Promise<Translation>;
+  createTranslation(key: string, language: string, value: string, category?: string): Promise<Translation>;
   updateTranslation(key: string, language: string, value: string): Promise<Translation>;
+  deleteTranslation(key: string, language: string): Promise<void>;
+  bulkCreateTranslations(translations: Array<{key: string, language: string, value: string, category?: string}>): Promise<Translation[]>;
   
   // Festivals
   getFestivalsByDestination(destinationId: number): Promise<Festival[]>;
@@ -472,27 +475,50 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(translations).where(eq(translations.language, language));
   }
 
+  async getTranslationsByCategory(language: string, category: string): Promise<Translation[]> {
+    return await db.select().from(translations)
+      .where(and(eq(translations.language, language), eq(translations.category, category)));
+  }
+
   async getTranslation(key: string, language: string): Promise<Translation | undefined> {
     const [translation] = await db.select().from(translations)
       .where(and(eq(translations.key, key), eq(translations.language, language)));
     return translation;
   }
 
-  async createTranslation(key: string, language: string, value: string): Promise<Translation> {
+  async createTranslation(key: string, language: string, value: string, category: string = "ui"): Promise<Translation> {
     const [translation] = await db.insert(translations).values({
       key,
       language,
       value,
+      category,
     }).returning();
     return translation;
   }
 
   async updateTranslation(key: string, language: string, value: string): Promise<Translation> {
     const [translation] = await db.update(translations)
-      .set({ value })
+      .set({ value, updatedAt: new Date() })
       .where(and(eq(translations.key, key), eq(translations.language, language)))
       .returning();
     return translation;
+  }
+
+  async deleteTranslation(key: string, language: string): Promise<void> {
+    await db.delete(translations)
+      .where(and(eq(translations.key, key), eq(translations.language, language)));
+  }
+
+  async bulkCreateTranslations(translationsData: Array<{key: string, language: string, value: string, category?: string}>): Promise<Translation[]> {
+    const results = await db.insert(translations)
+      .values(translationsData.map(t => ({
+        key: t.key,
+        language: t.language,
+        value: t.value,
+        category: t.category || "ui"
+      })))
+      .returning();
+    return results;
   }
 
   // Festivals
