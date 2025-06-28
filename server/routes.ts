@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import Stripe from "stripe";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { supabaseAdmin, isAuthenticated as supabaseAuth, requireAdmin, requirePaidAccess } from "./supabaseAuth";
+import { supabaseAdmin, isAuthenticated as supabaseAuth, requirePaidAccess } from "./supabaseAuth";
 import { 
   insertItineraryEntrySchema, 
   insertUserPhotoSchema,
@@ -110,114 +110,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error in create-admin:', error);
       res.status(500).json({ message: 'Internal server error' });
-    }
-  });
-
-  // Supabase Auth routes
-  app.post('/api/auth/login-code', async (req, res) => {
-    try {
-      const { email, loginCode } = req.body;
-
-      if (!email || !loginCode) {
-        return res.status(400).json({ message: 'Email and login code required' });
-      }
-
-      console.log(`Looking for login code ${loginCode.toUpperCase()} for email ${email.toLowerCase()}`);
-      let profile = null;
-
-      try {
-        // First try to find user in database
-        const { data, error } = await supabaseAdmin
-          .from('user_profiles')
-          .select('*')
-          .eq('email', email.toLowerCase())
-          .eq('login_code', loginCode.toUpperCase())
-          .gte('login_code_expiry', new Date().toISOString())
-          .single();
-
-        console.log(`Database query result:`, { data, error });
-        if (!error && data) {
-          profile = data;
-          console.log(`Found login code in database for ${email}`);
-        }
-      } catch (dbError) {
-        console.log(`Database lookup failed for ${email}, checking cache:`, dbError);
-      }
-
-      // If not found in database, check persistent cache
-      if (!profile) {
-        console.log(`Checking persistent cache for ${email.toLowerCase()}`);
-        const cachedData = persistentLoginCodeCache.getLoginCode(email.toLowerCase());
-        console.log(`Persistent cache data:`, cachedData);
-        if (cachedData && cachedData.loginCode === loginCode.toUpperCase()) {
-          profile = cachedData;
-          console.log(`Found login code in persistent cache for ${email}`);
-        }
-      }
-
-      if (!profile) {
-        console.log(`❌ No profile found for ${email} with code ${loginCode.toUpperCase()}`);
-        return res.status(401).json({ message: 'Invalid login code or email' });
-      }
-
-      // Create user response from profile data
-      const userId = profile.id || profile.userId;
-      const userEmail = profile.email;
-
-      // Clear the login code after successful use
-      try {
-        if (profile.id) {
-          // Clear from database if it was stored there
-          await supabaseAdmin
-            .from('user_profiles')
-            .update({ 
-              login_code: null, 
-              login_code_expiry: null 
-            })
-            .eq('id', profile.id);
-        }
-        // Always clear from persistent cache as well
-        persistentLoginCodeCache.clearLoginCode(userEmail);
-      } catch (clearError) {
-        console.log('Failed to clear login code, continuing with login');
-      }
-
-      console.log(`Login successful for ${userEmail}`);
-
-      // Sign in the user to Supabase directly after successful login code authentication
-      try {
-        const { data: signInData, error: signInError } = await supabaseAdmin.auth.admin.createUser({
-          email: userEmail,
-          email_confirm: true,
-          user_metadata: {
-            authenticated_via: 'login_code',
-            login_code_verified: true
-          }
-        });
-
-        if (signInError && signInError.message !== 'User already registered') {
-          console.log('Supabase sign-in error:', signInError);
-        } else {
-          console.log('Ensured Supabase user exists for authenticated user');
-        }
-      } catch (sessionErr) {
-        console.log('Failed to ensure Supabase user, continuing with custom auth');
-      }
-
-      // Return success response with session token
-      res.json({ 
-        message: 'Login successful',
-        user: {
-          id: userId,
-          email: userEmail,
-          isAdmin: profile.is_admin || profile.isAdmin || false,
-          hasPaidAccess: profile.has_paid_access || profile.hasPaidAccess || true
-        },
-        sessionToken: `custom-auth-${userId}-${Date.now()}`
-      });
-    } catch (error) {
-      console.error('Login code error:', error);
-      res.status(500).json({ message: 'Authentication failed' });
     }
   });
 

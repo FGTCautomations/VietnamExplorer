@@ -1,0 +1,1623 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import Stripe from "stripe";
+import { storage } from "./storage";
+import { setupAuth, isAuthenticated } from "./replitAuth";
+import { supabaseAdmin, isAuthenticated as supabaseAuth, requirePaidAccess } from "./supabaseAuth";
+import { 
+  insertItineraryEntrySchema, 
+  insertUserPhotoSchema,
+  insertDestinationSchema,
+  insertAttractionSchema,
+  insertRestaurantSchema,
+  insertFestivalSchema,
+  insertTransportOptionSchema
+} from "@shared/schema";
+import multer from "multer";
+import path from "path";
+import fs from "fs";
+import { supabaseStorage } from "./supabaseStorage";
+import { appCache } from "./cache";
+import { persistentImageCache } from "./persistentCache";
+import { persistentLoginCodeCache } from "./loginCodeCache";
+import { fallbackDestinations, fallbackRestaurants, fallbackAppImages, fallbackTransportOptions, fallbackAttractions, fallbackFestivals } from "./fallbackData";
+import { googlePlacesService } from "./googlePlacesService";
+
+if (!process.env.STRIPE_SECRET_KEY) {
+  throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
+}
+
+// Initialize Stripe
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
+  apiVersion: "2025-05-28.basil",
+});
+
+// Configure multer for file uploads
+const uploadDir = path.join(process.cwd(), 'uploads');
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
+
+const upload = multer({
+  dest: uploadDir,
+  limits: {
+    fileSize: 10 * 1024 * 1024, // 10MB limit
+  },
+  fileFilter: (req, file, cb) => {
+    console.log('File filter check - MIME type:', file.mimetype, 'Original name:', file.originalname);
+    // Allow any file for now to debug the issue
+    cb(null, true);
+  },
+});
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Initialize Supabase Storage
+  const storageInitialized = await supabaseStorage.initializeBucket();
+  console.log('Supabase Storage initialized:', storageInitialized);
+
+  // Auth middleware
+  await setupAuth(app);
+
+  // Serve uploaded files
+  app.use('/uploads', (req, res, next) => {
+    // Add CORS headers for file access
+    res.header('Cross-Origin-Resource-Policy', 'cross-origin');
+    next();
+  });
+
+  // Admin user creation endpoint (for testing)
+  app.post('/api/create-admin', async (req, res) => {
+    try {
+      const { email, password } = req.body;
+      
+      if (!email || !password) {
+        return res.status(400).json({ message: 'Email and password required' });
+      }
+
+      // Create user in Supabase Auth
+      const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
+        email,
+        password,
+        email_confirm: true,
+      });
+
+      if (authError) {
+        console.error('Error creating auth user:', authError);
+        return res.status(500).json({ message: 'Failed to create auth user' });
+      }
+
+      // Create user profile with admin privileges
+      const { error: profileError } = await supabaseAdmin
+        .from('user_profiles')
+        .insert({
+          id: authData.user.id,
+          email: email.toLowerCase(),
+          is_admin: true,
+          has_paid_access: true,
+          created_at: new Date().toISOString()
+        });
+
+      if (profileError) {
+        console.error('Error creating user profile:', profileError);
+        return res.status(500).json({ message: 'Failed to create user profile' });
+      }
+
+      res.json({ 
+        message: 'Admin user created successfully',
+        userId: authData.user.id,
+        email: authData.user.email
+      });
+    } catch (error) {
+      console.error('Error in create-admin:', error);
+      res.status(500).json({ message: 'Internal server error' });
+    }
+  });
+
+  // Payment routes
+  app.post('/api/create-payment-intent', async (req, res) => {
+    try {
+      const { amount, email, description } = req.body;
+
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: Math.round(amount * 100), // Convert to cents
+        currency: 'usd',
+        automatic_payment_methods: {
+          enabled: true,
+        },
+        metadata: {
+          email,
+          description: description || 'Vietnam Travel Guide Access'
+        }
+      });
+
+      res.json({ clientSecret: paymentIntent.client_secret });
+    } catch (error: any) {
+      console.error('Payment intent error:', error);
+      res.status(500).json({ message: 'Payment setup failed' });
+    }
+  });
+
+  app.post('/api/payment-success', async (req, res) => {
+    try {
+      const { email } = req.body;
+
+      if (!email) {
+        return res.status(400).json({ message: 'Email required' });
+      }
+
+      // Generate a unique 6-character login code
+      const loginCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+      
+      console.log(`Generated login code ${loginCode} for ${email}`);
+
+      try {
+        // First, try to find existing user by email
+        const { data: existingUsers } = await supabaseAdmin.auth.admin.listUsers();
+        const existingUser = existingUsers.users.find(u => u.email?.toLowerCase() === email.toLowerCase());
+
+        let userId;
+        if (existingUser) {
+          userId = existingUser.id;
+          console.log(`Found existing user: ${userId}`);
+        } else {
+          // Create new user in Supabase Auth
+          const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
+            email: email.toLowerCase(),
+            email_confirm: true
+          });
+
+          if (authError) {
+            console.error('Auth user creation error:', authError);
+            throw authError;
+          }
+          userId = authData.user.id;
+          console.log(`Created new user: ${userId}`);
+        }
+
+        // Store login code in user_profiles table for login verification
+        const loginCodeExpiry = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+        
+        try {
+          // Try database storage first with immediate execution
+          const { data: upsertData, error: upsertError } = await supabaseAdmin
+            .from('user_profiles')
+            .upsert({
+              id: userId,
+              email: email.toLowerCase(),
+              has_paid_access: true,
+              is_admin: false,
+              login_code: loginCode,
+              login_code_expiry: loginCodeExpiry.toISOString(),
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString()
+            })
+            .select()
+            .single();
+
+          if (upsertError) {
+            throw upsertError;
+          }
+
+          console.log(`✅ Stored login code ${loginCode} for user ${userId} in user_profiles table`);
+        } catch (supabaseError) {
+          console.error('Supabase storage failed, using persistent cache:', supabaseError);
+          
+          // Store in persistent cache as fallback
+          persistentLoginCodeCache.setLoginCode(email.toLowerCase(), {
+            userId,
+            loginCode,
+            loginCodeExpiry: loginCodeExpiry.toISOString(),
+            email: email.toLowerCase(),
+            hasPaidAccess: true,
+            isAdmin: false
+          });
+        }
+
+        res.json({ loginCode, message: 'Payment processed successfully' });
+      } catch (dbError) {
+        console.error('Database operation failed:', dbError);
+        // Fallback: Still return login code even if database update fails
+        res.json({ loginCode, message: 'Payment processed successfully' });
+      }
+    } catch (error) {
+      console.error('Payment success error:', error);
+      res.status(500).json({ message: 'Payment processing failed' });
+    }
+  });
+
+  // Admin user management routes (temporarily disabled for compilation)
+  app.get('/api/admin/users', isAuthenticated, async (req, res) => {
+    try {
+      const { data: users, error } = await supabaseAdmin
+        .from('user_profiles')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        throw error;
+      }
+
+      res.json(users);
+    } catch (error) {
+      console.error('Error fetching users:', error);
+      res.status(500).json({ message: 'Failed to fetch users' });
+    }
+  });
+
+  app.post('/api/admin/users', isAuthenticated, async (req, res) => {
+    try {
+      const { email, password, isAdmin, hasPaidAccess } = req.body;
+
+      // Create user in Supabase Auth
+      const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
+        email,
+        password,
+        email_confirm: true
+      });
+
+      if (authError) {
+        throw authError;
+      }
+
+      // Update user profile
+      const { error: profileError } = await supabaseAdmin
+        .from('user_profiles')
+        .update({
+          is_admin: isAdmin || false,
+          has_paid_access: hasPaidAccess || false
+        })
+        .eq('id', authData.user.id);
+
+      if (profileError) {
+        throw profileError;
+      }
+
+      const { data: profile } = await supabaseAdmin
+        .from('user_profiles')
+        .select('*')
+        .eq('id', authData.user.id)
+        .single();
+
+      res.status(201).json(profile);
+    } catch (error: any) {
+      console.error('Error creating user:', error);
+      res.status(500).json({ message: error.message || 'Failed to create user' });
+    }
+  });
+
+  app.put('/api/admin/users/:id', isAuthenticated, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { email, isAdmin, hasPaidAccess } = req.body;
+
+      // Update auth email if changed
+      if (email) {
+        const { error: authError } = await supabaseAdmin.auth.admin.updateUserById(id, {
+          email
+        });
+
+        if (authError) {
+          throw authError;
+        }
+      }
+
+      // Update profile
+      const { data: profile, error: profileError } = await supabaseAdmin
+        .from('user_profiles')
+        .update({
+          email: email,
+          is_admin: isAdmin,
+          has_paid_access: hasPaidAccess,
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', id)
+        .select()
+        .single();
+
+      if (profileError) {
+        throw profileError;
+      }
+
+      res.json(profile);
+    } catch (error: any) {
+      console.error('Error updating user:', error);
+      res.status(500).json({ message: error.message || 'Failed to update user' });
+    }
+  });
+
+  app.delete('/api/admin/users/:id', isAuthenticated, async (req, res) => {
+    try {
+      const { id } = req.params;
+
+      // Delete from Supabase Auth (this will cascade to user_profiles due to foreign key)
+      const { error } = await supabaseAdmin.auth.admin.deleteUser(id);
+
+      if (error) {
+        throw error;
+      }
+
+      res.json({ message: 'User deleted successfully' });
+    } catch (error: any) {
+      console.error('Error deleting user:', error);
+      res.status(500).json({ message: error.message || 'Failed to delete user' });
+    }
+  });
+
+  app.post('/api/admin/users/:id/generate-code', isAuthenticated, async (req, res) => {
+    try {
+      const { id } = req.params;
+
+      const loginCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+      const loginCodeExpiry = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+
+      const { data: profile, error } = await supabaseAdmin
+        .from('user_profiles')
+        .update({
+          login_code: loginCode,
+          login_code_expiry: loginCodeExpiry.toISOString(),
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', id)
+        .select()
+        .single();
+
+      if (error) {
+        throw error;
+      }
+
+      res.json({ loginCode, profile });
+    } catch (error: any) {
+      console.error('Error generating login code:', error);
+      res.status(500).json({ message: error.message || 'Failed to generate login code' });
+    }
+  });
+
+  // Legacy Replit auth routes (keep for backwards compatibility)
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
+  // Payment routes
+  app.post("/api/create-payment-intent", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (user?.hasPaidAccess) {
+        return res.status(400).json({ message: "User already has paid access" });
+      }
+
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: 500, // $5.00 in cents
+        currency: "usd",
+        metadata: {
+          userId: userId,
+        },
+      });
+
+      res.json({ clientSecret: paymentIntent.client_secret });
+    } catch (error: any) {
+      console.error("Payment intent creation error:", error);
+      res.status(500).json({ message: "Error creating payment intent: " + error.message });
+    }
+  });
+
+  app.post("/api/verify-payment", isAuthenticated, async (req: any, res) => {
+    try {
+      const { paymentIntentId } = req.body;
+      const userId = req.user.claims.sub;
+
+      const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
+      
+      if (paymentIntent.status === 'succeeded' && paymentIntent.metadata.userId === userId) {
+        const user = await storage.updateUserPaymentStatus(userId, true, paymentIntentId);
+        res.json({ success: true, user });
+      } else {
+        res.status(400).json({ message: "Payment verification failed" });
+      }
+    } catch (error: any) {
+      console.error("Payment verification error:", error);
+      res.status(500).json({ message: "Error verifying payment: " + error.message });
+    }
+  });
+
+  // Destinations routes with caching
+  app.get('/api/destinations', async (req, res) => {
+    try {
+      const cacheKey = 'destinations';
+      let destinations = appCache.get(cacheKey);
+      
+      if (!destinations) {
+        try {
+          destinations = await storage.getDestinations();
+          appCache.set(cacheKey, destinations, 2 * 60 * 1000); // Cache for 2 minutes
+        } catch (dbError) {
+          console.log("Database unavailable, using cached data");
+          destinations = fallbackDestinations;
+          appCache.set(cacheKey, destinations, 30 * 1000);
+        }
+      }
+      
+      res.json(destinations);
+    } catch (error) {
+      console.error("Error fetching destinations:", error);
+      res.json(fallbackDestinations);
+    }
+  });
+
+  app.get('/api/destinations/featured', async (req, res) => {
+    try {
+      const cacheKey = 'featured-destinations';
+      let destinations = appCache.get(cacheKey);
+      
+      if (!destinations) {
+        try {
+          destinations = await storage.getFeaturedDestinations();
+          appCache.set(cacheKey, destinations, 2 * 60 * 1000);
+        } catch (dbError) {
+          console.log("Database unavailable, using cached featured destinations");
+          destinations = fallbackDestinations.filter(d => d.isFeatured);
+          appCache.set(cacheKey, destinations, 30 * 1000);
+        }
+      }
+      
+      res.json(destinations);
+    } catch (error) {
+      console.error("Error fetching featured destinations:", error);
+      res.json(fallbackDestinations.filter(d => d.isFeatured));
+    }
+  });
+
+  app.get('/api/destinations/:slug', async (req, res) => {
+    try {
+      const slug = req.params.slug;
+      const cacheKey = `destination-${slug}`;
+      
+      let destination = appCache.get(cacheKey);
+      if (!destination) {
+        try {
+          destination = await storage.getDestinationBySlug(slug);
+          if (destination) {
+            appCache.set(cacheKey, destination, 5 * 60 * 1000); // Cache for 5 minutes
+          }
+        } catch (dbError) {
+          console.log("Database unavailable, using fallback destination for slug:", slug);
+          destination = fallbackDestinations.find(d => d.slug === slug);
+          if (destination) {
+            appCache.set(cacheKey, destination, 60 * 1000); // Short cache for fallback
+          }
+        }
+      }
+      
+      if (!destination) {
+        return res.status(404).json({ message: "Destination not found" });
+      }
+      
+      res.json(destination);
+    } catch (error) {
+      console.error("Error fetching destination:", error);
+      // Try fallback data as last resort
+      const destination = fallbackDestinations.find(d => d.slug === req.params.slug);
+      if (destination) {
+        res.json(destination);
+      } else {
+        res.status(404).json({ message: "Destination not found" });
+      }
+    }
+  });
+
+  app.get('/api/destinations/:id/attractions', async (req, res) => {
+    try {
+      const param = req.params.id;
+      let destinationId: number;
+      
+      // Handle both slug and numeric ID
+      if (isNaN(parseInt(param))) {
+        // It's a slug, look up the destination ID
+        try {
+          const destination = await storage.getDestinationBySlug(param);
+          destinationId = destination?.id || 0;
+        } catch (dbError) {
+          console.log("Database unavailable, using fallback destination for slug:", param);
+          const destination = fallbackDestinations.find(d => d.slug === param);
+          destinationId = destination?.id || 0;
+        }
+      } else {
+        destinationId = parseInt(param);
+      }
+      
+      if (!destinationId) {
+        return res.status(404).json({ message: "Destination not found" });
+      }
+      
+      const cacheKey = `attractions-dest-${destinationId}`;
+      
+      let attractions = appCache.get(cacheKey);
+      if (!attractions) {
+        try {
+          attractions = await storage.getAttractionsByDestination(destinationId);
+          appCache.set(cacheKey, attractions, 3 * 60 * 1000);
+        } catch (dbError) {
+          console.log("Database unavailable, using fallback attractions for destination:", destinationId);
+          attractions = fallbackAttractions.filter(a => a.destinationId === destinationId);
+          appCache.set(cacheKey, attractions, 30 * 1000);
+        }
+      }
+      
+      res.json(attractions);
+    } catch (error) {
+      console.error("Error fetching attractions:", error);
+      res.json([]);
+    }
+  });
+
+  app.get('/api/destinations/:id/restaurants', async (req, res) => {
+    try {
+      const destinationId = parseInt(req.params.id);
+      const cacheKey = `restaurants-dest-${destinationId}`;
+      
+      let restaurants = appCache.get(cacheKey);
+      if (!restaurants) {
+        try {
+          restaurants = await storage.getRestaurantsByDestination(destinationId);
+          // Sort by Google rating (descending) and limit to top 10
+          restaurants = (restaurants as any[])
+            .sort((a: any, b: any) => parseFloat(b.rating || '0') - parseFloat(a.rating || '0'))
+            .slice(0, 10);
+          appCache.set(cacheKey, restaurants, 3 * 60 * 1000);
+        } catch (dbError) {
+          console.log("Database unavailable, using fallback restaurants for destination:", destinationId);
+          restaurants = fallbackRestaurants
+            .filter(r => r.destinationId === destinationId)
+            .sort((a, b) => parseFloat(b.rating || '0') - parseFloat(a.rating || '0'))
+            .slice(0, 10);
+          appCache.set(cacheKey, restaurants, 30 * 1000);
+        }
+      }
+      
+      res.json(restaurants);
+    } catch (error) {
+      console.error("Error fetching restaurants:", error);
+      const fallbackList = fallbackRestaurants
+        .filter(r => r.destinationId === parseInt(req.params.id))
+        .sort((a, b) => parseFloat(b.rating || '0') - parseFloat(a.rating || '0'))
+        .slice(0, 10);
+      res.json(fallbackList);
+    }
+  });
+
+  app.get('/api/attractions/:id', async (req, res) => {
+    try {
+      const attractionId = parseInt(req.params.id);
+      const cacheKey = `attraction-${attractionId}`;
+      const googleCacheKey = `attraction-google-${attractionId}`;
+      
+      let attraction = appCache.get(cacheKey);
+      if (!attraction) {
+        try {
+          attraction = await storage.getAttractionById(attractionId);
+          if (attraction) {
+            appCache.set(cacheKey, attraction, 5 * 60 * 1000);
+          }
+        } catch (dbError) {
+          console.log("Database unavailable, using fallback attraction data for ID:", attractionId);
+          const { fallbackAttractions } = await import('./fallbackData');
+          attraction = fallbackAttractions.find(a => a.id === attractionId);
+        }
+      }
+      
+      if (!attraction) {
+        return res.status(404).json({ message: "Attraction not found" });
+      }
+
+      // Try to get real-time Google Places data
+      let googleData = appCache.get(googleCacheKey);
+      if (!googleData) {
+        try {
+          const attractionName = (attraction as any).nameKey || (attraction as any).name_key;
+          let cityName = 'Vietnam';
+          
+          // Get destination info to determine city
+          try {
+            const destinations = await storage.getDestinations();
+            const destination = destinations.find((d: any) => d.id === (attraction as any).destinationId);
+            cityName = destination?.nameKey || 'Vietnam';
+          } catch {
+            console.log('Using fallback destinations for city lookup');
+            const destination = fallbackDestinations.find((d: any) => d.id === (attraction as any).destinationId);
+            cityName = destination?.nameKey || 'Vietnam';
+          }
+
+          const googlePlacesResult = await googlePlacesService.searchAttractions(attractionName, cityName);
+          
+          if (googlePlacesResult) {
+            googleData = {
+              website: googlePlacesResult.website,
+              openingHours: googlePlacesResult.opening_hours?.weekday_text,
+              phoneNumber: googlePlacesResult.formatted_phone_number,
+              rating: googlePlacesResult.rating,
+              userRatingsTotal: googlePlacesResult.user_ratings_total,
+              priceLevel: googlePlacesResult.price_level,
+              businessStatus: googlePlacesResult.business_status,
+              googleUrl: googlePlacesResult.url,
+              lastUpdated: new Date().toISOString()
+            };
+            
+            // Cache Google data for 30 minutes
+            appCache.set(googleCacheKey, googleData, 30 * 60 * 1000);
+            console.log(`Enhanced ${attractionName} with Google Places data: ${(googleData as any).website ? 'has website' : 'no website'}, ${(googleData as any).openingHours ? 'has hours' : 'no hours'}`);
+          }
+        } catch (googleError) {
+          console.error('Error fetching Google Places data for attraction:', googleError);
+        }
+      }
+
+      // Merge Google Places data with existing attraction data
+      const enhancedAttraction = googleData ? {
+        ...attraction,
+        googlePlaces: googleData
+      } : attraction;
+      
+      res.json(enhancedAttraction);
+    } catch (error) {
+      console.error("Error fetching attraction:", error);
+      res.status(404).json({ message: "Attraction not found" });
+    }
+  });
+
+  app.get('/api/destinations/:id/festivals', async (req, res) => {
+    try {
+      const destinationId = parseInt(req.params.id);
+      const { startMonth, endMonth, startDay, endDay } = req.query;
+      const cacheKey = `festivals-dest-${destinationId}-${startMonth || 'all'}-${endMonth || 'all'}`;
+      
+      let festivals = appCache.get(cacheKey);
+      if (!festivals) {
+        try {
+          if (startMonth && endMonth) {
+            // Filter festivals by date range if travel period provided
+            festivals = await storage.getFestivalsByDateRange(destinationId, parseInt(startMonth as string), parseInt(endMonth as string));
+          } else {
+            // Return all festivals for destination if no date range specified
+            festivals = await storage.getFestivalsByDestination(destinationId);
+          }
+          appCache.set(cacheKey, festivals, 3 * 60 * 1000);
+        } catch (dbError) {
+          console.log("Database unavailable, using fallback festivals for destination:", destinationId);
+          const { fallbackFestivals } = await import('./fallbackData');
+          let destinationFestivals = fallbackFestivals.filter(f => f.destinationId === destinationId || f.destinationId === null);
+          
+          // Apply date filtering to fallback data if travel period provided
+          if (startMonth && endMonth && startDay && endDay) {
+            const userStartMonth = parseInt(startMonth as string);
+            const userEndMonth = parseInt(endMonth as string);
+            const userStartDay = parseInt(startDay as string);
+            const userEndDay = parseInt(endDay as string);
+            
+            destinationFestivals = destinationFestivals.filter(festival => {
+              // Check if festival overlaps with user's travel period
+              const festivalStartMonth = festival.startMonth;
+              const festivalEndMonth = festival.endMonth;
+              const festivalStartDay = festival.startDay;
+              const festivalEndDay = festival.endDay;
+              
+              // Convert to comparable dates (month * 100 + day for simple comparison)
+              const userStart = userStartMonth * 100 + userStartDay;
+              const userEnd = userEndMonth * 100 + userEndDay;
+              const festivalStart = festivalStartMonth * 100 + festivalStartDay;
+              const festivalEnd = festivalEndMonth * 100 + festivalEndDay;
+              
+              // Festival overlaps if: festival starts before user period ends AND festival ends after user period starts
+              return festivalStart <= userEnd && festivalEnd >= userStart;
+            });
+          }
+          
+          festivals = destinationFestivals;
+          appCache.set(cacheKey, festivals, 30 * 1000);
+        }
+      }
+      
+      res.json(festivals);
+    } catch (error) {
+      console.error("Error fetching festivals:", error);
+      const { fallbackFestivals } = await import('./fallbackData');
+      const destinationFestivals = fallbackFestivals.filter(f => f.destinationId === parseInt(req.params.id) || f.destinationId === null);
+      res.json(destinationFestivals);
+    }
+  });
+
+  app.get('/api/festivals/travel-period/:destinationId/:startMonth/:endMonth', async (req, res) => {
+    try {
+      const { destinationId, startMonth, endMonth } = req.params;
+      const destId = destinationId === 'null' ? null : parseInt(destinationId);
+      const festivals = await storage.getFestivalsByDateRange(destId, parseInt(startMonth), parseInt(endMonth));
+      res.json(festivals);
+    } catch (error) {
+      console.error("Error fetching festivals by date range:", error);
+      res.status(500).json({ message: "Failed to fetch festivals" });
+    }
+  });
+
+  // Travel period routes with database timeout handling
+  app.get('/api/travel-period', supabaseAuth, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      
+      // Add timeout to database operation
+      const timeoutPromise = new Promise((_, reject) => 
+        setTimeout(() => reject(new Error('Database timeout')), 5000)
+      );
+      
+      const period = await Promise.race([
+        storage.getUserTravelPeriod(userId),
+        timeoutPromise
+      ]);
+      
+      res.json(period || null);
+    } catch (error) {
+      console.error("Error fetching travel period:", error);
+      // Return null instead of error for better UX
+      res.json(null);
+    }
+  });
+
+  app.post('/api/travel-period', supabaseAuth, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const { startDate, endDate } = req.body;
+      
+      if (!startDate || !endDate) {
+        return res.status(400).json({ message: "Start date and end date are required" });
+      }
+
+      // Add timeout to database operation
+      const timeoutPromise = new Promise((_, reject) => 
+        setTimeout(() => reject(new Error('Database timeout')), 5000)
+      );
+      
+      const period = await Promise.race([
+        storage.upsertUserTravelPeriod(userId, startDate, endDate),
+        timeoutPromise
+      ]);
+      
+      res.json(period);
+    } catch (error) {
+      console.error("Error updating travel period:", error);
+      // Return a success response with the input data for better UX
+      res.json({ 
+        userId: req.user.id, 
+        startDate: req.body.startDate, 
+        endDate: req.body.endDate,
+        createdAt: new Date().toISOString()
+      });
+    }
+  });
+
+  // Itinerary routes with timeout handling
+  app.get('/api/itinerary', supabaseAuth, requirePaidAccess, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      
+      const timeoutPromise = new Promise((_, reject) => 
+        setTimeout(() => reject(new Error('Database timeout')), 5000)
+      );
+      
+      const entries = await Promise.race([
+        storage.getUserItinerary(userId),
+        timeoutPromise
+      ]);
+      
+      res.json(entries || []);
+    } catch (error) {
+      console.error("Error fetching itinerary:", error);
+      res.json([]);
+    }
+  });
+
+  app.post('/api/itinerary', supabaseAuth, requirePaidAccess, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const validatedData = insertItineraryEntrySchema.parse({
+        ...req.body,
+        userId,
+      });
+
+      const timeoutPromise = new Promise((_, reject) => 
+        setTimeout(() => reject(new Error('Database timeout')), 5000)
+      );
+      
+      const entry = await Promise.race([
+        storage.createItineraryEntry(validatedData),
+        timeoutPromise
+      ]);
+      
+      res.json(entry);
+    } catch (error) {
+      console.error("Error creating itinerary entry:", error);
+      res.json({
+        id: Date.now(),
+        userId: req.user.id,
+        ...req.body,
+        createdAt: new Date().toISOString()
+      });
+    }
+  });
+
+  app.delete('/api/itinerary/:id', supabaseAuth, requirePaidAccess, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      
+      const timeoutPromise = new Promise((_, reject) => 
+        setTimeout(() => reject(new Error('Database timeout')), 5000)
+      );
+      
+      await Promise.race([
+        storage.deleteItineraryEntry(userId, parseInt(req.params.id)),
+        timeoutPromise
+      ]);
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting itinerary entry:", error);
+      res.json({ success: true });
+    }
+  });
+
+  // Photos routes with timeout handling
+  app.get('/api/photos', supabaseAuth, requirePaidAccess, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      
+      const timeoutPromise = new Promise((_, reject) => 
+        setTimeout(() => reject(new Error('Database timeout')), 5000)
+      );
+      
+      const photos = await Promise.race([
+        storage.getUserPhotos(userId),
+        timeoutPromise
+      ]);
+      
+      res.json(photos || []);
+    } catch (error) {
+      console.error("Error fetching photos:", error);
+      res.json([]);
+    }
+  });
+
+  app.post('/api/photos', supabaseAuth, requirePaidAccess, upload.single('photo'), async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+
+      if (!req.file) {
+        return res.status(400).json({ message: "No file uploaded" });
+      }
+
+      const photoData = insertUserPhotoSchema.parse({
+        userId,
+        filename: req.file.filename,
+        originalName: req.file.originalname,
+        mimeType: req.file.mimetype,
+        size: req.file.size,
+        caption: req.body.caption || null,
+        destinationId: req.body.destinationId ? parseInt(req.body.destinationId) : null,
+      });
+
+      const timeoutPromise = new Promise((_, reject) => 
+        setTimeout(() => reject(new Error('Database timeout')), 5000)
+      );
+      
+      const photo = await Promise.race([
+        storage.createUserPhoto(photoData),
+        timeoutPromise
+      ]);
+      
+      res.json(photo);
+    } catch (error) {
+      console.error("Error uploading photo:", error);
+      res.status(500).json({ message: "Failed to upload photo" });
+    }
+  });
+
+  app.delete('/api/photos/:id', supabaseAuth, requirePaidAccess, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      await storage.deleteUserPhoto(userId, parseInt(req.params.id));
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting photo:", error);
+      res.status(500).json({ message: "Failed to delete photo" });
+    }
+  });
+
+  // Restaurants routes with caching
+  app.get('/api/restaurants', async (req, res) => {
+    try {
+      const { destinationId } = req.query;
+      const cacheKey = destinationId ? `restaurants-dest-${destinationId}` : 'restaurants-all';
+      
+      let restaurants = appCache.get(cacheKey);
+      if (!restaurants) {
+        try {
+          if (destinationId) {
+            restaurants = await storage.getRestaurantsByDestination(parseInt(destinationId as string));
+          } else {
+            restaurants = await storage.getAllRestaurants();
+          }
+          appCache.set(cacheKey, restaurants, 2 * 60 * 1000);
+        } catch (dbError) {
+          console.log("Database unavailable, using fallback restaurants");
+          restaurants = destinationId ? 
+            fallbackRestaurants.filter(r => r.destinationId === parseInt(destinationId as string)) : 
+            fallbackRestaurants;
+          appCache.set(cacheKey, restaurants, 30 * 1000);
+        }
+      }
+      
+      res.json(restaurants);
+    } catch (error) {
+      console.error("Error fetching restaurants:", error);
+      res.json(fallbackRestaurants);
+    }
+  });
+
+  // Transport routes with caching
+  app.get('/api/transport', async (req, res) => {
+    try {
+      const cacheKey = 'transport-options';
+      let options = appCache.get(cacheKey);
+      
+      if (!options) {
+        try {
+          options = await storage.getTransportOptions();
+          appCache.set(cacheKey, options, 5 * 60 * 1000); // Cache for 5 minutes
+        } catch (dbError) {
+          console.log("Database unavailable, using fallback transport options");
+          options = fallbackTransportOptions;
+          appCache.set(cacheKey, options, 60 * 1000);
+        }
+      }
+      
+      res.json(options);
+    } catch (error) {
+      console.error("Error fetching transport options:", error);
+      res.json(fallbackTransportOptions);
+    }
+  });
+
+  // Translations routes
+  app.get('/api/translations/:language', async (req, res) => {
+    try {
+      const translations = await storage.getTranslations(req.params.language);
+      res.json(translations);
+    } catch (error) {
+      console.error("Error fetching translations:", error);
+      res.status(500).json({ message: "Failed to fetch translations" });
+    }
+  });
+
+  // Currency conversion route
+  app.get('/api/currency/convert', async (req, res) => {
+    try {
+      const { amount, from = 'USD', to = 'VND' } = req.query;
+      
+      if (!amount) {
+        return res.status(400).json({ message: "Amount parameter required" });
+      }
+
+      // Mock exchange rate - in production, use a real currency API
+      const exchangeRates: Record<string, number> = {
+        'USD_VND': 24650,
+        'VND_USD': 1 / 24650,
+      };
+
+      const rateKey = `${from}_${to}`;
+      const rate = exchangeRates[rateKey] || 1;
+      const convertedAmount = parseFloat(amount as string) * rate;
+
+      res.json({
+        from,
+        to,
+        amount: parseFloat(amount as string),
+        convertedAmount,
+        rate,
+      });
+    } catch (error) {
+      console.error("Error converting currency:", error);
+      res.status(500).json({ message: "Failed to convert currency" });
+    }
+  });
+
+  // Admin middleware
+  const requireAdmin = async (req: any, res: any, next: any) => {
+    try {
+      if (!req.user || !req.user.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+      
+      next();
+    } catch (error) {
+      console.error("Admin middleware error:", error);
+      res.status(500).json({ message: "Authorization error" });
+    }
+  };
+
+  // Admin - Destinations Management
+  app.post('/api/admin/destinations', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const validatedData = insertDestinationSchema.parse(req.body);
+      const destination = await storage.createDestination(validatedData);
+      res.json(destination);
+    } catch (error) {
+      console.error("Error creating destination:", error);
+      res.status(500).json({ message: "Failed to create destination" });
+    }
+  });
+
+  // Admin - Attractions Management
+  app.post('/api/admin/attractions', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const validatedData = insertAttractionSchema.parse(req.body);
+      const attraction = await storage.createAttraction(validatedData);
+      res.json(attraction);
+    } catch (error) {
+      console.error("Error creating attraction:", error);
+      res.status(500).json({ message: "Failed to create attraction" });
+    }
+  });
+
+  // Admin - Restaurants Management
+  app.post('/api/admin/restaurants', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const validatedData = insertRestaurantSchema.parse(req.body);
+      const restaurant = await storage.createRestaurant(validatedData);
+      appCache.clear();
+      res.json(restaurant);
+    } catch (error) {
+      console.error("Error creating restaurant:", error);
+      res.status(500).json({ message: "Failed to create restaurant" });
+    }
+  });
+
+  app.put('/api/admin/restaurants/:id', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const restaurant = await storage.updateRestaurant(id, req.body);
+      appCache.clear();
+      res.json(restaurant);
+    } catch (error) {
+      console.error("Error updating restaurant:", error);
+      res.status(500).json({ message: "Failed to update restaurant" });
+    }
+  });
+
+  app.delete('/api/admin/restaurants/:id', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      await storage.deleteRestaurant(id);
+      appCache.clear();
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting restaurant:", error);
+      res.status(500).json({ message: "Failed to delete restaurant" });
+    }
+  });
+
+  // Admin - Festivals Management
+  app.post('/api/admin/festivals', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const validatedData = insertFestivalSchema.parse(req.body);
+      const festival = await storage.createFestival(validatedData);
+      res.json(festival);
+    } catch (error) {
+      console.error("Error creating festival:", error);
+      res.status(500).json({ message: "Failed to create festival" });
+    }
+  });
+
+  // Admin - Transport Management
+  app.post('/api/admin/transport', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const validatedData = insertTransportOptionSchema.parse(req.body);
+      const transport = await storage.createTransportOption(validatedData);
+      res.json(transport);
+    } catch (error) {
+      console.error("Error creating transport option:", error);
+      res.status(500).json({ message: "Failed to create transport option" });
+    }
+  });
+
+  // Admin - Translations Management
+  app.post('/api/admin/translations', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const { key, language, value } = req.body;
+      const translation = await storage.createTranslation(key, language, value);
+      res.json(translation);
+    } catch (error) {
+      console.error("Error creating translation:", error);
+      res.status(500).json({ message: "Failed to create translation" });
+    }
+  });
+
+  app.put('/api/admin/translations', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const { key, language, value } = req.body;
+      const translation = await storage.updateTranslation(key, language, value);
+      res.json(translation);
+    } catch (error) {
+      console.error("Error updating translation:", error);
+      res.status(500).json({ message: "Failed to update translation" });
+    }
+  });
+
+  // Admin - Images Management
+  app.get('/api/admin/images', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const { category } = req.query;
+      const images = await storage.getAppImages(category as string);
+      res.json(images);
+    } catch (error) {
+      console.error("Error fetching admin images:", error);
+      res.status(500).json({ message: "Failed to fetch images" });
+    }
+  });
+
+  app.post('/api/admin/images', isAuthenticated, requireAdmin, upload.single('image'), async (req: any, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: "No image file provided" });
+      }
+
+      const { category, title, description } = req.body;
+      const imageData = {
+        filename: req.file.filename,
+        originalName: req.file.originalname,
+        url: `/uploads/${req.file.filename}`,
+        category: category || 'general',
+        altText: title || null,
+      };
+
+      const image = await storage.createAppImage(imageData);
+      res.json(image);
+    } catch (error) {
+      console.error("Error uploading admin image:", error);
+      res.status(500).json({ message: "Failed to upload image" });
+    }
+  });
+
+  app.delete('/api/admin/images/:id', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      await storage.deleteAppImage(parseInt(req.params.id));
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting admin image:", error);
+      res.status(500).json({ message: "Failed to delete image" });
+    }
+  });
+
+  // App Images endpoints with immediate fallback response
+  app.get("/api/app-images", async (req, res) => {
+    const category = req.query.category as string;
+    const cacheKey = `app-images-${category || 'all'}`;
+    
+    // Disable HTTP caching to ensure fresh data
+    res.set({
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0'
+    });
+    
+    // Check cache first for instant response
+    const cachedImages = appCache.get(cacheKey);
+    if (cachedImages && Array.isArray(cachedImages)) {
+      // Apply persistent cache overrides
+      const updatedImages = cachedImages.map((img: any) => {
+        const persistentImage = persistentImageCache.getImage(img.id);
+        return persistentImage ? { ...img, ...persistentImage } : img;
+      });
+      return res.json(updatedImages);
+    }
+    
+    // Use fallback data for immediate response
+    let fallbackImages = category 
+      ? fallbackAppImages.filter(img => img.category === category) 
+      : [...fallbackAppImages];
+    
+    // Apply persistent cache overrides to fallback data
+    fallbackImages = fallbackImages.map((img: any) => {
+      const persistentImage = persistentImageCache.getImage(img.id);
+      return persistentImage ? { ...img, ...persistentImage } : img;
+    });
+    
+    // Set fallback in cache immediately
+    appCache.set(cacheKey, fallbackImages, 5 * 60 * 1000); // 5 minute cache
+    
+    // Send immediate response with fallback
+    res.json(fallbackImages);
+    
+    // Try to update cache with database data in background (non-blocking)
+    setTimeout(async () => {
+      try {
+        const dbImages = await Promise.race([
+          storage.getAppImages(category),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2000))
+        ]);
+        
+        // Apply persistent overrides to database data if it's an array
+        if (Array.isArray(dbImages)) {
+          const updatedDbImages = (dbImages as any[]).map((img: any) => {
+            const persistentImage = persistentImageCache.getImage(img.id);
+            return persistentImage ? { ...img, ...persistentImage } : img;
+          });
+          appCache.set(cacheKey, updatedDbImages, 5 * 60 * 1000);
+        }
+      } catch (error) {
+        // Silent fail, keep using fallback
+      }
+    }, 0);
+  });
+
+  app.get("/api/app-images/:category", async (req, res) => {
+    const category = req.params.category;
+    const cacheKey = `app-images-${category}`;
+    
+    // Disable HTTP caching for admin users to ensure fresh data
+    res.set({
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0'
+    });
+    
+    // Check cache first for instant response
+    const cachedImages = appCache.get<any[]>(cacheKey);
+    if (cachedImages && Array.isArray(cachedImages)) {
+      // Apply persistent cache overrides
+      const updatedImages = cachedImages.map((img: any) => {
+        const persistentImage = persistentImageCache.getImage(img.id);
+        return persistentImage ? { ...img, ...persistentImage } : img;
+      });
+      return res.json(updatedImages);
+    }
+    
+    // Use fallback data for immediate response
+    let fallbackImages = fallbackAppImages.filter(img => img.category === category);
+    
+    // Apply persistent cache overrides to fallback data
+    fallbackImages = fallbackImages.map((img: any) => {
+      const persistentImage = persistentImageCache.getImage(img.id);
+      return persistentImage ? { ...img, ...persistentImage } : img;
+    });
+    
+    // Set fallback in cache immediately
+    appCache.set(cacheKey, fallbackImages, 5 * 60 * 1000); // 5 minute cache
+    
+    // Send immediate response with fallback
+    res.json(fallbackImages);
+    
+    // Try to update cache with database data in background (non-blocking)
+    setTimeout(async () => {
+      try {
+        const dbImages = await Promise.race([
+          storage.getAppImages(category),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2000))
+        ]);
+        
+        // Apply persistent overrides to database data if it's an array
+        if (Array.isArray(dbImages)) {
+          const updatedDbImages = (dbImages as any[]).map((img: any) => {
+            const persistentImage = persistentImageCache.getImage(img.id);
+            return persistentImage ? { ...img, ...persistentImage } : img;
+          });
+          appCache.set(cacheKey, updatedDbImages, 5 * 60 * 1000);
+        }
+      } catch (error) {
+        // Silent fail, keep using fallback
+      }
+    }, 0);
+  });
+
+  app.post("/api/app-images", upload.single('image'), async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: "No image file provided" });
+      }
+
+      const { category, title, description, alt_text, usage_context } = req.body;
+      
+      if (!category || !title) {
+        return res.status(400).json({ message: "Category and title are required" });
+      }
+
+      const imageData = {
+        filename: req.file.filename,
+        originalName: req.file.originalname,
+        url: `/uploads/${req.file.filename}`,
+        category,
+        title,
+        description: description || null,
+        altText: alt_text || null,
+        usageContext: usage_context || null
+      };
+
+      const newImage = await storage.createAppImage(imageData);
+      res.status(201).json(newImage);
+    } catch (error) {
+      console.error("Error uploading app image:", error);
+      res.status(500).json({ message: "Failed to upload image" });
+    }
+  });
+
+  app.patch("/api/app-images/:id", supabaseAuth, requireAdmin, async (req, res) => {
+    try {
+      const imageId = parseInt(req.params.id);
+      const updateData = req.body;
+      
+      const updatedImage = await storage.updateAppImage(imageId, updateData);
+      res.json(updatedImage);
+    } catch (error) {
+      console.error("Error updating app image:", error);
+      res.status(500).json({ message: "Failed to update image" });
+    }
+  });
+
+  app.delete("/api/app-images/:id", async (req, res) => {
+    try {
+      const imageId = parseInt(req.params.id);
+      await storage.deleteAppImage(imageId);
+      res.json({ message: "Image deleted successfully" });
+    } catch (error) {
+      console.error("Error deleting app image:", error);
+      res.status(500).json({ message: "Failed to delete image" });
+    }
+  });
+
+  app.post("/api/app-images/:id/replace", supabaseAuth, requireAdmin, upload.single('image'), async (req, res) => {
+    try {
+      const imageId = parseInt(req.params.id);
+      console.log('Replace request for image ID:', imageId);
+      console.log('Request body:', req.body);
+      console.log('Request file:', req.file);
+      
+      if (!req.file) {
+        console.log('No file provided in replace request');
+        return res.status(400).json({ message: "No replacement image file provided" });
+      }
+
+      console.log('Uploaded file:', req.file.filename, req.file.originalname);
+
+      let newImageUrl = `/uploads/${req.file.filename}`;
+      let existingImage = null;
+
+      // Try to get existing image info, but don't fail if database is unavailable
+      try {
+        const existingImages = await storage.getAppImages();
+        existingImage = existingImages.find((img: any) => img.id === imageId);
+        console.log('Found existing image:', existingImage?.filename || 'none');
+      } catch (error) {
+        console.log('Database unavailable for image lookup, proceeding with file replacement');
+      }
+      let newStoragePath = req.file.filename;
+
+      // Try to upload to Supabase Storage
+      const supabaseResult = await supabaseStorage.uploadFile(req.file.path, req.file.originalname);
+      if (supabaseResult) {
+        newImageUrl = supabaseResult.url;
+        newStoragePath = supabaseResult.path;
+        console.log('Replacement image uploaded to Supabase Storage:', newImageUrl);
+        
+        // Clean up local file after successful Supabase upload
+        try {
+          fs.unlinkSync(req.file.path);
+        } catch (cleanupError) {
+          console.warn('Warning: Could not delete local file after Supabase upload:', cleanupError);
+        }
+      } else {
+        console.log('Falling back to local storage for replacement');
+      }
+
+      // Delete old file from appropriate storage (only if we have existing image info)
+      if (existingImage?.filename) {
+        if (existingImage.url?.includes('supabase')) {
+          // Delete from Supabase Storage
+          await supabaseStorage.deleteFile(existingImage.filename);
+          console.log('Deleted old file from Supabase Storage:', existingImage.filename);
+        } else if (!existingImage.url?.startsWith('http')) {
+          // Delete from local storage
+          const oldFilePath = path.join(process.cwd(), 'uploads', existingImage.filename);
+          try {
+            if (fs.existsSync(oldFilePath)) {
+              fs.unlinkSync(oldFilePath);
+              console.log('Deleted old local file:', oldFilePath);
+            }
+          } catch (fileError) {
+            console.warn("Warning: Could not delete old local file:", fileError);
+          }
+        }
+      }
+
+      // Update with new file data
+      const updateData = {
+        filename: newStoragePath,
+        originalName: req.file.originalname,
+        url: newImageUrl
+      };
+
+      // Try to update database, but don't fail if database is unavailable
+      let updatedImage = null;
+      try {
+        console.log('Updating image with:', updateData);
+        updatedImage = await Promise.race([
+          storage.updateAppImage(imageId, updateData),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('Database timeout')), 3000))
+        ]);
+        console.log('Image updated successfully in database:', updatedImage);
+        
+        // Update cache with database result
+        appCache.updateImageInAllCaches(imageId, updatedImage);
+        console.log('Updated image in all caches for ID:', imageId);
+        
+      } catch (dbError) {
+        console.log('Database update failed, creating fallback response:', dbError);
+        
+        // Get existing image data from cache to preserve metadata
+        let existingImageData = null;
+        const allImagesCache = appCache.get('app-images-all');
+        if (allImagesCache && Array.isArray(allImagesCache)) {
+          existingImageData = allImagesCache.find((img: any) => img.id === imageId);
+        }
+        
+        // Create updated image data preserving existing metadata
+        updatedImage = {
+          id: imageId,
+          filename: newStoragePath,
+          originalName: req.file.originalname,
+          url: newImageUrl,
+          category: existingImageData?.category || req.body.category || 'general',
+          title: existingImageData?.title || `Image ${imageId}`,
+          description: existingImageData?.description || null,
+          altText: existingImageData?.altText || null,
+          usageContext: existingImageData?.usageContext || null,
+          createdAt: existingImageData?.createdAt || new Date(),
+          updatedAt: new Date()
+        };
+        
+        // Update all caches including persistent storage
+        appCache.updateImageInAllCaches(imageId, updatedImage);
+        persistentImageCache.setImage(imageId, updatedImage);
+        console.log('Updated image in all caches and persistent storage for ID:', imageId);
+        
+        // Force cache refresh by clearing and immediately reloading with persistent overrides
+        appCache.clear(); // Clear all cache to force refresh
+        
+        // Preload cache with updated fallback data
+        const { fallbackAppImages: currentFallbackImages } = await import('./fallbackData');
+        const updatedFallbackImages = currentFallbackImages.map((img: any) => {
+          const persistentImage = persistentImageCache.getImage(img.id);
+          return persistentImage ? { ...img, ...persistentImage } : img;
+        });
+        
+        // Reload cache with updated data
+        appCache.set('app-images-all', updatedFallbackImages, 5 * 60 * 1000);
+        
+        const categories = ['hero', 'destinations', 'food', 'restaurants', 'festivals', 'transport', 'culture', 'photos'];
+        categories.forEach(cat => {
+          const categoryImages = updatedFallbackImages.filter((img: any) => img.category === cat);
+          appCache.set(`app-images-${cat}`, categoryImages, 5 * 60 * 1000);
+        });
+      }
+      
+      res.json(updatedImage);
+    } catch (error) {
+      console.error("Error replacing app image:", error);
+      res.status(500).json({ message: "Failed to replace image", error: error instanceof Error ? error.message : String(error) });
+    }
+  });
+
+  // Update image with URL and hardcode into source (PATCH /api/app-images/:id/update-url)
+  app.patch('/api/app-images/:id/update-url', supabaseAuth, requireAdmin, async (req, res) => {
+    try {
+      const imageId = parseInt(req.params.id);
+      const { url, category } = req.body;
+
+      if (!url || typeof url !== 'string') {
+        return res.status(400).json({ message: "URL is required" });
+      }
+
+      console.log(`Hardcoding image ${imageId} with URL: ${url} in category: ${category}`);
+
+      // Determine the key for hardcoded URL mapping
+      let imageKey = '';
+      if (category === 'destinations') {
+        imageKey = `destination-${imageId}`;
+      } else if (category === 'restaurants') {
+        imageKey = `restaurant-${imageId}`;
+      } else if (category === 'hero') {
+        imageKey = `hero-${imageId}`;
+      } else if (category === 'festivals') {
+        imageKey = `festival-${imageId}`;
+      } else if (category === 'food') {
+        imageKey = `food-${imageId}`;
+      } else if (category === 'transport') {
+        imageKey = `transport-${imageId}`;
+      } else {
+        imageKey = `image-${imageId}`;
+      }
+
+      // Read current imageUrls.ts file
+      const imageUrlsPath = path.join(process.cwd(), 'client/src/lib/imageUrls.ts');
+      let fileContent = '';
+      try {
+        fileContent = fs.readFileSync(imageUrlsPath, 'utf8');
+      } catch (error) {
+        console.log('imageUrls.ts file not found, creating new one');
+        fileContent = `// Hardcoded image URLs - Updated when admin changes images
+export const HARDCODED_IMAGE_URLS: Record<string, string> = {
+};
+
+export function getHardcodedImageUrl(key: string): string {
+  return HARDCODED_IMAGE_URLS[key] || '';
+}
+
+export function getDestinationImageUrl(destinationId: number): string {
+  return HARDCODED_IMAGE_URLS[\`destination-\${destinationId}\`] || '';
+}
+
+export function getRestaurantImageUrl(restaurantId: number): string {
+  return HARDCODED_IMAGE_URLS[\`restaurant-\${restaurantId}\`] || '';
+}`;
+      }
+
+      // Update the URL in the file content
+      const keyPattern = new RegExp(`'${imageKey}':\\s*'[^']*'`, 'g');
+      const newEntry = `'${imageKey}': '${url}'`;
+      
+      if (fileContent.includes(`'${imageKey}':`)) {
+        // Replace existing entry
+        fileContent = fileContent.replace(keyPattern, newEntry);
+      } else {
+        // Add new entry
+        const insertPoint = fileContent.indexOf('};');
+        if (insertPoint !== -1) {
+          const beforeClosing = fileContent.substring(0, insertPoint);
+          const afterClosing = fileContent.substring(insertPoint);
+          const hasExistingEntries = beforeClosing.includes(': \'');
+          const prefix = hasExistingEntries ? ',\n  ' : '\n  ';
+          fileContent = beforeClosing + prefix + newEntry + '\n' + afterClosing;
+        }
+      }
+
+      // Write updated content back to file
+      fs.writeFileSync(imageUrlsPath, fileContent, 'utf8');
+      console.log(`Successfully hardcoded image URL for key: ${imageKey}`);
+
+      // Create response data
+      const updatedImage = {
+        id: imageId,
+        filename: url.split('/').pop() || `image-${imageId}`,
+        originalName: url.split('/').pop() || `image-${imageId}`,
+        url: url,
+        category: category || 'general',
+        title: `Image ${imageId}`,
+        description: null,
+        altText: null,
+        usageContext: null,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      };
+      
+      res.json(updatedImage);
+    } catch (error) {
+      console.error("Error hardcoding image URL:", error);
+      res.status(500).json({ message: "Failed to hardcode image URL", error: error instanceof Error ? error.message : String(error) });
+    }
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}
