@@ -18,6 +18,7 @@ export default function AdminImageWrapper({
   category = 'general',
   className = ''
 }: AdminImageWrapperProps) {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const [currentImageUrl, setCurrentImageUrl] = useState(imageUrl);
   
