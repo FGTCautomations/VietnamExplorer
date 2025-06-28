@@ -38,6 +38,8 @@ export const users = pgTable("users", {
   hasPaidAccess: boolean("has_paid_access").default(false),
   stripeCustomerId: varchar("stripe_customer_id"),
   stripePaymentIntentId: varchar("stripe_payment_intent_id"),
+  loginCode: varchar("login_code", { length: 10 }),
+  loginCodeExpiry: timestamp("login_code_expiry"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

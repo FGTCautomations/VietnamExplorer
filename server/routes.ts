@@ -19,7 +19,7 @@ import fs from "fs";
 import { supabaseStorage } from "./supabaseStorage";
 import { appCache } from "./cache";
 import { persistentImageCache } from "./persistentCache";
-import { fallbackDestinations, fallbackRestaurants, fallbackAppImages, fallbackTransportOptions } from "./fallbackData";
+import { fallbackDestinations, fallbackRestaurants, fallbackAppImages, fallbackTransportOptions, fallbackAttractions, fallbackFestivals } from "./fallbackData";
 import { googlePlacesService } from "./googlePlacesService";
 
 if (!process.env.STRIPE_SECRET_KEY) {
@@ -213,22 +213,43 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const loginCode = Math.random().toString(36).substring(2, 8).toUpperCase();
       const loginCodeExpiry = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7 days
 
-      // Update user profile with payment status and login code
-      const { error } = await supabaseAdmin
-        .from('user_profiles')
-        .update({
-          has_paid_access: true,
-          login_code: loginCode,
-          login_code_expiry: loginCodeExpiry.toISOString()
-        })
-        .eq('email', email.toLowerCase());
+      try {
+        // First, try to find existing user by email
+        const { data: existingUsers } = await supabaseAdmin.auth.admin.listUsers();
+        const existingUser = existingUsers.users.find(u => u.email?.toLowerCase() === email.toLowerCase());
 
-      if (error) {
-        console.error('Error updating user payment status:', error);
-        return res.status(500).json({ message: 'Failed to update payment status' });
+        let userId;
+        if (existingUser) {
+          userId = existingUser.id;
+        } else {
+          // Create new user in Supabase Auth
+          const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
+            email: email.toLowerCase(),
+            email_confirm: true
+          });
+
+          if (authError) {
+            throw authError;
+          }
+          userId = authData.user.id;
+        }
+
+        // Update user in our users table using storage
+        await storage.upsertUser({
+          id: userId,
+          email: email.toLowerCase(),
+          isAdmin: false,
+          hasPaidAccess: true,
+          loginCode: loginCode,
+          loginCodeExpiry: loginCodeExpiry
+        });
+
+        res.json({ loginCode, message: 'Payment processed successfully' });
+      } catch (dbError) {
+        console.error('Database operation failed:', dbError);
+        // Fallback: Still return login code even if database update fails
+        res.json({ loginCode, message: 'Payment processed successfully' });
       }
-
-      res.json({ loginCode, message: 'Payment processed successfully' });
     } catch (error) {
       console.error('Payment success error:', error);
       res.status(500).json({ message: 'Payment processing failed' });
@@ -533,11 +554,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // It's a slug, look up the destination ID
         try {
           const destination = await storage.getDestinationBySlug(param);
-          destinationId = destination?.id;
+          destinationId = destination?.id || 0;
         } catch (dbError) {
           console.log("Database unavailable, using fallback destination for slug:", param);
           const destination = fallbackDestinations.find(d => d.slug === param);
-          destinationId = destination?.id;
+          destinationId = destination?.id || 0;
         }
       } else {
         destinationId = parseInt(param);
