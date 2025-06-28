@@ -7,6 +7,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/useAuth';
 import { Link, useLocation } from 'wouter';
 import { Eye, EyeOff, Mail, Lock, CreditCard } from 'lucide-react';
+import { Footer } from '@/components/Footer';
 import stackLogo from "@assets/stack-circle_1751096550003.png";
 
 export default function Signup() {
@@ -98,13 +99,13 @@ export default function Signup() {
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">$5.00 USD</div>
-              <p className="text-sm text-gray-600">One-time payment, lifetime access</p>
+              <div className="text-3xl font-bold text-leo-blue mb-2">$5.00 USD</div>
+              <p className="text-sm text-muted-foreground">One-time payment, lifetime access</p>
             </div>
 
             <div className="space-y-2">
-              <h4 className="font-semibold text-darkText">What you get:</h4>
-              <ul className="text-sm text-gray-600 space-y-1">
+              <h4 className="font-semibold text-leo-dark">What you get:</h4>
+              <ul className="text-sm text-muted-foreground space-y-1">
                 <li>• Access to all 16 Vietnamese destinations</li>
                 <li>• Detailed restaurant and attraction guides</li>
                 <li>• Personal itinerary planning</li>
@@ -116,7 +117,7 @@ export default function Signup() {
 
             <Button 
               onClick={handlePayment}
-              className="w-full bg-primary hover:bg-blue-600 text-white py-3"
+              className="w-full bg-leo-blue hover:bg-leo-blue/90 text-white py-3"
             >
               <CreditCard className="w-4 h-4 mr-2" />
               Continue to Payment
@@ -199,7 +200,7 @@ export default function Signup() {
 
             <Button
               type="submit"
-              className="w-full bg-primary hover:bg-blue-600 text-white"
+              className="w-full bg-leo-blue hover:bg-leo-blue/90 text-white"
               disabled={isLoading}
             >
               {isLoading ? "Creating account..." : "Create Account"}
@@ -207,15 +208,17 @@ export default function Signup() {
           </form>
 
           <div className="mt-6 text-center">
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted-foreground">
               Already have an account?{" "}
-              <Link href="/login" className="text-primary hover:underline">
+              <Link href="/login" className="text-leo-blue hover:underline">
                 Sign in
               </Link>
             </p>
           </div>
         </CardContent>
       </Card>
+      
+      <Footer />
     </div>
   );
 }

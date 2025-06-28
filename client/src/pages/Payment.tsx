@@ -6,6 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { useLocation } from 'wouter';
 import { CheckCircle, CreditCard } from 'lucide-react';
+import { Footer } from '@/components/Footer';
+import stackLogo from "@assets/stack-circle_1751096550003.png";
 
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY!);
 

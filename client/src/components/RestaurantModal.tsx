@@ -258,22 +258,22 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
           {/* Amenities & Services - Only show if any amenities exist */}
           {(restaurant.reservationRequired || restaurant.wifiAvailable || restaurant.parkingAvailable) && (
             <div className="space-y-2">
-              <h4 className="text-sm font-semibold text-gray-700">Amenities & Services</h4>
+              <h4 className="text-sm font-semibold text-leo-dark">Amenities & Services</h4>
               <div className="flex flex-wrap gap-2">
                 {restaurant.reservationRequired && (
-                  <Badge className="text-xs bg-red-100 text-red-700 hover:bg-red-200">
+                  <Badge className="text-xs bg-leo-red/10 text-leo-red hover:bg-leo-red/20 border-leo-red/20">
                     <Users className="w-3 h-3 mr-1" />
                     Reservations Required
                   </Badge>
                 )}
                 {restaurant.wifiAvailable && (
-                  <Badge className="text-xs bg-green-100 text-green-700 hover:bg-green-200">
+                  <Badge className="text-xs bg-leo-green/10 text-leo-green hover:bg-leo-green/20 border-leo-green/20">
                     <Wifi className="w-3 h-3 mr-1" />
                     Free WiFi
                   </Badge>
                 )}
                 {restaurant.parkingAvailable && (
-                  <Badge className="text-xs bg-blue-100 text-blue-700 hover:bg-blue-200">
+                  <Badge className="text-xs bg-leo-blue/10 text-leo-blue hover:bg-leo-blue/20 border-leo-blue/20">
                     <Car className="w-3 h-3 mr-1" />
                     Parking Available
                   </Badge>
