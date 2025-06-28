@@ -652,6 +652,38 @@ export const baseTranslations: Record<string, Translation> = {
     es: "Guías premium de restaurantes y transporte",
     fr: "Guides premium de restaurants et transport"
   },
+  "payment.upgrade_now": {
+    key: "payment.upgrade_now",
+    en: "Upgrade Now - $5",
+    vi: "Nâng Cấp Ngay - $5",
+    zh: "立即升级 - $5",
+    es: "Actualizar Ahora - $5",
+    fr: "Mettre à Niveau Maintenant - 5$"
+  },
+  "payment.maybe_later": {
+    key: "payment.maybe_later",
+    en: "Maybe Later",
+    vi: "Để Sau",
+    zh: "稍后再说",
+    es: "Tal Vez Más Tarde",
+    fr: "Peut-être Plus Tard"
+  },
+  "payment.pay_lifetime": {
+    key: "payment.pay_lifetime",
+    en: "Pay $5.00 - Lifetime Access",
+    vi: "Thanh Toán $5.00 - Truy Cập Trọn Đời",
+    zh: "支付 $5.00 - 终身访问",
+    es: "Pagar $5.00 - Acceso de Por Vida",
+    fr: "Payer 5,00$ - Accès à Vie"
+  },
+  "payment.secure_payment": {
+    key: "payment.secure_payment",
+    en: "Secure payment powered by Stripe. One-time payment, lifetime access.",
+    vi: "Thanh toán an toàn bởi Stripe. Thanh toán một lần, truy cập trọn đời.",
+    zh: "由Stripe提供的安全支付。一次付费，终身访问。",
+    es: "Pago seguro con tecnología de Stripe. Pago único, acceso de por vida.",
+    fr: "Paiement sécurisé par Stripe. Paiement unique, accès à vie."
+  },
   admin: {
     key: "admin",
     en: "Admin",

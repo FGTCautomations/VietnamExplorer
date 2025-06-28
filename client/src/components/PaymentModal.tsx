@@ -8,6 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useTranslation } from "@/lib/translations";
 
 interface PaymentModalProps {
   isOpen: boolean;
@@ -16,13 +17,15 @@ interface PaymentModalProps {
 }
 
 export default function PaymentModal({ isOpen, onClose, onPayment }: PaymentModalProps) {
+  const { t } = useTranslation();
+  
   const features = [
-    "Complete guides for 16 Vietnam destinations",
-    "Personalized itinerary planner with PDF upload",
-    "Photo album with unlimited uploads",
-    "Multi-language support (EN, VI, ZH)",
-    "Seasonal travel recommendations",
-    "Premium restaurant and transport guides",
+    t('payment.complete_guides'),
+    t('payment.personalized_itinerary'),
+    t('payment.photo_album'),
+    t('payment.multi_language'),
+    t('payment.seasonal_recommendations'),
+    t('payment.premium_guides'),
   ];
 
   return (
@@ -33,15 +36,15 @@ export default function PaymentModal({ isOpen, onClose, onPayment }: PaymentModa
             <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
               <Crown className="text-primary w-8 h-8" />
             </div>
-            <h3 className="text-xl font-bold text-darkText mb-2">Unlock Premium Access</h3>
-            <p className="text-gray-600 font-normal">Get lifetime access to all features for just $5</p>
+            <h3 className="text-xl font-bold text-darkText mb-2">{t('payment.unlock_premium')}</h3>
+            <p className="text-gray-600 font-normal">{t('payment.lifetime_access')}</p>
           </DialogTitle>
         </DialogHeader>
 
         <div className="space-y-6">
           {/* Features List */}
           <div>
-            <h4 className="font-semibold text-darkText mb-3">Premium Features Include:</h4>
+            <h4 className="font-semibold text-darkText mb-3">{t('payment.premium_features')}</h4>
             <div className="space-y-3">
               {features.map((feature, index) => (
                 <div key={index} className="flex items-center">
@@ -58,20 +61,20 @@ export default function PaymentModal({ isOpen, onClose, onPayment }: PaymentModa
               onClick={onPayment}
               className="w-full bg-primary hover:bg-blue-600 text-white py-3 rounded-xl font-semibold"
             >
-              Pay $5.00 - Lifetime Access
+              {t('payment.pay_lifetime')}
             </Button>
             <Button
               variant="ghost"
               onClick={onClose}
               className="w-full text-gray-500 text-sm"
             >
-              Maybe later
+              {t('payment.maybe_later')}
             </Button>
           </div>
 
           <div className="text-center">
             <p className="text-xs text-gray-500">
-              Secure payment powered by Stripe. One-time payment, lifetime access.
+              {t('payment.secure_payment')}
             </p>
           </div>
         </div>
