@@ -269,6 +269,155 @@ export const fallbackAppImages = [
   }
 ];
 
+// Fallback attractions data
+export const fallbackAttractions = [
+  {
+    id: 1,
+    nameKey: "War Remnants Museum",
+    descriptionKey: "Comprehensive museum documenting the Vietnam War with artifacts and exhibits",
+    destinationId: 1,
+    category: "Museum",
+    rating: "4.6",
+    imageUrl: "https://images.unsplash.com/photo-1588756492515-b8e5c31e82cf?auto=format&fit=crop&w=800&q=80",
+    price: "40,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 2,
+    nameKey: "Ben Thanh Market",
+    descriptionKey: "Historic market offering local goods, food, and souvenirs",
+    destinationId: 1,
+    category: "Market",
+    rating: "4.3",
+    imageUrl: "https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 3,
+    nameKey: "Temple of Literature",
+    descriptionKey: "Vietnam's first university and temple dedicated to Confucius",
+    destinationId: 2,
+    category: "Temple",
+    rating: "4.5",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "30,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 4,
+    nameKey: "Old Quarter",
+    descriptionKey: "Historic area with narrow streets and traditional Vietnamese architecture",
+    destinationId: 2,
+    category: "Historic District",
+    rating: "4.7",
+    imageUrl: "https://images.unsplash.com/photo-1509463382043-47c8b04fa8a9?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 5,
+    nameKey: "Japanese Covered Bridge",
+    descriptionKey: "Iconic 18th-century bridge and symbol of Hoi An",
+    destinationId: 3,
+    category: "Bridge",
+    rating: "4.4",
+    imageUrl: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 6,
+    nameKey: "Ancient Town",
+    descriptionKey: "UNESCO World Heritage site with preserved architecture",
+    destinationId: 3,
+    category: "Historic Site",
+    rating: "4.8",
+    imageUrl: "https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?auto=format&fit=crop&w=800&q=80",
+    price: "120,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  }
+];
+
+// Fallback festivals data
+export const fallbackFestivals = [
+  {
+    id: 1,
+    nameKey: "Tet Nguyen Dan",
+    descriptionKey: "Vietnamese Lunar New Year - the most important celebration",
+    startMonth: 1,
+    endMonth: 2,
+    startDay: 29,
+    endDay: 2,
+    isLunar: true,
+    lunarDate: "1st day of 1st lunar month",
+    destinationId: null,
+    category: "traditional",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    significance: "Most important Vietnamese holiday celebrating new year",
+    location: "Nationwide",
+    durationDays: 5,
+    ticketPrice: "Free",
+    visitorTips: "Book accommodations early, expect closures, bring red envelopes",
+    bestTimeToVisit: "Late January to early February",
+    culturalImportance: "National holiday celebrating new beginnings and family reunion",
+    activities: "Dragon dances, fireworks, temple visits, family gatherings",
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 2,
+    nameKey: "Hoi An Lantern Festival",
+    descriptionKey: "Monthly full moon festival with colorful lanterns lighting the ancient town",
+    startMonth: 2,
+    endMonth: 2,
+    startDay: 14,
+    endDay: 14,
+    isLunar: true,
+    lunarDate: "14th day of lunar month",
+    destinationId: 3,
+    category: "traditional",
+    imageUrl: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=800&q=80",
+    significance: "Monthly celebration of Vietnamese culture and heritage",
+    location: "Hoi An Ancient Town",
+    durationDays: 1,
+    ticketPrice: "Free",
+    visitorTips: "Arrive early for best spots, bring camera for night photography",
+    bestTimeToVisit: "Full moon evenings",
+    culturalImportance: "Celebrates traditional Vietnamese culture and good fortune",
+    activities: "Lantern displays, river boat rides, traditional performances",
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 3,
+    nameKey: "Hue Festival",
+    descriptionKey: "Biennial cultural festival showcasing imperial heritage",
+    startMonth: 4,
+    endMonth: 4,
+    startDay: 20,
+    endDay: 28,
+    isLunar: false,
+    lunarDate: null,
+    destinationId: 7,
+    category: "cultural",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    significance: "Biennial celebration of imperial Vietnamese culture",
+    location: "Hue Imperial City",
+    durationDays: 8,
+    ticketPrice: "200,000 - 500,000 VND",
+    visitorTips: "Book tickets in advance, wear comfortable shoes",
+    bestTimeToVisit: "April during festival period",
+    culturalImportance: "Preserves and promotes Vietnam's royal heritage",
+    activities: "Royal court performances, art exhibitions, culinary events",
+    createdAt: new Date('2024-01-01')
+  }
+];
+
 export const fallbackTransportOptions = [
   {
     id: 1,

@@ -150,7 +150,13 @@ export class DatabaseStorage implements IStorage {
 
   // Attractions
   async getAttractionsByDestination(destinationId: number): Promise<Attraction[]> {
-    return await db.select().from(attractions).where(eq(attractions.destinationId, destinationId));
+    try {
+      return await db.select().from(attractions).where(eq(attractions.destinationId, destinationId));
+    } catch (error) {
+      console.log(`Database unavailable, using fallback attractions for destination: ${destinationId}`);
+      const { fallbackAttractions } = await import('./fallbackData');
+      return fallbackAttractions.filter(attraction => attraction.destinationId === destinationId);
+    }
   }
 
   async getAttractionById(id: number): Promise<Attraction | undefined> {
@@ -324,7 +330,13 @@ export class DatabaseStorage implements IStorage {
 
   // Festivals
   async getFestivalsByDestination(destinationId: number): Promise<Festival[]> {
-    return await db.select().from(festivals).where(eq(festivals.destinationId, destinationId));
+    try {
+      return await db.select().from(festivals).where(eq(festivals.destinationId, destinationId));
+    } catch (error) {
+      console.log(`Database unavailable, using fallback festivals for destination: ${destinationId}`);
+      const { fallbackFestivals } = await import('./fallbackData');
+      return fallbackFestivals.filter(festival => festival.destinationId === destinationId || festival.destinationId === null);
+    }
   }
 
   async getFestivalsByDateRange(destinationId: number | null, startMonth: number, endMonth: number): Promise<Festival[]> {
