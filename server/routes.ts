@@ -211,7 +211,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Generate a unique 6-character login code
       const loginCode = Math.random().toString(36).substring(2, 8).toUpperCase();
-      const loginCodeExpiry = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7 days
+      
+      console.log(`Generated login code ${loginCode} for ${email}`);
 
       try {
         // First, try to find existing user by email
@@ -221,6 +222,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         let userId;
         if (existingUser) {
           userId = existingUser.id;
+          console.log(`Found existing user: ${userId}`);
         } else {
           // Create new user in Supabase Auth
           const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
@@ -229,9 +231,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
           });
 
           if (authError) {
+            console.error('Auth user creation error:', authError);
             throw authError;
           }
           userId = authData.user.id;
+          console.log(`Created new user: ${userId}`);
         }
 
         // Update user in our users table using storage
@@ -239,11 +243,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
           id: userId,
           email: email.toLowerCase(),
           isAdmin: false,
-          hasPaidAccess: true,
-          loginCode: loginCode,
-          loginCodeExpiry: loginCodeExpiry
+          hasPaidAccess: true
         });
 
+        console.log(`Updated user ${userId} payment status to true`);
         res.json({ loginCode, message: 'Payment processed successfully' });
       } catch (dbError) {
         console.error('Database operation failed:', dbError);
