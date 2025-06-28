@@ -199,13 +199,13 @@ export default function DestinationDetail() {
           />
         </AdminImageWrapper>
         <div className="flex items-center justify-between mb-2">
-          <h2 className="text-2xl font-bold text-darkText">{destination.nameKey || destination.name_key}</h2>
+          <h2 className="text-2xl font-bold text-darkText">{translateDestination(destination).translatedName}</h2>
           <div className="flex items-center">
             <Star className="text-yellow-400 w-5 h-5 mr-1" />
             <span className="font-medium">{destination.rating}</span>
           </div>
         </div>
-        <p className="text-gray-600 mb-4">{destination.descriptionKey || destination.description_key}</p>
+        <p className="text-gray-600 mb-4">{translateDestination(destination).translatedDescription}</p>
         <div className="flex items-center text-sm text-gray-500">
           <MapPin className="w-4 h-4 mr-1" />
           <span>{destination.attractionCount || destination.attraction_count} attractions available</span>
@@ -238,13 +238,13 @@ export default function DestinationDetail() {
               >
                 <CardContent className="p-4">
                   <div className="flex justify-between items-start mb-2">
-                    <h4 className="font-semibold text-darkText">{attraction.nameKey || attraction.name_key}</h4>
+                    <h4 className="font-semibold text-darkText">{translateAttraction(attraction).translatedName}</h4>
                     <div className="flex items-center">
                       <Star className="text-yellow-400 w-4 h-4 mr-1" />
                       <span className="text-xs font-medium">{attraction.rating}</span>
                     </div>
                   </div>
-                  <p className="text-xs text-gray-600 mb-2">{attraction.descriptionKey || attraction.description_key}</p>
+                  <p className="text-xs text-gray-600 mb-2">{translateAttraction(attraction).translatedDescription}</p>
                   <div className="flex items-center justify-between">
                     <Badge className="px-2 py-1 text-xs bg-blue-100 text-blue-700">
                       {attraction.category}
@@ -272,7 +272,7 @@ export default function DestinationDetail() {
               <option value="" disabled>View all {(attractions as any[]).length} attractions</option>
               {(attractions as any[]).map((attraction: any) => (
                 <option key={attraction.id} value={attraction.id}>
-                  {attraction.nameKey || attraction.name_key} - {attraction.price || 'Free'}
+                  {translateAttraction(attraction).translatedName} - {attraction.price || 'Free'}
                 </option>
               ))}
             </select>

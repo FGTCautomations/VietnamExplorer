@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Clock, ExternalLink, X } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
+import { useDatabaseTranslation } from "@/lib/databaseTranslationService";
 
 const getMonthName = (month: number): string => {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -40,6 +41,8 @@ interface FestivalModalProps {
 }
 
 export default function FestivalModal({ festival, isOpen, onClose }: FestivalModalProps) {
+  const { translateFestival } = useDatabaseTranslation();
+  
   // Fetch festival images from API
   const { data: festivalImages = [] } = useQuery({
     queryKey: ["/api/app-images", "festivals"],
