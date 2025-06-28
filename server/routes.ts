@@ -260,15 +260,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { email, password, firstName, lastName, isAdmin, hasPaidAccess } = req.body;
       
-      const newUser = await storage.createUser({
+      // Create user in Supabase Auth
+      const { data: authUser, error: authError } = await supabaseAdmin.auth.admin.createUser({
         email,
         password,
-        firstName,
-        lastName,
+        user_metadata: {
+          first_name: firstName,
+          last_name: lastName,
+          is_admin: isAdmin,
+          has_paid_access: hasPaidAccess
+        },
+        email_confirm: true
+      });
+
+      if (authError) {
+        console.error('Supabase auth user creation error:', authError);
+        return res.status(400).json({ message: authError.message });
+      }
+
+      // Return formatted user data
+      const newUser = {
+        id: authUser.user.id,
+        email: authUser.user.email || '',
+        firstName: firstName || '',
+        lastName: lastName || '',
         isAdmin: isAdmin || false,
         hasPaidAccess: hasPaidAccess || false,
-      });
-      
+        createdAt: new Date(authUser.user.created_at),
+        updatedAt: new Date(authUser.user.updated_at || authUser.user.created_at)
+      };
+
       res.json(newUser);
     } catch (error) {
       console.error('Error creating user:', error);
@@ -279,9 +300,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.put('/api/admin/users/:id', supabaseAuth, async (req, res) => {
     try {
       const { id } = req.params;
-      const userData = req.body;
-      
-      const updatedUser = await storage.updateUser(id, userData);
+      const { email, firstName, lastName, isAdmin, hasPaidAccess } = req.body;
+
+      // Update user in Supabase Auth
+      const { data: authUser, error: authError } = await supabaseAdmin.auth.admin.updateUserById(id, {
+        email,
+        user_metadata: {
+          first_name: firstName,
+          last_name: lastName,
+          is_admin: isAdmin,
+          has_paid_access: hasPaidAccess
+        }
+      });
+
+      if (authError) {
+        console.error('Supabase auth user update error:', authError);
+        return res.status(400).json({ message: authError.message });
+      }
+
+      // Return formatted user data
+      const updatedUser = {
+        id: authUser.user.id,
+        email: authUser.user.email || '',
+        firstName: firstName || '',
+        lastName: lastName || '',
+        isAdmin: isAdmin || false,
+        hasPaidAccess: hasPaidAccess || false,
+        createdAt: new Date(authUser.user.created_at),
+        updatedAt: new Date(authUser.user.updated_at || authUser.user.created_at)
+      };
+
       res.json(updatedUser);
     } catch (error) {
       console.error('Error updating user:', error);
@@ -292,59 +340,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.delete('/api/admin/users/:id', supabaseAuth, async (req, res) => {
     try {
       const { id } = req.params;
-      await storage.deleteUser(id);
-      res.json({ message: 'User deleted successfully' });
-    } catch (error) {
-      console.error('Error deleting user:', error);
-      res.status(500).json({ message: 'Failed to delete user' });
-    }
-  });
 
-  app.put('/api/admin/users/:id', isAuthenticated, async (req, res) => {
-    try {
-      const { id } = req.params;
-      const { email, isAdmin, hasPaidAccess } = req.body;
-
-      // Update auth email if changed
-      if (email) {
-        const { error: authError } = await supabaseAdmin.auth.admin.updateUserById(id, {
-          email
-        });
-
-        if (authError) {
-          throw authError;
-        }
-      }
-
-      // Update profile
-      const { data: profile, error: profileError } = await supabaseAdmin
-        .from('user_profiles')
-        .update({
-          email: email,
-          is_admin: isAdmin,
-          has_paid_access: hasPaidAccess,
-          updated_at: new Date().toISOString()
-        })
-        .eq('id', id)
-        .select()
-        .single();
-
-      if (profileError) {
-        throw profileError;
-      }
-
-      res.json(profile);
-    } catch (error: any) {
-      console.error('Error updating user:', error);
-      res.status(500).json({ message: error.message || 'Failed to update user' });
-    }
-  });
-
-  app.delete('/api/admin/users/:id', isAuthenticated, async (req, res) => {
-    try {
-      const { id } = req.params;
-
-      // Delete from Supabase Auth (this will cascade to user_profiles due to foreign key)
+      // Delete from Supabase Auth
       const { error } = await supabaseAdmin.auth.admin.deleteUser(id);
 
       if (error) {
