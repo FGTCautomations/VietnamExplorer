@@ -70,10 +70,10 @@ export default function FoodTab() {
 
   // Get top 10 highest-rated restaurants based on Google ratings
   const topRestaurants = allRestaurants
-    .filter(restaurant => restaurant.googleRating)
+    .filter(restaurant => restaurant.rating && parseFloat(restaurant.rating) > 0)
     .sort((a, b) => {
       const getRatingScore = (restaurant) => {
-        return parseFloat(restaurant.googleRating) || 0;
+        return parseFloat(restaurant.rating) || 0;
       };
       return getRatingScore(b) - getRatingScore(a);
     })
@@ -90,10 +90,10 @@ export default function FoodTab() {
   };
 
   const getRatingDisplay = (restaurant) => {
-    const google = parseFloat(restaurant.googleRating);
+    const rating = parseFloat(restaurant.rating);
     
-    if (google) {
-      return `${google}/5 (Google)`;
+    if (rating && rating > 0) {
+      return `${rating}/5`;
     }
     return null;
   };
@@ -168,13 +168,15 @@ export default function FoodTab() {
             {topRestaurants.map((restaurant) => (
               <div key={restaurant.id} className="p-3 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-medium text-darkText">{restaurant.name}</span>
-                  <div className="flex items-center">
-                    <Star className="text-yellow-400 w-4 h-4 mr-1" />
-                    <span className="text-xs font-medium">{restaurant.rating}</span>
-                  </div>
+                  <span className="font-medium text-darkText">{restaurant.nameKey}</span>
+                  {getRatingDisplay(restaurant) && (
+                    <div className="flex items-center">
+                      <Star className="text-yellow-400 w-4 h-4 mr-1" />
+                      <span className="text-xs font-medium">{getRatingDisplay(restaurant)}</span>
+                    </div>
+                  )}
                 </div>
-                <p className="text-xs text-gray-600 mb-2">{restaurant.description}</p>
+                <p className="text-xs text-gray-600 mb-2">{restaurant.descriptionKey}</p>
                 <Badge className={`text-xs ${getCategoryColor(restaurant.category)}`}>
                   {restaurant.category}
                 </Badge>
