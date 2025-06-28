@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Shield, MapPin, ArrowLeft, Users, Utensils, Calendar, Bus, Globe, Upload, BarChart } from "lucide-react";
 import { Link } from "wouter";
-import DestinationContentManager from "@/components/DestinationContentManager";
+import TabBasedContentManager from "@/components/TabBasedContentManager";
 import { Footer } from "@/components/Footer";
 import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
 
@@ -44,7 +44,7 @@ export default function Admin() {
   if (activeView === 'management') {
     return (
       <div className="min-h-screen bg-gradient-to-b from-leo-accent to-white">
-        <DestinationContentManager onBack={() => setActiveView('dashboard')} />
+        <TabBasedContentManager onBack={() => setActiveView('dashboard')} />
       </div>
     );
   }
