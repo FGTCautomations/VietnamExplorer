@@ -105,6 +105,22 @@ export const baseTranslations: Record<string, Translation> = {
     es: "Buscar destinos...",
     fr: "Rechercher des destinations..."
   },
+  "destinations.search_placeholder": {
+    key: "destinations.search_placeholder",
+    en: "Search destinations...",
+    vi: "Tìm kiếm điểm đến...",
+    zh: "搜索目的地...",
+    es: "Buscar destinos...",
+    fr: "Rechercher des destinations..."
+  },
+  "destinations.top_destinations": {
+    key: "destinations.top_destinations",
+    en: "Top Destinations",
+    vi: "Điểm Đến Hàng Đầu",
+    zh: "热门目的地",
+    es: "Destinos Principales",
+    fr: "Principales Destinations"
+  },
   top_destinations: {
     key: "top_destinations",
     en: "Top Destinations",

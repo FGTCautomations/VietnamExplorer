@@ -62,6 +62,145 @@ export const translations = {
     fr: 'Admin'
   },
 
+  // Destinations tab
+  'destinations.search_placeholder': {
+    en: 'Search destinations...',
+    vi: 'Tìm kiếm điểm đến...',
+    zh: '搜索目的地...',
+    es: 'Buscar destinos...',
+    fr: 'Rechercher des destinations...'
+  },
+  'destinations.top_destinations': {
+    en: 'Top Destinations',
+    vi: 'Điểm Đến Hàng Đầu',
+    zh: '热门目的地',
+    es: 'Destinos Principales',
+    fr: 'Principales Destinations'
+  },
+  'destinations.featured_destinations': {
+    en: 'Featured Destinations',
+    vi: 'Điểm Đến Nổi Bật',
+    zh: '精选目的地',
+    es: 'Destinos Destacados',
+    fr: 'Destinations Vedettes'
+  },
+  'destinations.other_destinations': {
+    en: 'Other Destinations',
+    vi: 'Điểm Đến Khác',
+    zh: '其他目的地',
+    es: 'Otros Destinos',
+    fr: 'Autres Destinations'
+  },
+  'destinations.view_details': {
+    en: 'View Details',
+    vi: 'Xem Chi Tiết',
+    zh: '查看详情',
+    es: 'Ver Detalles',
+    fr: 'Voir les Détails'
+  },
+
+  // Food tab
+  'food.vietnamese_street_food': {
+    en: 'Vietnamese Street Food',
+    vi: 'Ẩm Thực Đường Phố Việt Nam',
+    zh: '越南街头美食',
+    es: 'Comida Callejera Vietnamita',
+    fr: 'Cuisine de Rue Vietnamienne'
+  },
+  'food.restaurants': {
+    en: 'Top Restaurants',
+    vi: 'Nhà Hàng Hàng Đầu',
+    zh: '顶级餐厅',
+    es: 'Mejores Restaurantes',
+    fr: 'Meilleurs Restaurants'
+  },
+  'food.price_range': {
+    en: 'Price Range',
+    vi: 'Mức Giá',
+    zh: '价格范围',
+    es: 'Rango de Precios',
+    fr: 'Gamme de Prix'
+  },
+  'food.view_menu': {
+    en: 'View Menu',
+    vi: 'Xem Thực Đơn',
+    zh: '查看菜单',
+    es: 'Ver Menú',
+    fr: 'Voir le Menu'
+  },
+
+  // Calendar tab
+  'calendar.my_itinerary': {
+    en: 'My Travel Itinerary',
+    vi: 'Lịch Trình Du Lịch Của Tôi',
+    zh: '我的旅行行程',
+    es: 'Mi Itinerario de Viaje',
+    fr: 'Mon Itinéraire de Voyage'
+  },
+  'calendar.add_entry': {
+    en: 'Add Entry',
+    vi: 'Thêm Mục',
+    zh: '添加条目',
+    es: 'Agregar Entrada',
+    fr: 'Ajouter une Entrée'
+  },
+  'calendar.no_entries': {
+    en: 'No itinerary entries yet',
+    vi: 'Chưa có mục lịch trình nào',
+    zh: '还没有行程条目',
+    es: 'Aún no hay entradas de itinerario',
+    fr: 'Pas encore d\'entrées d\'itinéraire'
+  },
+  'calendar.start_planning': {
+    en: 'Start planning your Vietnam adventure!',
+    vi: 'Bắt đầu lên kế hoạch cuộc phiêu lưu Việt Nam của bạn!',
+    zh: '开始规划您的越南冒险之旅！',
+    es: '¡Comienza a planificar tu aventura en Vietnam!',
+    fr: 'Commencez à planifier votre aventure au Vietnam !'
+  },
+  'calendar.date': {
+    en: 'Date',
+    vi: 'Ngày',
+    zh: '日期',
+    es: 'Fecha',
+    fr: 'Date'
+  },
+  'calendar.title': {
+    en: 'Title',
+    vi: 'Tiêu Đề',
+    zh: '标题',
+    es: 'Título',
+    fr: 'Titre'
+  },
+  'calendar.description': {
+    en: 'Description',
+    vi: 'Mô Tả',
+    zh: '描述',
+    es: 'Descripción',
+    fr: 'Description'
+  },
+  'calendar.location': {
+    en: 'Location',
+    vi: 'Địa Điểm',
+    zh: '位置',
+    es: 'Ubicación',
+    fr: 'Emplacement'
+  },
+  'calendar.save_entry': {
+    en: 'Save Entry',
+    vi: 'Lưu Mục',
+    zh: '保存条目',
+    es: 'Guardar Entrada',
+    fr: 'Sauvegarder l\'Entrée'
+  },
+  'calendar.cancel': {
+    en: 'Cancel',
+    vi: 'Hủy',
+    zh: '取消',
+    es: 'Cancelar',
+    fr: 'Annuler'
+  },
+
   // Common UI elements
   'button.login': {
     en: 'Login',
