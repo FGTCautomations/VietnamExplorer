@@ -1388,13 +1388,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(403).json({ message: "Admin access required" });
       }
 
-      const { email, isAdmin, hasPaidAccess } = req.body;
+      const { email, password, isAdmin, hasPaidAccess } = req.body;
 
       // Create user in Supabase Auth
       const { data: authUser, error: authError } = await supabaseAdmin.auth.admin.createUser({
         email,
-        password: Math.random().toString(36).slice(-8), // Generate temporary password
-        email_confirm: true
+        password: password || Math.random().toString(36).slice(-8), // Use provided password or generate one
+        email_confirm: true,
+        user_metadata: {
+          isAdmin: isAdmin || false,
+          hasPaidAccess: hasPaidAccess || false
+        }
       });
 
       if (authError) {

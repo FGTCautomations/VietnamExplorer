@@ -507,7 +507,7 @@ export default function TabBasedContentManager({ onBack }: Props) {
                   <SelectValue placeholder={`Select ${field.label}`} />
                 </SelectTrigger>
                 <SelectContent>
-                  {field.options?.map((option: any) => (
+                  {(field as any).options?.map((option: any) => (
                     <SelectItem key={option.id} value={option.id.toString()}>
                       {option.nameKey || option.name}
                     </SelectItem>
