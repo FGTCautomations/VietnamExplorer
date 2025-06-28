@@ -243,10 +243,21 @@ export class DatabaseStorage implements IStorage {
         .where(eq(restaurants.destinationId, destinationId))
         .orderBy(desc(restaurants.rating));
     } catch (error) {
-      console.log(`Database unavailable, using fallback restaurants for destination: ${destinationId}`);
-      const { fallbackRestaurants } = await import('./fallbackData');
-      return fallbackRestaurants
+      console.log(`Database unavailable, using Google restaurants for destination: ${destinationId}`);
+      const { googleTopRestaurants } = await import('./newRestaurantData');
+      return googleTopRestaurants
         .filter(restaurant => restaurant.destinationId === destinationId)
+        .map(restaurant => ({ 
+          ...restaurant, 
+          googleMapsUrl: restaurant.googleMapsUrl || null,
+          website: restaurant.websiteUrl || null,
+          createdAt: null,
+          averageMealDuration: null,
+          reservationRequired: null,
+          wifiAvailable: null,
+          parkingAvailable: null,
+          acceptsCreditCards: null
+        }))
         .sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
     }
   }
@@ -255,9 +266,20 @@ export class DatabaseStorage implements IStorage {
     try {
       return await db.select().from(restaurants).orderBy(desc(restaurants.rating));
     } catch (error) {
-      console.log(`Database unavailable, using fallback restaurants`);
-      const { fallbackRestaurants } = await import('./fallbackData');
-      return fallbackRestaurants.sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
+      console.log(`Database unavailable, using Google restaurants`);
+      const { googleTopRestaurants } = await import('./newRestaurantData');
+      return googleTopRestaurants
+        .map(restaurant => ({ 
+          ...restaurant, 
+          googleMapsUrl: restaurant.googleMapsUrl || null,
+          createdAt: null,
+          averageMealDuration: null,
+          reservationRequired: null,
+          wifiAvailable: null,
+          parkingAvailable: null,
+          acceptsCreditCards: null
+        }))
+        .sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
     }
   }
 

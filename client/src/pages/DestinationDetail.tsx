@@ -68,15 +68,39 @@ export default function DestinationDetail() {
 
   // Filter festivals based on user's travel period
   const filteredFestivals = (festivals as any[]).filter((festival: any) => {
-    if (!travelPeriod || !(travelPeriod as any)?.startDate) return true; // Show all if no travel period set
+    if (!travelPeriod || !(travelPeriod as any)?.startDate) return false; // Hide all if no travel period set
     
     const travelStartDate = new Date((travelPeriod as any).startDate);
     const travelEndDate = new Date((travelPeriod as any).endDate);
     const travelStartMonth = travelStartDate.getMonth() + 1; // JavaScript months are 0-indexed
     const travelEndMonth = travelEndDate.getMonth() + 1;
+    const travelStartDay = travelStartDate.getDate();
+    const travelEndDay = travelEndDate.getDate();
     
-    // Check if festival overlaps with travel period
-    return (festival.startMonth <= travelEndMonth && festival.endMonth >= travelStartMonth);
+    // Check if festival dates overlap with travel period
+    if (!festival.startMonth || !festival.endMonth) return false;
+    
+    // If festival spans multiple months, check if any month overlaps
+    if (festival.startMonth !== festival.endMonth) {
+      return (festival.startMonth <= travelEndMonth && festival.endMonth >= travelStartMonth);
+    }
+    
+    // If festival is in a single month, check if it overlaps with travel dates
+    const festivalMonth = festival.startMonth;
+    if (festivalMonth < travelStartMonth || festivalMonth > travelEndMonth) {
+      return false;
+    }
+    
+    // If same month as travel period, check day overlap
+    if (festivalMonth === travelStartMonth && festivalMonth === travelEndMonth) {
+      // Both travel and festival in same month - check day overlap
+      const festivalStartDay = festival.startDay || 1;
+      const festivalEndDay = festival.endDay || 31;
+      return !(festivalEndDay < travelStartDay || festivalStartDay > travelEndDay);
+    }
+    
+    // Festival month is within travel period
+    return true;
   });
 
   // Using hardcoded image URLs from imageUrls.ts
