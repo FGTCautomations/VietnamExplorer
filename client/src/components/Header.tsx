@@ -9,32 +9,26 @@ import horizontalLogo from "@assets/horizontal-rec_1751096550002.png";
 
 export default function Header() {
   const { user, signOut, isAuthenticated } = useAuth();
-  const [language, setLanguage] = useState("en");
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const handleSignOut = async () => {
     const { error } = await signOut();
     if (error) {
       toast({
-        title: "Error",
-        description: "Failed to sign out",
+        title: t('error'),
+        description: t('failed_sign_out'),
         variant: "destructive",
       });
     } else {
       toast({
-        title: "Signed out",
-        description: "You have been successfully signed out",
+        title: t('signed_out'),
+        description: t('successfully_signed_out'),
       });
       setLocation('/');
     }
   };
-
-  const languages = [
-    { value: "en", label: "🇺🇸 EN", name: "English" },
-    { value: "vi", label: "🇻🇳 VI", name: "Vietnamese" },
-    { value: "zh", label: "🇨🇳 ZH", name: "Chinese" },
-  ];
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200 shadow-sm">
@@ -50,27 +44,14 @@ export default function Header() {
           
           <div className="flex items-center space-x-2">
             {/* Language Switcher */}
-            <Select value={language} onValueChange={setLanguage}>
-              <SelectTrigger className="w-auto bg-gray-100 border-0 text-sm font-medium">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {languages.map((lang) => (
-                  <SelectItem key={lang.value} value={lang.value}>
-                    <span className="flex items-center">
-                      {lang.label}
-                    </span>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <LanguageSelector variant="compact" />
             
             {/* Admin Access */}
             {user?.isAdmin && (
               <Link href="/admin">
                 <Button variant="outline" size="sm" className="h-8 px-2">
                   <Shield className="w-3 h-3 mr-1" />
-                  Admin
+                  {t('admin')}
                 </Button>
               </Link>
             )}
@@ -79,7 +60,7 @@ export default function Header() {
             <div className="flex items-center space-x-1">
               <div className={`w-2 h-2 rounded-full ${user?.hasPaidAccess ? 'bg-green-500' : 'bg-yellow-500'}`}></div>
               <span className="text-xs text-gray-600">
-                {user?.hasPaidAccess ? 'Premium' : 'Free'}
+                {user?.hasPaidAccess ? t('premium') : t('free')}
               </span>
             </div>
 
@@ -92,7 +73,7 @@ export default function Header() {
                 className="h-8 px-2 text-gray-600 hover:text-gray-900"
               >
                 <LogOut className="w-3 h-3 mr-1" />
-                Sign Out
+                {t('logout')}
               </Button>
             )}
           </div>

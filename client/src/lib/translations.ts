@@ -97,22 +97,6 @@ export const baseTranslations: Record<string, Translation> = {
     es: "Fecha de Fin",
     fr: "Date de Fin"
   },
-  premium: {
-    key: "premium",
-    en: "Premium",
-    vi: "Cao Cấp",
-    zh: "高级",
-    es: "Premium",
-    fr: "Premium"
-  },
-  free: {
-    key: "free",
-    en: "Free",
-    vi: "Miễn Phí",
-    zh: "免费",
-    es: "Gratis",
-    fr: "Gratuit"
-  },
   search_destinations: {
     key: "search_destinations",
     en: "Search destinations...",
@@ -448,6 +432,70 @@ export const baseTranslations: Record<string, Translation> = {
     zh: "联合国教科文组织世界遗产",
     es: "Sitio Patrimonio Mundial UNESCO",
     fr: "Site du patrimoine mondial UNESCO"
+  },
+  admin: {
+    key: "admin",
+    en: "Admin",
+    vi: "Quản Trị",
+    zh: "管理员",
+    es: "Administrador",
+    fr: "Administrateur"
+  },
+  premium: {
+    key: "premium",
+    en: "Premium",
+    vi: "Cao Cấp",
+    zh: "高级",
+    es: "Premium",
+    fr: "Premium"
+  },
+  free: {
+    key: "free",
+    en: "Free",
+    vi: "Miễn Phí",
+    zh: "免费",
+    es: "Gratis",
+    fr: "Gratuit"
+  },
+  logout: {
+    key: "logout",
+    en: "Sign Out",
+    vi: "Đăng Xuất",
+    zh: "登出",
+    es: "Cerrar Sesión",
+    fr: "Se Déconnecter"
+  },
+  error: {
+    key: "error",
+    en: "Error",
+    vi: "Lỗi",
+    zh: "错误",
+    es: "Error",
+    fr: "Erreur"
+  },
+  failed_sign_out: {
+    key: "failed_sign_out",
+    en: "Failed to sign out",
+    vi: "Không thể đăng xuất",
+    zh: "登出失败",
+    es: "Error al cerrar sesión",
+    fr: "Échec de la déconnexion"
+  },
+  signed_out: {
+    key: "signed_out",
+    en: "Signed out",
+    vi: "Đã Đăng Xuất",
+    zh: "已登出",
+    es: "Sesión Cerrada",
+    fr: "Déconnecté"
+  },
+  successfully_signed_out: {
+    key: "successfully_signed_out",
+    en: "You have been successfully signed out",
+    vi: "Bạn đã đăng xuất thành công",
+    zh: "您已成功登出",
+    es: "Ha cerrado sesión exitosamente",
+    fr: "Vous avez été déconnecté avec succès"
   }
 };
 
