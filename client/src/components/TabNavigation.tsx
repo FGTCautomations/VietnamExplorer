@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Calendar, Bus, Utensils, Camera, Calculator, Users } from "lucide-react";
+import { useTranslation } from "@/lib/translationSystem";
 
 type TabType = 'destinations' | 'calendar' | 'transport' | 'food' | 'photos' | 'currency' | 'culture';
 
@@ -10,14 +11,16 @@ interface TabNavigationProps {
 }
 
 export default function TabNavigation({ activeTab, onTabChange }: TabNavigationProps) {
+  const { t } = useTranslation();
+  
   const tabs = [
-    { id: 'destinations' as TabType, label: 'Destinations', icon: MapPin },
-    { id: 'calendar' as TabType, label: 'Calendar', icon: Calendar },
-    { id: 'transport' as TabType, label: 'Transport', icon: Bus },
-    { id: 'food' as TabType, label: 'Food', icon: Utensils },
-    { id: 'culture' as TabType, label: 'Culture', icon: Users },
-    { id: 'photos' as TabType, label: 'Photos', icon: Camera },
-    { id: 'currency' as TabType, label: 'Currency', icon: Calculator },
+    { id: 'destinations' as TabType, label: t('tabs.destinations'), icon: MapPin },
+    { id: 'calendar' as TabType, label: t('tabs.calendar'), icon: Calendar },
+    { id: 'transport' as TabType, label: t('tabs.transport'), icon: Bus },
+    { id: 'food' as TabType, label: t('tabs.food'), icon: Utensils },
+    { id: 'culture' as TabType, label: t('tabs.culture'), icon: Users },
+    { id: 'photos' as TabType, label: t('tabs.photos'), icon: Camera },
+    { id: 'currency' as TabType, label: t('tabs.currency'), icon: Calculator },
   ];
 
   return (

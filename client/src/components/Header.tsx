@@ -4,7 +4,7 @@ import { Shield, LogOut } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import LanguageSelector from "@/components/LanguageSelector";
-import { useTranslation } from "@/lib/translations";
+import { useTranslation } from "@/lib/translationSystem";
 import horizontalLogo from "@assets/horizontal-rec_1751096550002.png";
 
 export default function Header() {

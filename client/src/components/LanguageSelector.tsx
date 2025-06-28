@@ -7,7 +7,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useTranslation, Language } from "@/lib/translationSystem";
-import { useState, useEffect } from "react";
 
 interface LanguageSelectorProps {
   variant?: "default" | "compact";
