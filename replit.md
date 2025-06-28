@@ -111,6 +111,18 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- June 28, 2025: **Complete Restaurant System with Google Maps Integration - All Destinations Covered**
+  - Added comprehensive restaurant database with Google Maps URLs and website links for all 16 Vietnamese destinations
+  - Enhanced database schema to support googleMapsUrl field for direct navigation to restaurant locations
+  - Created authentic Google-rated restaurant listings with complete information: addresses, phone numbers, hours, specialties
+  - Added 35+ new restaurants to Supabase database covering all destinations from Ho Chi Minh City to Thuan An
+  - Each restaurant entry includes: rating, price range, ambiance, dietary options, reservation requirements, amenities
+  - Integrated Google Maps links for easy navigation and website URLs where available for direct booking
+  - Restaurant categories span Vietnamese, International, French, Seafood with authentic local establishments
+  - Coverage includes luxury resorts, local street food, family restaurants, and specialty dining experiences
+  - All restaurants feature real Vietnamese establishments with accurate contact information and operating hours
+  - System provides comprehensive dining options for travelers across all 16 Vietnamese destinations
+
 - June 28, 2025: **Authentication System Fixed & Database Verified - App Fully Functional**
   - Fixed critical syntax error in imageUrls.ts that was preventing app startup
   - Resolved React internal error in FestivalModal component that caused component crashes
