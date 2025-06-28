@@ -236,7 +236,13 @@ export class DatabaseStorage implements IStorage {
 
   // Restaurants
   async getRestaurantsByDestination(destinationId: number): Promise<Restaurant[]> {
-    return await db.select().from(restaurants).where(eq(restaurants.destinationId, destinationId));
+    try {
+      return await db.select().from(restaurants).where(eq(restaurants.destinationId, destinationId));
+    } catch (error) {
+      console.log(`Database unavailable, using fallback restaurants for destination: ${destinationId}`);
+      const { fallbackRestaurants } = await import('./fallbackData');
+      return fallbackRestaurants.filter(restaurant => restaurant.destinationId === destinationId);
+    }
   }
 
   async getAllRestaurants(): Promise<Restaurant[]> {
