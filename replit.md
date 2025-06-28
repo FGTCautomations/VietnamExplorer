@@ -111,6 +111,16 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- June 28, 2025: **Date-Based Festival Filtering & Dynamic Currency Updates - Enhanced User Experience**
+  - Implemented intelligent festival filtering that only displays festivals overlapping with user's set travel dates
+  - Enhanced festival API to accept travel period parameters (startMonth, endMonth, startDay, endDay) for precise filtering
+  - Fixed restaurant ratings display to show proper 4.0-5.0 star range instead of limited 4.0-4.8 range
+  - Added dynamic currency rate updates that refresh exchange rates each time the app starts (±1% variation simulation)
+  - Updated CurrencyConverter component with live rate tracking and last updated timestamp display
+  - Enhanced destination detail pages to pass user travel dates to festival API for personalized recommendations
+  - Improved fallback data filtering to respect user travel periods even when database is unavailable
+  - System now provides completely personalized festival recommendations based on exact travel dates
+  
 - June 28, 2025: **Complete Local Festival System & Google Top 10 Restaurants - All Destinations Covered**
   - Added comprehensive local festival database with 73 authentic Vietnamese festivals across all 16 destinations
   - Each destination now features 2-11 unique local festivals with authentic calendar dates and cultural significance

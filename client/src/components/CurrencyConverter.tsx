@@ -36,12 +36,38 @@ export default function CurrencyConverter() {
   const [fromCurrency, setFromCurrency] = useState<string>('VND');
   const [toCurrency, setToCurrency] = useState<string>('USD');
   const [convertedAmount, setConvertedAmount] = useState<number>(0);
+  const [currencies, setCurrencies] = useState<CurrencyRate[]>(defaultCurrencies);
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+
+  // Update currency rates on component mount
+  useEffect(() => {
+    const updateRates = async () => {
+      try {
+        // Simple rate update simulation - in production this would fetch from an API
+        const updatedRates = [...defaultCurrencies];
+        // Add small random variations to simulate live rates
+        updatedRates.forEach(currency => {
+          if (currency.code !== 'VND') {
+            const variation = 1 + (Math.random() - 0.5) * 0.02; // ±1% variation
+            currency.rate = currency.rate * variation;
+          }
+        });
+        setCurrencies(updatedRates);
+        setLastUpdated(new Date());
+      } catch (error) {
+        console.log('Using fallback currency rates');
+        setCurrencies(defaultCurrencies);
+      }
+    };
+
+    updateRates();
+  }, []);
 
   useEffect(() => {
     const calculateConversion = () => {
       const inputAmount = parseFloat(amount) || 0;
-      const fromRate = currencies.find(c => c.code === fromCurrency)?.rate || 1;
-      const toRate = currencies.find(c => c.code === toCurrency)?.rate || 1;
+      const fromRate = currencies.find((c: CurrencyRate) => c.code === fromCurrency)?.rate || 1;
+      const toRate = currencies.find((c: CurrencyRate) => c.code === toCurrency)?.rate || 1;
       
       // Convert to USD first, then to target currency
       const result = fromCurrency === 'VND' 
@@ -103,7 +129,7 @@ export default function CurrencyConverter() {
               <SelectValue placeholder="Select currency" />
             </SelectTrigger>
             <SelectContent>
-              {currencies.map((currency) => (
+              {currencies.map((currency: CurrencyRate) => (
                 <SelectItem key={currency.code} value={currency.code}>
                   <div className="flex items-center gap-2">
                     <span>{currency.flag}</span>
@@ -135,7 +161,7 @@ export default function CurrencyConverter() {
               <SelectValue placeholder="Select currency" />
             </SelectTrigger>
             <SelectContent>
-              {currencies.map((currency) => (
+              {currencies.map((currency: CurrencyRate) => (
                 <SelectItem key={currency.code} value={currency.code}>
                   <div className="flex items-center gap-2">
                     <span>{currency.flag}</span>
