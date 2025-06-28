@@ -84,6 +84,27 @@ export const translations = {
     es: 'Destinos Destacados',
     fr: 'Destinations Vedettes'
   },
+  'destinations.featured': {
+    en: 'Featured Destinations',
+    vi: 'Điểm Đến Nổi Bật',
+    zh: '精选目的地',
+    es: 'Destinos Destacados',
+    fr: 'Destinations Vedettes'
+  },
+  'destinations.all': {
+    en: 'All Destinations',
+    vi: 'Tất Cả Điểm Đến',
+    zh: '所有目的地',
+    es: 'Todos los Destinos',
+    fr: 'Toutes les Destinations'
+  },
+  'destinations.featured_badge': {
+    en: 'Featured',
+    vi: 'Nổi Bật',
+    zh: '精选',
+    es: 'Destacado',
+    fr: 'Vedette'
+  },
   'destinations.other_destinations': {
     en: 'Other Destinations',
     vi: 'Điểm Đến Khác',
@@ -494,6 +515,15 @@ export const translations = {
     zh: '取消',
     es: 'Cancelar',
     fr: 'Annuler'
+  },
+  
+  // Common terms
+  'common.attractions': {
+    en: 'attractions',
+    vi: 'điểm tham quan',
+    zh: '景点',
+    es: 'atracciones',
+    fr: 'attractions'
   },
   'button.edit': {
     en: 'Edit',

@@ -183,10 +183,10 @@ export default function DestinationsTab() {
                 <div className="flex items-center justify-between">
                   <div className="flex space-x-1">
                     <Badge className="px-2 py-1 text-xs bg-blue-100 text-blue-700">
-                      Featured
+                      {t('destinations.featured_badge')}
                     </Badge>
                   </div>
-                  <span className="text-xs text-gray-500">{destination.attractionCount || destination.attraction_count} attractions</span>
+                  <span className="text-xs text-gray-500">{destination.attractionCount || destination.attraction_count} {t('common.attractions')}</span>
                 </div>
               </CardContent>
             </Card>
@@ -225,7 +225,7 @@ export default function DestinationsTab() {
                 </div>
               </AdminImageWrapper>
               <CardContent className="p-3">
-                <p className="text-xs text-gray-600 text-center">{destination.attractions} attractions</p>
+                <p className="text-xs text-gray-600 text-center">{destination.attractions} {t('common.attractions')}</p>
               </CardContent>
             </Card>
           ))}
