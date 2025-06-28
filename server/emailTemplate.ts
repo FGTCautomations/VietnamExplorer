@@ -124,7 +124,7 @@ export const createEmailTemplate = (type: 'confirmation' | 'recovery' | 'invite'
 <body>
     <div class="container">
         <div class="header">
-            <h1><span class="vietnam-flag">🇻🇳</span>Vietnam Travel Guide</h1>
+            <h1><span class="vietnam-flag">🇻🇳</span>Leo Loves Travel App</h1>
             <p>Your comprehensive guide to exploring Vietnam</p>
         </div>
         
@@ -132,7 +132,7 @@ export const createEmailTemplate = (type: 'confirmation' | 'recovery' | 'invite'
             <h2>${type === 'confirmation' ? 'Verify Your Email' : 'Welcome Back'}</h2>
             <p>
                 ${type === 'confirmation' 
-                    ? 'Thank you for joining Vietnam Travel Guide! Click the button below to verify your email and start exploring 16 amazing Vietnamese destinations.'
+                    ? 'Thank you for joining Leo Loves Travel App! Click the button below to verify your email and start exploring 16 amazing Vietnamese destinations.'
                     : 'Click the button below to access your account.'
                 }
             </p>

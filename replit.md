@@ -1,8 +1,8 @@
-# Vietnam Travel Guide - Mobile App
+# Leo Loves Travel App - Mobile App
 
 ## Overview
 
-This is a premium mobile-first Vietnam travel application built with a modern full-stack architecture. The app provides comprehensive travel guidance for 16 Vietnamese destinations, featuring personalized itinerary planning, photo management, and multi-language support. It operates on a freemium model with Stripe payments for premium access.
+This is a premium mobile-first Vietnam travel application built with a modern full-stack architecture. The app provides comprehensive travel guidance for 16 Vietnamese destinations, featuring personalized itinerary planning, photo management, and multi-language support. It operates on a freemium model with Stripe payments for premium access. The app is branded as "Leo Loves Travel App" with distinctive blue travel-themed logos throughout the interface.
 
 ## System Architecture
 
@@ -110,6 +110,19 @@ This is a premium mobile-first Vietnam travel application built with a modern fu
 Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
+
+- June 28, 2025: **Complete App Rebranding to "Leo Loves Travel App" with Logo Integration**
+  - Successfully rebranded entire application from "Vietnam Travel Guide" to "Leo Loves Travel App"
+  - Integrated comprehensive logo system with multiple variations for different backgrounds:
+    * Blue horizontal logos for white/light backgrounds (Header, Landing page)
+    * White horizontal logos for dark/gradient backgrounds (Landing page header)
+    * Circular stacked logos for authentication pages (Login, Signup)
+    * Icon-only versions for compact spaces and future mobile app icons
+  - Updated all text references throughout the application and documentation
+  - Modified HTML title, email templates, and authentication page branding
+  - Logos placed tastefully without being aggressive - respecting visual hierarchy
+  - Maintained professional appearance while establishing strong brand identity
+  - All logo variations use consistent blue color scheme matching existing UI
 
 - June 28, 2025: **Simplified Authentication to Email/Password Only - Login Code System Removed**
   - Completely removed login code authentication system per user request

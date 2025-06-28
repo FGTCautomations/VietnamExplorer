@@ -7,6 +7,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/useAuth';
 import { Link, useLocation } from 'wouter';
 import { Eye, EyeOff, Mail, Lock, CreditCard } from 'lucide-react';
+import stackLogo from "@assets/stack-circle_1751096550003.png";
 
 export default function Signup() {
   const [, setLocation] = useLocation();
@@ -134,8 +135,15 @@ export default function Signup() {
     <div className="min-h-screen bg-gradient-to-b from-lightBg to-white flex items-center justify-center px-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
+          <div className="flex justify-center mb-4">
+            <img 
+              src={stackLogo} 
+              alt="Leo Loves Travel" 
+              className="h-16 w-auto object-contain"
+            />
+          </div>
           <CardTitle className="text-2xl font-bold text-darkText">
-            Join Vietnam Travel Guide
+            Join Leo Loves Travel App
           </CardTitle>
           <p className="text-gray-600">
             Create your account to get started
