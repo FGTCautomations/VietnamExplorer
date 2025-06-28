@@ -5,7 +5,7 @@ export const HARDCODED_IMAGE_URLS: Record<string, string> = {
   
   // Destination images  
   'destination-1': 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400', // Ho Chi Minh City
-  'destination-2': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//1751023836912-hanoi.jpg', // Hanoi
+  'destination-2': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//ammie-ngo-vcu-OZBxxRk-unsplash.jpg', // Hanoi
   'destination-3': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//1751014074198-download.jpeg', // Da Nang
   'destination-4': 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400', // Hoi An
   'destination-5': 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400', // Nha Trang

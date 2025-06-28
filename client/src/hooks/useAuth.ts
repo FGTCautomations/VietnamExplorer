@@ -42,8 +42,8 @@ export function useAuth() {
           });
           setIsLoading(false);
           
-          // Then fetch full profile in background
-          fetchUserProfile(session.user.id).catch(console.error);
+          // Skip profile fetch to avoid user_profiles table error
+          // fetchUserProfile(session.user.id).catch(console.error);
         } else {
           console.log('No session found, user not authenticated');
           setIsLoading(false);
@@ -73,8 +73,8 @@ export function useAuth() {
           });
           setIsLoading(false);
           
-          // Then fetch full profile in background
-          fetchUserProfile(session.user.id).catch(console.error);
+          // Skip profile fetch to avoid user_profiles table error
+          // fetchUserProfile(session.user.id).catch(console.error);
         } else {
           setUser(null);
           setIsLoading(false);

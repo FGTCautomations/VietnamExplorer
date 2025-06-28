@@ -1,0 +1,138 @@
+Auth user: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', aud: 'authenticated', role: 'authenticated', email: 'ddevlaam@hotmail.com', email_confirmed_at: '2025-06-27T03:17:37.083345Z', …}
+Console.js:61 Setting user data: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', email: 'ddevlaam@hotmail.com', isAdmin: true, hasPaidAccess: true, stripeCustomerId: undefined, …}
+Console.js:61 Setting loading to false
+Network.js:219 
+            
+            
+           GET https://wakwpailldteitdgxina.supabase.co/rest/v1/user_profiles?select=*&id=eq.79e0e816-06a6-47fe-8777-d0e148b54c15 404 (Not Found)
+window.fetch @ Network.js:219
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3916
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3937
+fulfilled @ @supabase_supabase-js.js?v=547089f8:3889
+Promise.then
+step @ @supabase_supabase-js.js?v=547089f8:3902
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3904
+__awaiter6 @ @supabase_supabase-js.js?v=547089f8:3886
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3927
+then @ @supabase_supabase-js.js?v=547089f8:89Understand this error
+Console.js:61 Profile query result: {profile: null, error: {…}}
+Console.js:61 Auth user: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', aud: 'authenticated', role: 'authenticated', email: 'ddevlaam@hotmail.com', email_confirmed_at: '2025-06-27T03:17:37.083345Z', …}
+Console.js:61 Setting user data: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', email: 'ddevlaam@hotmail.com', isAdmin: true, hasPaidAccess: true, stripeCustomerId: undefined, …}
+Console.js:61 Setting loading to false
+Network.js:219 
+            
+            
+           GET https://wakwpailldteitdgxina.supabase.co/rest/v1/user_profiles?select=*&id=eq.79e0e816-06a6-47fe-8777-d0e148b54c15 404 (Not Found)
+window.fetch @ Network.js:219
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3916
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3937
+fulfilled @ @supabase_supabase-js.js?v=547089f8:3889
+Promise.then
+step @ @supabase_supabase-js.js?v=547089f8:3902
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3904
+__awaiter6 @ @supabase_supabase-js.js?v=547089f8:3886
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3927
+then @ @supabase_supabase-js.js?v=547089f8:89Understand this error
+Console.js:61 Profile query result: {profile: null, error: {…}}
+Console.js:61 Auth user: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', aud: 'authenticated', role: 'authenticated', email: 'ddevlaam@hotmail.com', email_confirmed_at: '2025-06-27T03:17:37.083345Z', …}
+Console.js:61 Setting user data: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', email: 'ddevlaam@hotmail.com', isAdmin: true, hasPaidAccess: true, stripeCustomerId: undefined, …}
+Console.js:61 Setting loading to false
+Network.js:219 
+            
+            
+           GET https://wakwpailldteitdgxina.supabase.co/rest/v1/user_profiles?select=*&id=eq.79e0e816-06a6-47fe-8777-d0e148b54c15 404 (Not Found)
+window.fetch @ Network.js:219
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3916
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3937
+fulfilled @ @supabase_supabase-js.js?v=547089f8:3889
+Promise.then
+step @ @supabase_supabase-js.js?v=547089f8:3902
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3904
+__awaiter6 @ @supabase_supabase-js.js?v=547089f8:3886
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3927
+then @ @supabase_supabase-js.js?v=547089f8:89Understand this error
+Console.js:61 Profile query result: {profile: null, error: {…}}
+Console.js:61 Auth user: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', aud: 'authenticated', role: 'authenticated', email: 'ddevlaam@hotmail.com', email_confirmed_at: '2025-06-27T03:17:37.083345Z', …}
+Console.js:61 Setting user data: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', email: 'ddevlaam@hotmail.com', isAdmin: true, hasPaidAccess: true, stripeCustomerId: undefined, …}
+Console.js:61 Setting loading to false
+Network.js:219 
+            
+            
+           GET https://wakwpailldteitdgxina.supabase.co/rest/v1/user_profiles?select=*&id=eq.79e0e816-06a6-47fe-8777-d0e148b54c15 404 (Not Found)
+window.fetch @ Network.js:219
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3916
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3937
+fulfilled @ @supabase_supabase-js.js?v=547089f8:3889
+Promise.then
+step @ @supabase_supabase-js.js?v=547089f8:3902
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3904
+__awaiter6 @ @supabase_supabase-js.js?v=547089f8:3886
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3927
+then @ @supabase_supabase-js.js?v=547089f8:89Understand this error
+Console.js:61 Profile query result: {profile: null, error: {…}}
+Console.js:61 Auth user: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', aud: 'authenticated', role: 'authenticated', email: 'ddevlaam@hotmail.com', email_confirmed_at: '2025-06-27T03:17:37.083345Z', …}
+Console.js:61 Setting user data: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', email: 'ddevlaam@hotmail.com', isAdmin: true, hasPaidAccess: true, stripeCustomerId: undefined, …}
+Console.js:61 Setting loading to false
+Network.js:219 
+            
+            
+           GET https://wakwpailldteitdgxina.supabase.co/rest/v1/user_profiles?select=*&id=eq.79e0e816-06a6-47fe-8777-d0e148b54c15 404 (Not Found)
+window.fetch @ Network.js:219
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3916
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3937
+fulfilled @ @supabase_supabase-js.js?v=547089f8:3889
+Promise.then
+step @ @supabase_supabase-js.js?v=547089f8:3902
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3904
+__awaiter6 @ @supabase_supabase-js.js?v=547089f8:3886
+(anonymous) @ @supabase_supabase-js.js?v=547089f8:3927
+then @ @supabase_supabase-js.js?v=547089f8:89Understand this error
+Console.js:61 Profile query result: {profile: null, error: {…}}
+Console.js:61 Auth user: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', aud: 'authenticated', role: 'authenticated', email: 'ddevlaam@hotmail.com', email_confirmed_at: '2025-06-27T03:17:37.083345Z', …}
+Console.js:61 Setting user data: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', email: 'ddevlaam@hotmail.com', isAdmin: true, hasPaidAccess: true, stripeCustomerId: undefined, …}
+Console.js:61 Setting loading to false
+Console.js:61 Auth user: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', aud: 'authenticated', role: 'authenticated', email: 'ddevlaam@hotmail.com', email_confirmed_at: '2025-06-27T03:17:37.083345Z', …}
+Console.js:61 Setting user data: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', email: 'ddevlaam@hotmail.com', isAdmin: true, hasPaidAccess: true, stripeCustomerId: undefined, …}
+Console.js:61 Setting loading to false
+Console.js:61 Auth user: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', aud: 'authenticated', role: 'authenticated', email: 'ddevlaam@hotmail.com', email_confirmed_at: '2025-06-27T03:17:37.083345Z', …}
+Console.js:61 Setting user data: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', email: 'ddevlaam@hotmail.com', isAdmin: true, hasPaidAccess: true, stripeCustomerId: undefined, …}
+Console.js:61 Setting loading to false
+Console.js:61 Auth user: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', aud: 'authenticated', role: 'authenticated', email: 'ddevlaam@hotmail.com', email_confirmed_at: '2025-06-27T03:17:37.083345Z', …}
+Console.js:61 Setting user data: {id: '79e0e816-06a6-47fe-8777-d0e148b54c15', email: 'ddevlaam@hotmail.com', isAdmin: true, hasPaidAccess: true, stripeCustomerId: undefined, …}
+Console.js:61 Setting loading to false
+Console.js:61 Warning: Encountered two children with the same key, `8`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+    at div
+    at div
+    at div
+    at DestinationsTab (https://f6579c85-caba-45ba-99d3-881a8fa04f6c-00-301mj3v73zytq.kirk.replit.dev/src/components/DestinationsTab.tsx?t=1751069181452:29:41)
+    at div
+    at div
+    at Home (https://f6579c85-caba-45ba-99d3-881a8fa04f6c-00-301mj3v73zytq.kirk.replit.dev/src/pages/Home.tsx?t=1751069181452:33:37)
+    at Route (https://f6579c85-caba-45ba-99d3-881a8fa04f6c-00-301mj3v73zytq.kirk.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=547089f8:323:16)
+    at Switch (https://f6579c85-caba-45ba-99d3-881a8fa04f6c-00-301mj3v73zytq.kirk.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=547089f8:379:17)
+    at Router (https://f6579c85-caba-45ba-99d3-881a8fa04f6c-00-301mj3v73zytq.kirk.replit.dev/src/App.tsx?t=1751069181452&v=chaRNVTv_m7DYPogAYLzG:35:48)
+    at Provider (https://f6579c85-caba-45ba-99d3-881a8fa04f6c-00-301mj3v73zytq.kirk.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-JG4GHTHX.js?v=547089f8:48:15)
+    at TooltipProvider (https://f6579c85-caba-45ba-99d3-881a8fa04f6c-00-301mj3v73zytq.kirk.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=547089f8:58:5)
+    at QueryClientProvider (https://f6579c85-caba-45ba-99d3-881a8fa04f6c-00-301mj3v73zytq.kirk.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js?v=547089f8:2805:3)
+    at App
+Mt.forEach.n.<computed> @ Console.js:61
+printWarning @ chunk-UPELNCPK.js?v=547089f8:521
+error @ chunk-UPELNCPK.js?v=547089f8:505
+warnOnInvalidKey @ chunk-UPELNCPK.js?v=547089f8:10219
+reconcileChildrenArray @ chunk-UPELNCPK.js?v=547089f8:10235
+reconcileChildFibers2 @ chunk-UPELNCPK.js?v=547089f8:10559
+reconcileChildren @ chunk-UPELNCPK.js?v=547089f8:14292
+updateHostComponent @ chunk-UPELNCPK.js?v=547089f8:14807
+beginWork @ chunk-UPELNCPK.js?v=547089f8:15935
+beginWork$1 @ chunk-UPELNCPK.js?v=547089f8:19753
+performUnitOfWork @ chunk-UPELNCPK.js?v=547089f8:19198
+workLoopSync @ chunk-UPELNCPK.js?v=547089f8:19137
+renderRootSync @ chunk-UPELNCPK.js?v=547089f8:19116
+performConcurrentWorkOnRoot @ chunk-UPELNCPK.js?v=547089f8:18678
+workLoop @ chunk-UPELNCPK.js?v=547089f8:197
+flushWork @ chunk-UPELNCPK.js?v=547089f8:176
+performWorkUntilDeadline @ chunk-UPELNCPK.js?v=547089f8:384Understand this error
+queryClient.ts:44 
+            
+            
+           GET https://f6579c85-caba-45ba-99d3-881a8fa04f6c-00-301mj3v73zytq.kirk.replit.dev/api/travel-period 401 (Unauthorized)

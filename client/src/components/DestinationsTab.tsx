@@ -80,7 +80,7 @@ export default function DestinationsTab() {
     { id: 9, name: "Cần Thơ", slug: "can-tho", attractions: 12, imageUrl: getDestinationImageUrl(9) || "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
     { id: 12, name: "Hải Phòng", slug: "haiphong", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
     { id: 13, name: "Biên Hòa", slug: "bien-hoa", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 8, name: "Ninh Bình", slug: "ninh-binh", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 10, name: "Ninh Bình", slug: "ninh-binh", attractions: 12, imageUrl: getDestinationImageUrl(10) || "https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
   ];
 
   const filteredDestinations = mockFeaturedDestinations.filter(dest =>
