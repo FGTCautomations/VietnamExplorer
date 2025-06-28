@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { MapPin, Star, Camera, Calendar, Bus, Utensils } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
 import { useLocation } from "wouter";
+import whiteLogo from "@assets/white-horizontal_1751096550003.png";
 
 export default function Landing() {
   const [, setLocation] = useLocation();
@@ -27,10 +28,11 @@ export default function Landing() {
       <header className="px-4 py-6">
         <div className="max-w-md mx-auto flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <MapPin className="text-white w-4 h-4" />
-            </div>
-            <h1 className="text-lg font-bold text-darkText">Vietnam Guide</h1>
+            <img 
+              src={whiteLogo} 
+              alt="Leo Loves Travel" 
+              className="h-8 w-auto object-contain"
+            />
           </div>
           <Button 
             variant="outline" 
@@ -49,7 +51,7 @@ export default function Landing() {
             Your Premium Vietnam Travel Companion
           </h2>
           <p className="text-gray-600 text-lg leading-relaxed">
-            Discover 16 amazing destinations with personalized itineraries, authentic local experiences, and expert travel guidance.
+            Discover 16 amazing destinations with personalized itineraries, authentic local experiences, and expert travel guidance with Leo Loves Travel.
           </p>
         </div>
 

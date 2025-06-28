@@ -5,6 +5,7 @@ import { MapPin, Shield, LogOut } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
+import horizontalLogo from "@assets/horizontal-rec_1751096550002.png";
 
 export default function Header() {
   const { user, signOut, isAuthenticated } = useAuth();
@@ -40,10 +41,11 @@ export default function Header() {
       <div className="max-w-md mx-auto px-4 py-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <MapPin className="text-white w-4 h-4" />
-            </div>
-            <h1 className="text-lg font-bold text-darkText">Vietnam Guide</h1>
+            <img 
+              src={horizontalLogo} 
+              alt="Leo Loves Travel" 
+              className="h-8 w-auto object-contain"
+            />
           </div>
           
           <div className="flex items-center space-x-2">
