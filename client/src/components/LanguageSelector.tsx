@@ -6,7 +6,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useTranslation, Language } from "@/lib/translations";
+import { useTranslation, Language } from "@/lib/translationSystem";
 import { useState, useEffect } from "react";
 
 interface LanguageSelectorProps {
@@ -23,25 +23,13 @@ const languages = [
 ];
 
 export default function LanguageSelector({ variant = "default", className = "" }: LanguageSelectorProps) {
-  const { t, setLanguage, currentLanguage } = useTranslation();
-  const [selectedLanguage, setSelectedLanguage] = useState<Language>('en');
-
-  // Load saved language preference from localStorage
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem('selectedLanguage') as Language;
-    if (savedLanguage && languages.find(lang => lang.code === savedLanguage)) {
-      setSelectedLanguage(savedLanguage);
-      setLanguage(savedLanguage);
-    }
-  }, [setLanguage]);
+  const { t, setLanguage, language } = useTranslation();
 
   const handleLanguageChange = (languageCode: Language) => {
-    setSelectedLanguage(languageCode);
     setLanguage(languageCode);
-    localStorage.setItem('selectedLanguage', languageCode);
   };
 
-  const currentLang = languages.find(lang => lang.code === selectedLanguage) || languages[0];
+  const currentLang = languages.find(lang => lang.code === language) || languages[0];
 
   if (variant === "compact") {
     return (
@@ -53,16 +41,16 @@ export default function LanguageSelector({ variant = "default", className = "" }
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-48">
-          {languages.map((language) => (
+          {languages.map((lang) => (
             <DropdownMenuItem
-              key={language.code}
-              onClick={() => handleLanguageChange(language.code)}
+              key={lang.code}
+              onClick={() => handleLanguageChange(lang.code)}
               className={`flex items-center gap-3 ${
-                selectedLanguage === language.code ? 'bg-blue-50 text-blue-700' : ''
+                language === lang.code ? 'bg-blue-50 text-blue-700' : ''
               }`}
             >
-              <span className="text-lg">{language.flag}</span>
-              <span className="font-medium">{language.name}</span>
+              <span className="text-lg">{lang.flag}</span>
+              <span className="font-medium">{lang.name}</span>
             </DropdownMenuItem>
           ))}
         </DropdownMenuContent>
@@ -81,19 +69,19 @@ export default function LanguageSelector({ variant = "default", className = "" }
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <div className="px-2 py-1.5 text-sm font-medium text-gray-700 border-b">
-          {t('select_language')}
+          Select Language
         </div>
-        {languages.map((language) => (
+        {languages.map((lang) => (
           <DropdownMenuItem
-            key={language.code}
-            onClick={() => handleLanguageChange(language.code)}
+            key={lang.code}
+            onClick={() => handleLanguageChange(lang.code)}
             className={`flex items-center gap-3 py-2 ${
-              selectedLanguage === language.code ? 'bg-blue-50 text-blue-700' : ''
+              language === lang.code ? 'bg-blue-50 text-blue-700' : ''
             }`}
           >
-            <span className="text-xl">{language.flag}</span>
-            <span className="font-medium">{language.name}</span>
-            {selectedLanguage === language.code && (
+            <span className="text-xl">{lang.flag}</span>
+            <span className="font-medium">{lang.name}</span>
+            {language === lang.code && (
               <span className="ml-auto text-blue-600">✓</span>
             )}
           </DropdownMenuItem>
