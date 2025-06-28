@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import { MapPin, Star, Camera, Calendar, Bus, Utensils } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
 import { useLocation } from "wouter";
-import whiteLogo from "@assets/white-horizontal_1751096550003.png";
+import { getDestinationImageUrl } from "@/lib/imageUrls";
+import stackLogo from "@assets/stack_1751097093903.png";
 
 export default function Landing() {
   const [, setLocation] = useLocation();
@@ -28,11 +29,10 @@ export default function Landing() {
       <header className="px-4 py-6">
         <div className="max-w-md mx-auto flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <img 
-              src={whiteLogo} 
-              alt="Leo Loves Travel" 
-              className="h-8 w-auto object-contain"
-            />
+            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+              <MapPin className="text-white w-4 h-4" />
+            </div>
+            <h1 className="text-lg font-bold text-darkText">Leo Loves Travel</h1>
           </div>
           <Button 
             variant="outline" 
@@ -47,11 +47,18 @@ export default function Landing() {
       {/* Hero Section */}
       <div className="max-w-md mx-auto px-4 py-8 text-center">
         <div className="mb-8">
+          <div className="flex justify-center mb-6">
+            <img 
+              src={stackLogo} 
+              alt="Leo Loves Travel" 
+              className="h-32 w-auto object-contain"
+            />
+          </div>
           <h2 className="text-3xl font-bold text-darkText mb-4">
             Your Premium Vietnam Travel Companion
           </h2>
           <p className="text-gray-600 text-lg leading-relaxed">
-            Discover 16 amazing destinations with personalized itineraries, authentic local experiences, and expert travel guidance with Leo Loves Travel.
+            Discover 16 amazing destinations with personalized itineraries, authentic local experiences, and expert travel guidance.
           </p>
         </div>
 
@@ -95,7 +102,12 @@ export default function Landing() {
           <h3 className="font-bold text-darkText mb-4">Featured Destinations</h3>
           <div className="space-y-3">
             <Card className="border-gray-100 overflow-hidden">
-              <div className="h-24 bg-gradient-to-r from-blue-400 to-blue-600 flex items-center justify-center">
+              <div 
+                className="h-24 flex items-center justify-center relative bg-cover bg-center"
+                style={{
+                  backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(${getDestinationImageUrl(1)})`
+                }}
+              >
                 <div className="text-white text-center">
                   <MapPin className="w-6 h-6 mx-auto mb-1" />
                   <p className="text-sm font-medium">Ho Chi Minh City</p>
@@ -115,7 +127,12 @@ export default function Landing() {
             </Card>
 
             <Card className="border-gray-100 overflow-hidden">
-              <div className="h-24 bg-gradient-to-r from-green-400 to-green-600 flex items-center justify-center">
+              <div 
+                className="h-24 flex items-center justify-center relative bg-cover bg-center"
+                style={{
+                  backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(${getDestinationImageUrl(3)})`
+                }}
+              >
                 <div className="text-white text-center">
                   <MapPin className="w-6 h-6 mx-auto mb-1" />
                   <p className="text-sm font-medium">Halong Bay</p>
