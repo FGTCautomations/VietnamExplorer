@@ -21,10 +21,21 @@ console.log('Using database:', databaseUrl.includes('supabase') ? 'Supabase' : '
 export const pool = new Pool({ 
   connectionString: databaseUrl,
   max: 3,
-  idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 30000,
+  min: 0,
+  idleTimeoutMillis: 5000,
+  connectionTimeoutMillis: 4000,
   allowExitOnIdle: true,
+  keepAlive: false,
   ssl: databaseUrl?.includes('supabase') ? { rejectUnauthorized: false } : false
+});
+
+// Add connection pool monitoring
+pool.on('connect', () => {
+  console.log('Database connection established');
+});
+
+pool.on('error', (err) => {
+  console.error('Database pool error:', err.message);
 });
 
 export const db = drizzle(pool, { schema });

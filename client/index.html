@@ -1,1 +1,21 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vietnam Travel Guide</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vietnam Travel Guide</title><script>
+// Prevent browser extension errors from affecting the app
+window.addEventListener('error', function(e) {
+  if (e.filename && e.filename.includes('web-client-content-script.js')) {
+    e.preventDefault();
+    return false;
+  }
+});
+
+// Protect MutationObserver from invalid usage by extensions
+const originalObserve = MutationObserver.prototype.observe;
+MutationObserver.prototype.observe = function(target, options) {
+  try {
+    if (target && target.nodeType === Node.ELEMENT_NODE) {
+      return originalObserve.call(this, target, options);
+    }
+  } catch (e) {
+    console.warn('MutationObserver error prevented:', e.message);
+  }
+};
+</script></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
