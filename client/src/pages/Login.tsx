@@ -7,6 +7,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/useAuth';
 import { Link, useLocation } from 'wouter';
 import { Eye, EyeOff, Mail, Lock } from 'lucide-react';
+import { Footer } from '@/components/Footer';
 import stackLogo from "@assets/stack-circle_1751096550003.png";
 
 export default function Login() {
@@ -119,7 +120,7 @@ export default function Login() {
 
             <Button
               type="submit"
-              className="w-full bg-primary hover:bg-blue-600 text-white"
+              className="w-full bg-leo-blue hover:bg-leo-blue/90 text-white"
               disabled={isLoading}
             >
               {isLoading ? "Signing in..." : "Sign In"}
@@ -127,15 +128,17 @@ export default function Login() {
           </form>
 
           <div className="mt-6 text-center">
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted-foreground">
               Don't have an account?{" "}
-              <Link href="/signup" className="text-primary hover:underline">
+              <Link href="/signup" className="text-leo-blue hover:underline">
                 Sign up
               </Link>
             </p>
           </div>
         </CardContent>
       </Card>
+      
+      <Footer />
     </div>
   );
 }

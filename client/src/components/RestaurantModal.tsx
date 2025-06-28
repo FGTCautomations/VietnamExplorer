@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Star, MapPin, Clock, Phone, ExternalLink, X, Wifi, Car, Globe, Users, Timer, Utensils } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
+import horizontalLogo from "@assets/horizontal-rec_1751096550002.png";
 
 interface Restaurant {
   id: number;
@@ -69,15 +70,22 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-md mx-auto max-h-[90vh] overflow-y-auto">
         <DialogHeader>
+          <div className="flex items-center justify-center mb-3">
+            <img 
+              src={horizontalLogo} 
+              alt="Leo Loves Travel" 
+              className="h-8 w-auto object-contain"
+            />
+          </div>
           <div className="flex items-center justify-between">
-            <DialogTitle className="text-lg font-bold text-darkText pr-8">
+            <DialogTitle className="text-lg font-bold text-leo-dark pr-8">
               {restaurant.nameKey}
             </DialogTitle>
             <Button
               variant="ghost"
               size="sm"
               onClick={onClose}
-              className="h-6 w-6 p-0"
+              className="h-6 w-6 p-0 hover:bg-leo-accent"
             >
               <X className="h-4 w-4" />
             </Button>
@@ -111,38 +119,38 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
 
           {/* Rating and Category */}
           <div className="flex items-center justify-between">
-            <Badge className="px-3 py-1 text-sm bg-orange-100 text-orange-700">
+            <Badge className="px-3 py-1 text-sm bg-leo-blue/10 text-leo-blue border-leo-blue/20">
               {restaurant.category}
             </Badge>
             {restaurant.rating && (
               <div className="flex items-center">
                 <Star className="text-yellow-400 w-4 h-4 mr-1" />
-                <span className="text-sm font-medium">{restaurant.rating}</span>
+                <span className="text-sm font-medium text-leo-dark">{restaurant.rating}</span>
               </div>
             )}
           </div>
 
           {/* Description */}
-          <p className="text-sm text-gray-600">{restaurant.descriptionKey}</p>
+          <p className="text-sm text-muted-foreground">{restaurant.descriptionKey}</p>
 
           {/* Price Range */}
           {restaurant.priceRange && (
-            <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+            <div className="bg-leo-green/10 border border-leo-green/20 rounded-lg p-3">
               <div className="flex items-center">
-                <span className="text-green-600 text-lg mr-2">💰</span>
-                <span className="text-sm font-medium text-green-800">{restaurant.priceRange}</span>
+                <span className="text-leo-green text-lg mr-2">💰</span>
+                <span className="text-sm font-medium text-leo-green">{restaurant.priceRange}</span>
               </div>
             </div>
           )}
 
           {/* Specialties */}
           {restaurant.specialties && (
-            <div className="bg-orange-50 border border-orange-200 rounded-lg p-3">
-              <h4 className="text-sm font-semibold text-orange-800 mb-2 flex items-center">
+            <div className="bg-leo-red/10 border border-leo-red/20 rounded-lg p-3">
+              <h4 className="text-sm font-semibold text-leo-red mb-2 flex items-center">
                 <Utensils className="w-4 h-4 mr-2" />
                 Must-Try Specialties
               </h4>
-              <p className="text-sm text-orange-700">{restaurant.specialties}</p>
+              <p className="text-sm text-leo-red/80">{restaurant.specialties}</p>
             </div>
           )}
 

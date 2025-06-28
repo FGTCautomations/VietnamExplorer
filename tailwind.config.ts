@@ -61,6 +61,12 @@ export default {
           border: "var(--sidebar-border)",
           ring: "var(--sidebar-ring)",
         },
+        // Leo Loves Travel Brand Colors
+        "leo-blue": "#0093DE",
+        "leo-red": "#BF0603", 
+        "leo-accent": "#F2F7FC",
+        "leo-dark": "#151E26",
+        "leo-green": "#28965A",
       },
       keyframes: {
         "accordion-down": {
