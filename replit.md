@@ -111,6 +111,16 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- June 28, 2025: **Complete Content Management System with User Management & Attraction Image Editing**
+  - Added image editing capability to attraction detail pages using AdminImageWrapper with proper image ID offsetting
+  - Created comprehensive SimpleContentManager component with tabbed interface for all content types
+  - Implemented complete user management system with CRUD operations (create, edit, delete users)
+  - Added admin-only API endpoints for user management with proper authorization checks
+  - Content management now includes: Restaurants (all destinations), Attractions (overview), Destinations (complete list), Users (full management)
+  - User management features: email/password creation, admin status control, paid access management, delete protection
+  - Updated admin panel to use new content management system with Leo Loves Travel branding
+  - All content types now accessible through organized tabs with proper loading states and error handling
+
 - June 28, 2025: **Complete Logo Integration Across All Pages with Enhanced Sizing**
   - Added horizontal blue logos to ALL application pages including individual destinations, admin panel, and attraction details
   - Increased logo size to h-10 (40px) to match title prominence and establish stronger brand presence

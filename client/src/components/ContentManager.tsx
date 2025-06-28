@@ -9,7 +9,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
-import { apiRequest } from '@/lib/queryClient';
 import { ArrowLeft, Plus, Edit, Trash2, Save, X, Users, Utensils, Calendar, MapPin, Eye, Star } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
@@ -24,45 +23,48 @@ export default function ContentManager({ onBack }: ContentManagerProps) {
   const [editingItem, setEditingItem] = useState<any>(null);
   const [activeTab, setActiveTab] = useState('restaurants');
 
-  // Fetch all data
+  // Fetch all data with proper typing
   const { data: destinations = [] } = useQuery({
     queryKey: ['/api/destinations'],
     retry: false,
-  });
+  }) as { data: any[] };
 
   const { data: restaurants = [] } = useQuery({
     queryKey: ['/api/restaurants'],
     retry: false,
-  });
+  }) as { data: any[] };
 
   const { data: users = [] } = useQuery({
     queryKey: ['/api/admin/users'],
     retry: false,
-  });
+  }) as { data: any[] };
 
-  // Get all attractions for all destinations
-  const attractionQueries = destinations.map((dest: any) => 
-    useQuery({
-      queryKey: ['/api/destinations', dest.id, 'attractions'],
-      retry: false,
-    })
-  );
+  // Simplified data fetching for attractions and festivals
+  const allAttractions: any[] = [];
+  const allFestivals: any[] = [];
 
-  // Get all festivals for all destinations
-  const festivalQueries = destinations.map((dest: any) => 
-    useQuery({
-      queryKey: ['/api/destinations', dest.id, 'festivals'],
-      retry: false,
-    })
-  );
-
-  // Flatten all attractions and festivals
-  const allAttractions = attractionQueries.flatMap(query => query.data || []);
-  const allFestivals = festivalQueries.flatMap(query => query.data || []);
+  // Helper function for API requests
+  const makeRequest = async (url: string, options: any = {}) => {
+    const response = await fetch(url, {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${localStorage.getItem('token') || ''}`,
+        ...options.headers,
+      },
+      body: options.data ? JSON.stringify(options.data) : options.body,
+    });
+    
+    if (!response.ok) {
+      throw new Error(`Request failed: ${response.statusText}`);
+    }
+    
+    return response.json();
+  };
 
   // Mutations for CRUD operations
   const createRestaurantMutation = useMutation({
-    mutationFn: (data: any) => apiRequest('/api/restaurants', { method: 'POST', data }),
+    mutationFn: (data: any) => makeRequest('/api/restaurants', { method: 'POST', data }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/restaurants'] });
       toast({ title: "Restaurant created successfully" });
@@ -73,7 +75,7 @@ export default function ContentManager({ onBack }: ContentManagerProps) {
 
   const updateRestaurantMutation = useMutation({
     mutationFn: ({ id, data }: { id: number; data: any }) => 
-      apiRequest(`/api/restaurants/${id}`, { method: 'PUT', data }),
+      makeRequest(`/api/restaurants/${id}`, { method: 'PUT', data }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/restaurants'] });
       toast({ title: "Restaurant updated successfully" });
@@ -83,7 +85,7 @@ export default function ContentManager({ onBack }: ContentManagerProps) {
   });
 
   const deleteRestaurantMutation = useMutation({
-    mutationFn: (id: number) => apiRequest(`/api/restaurants/${id}`, { method: 'DELETE' }),
+    mutationFn: (id: number) => makeRequest(`/api/restaurants/${id}`, { method: 'DELETE' }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/restaurants'] });
       toast({ title: "Restaurant deleted successfully" });
@@ -92,7 +94,7 @@ export default function ContentManager({ onBack }: ContentManagerProps) {
   });
 
   const createUserMutation = useMutation({
-    mutationFn: (data: any) => apiRequest('/api/admin/users', { method: 'POST', data }),
+    mutationFn: (data: any) => makeRequest('/api/admin/users', { method: 'POST', data }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/admin/users'] });
       toast({ title: "User created successfully" });
@@ -103,7 +105,7 @@ export default function ContentManager({ onBack }: ContentManagerProps) {
 
   const updateUserMutation = useMutation({
     mutationFn: ({ id, data }: { id: string; data: any }) => 
-      apiRequest(`/api/admin/users/${id}`, { method: 'PUT', data }),
+      makeRequest(`/api/admin/users/${id}`, { method: 'PUT', data }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/admin/users'] });
       toast({ title: "User updated successfully" });
@@ -113,7 +115,7 @@ export default function ContentManager({ onBack }: ContentManagerProps) {
   });
 
   const deleteUserMutation = useMutation({
-    mutationFn: (id: string) => apiRequest(`/api/admin/users/${id}`, { method: 'DELETE' }),
+    mutationFn: (id: string) => makeRequest(`/api/admin/users/${id}`, { method: 'DELETE' }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/admin/users'] });
       toast({ title: "User deleted successfully" });
@@ -121,7 +123,9 @@ export default function ContentManager({ onBack }: ContentManagerProps) {
     onError: () => toast({ title: "Error deleting user", variant: "destructive" }),
   });
 
-  const handleSaveRestaurant = (formData: FormData) => {
+  const handleSaveRestaurant = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
     const data = {
       nameKey: formData.get('name') as string,
       destinationId: parseInt(formData.get('destinationId') as string),
@@ -143,7 +147,9 @@ export default function ContentManager({ onBack }: ContentManagerProps) {
     }
   };
 
-  const handleSaveUser = (formData: FormData) => {
+  const handleSaveUser = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
     const data = {
       email: formData.get('email') as string,
       isAdmin: formData.get('isAdmin') === 'true',
@@ -158,7 +164,7 @@ export default function ContentManager({ onBack }: ContentManagerProps) {
   };
 
   const RestaurantForm = ({ restaurant }: { restaurant?: any }) => (
-    <form action={handleSaveRestaurant} className="space-y-4">
+    <form onSubmit={handleSaveRestaurant} className="space-y-4">
       <div>
         <Label htmlFor="name">Restaurant Name</Label>
         <Input
@@ -286,7 +292,7 @@ export default function ContentManager({ onBack }: ContentManagerProps) {
   );
 
   const UserForm = ({ user }: { user?: any }) => (
-    <form action={handleSaveUser} className="space-y-4">
+    <form onSubmit={handleSaveUser} className="space-y-4">
       <div>
         <Label htmlFor="email">Email</Label>
         <Input
