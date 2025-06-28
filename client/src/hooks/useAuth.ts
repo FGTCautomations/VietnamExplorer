@@ -33,13 +33,15 @@ export function useAuth() {
         
         if (session?.user) {
           // Set user immediately from session data to prevent white screen
-          setUser({
+          const userData = {
             id: session.user.id,
             email: session.user.email || '',
             isAdmin: session.user.email === 'ddevlaam@hotmail.com', // Admin for your email
             hasPaidAccess: true,
             createdAt: new Date(session.user.created_at)
-          });
+          };
+          console.log('Setting user from Supabase session:', userData);
+          setUser(userData);
           setIsLoading(false);
           
           // Skip profile fetch to avoid user_profiles table error
@@ -239,10 +241,17 @@ export function useAuth() {
         throw new Error(errorData.message || 'Login failed');
       }
       
-      const { user: userData } = await response.json();
+      const { user: userData, sessionToken } = await response.json();
       console.log('Login successful, user data:', userData);
       
       if (userData) {
+        // Store authentication in localStorage for persistence
+        localStorage.setItem('vietnam-travel-auth', JSON.stringify({
+          user: userData,
+          sessionToken,
+          timestamp: Date.now()
+        }));
+
         // Set user data directly for login code authentication
         const newUser = {
           id: userData.id,
@@ -253,9 +262,6 @@ export function useAuth() {
         };
         console.log('Setting user state:', newUser);
         setUser(newUser);
-        
-        // Force a small delay to ensure state is updated
-        await new Promise(resolve => setTimeout(resolve, 100));
         
         return { error: null };
       }

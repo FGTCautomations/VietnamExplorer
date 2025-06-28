@@ -93,11 +93,11 @@ export default function Login() {
         description: "You've been successfully signed in with your login code.",
       });
       
-      // Add a small delay to ensure authentication state is updated before navigation
+      // Force a page reload to ensure authentication state is properly initialized
       setTimeout(() => {
-        console.log('Navigating to home page...');
-        setLocation('/');
-      }, 300);
+        console.log('Authentication successful, reloading to initialize session...');
+        window.location.href = '/';
+      }, 500);
       
     } catch (error: any) {
       console.error('Login code error:', error);

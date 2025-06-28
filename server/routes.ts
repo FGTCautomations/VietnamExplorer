@@ -184,7 +184,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       console.log(`Login successful for ${userEmail}`);
 
-      // Return success response
+      // Sign in the user to Supabase directly after successful login code authentication
+      try {
+        const { data: signInData, error: signInError } = await supabaseAdmin.auth.admin.createUser({
+          email: userEmail,
+          email_confirm: true,
+          user_metadata: {
+            authenticated_via: 'login_code',
+            login_code_verified: true
+          }
+        });
+
+        if (signInError && signInError.message !== 'User already registered') {
+          console.log('Supabase sign-in error:', signInError);
+        } else {
+          console.log('Ensured Supabase user exists for authenticated user');
+        }
+      } catch (sessionErr) {
+        console.log('Failed to ensure Supabase user, continuing with custom auth');
+      }
+
+      // Return success response with session token
       res.json({ 
         message: 'Login successful',
         user: {
@@ -192,7 +212,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           email: userEmail,
           isAdmin: profile.is_admin || profile.isAdmin || false,
           hasPaidAccess: profile.has_paid_access || profile.hasPaidAccess || true
-        }
+        },
+        sessionToken: `custom-auth-${userId}-${Date.now()}`
       });
     } catch (error) {
       console.error('Login code error:', error);
