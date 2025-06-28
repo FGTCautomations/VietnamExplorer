@@ -62,10 +62,13 @@ export default function Login() {
       const { error } = await signInWithLoginCode(email, loginCode);
 
       if (error) {
-        console.log('Login failed with error:', error.message);
+        console.log('Login failed with error:', error);
+        const errorMessage = typeof error === 'object' && error !== null ? 
+          (error as any).message || 'Invalid login code or email' : 
+          String(error) || 'Invalid login code or email';
         toast({
           title: "Login failed",
-          description: error.message || 'Invalid login code or email',
+          description: errorMessage,
           variant: "destructive",
         });
         return;

@@ -275,12 +275,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         const loginCodeExpiry = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
         
         try {
-          // Use a shorter timeout for Supabase operations
-          const timeoutPromise = new Promise((_, reject) => 
-            setTimeout(() => reject(new Error('Supabase operation timeout')), 8000)
-          );
-          
-          const upsertPromise = supabaseAdmin
+          // Try database storage first with immediate execution
+          const { data: upsertData, error: upsertError } = await supabaseAdmin
             .from('user_profiles')
             .upsert({
               id: userId,
@@ -291,10 +287,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
               login_code_expiry: loginCodeExpiry.toISOString(),
               created_at: new Date().toISOString(),
               updated_at: new Date().toISOString()
-            });
-
-          const result = await Promise.race([upsertPromise, timeoutPromise]);
-          const upsertError = (result as any)?.error;
+            })
+            .select()
+            .single();
 
           if (upsertError) {
             throw upsertError;
