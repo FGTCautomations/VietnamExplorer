@@ -25,6 +25,7 @@ interface Restaurant {
   wifiAvailable?: boolean;
   parkingAvailable?: boolean;
   website?: string;
+  googleMapsUrl?: string;
 }
 
 interface RestaurantModalProps {
@@ -48,9 +49,16 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
     return image?.url || '';
   };
 
-  const getGoogleMapsUrl = (address: string) => {
-    const encodedAddress = encodeURIComponent(address);
-    return `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
+  const getGoogleMapsUrl = (restaurant: Restaurant) => {
+    // Use stored Google Maps URL if available, otherwise generate from address
+    if (restaurant.googleMapsUrl) {
+      return restaurant.googleMapsUrl;
+    }
+    if (restaurant.address) {
+      const encodedAddress = encodeURIComponent(restaurant.address);
+      return `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
+    }
+    return null;
   };
 
   const getPhoneUrl = (phone: string) => {
@@ -152,7 +160,10 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
                       variant="link"
                       size="sm"
                       className="p-0 h-auto text-blue-600 hover:text-blue-800 text-xs"
-                      onClick={() => window.open(getGoogleMapsUrl(restaurant.address!), '_blank')}
+                      onClick={() => {
+                        const mapsUrl = getGoogleMapsUrl(restaurant);
+                        if (mapsUrl) window.open(mapsUrl, '_blank');
+                      }}
                     >
                       <ExternalLink className="w-3 h-3 mr-1" />
                       View on Maps
@@ -284,10 +295,13 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
 
           {/* Action Buttons */}
           <div className="space-y-2">
-            {restaurant.address && (
+            {(restaurant.address || restaurant.googleMapsUrl) && (
               <Button
                 className="w-full bg-blue-600 hover:bg-blue-700 text-white"
-                onClick={() => window.open(getGoogleMapsUrl(restaurant.address!), '_blank')}
+                onClick={() => {
+                  const mapsUrl = getGoogleMapsUrl(restaurant);
+                  if (mapsUrl) window.open(mapsUrl, '_blank');
+                }}
               >
                 <ExternalLink className="w-4 h-4 mr-2" />
                 View on Google Maps

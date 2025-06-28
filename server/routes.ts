@@ -555,10 +555,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!restaurants) {
         try {
           restaurants = await storage.getRestaurantsByDestination(destinationId);
+          // Sort by Google rating (descending) and limit to top 10
+          restaurants = restaurants
+            .sort((a, b) => parseFloat(b.rating || '0') - parseFloat(a.rating || '0'))
+            .slice(0, 10);
           appCache.set(cacheKey, restaurants, 3 * 60 * 1000);
         } catch (dbError) {
           console.log("Database unavailable, using fallback restaurants for destination:", destinationId);
-          restaurants = fallbackRestaurants.filter(r => r.destinationId === destinationId);
+          restaurants = fallbackRestaurants
+            .filter(r => r.destinationId === destinationId)
+            .sort((a, b) => parseFloat(b.rating || '0') - parseFloat(a.rating || '0'))
+            .slice(0, 10);
           appCache.set(cacheKey, restaurants, 30 * 1000);
         }
       }
@@ -566,7 +573,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(restaurants);
     } catch (error) {
       console.error("Error fetching restaurants:", error);
-      res.json(fallbackRestaurants.filter(r => r.destinationId === parseInt(req.params.id)));
+      const fallbackList = fallbackRestaurants
+        .filter(r => r.destinationId === parseInt(req.params.id))
+        .sort((a, b) => parseFloat(b.rating || '0') - parseFloat(a.rating || '0'))
+        .slice(0, 10);
+      res.json(fallbackList);
     }
   });
 
@@ -601,11 +612,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/destinations/:id/festivals', async (req, res) => {
     try {
-      const festivals = await storage.getFestivalsByDestination(parseInt(req.params.id));
+      const destinationId = parseInt(req.params.id);
+      const { startMonth, endMonth } = req.query;
+      
+      let festivals;
+      if (startMonth && endMonth) {
+        // Filter festivals by date range if travel period provided
+        festivals = await storage.getFestivalsByDateRange(destinationId, parseInt(startMonth as string), parseInt(endMonth as string));
+      } else {
+        // Return all festivals for destination if no date range specified
+        festivals = await storage.getFestivalsByDestination(destinationId);
+      }
+      
       res.json(festivals);
     } catch (error) {
       console.error("Error fetching festivals:", error);
-      res.status(500).json({ message: "Failed to fetch festivals" });
+      const { fallbackFestivals } = await import('./fallbackData');
+      const destinationFestivals = fallbackFestivals.filter(f => f.destinationId === parseInt(req.params.id) || f.destinationId === null);
+      res.json(destinationFestivals);
     }
   });
 
