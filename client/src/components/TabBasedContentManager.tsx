@@ -21,6 +21,7 @@ export default function TabBasedContentManager({ onBack }: Props) {
   const { user } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const [activeTab, setActiveTab] = useState<'restaurants' | 'attractions' | 'festivals' | 'users'>('restaurants');
   const [selectedDestination, setSelectedDestination] = useState<string>('all');
   const [editingItem, setEditingItem] = useState<any>(null);
   const [newItem, setNewItem] = useState<any>({});
@@ -57,7 +58,7 @@ export default function TabBasedContentManager({ onBack }: Props) {
       return response.json();
     },
     retry: false,
-    enabled: activeTab === 'users' && !!supabase
+    enabled: activeTab === 'users'
   });
 
   // Fetch restaurants with destination filter
