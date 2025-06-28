@@ -7,10 +7,12 @@ import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
 import { getDestinationImageUrl } from "@/lib/imageUrls";
+import { useTranslation } from "@/lib/translationSystem";
 
 export default function DestinationsTab() {
   const [searchQuery, setSearchQuery] = useState("");
   const [, setLocation] = useLocation();
+  const { t } = useTranslation();
 
   // Fetch destinations
   const { data: destinations = [], isLoading } = useQuery({
@@ -133,7 +135,7 @@ export default function DestinationsTab() {
       <div className="relative mb-4">
         <Input
           type="text"
-          placeholder="Search destinations..."
+          placeholder={t('destinations.search_placeholder')}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 pl-10 text-sm"
@@ -143,7 +145,7 @@ export default function DestinationsTab() {
 
       {/* Featured Destinations */}
       <div className="mb-6">
-        <h3 className="font-bold text-darkText mb-3">🌟 Top Destinations</h3>
+        <h3 className="font-bold text-darkText mb-3">🌟 {t('destinations.top_destinations')}</h3>
         
         <div className="space-y-4">
           {((featuredDestinations as any[]).length > 0 ? (featuredDestinations as any[]) : filteredDestinations).map((destination: any) => (

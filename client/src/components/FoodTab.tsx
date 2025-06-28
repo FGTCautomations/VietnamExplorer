@@ -6,6 +6,7 @@ import { Star, Utensils, MapPin, ExternalLink } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import RestaurantModal from "./RestaurantModal";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
+import { useTranslation } from "@/lib/translationSystem";
 
 // Vietnamese street food data
 const mockStreetFood = [
@@ -48,6 +49,7 @@ const mockStreetFood = [
 
 export default function FoodTab() {
   const [selectedRestaurant, setSelectedRestaurant] = useState<any>(null);
+  const { t } = useTranslation();
 
   // Fetch food images from API
   const { data: foodImages = [] } = useQuery({

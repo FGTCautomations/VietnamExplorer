@@ -31,8 +31,8 @@ export default function TravelPeriodSelector() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/travel-period"] });
       toast({
-        title: "Travel Period Updated",
-        description: "Your travel dates have been saved successfully.",
+        title: t('travel.period_updated'),
+        description: t('travel.dates_saved'),
       });
     },
     onError: (error) => {
