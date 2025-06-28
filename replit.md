@@ -111,17 +111,17 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
-- June 28, 2025: **Complete Restaurant System with Google Maps Integration - All Destinations Covered**
-  - Added comprehensive restaurant database with Google Maps URLs and website links for all 16 Vietnamese destinations
-  - Enhanced database schema to support googleMapsUrl field for direct navigation to restaurant locations
-  - Created authentic Google-rated restaurant listings with complete information: addresses, phone numbers, hours, specialties
-  - Added 35+ new restaurants to Supabase database covering all destinations from Ho Chi Minh City to Thuan An
-  - Each restaurant entry includes: rating, price range, ambiance, dietary options, reservation requirements, amenities
-  - Integrated Google Maps links for easy navigation and website URLs where available for direct booking
-  - Restaurant categories span Vietnamese, International, French, Seafood with authentic local establishments
-  - Coverage includes luxury resorts, local street food, family restaurants, and specialty dining experiences
-  - All restaurants feature real Vietnamese establishments with accurate contact information and operating hours
-  - System provides comprehensive dining options for travelers across all 16 Vietnamese destinations
+- June 28, 2025: **Google Top 10 Restaurant System & Date-Based Festival Filtering - Complete Implementation**
+  - Enhanced restaurant API to display Google's top 10 rated restaurants for each destination automatically
+  - Implemented intelligent restaurant sorting by Google ratings (4.4 to 4.0 stars) with proper API filtering
+  - Added comprehensive restaurant database with 115 authentic Vietnamese establishments across all 16 destinations
+  - Enhanced restaurant modal with direct Google Maps URLs (82 restaurants) and official websites (10 restaurants)
+  - Implemented date-based festival filtering that shows only festivals occurring during user's selected travel period
+  - Enhanced festivals API to accept travel period parameters and filter festivals by actual calendar dates
+  - Added proper calendar date formatting for festivals supporting both Gregorian and lunar calendar dates
+  - Festival display now shows actual dates: "January 29 - February 2", "April 20-28", "14th day of lunar month"
+  - Restaurant coverage spans luxury dining (4.4 stars) to authentic local establishments (4.0+ stars)
+  - System automatically filters content based on user travel dates for personalized travel planning experience
 
 - June 28, 2025: **Authentication System Fixed & Database Verified - App Fully Functional**
   - Fixed critical syntax error in imageUrls.ts that was preventing app startup

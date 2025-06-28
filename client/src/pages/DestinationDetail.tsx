@@ -59,27 +59,58 @@ export default function DestinationDetail() {
     retry: false,
   });
 
-  // Fetch festivals for this destination
+  // Fetch festivals for this destination with date filtering
   const { data: festivals = [], isLoading: festivalsLoading } = useQuery({
-    queryKey: ["/api/destinations", (destination as any)?.id, "festivals"],
+    queryKey: ["/api/destinations", (destination as any)?.id, "festivals", travelPeriod],
+    queryFn: async () => {
+      if (!(destination as any)?.id) return [];
+      
+      const baseUrl = `/api/destinations/${(destination as any).id}/festivals`;
+      
+      // Add date parameters if travel period is set
+      if (travelPeriod && (travelPeriod as any)?.startDate) {
+        const travelStartDate = new Date((travelPeriod as any).startDate);
+        const travelEndDate = new Date((travelPeriod as any).endDate);
+        const startMonth = travelStartDate.getMonth() + 1;
+        const endMonth = travelEndDate.getMonth() + 1;
+        
+        const response = await fetch(`${baseUrl}?startMonth=${startMonth}&endMonth=${endMonth}`);
+        return response.json();
+      }
+      
+      // Fall back to all festivals if no travel period
+      const response = await fetch(baseUrl);
+      return response.json();
+    },
     enabled: !!(destination as any)?.id,
     retry: false,
   });
 
   // Using hardcoded image URLs from imageUrls.ts
 
-  // Filter festivals based on user's travel period
-  const filteredFestivals = (festivals as any[]).filter((festival: any) => {
-    if (!travelPeriod || !(travelPeriod as any)?.startDate) return true; // Show all if no travel period set
+  // Format festival dates for display
+  const formatFestivalDate = (festival: any) => {
+    if (festival.isLunar && festival.lunarDate) {
+      return festival.lunarDate;
+    }
     
-    const travelStartDate = new Date((travelPeriod as any).startDate);
-    const travelEndDate = new Date((travelPeriod as any).endDate);
-    const travelStartMonth = travelStartDate.getMonth() + 1; // JavaScript months are 0-indexed
-    const travelEndMonth = travelEndDate.getMonth() + 1;
+    const months = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
     
-    // Check if festival overlaps with travel period
-    return (festival.startMonth <= travelEndMonth && festival.endMonth >= travelStartMonth);
-  });
+    const startMonth = months[festival.startMonth - 1];
+    const endMonth = months[festival.endMonth - 1];
+    
+    if (festival.startMonth === festival.endMonth) {
+      if (festival.startDay && festival.endDay) {
+        return `${startMonth} ${festival.startDay}-${festival.endDay}`;
+      }
+      return startMonth;
+    } else {
+      return `${startMonth} - ${endMonth}`;
+    }
+  };
 
   // Modal handlers
   const handleFestivalClick = (festival: any) => {
@@ -275,12 +306,7 @@ export default function DestinationDetail() {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center text-sm text-gray-500">
                           <Calendar className="w-4 h-4 mr-1" />
-                          <span>
-                            {festival.isLunar && festival.lunarDate ? 
-                              `Lunar: ${festival.lunarDate}` : 
-                              `${getMonthName(festival.startMonth)}${festival.endMonth !== festival.startMonth ? ` - ${getMonthName(festival.endMonth)}` : ''}`
-                            }
-                          </span>
+                          <span>{formatFestivalDate(festival)}</span>
                         </div>
                         <Button variant="link" size="sm" className="text-blue-600 hover:text-blue-800 p-0">
                           View Details

@@ -556,8 +556,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         try {
           restaurants = await storage.getRestaurantsByDestination(destinationId);
           // Sort by Google rating (descending) and limit to top 10
-          restaurants = restaurants
-            .sort((a, b) => parseFloat(b.rating || '0') - parseFloat(a.rating || '0'))
+          restaurants = (restaurants as any[])
+            .sort((a: any, b: any) => parseFloat(b.rating || '0') - parseFloat(a.rating || '0'))
             .slice(0, 10);
           appCache.set(cacheKey, restaurants, 3 * 60 * 1000);
         } catch (dbError) {
