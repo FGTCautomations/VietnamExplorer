@@ -260,14 +260,6 @@ export const baseTranslations: Record<string, Translation> = {
     es: "Volver al Panel",
     fr: "Retour au Tableau de Bord"
   },
-  "admin.content_management": {
-    key: "admin.content_management",
-    en: "Content Management",
-    vi: "Quản Lý Nội Dung",
-    zh: "内容管理",
-    es: "Gestión de Contenido",
-    fr: "Gestion de Contenu"
-  },
 
   // Restaurant Categories
   "restaurant.category.street_food": {
@@ -459,6 +451,132 @@ export const baseTranslations: Record<string, Translation> = {
     zh: "用户",
     es: "Usuarios",
     fr: "Utilisateurs"
+  },
+
+  // Admin Interface Text
+  "admin.content_management": {
+    key: "admin.content_management",
+    en: "Content Management",
+    vi: "Quản Lý Nội Dung",
+    zh: "内容管理",
+    es: "Gestión de Contenido",
+    fr: "Gestion de Contenu"
+  },
+  "admin.select_section": {
+    key: "admin.select_section",
+    en: "Select a section to manage",
+    vi: "Chọn phần để quản lý",
+    zh: "选择要管理的部分",
+    es: "Selecciona una sección para gestionar",
+    fr: "Sélectionnez une section à gérer"
+  },
+  "admin.error_occurred": {
+    key: "admin.error_occurred",
+    en: "An error occurred",
+    vi: "Đã xảy ra lỗi",
+    zh: "发生错误",
+    es: "Se produjo un error",
+    fr: "Une erreur s'est produite"
+  },
+
+  // Common Interface Text
+  "common.success": {
+    key: "common.success",
+    en: "Success",
+    vi: "Thành Công",
+    zh: "成功",
+    es: "Éxito",
+    fr: "Succès"
+  },
+  "common.error": {
+    key: "common.error",
+    en: "Error",
+    vi: "Lỗi",
+    zh: "错误",
+    es: "Error",
+    fr: "Erreur"
+  },
+  "common.create": {
+    key: "common.create",
+    en: "Create",
+    vi: "Tạo",
+    zh: "创建",
+    es: "Crear",
+    fr: "Créer"
+  },
+  "common.edit": {
+    key: "common.edit",
+    en: "Edit",
+    vi: "Chỉnh Sửa",
+    zh: "编辑",
+    es: "Editar",
+    fr: "Modifier"
+  },
+  "common.delete": {
+    key: "common.delete",
+    en: "Delete",
+    vi: "Xóa",
+    zh: "删除",
+    es: "Eliminar",
+    fr: "Supprimer"
+  },
+  "common.save": {
+    key: "common.save",
+    en: "Save",
+    vi: "Lưu",
+    zh: "保存",
+    es: "Guardar",
+    fr: "Enregistrer"
+  },
+  "common.cancel": {
+    key: "common.cancel",
+    en: "Cancel",
+    vi: "Hủy",
+    zh: "取消",
+    es: "Cancelar",
+    fr: "Annuler"
+  },
+  "common.loading": {
+    key: "common.loading",
+    en: "Loading...",
+    vi: "Đang tải...",
+    zh: "加载中...",
+    es: "Cargando...",
+    fr: "Chargement..."
+  },
+  "common.no_data": {
+    key: "common.no_data",
+    en: "No data available",
+    vi: "Không có dữ liệu",
+    zh: "无数据",
+    es: "Sin datos",
+    fr: "Aucune donnée"
+  },
+
+  // Admin Success Messages
+  "admin.destination_created": {
+    key: "admin.destination_created",
+    en: "Destination created successfully",
+    vi: "Tạo điểm đến thành công",
+    zh: "目的地创建成功",
+    es: "Destino creado exitosamente",
+    fr: "Destination créée avec succès"
+  },
+  "admin.attraction_created": {
+    key: "admin.attraction_created",
+    en: "Attraction created successfully",
+    vi: "Tạo điểm tham quan thành công",
+    zh: "景点创建成功",
+    es: "Atracción creada exitosamente",
+    fr: "Attraction créée avec succès"
+  },
+  "admin.restaurant_created": {
+    key: "admin.restaurant_created",
+    en: "Restaurant created successfully",
+    vi: "Tạo nhà hàng thành công",
+    zh: "餐厅创建成功",
+    es: "Restaurante creado exitosamente",
+    fr: "Restaurant créé avec succès"
   },
   admin: {
     key: "admin",

@@ -42,14 +42,14 @@ export default function AdminManagement({ onBack }: AdminManagementProps) {
   const { t } = useTranslation();
 
   const sections = [
-    { id: 'destinations' as ManagementSection, label: 'Destinations', icon: MapPin },
-    { id: 'attractions' as ManagementSection, label: 'Attractions', icon: Building },
-    { id: 'restaurants' as ManagementSection, label: 'Restaurants', icon: Utensils },
-    { id: 'festivals' as ManagementSection, label: 'Festivals', icon: Calendar },
-    { id: 'transport' as ManagementSection, label: 'Transport', icon: Bus },
-    { id: 'translations' as ManagementSection, label: 'Translations', icon: Globe },
-    { id: 'images' as ManagementSection, label: 'Images', icon: Upload },
-    { id: 'users' as ManagementSection, label: 'Users', icon: Users },
+    { id: 'destinations' as ManagementSection, label: t('admin.destinations'), icon: MapPin },
+    { id: 'attractions' as ManagementSection, label: t('admin.attractions'), icon: Building },
+    { id: 'restaurants' as ManagementSection, label: t('admin.restaurants'), icon: Utensils },
+    { id: 'festivals' as ManagementSection, label: t('admin.festivals'), icon: Calendar },
+    { id: 'transport' as ManagementSection, label: t('admin.transport'), icon: Bus },
+    { id: 'translations' as ManagementSection, label: t('admin.translations'), icon: Globe },
+    { id: 'images' as ManagementSection, label: t('admin.images'), icon: Upload },
+    { id: 'users' as ManagementSection, label: t('admin.users'), icon: Users },
   ];
 
   const renderSectionContent = () => {
@@ -71,7 +71,7 @@ export default function AdminManagement({ onBack }: AdminManagementProps) {
       case 'users':
         return <UsersManagement />;
       default:
-        return <div>Select a section to manage</div>;
+        return <div>{t('admin.select_section')}</div>;
     }
   };
 
