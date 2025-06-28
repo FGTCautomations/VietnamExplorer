@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Star, MapPin, Clock, DollarSign, ExternalLink, Navigation } from "lucide-react";
 import { useLocation } from "wouter";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
+import { Footer } from "@/components/Footer";
+import horizontalLogo from "@assets/horizontal-rec_1751096550002.png";
 
 export default function AttractionDetail() {
   const [, params] = useRoute("/attraction/:id");
@@ -264,24 +266,32 @@ export default function AttractionDetail() {
   const destinationData = destination as any;
 
   return (
-    <div className="max-w-md mx-auto px-4 py-4">
-      {/* Header with back button */}
-      <div className="flex items-center mb-4">
-        <Button 
-          variant="ghost" 
-          size="sm"
-          onClick={() => setLocation(`/destinations/${destinationData?.slug || ''}`)}
-          className="mr-2"
-        >
-          <ArrowLeft className="w-4 h-4" />
-        </Button>
-        <div className="flex-1">
-          <h1 className="text-lg font-bold text-darkText">Attraction Details</h1>
+    <>
+      <div className="max-w-md mx-auto px-4 py-4">
+        {/* Header with logo and back button */}
+        <div className="flex items-center justify-between mb-4">
+          <Button 
+            variant="ghost" 
+            size="sm"
+            onClick={() => setLocation(`/destinations/${destinationData?.slug || ''}`)}
+            className="mr-2"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </Button>
+          <img 
+            src={horizontalLogo} 
+            alt="Leo Loves Travel" 
+            className="h-10 w-auto object-contain"
+          />
+          <div className="w-8"></div> {/* Spacer for balance */}
+        </div>
+        
+        <div className="mb-4">
+          <h1 className="text-lg font-bold text-foreground">Attraction Details</h1>
           {destinationData && (
-            <p className="text-xs text-gray-500">{destinationData.nameKey || destinationData.name_key}</p>
+            <p className="text-xs text-muted-foreground">{destinationData.nameKey || destinationData.name_key}</p>
           )}
         </div>
-      </div>
 
       {/* Hero Image */}
       <div className="mb-6">
@@ -582,5 +592,8 @@ export default function AttractionDetail() {
         </Button>
       </div>
     </div>
+    
+    <Footer />
+    </>
   );
 }
