@@ -1201,6 +1201,152 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin User Management Routes
+  app.get("/api/admin/users", supabaseAuth, async (req: any, res) => {
+    try {
+      // Check if user is admin
+      if (!req.user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+
+      const { data: users, error } = await supabaseAdmin
+        .from('users')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error("Error fetching users:", error);
+        return res.status(500).json({ message: "Failed to fetch users" });
+      }
+
+      res.json(users || []);
+    } catch (error) {
+      console.error("Error in /api/admin/users:", error);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.post("/api/admin/users", supabaseAuth, async (req: any, res) => {
+    try {
+      // Check if user is admin
+      if (!req.user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+
+      const { email, isAdmin, hasPaidAccess } = req.body;
+
+      // Create user in Supabase Auth
+      const { data: authUser, error: authError } = await supabaseAdmin.auth.admin.createUser({
+        email,
+        password: Math.random().toString(36).slice(-8), // Generate temporary password
+        email_confirm: true
+      });
+
+      if (authError) {
+        console.error("Error creating auth user:", authError);
+        return res.status(400).json({ message: "Failed to create user account" });
+      }
+
+      // Create user record in database
+      const { data: user, error: dbError } = await supabaseAdmin
+        .from('users')
+        .insert({
+          id: authUser.user.id,
+          email,
+          is_admin: isAdmin || false,
+          has_paid_access: hasPaidAccess || false
+        })
+        .select()
+        .single();
+
+      if (dbError) {
+        console.error("Error creating user record:", dbError);
+        // Try to clean up auth user if database insert failed
+        await supabaseAdmin.auth.admin.deleteUser(authUser.user.id);
+        return res.status(500).json({ message: "Failed to create user record" });
+      }
+
+      res.json(user);
+    } catch (error) {
+      console.error("Error in POST /api/admin/users:", error);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.put("/api/admin/users/:id", supabaseAuth, async (req: any, res) => {
+    try {
+      // Check if user is admin
+      if (!req.user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+
+      const { id } = req.params;
+      const { email, isAdmin, hasPaidAccess } = req.body;
+
+      // Update user record in database
+      const { data: user, error } = await supabaseAdmin
+        .from('users')
+        .update({
+          email,
+          is_admin: isAdmin || false,
+          has_paid_access: hasPaidAccess || false
+        })
+        .eq('id', id)
+        .select()
+        .single();
+
+      if (error) {
+        console.error("Error updating user:", error);
+        return res.status(500).json({ message: "Failed to update user" });
+      }
+
+      res.json(user);
+    } catch (error) {
+      console.error("Error in PUT /api/admin/users/:id:", error);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.delete("/api/admin/users/:id", supabaseAuth, async (req: any, res) => {
+    try {
+      // Check if user is admin
+      if (!req.user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+
+      const { id } = req.params;
+
+      // Don't allow admin to delete themselves
+      if (id === req.user.id) {
+        return res.status(400).json({ message: "Cannot delete your own account" });
+      }
+
+      // Delete user from database
+      const { error: dbError } = await supabaseAdmin
+        .from('users')
+        .delete()
+        .eq('id', id);
+
+      if (dbError) {
+        console.error("Error deleting user from database:", dbError);
+        return res.status(500).json({ message: "Failed to delete user record" });
+      }
+
+      // Delete user from Supabase Auth
+      const { error: authError } = await supabaseAdmin.auth.admin.deleteUser(id);
+
+      if (authError) {
+        console.error("Error deleting auth user:", authError);
+        // Continue even if auth deletion fails, database record is already deleted
+      }
+
+      res.json({ message: "User deleted successfully" });
+    } catch (error) {
+      console.error("Error in DELETE /api/admin/users/:id:", error);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
   // App Images endpoints with immediate fallback response
   app.get("/api/app-images", async (req, res) => {
     const category = req.query.category as string;

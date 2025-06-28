@@ -295,15 +295,22 @@ export default function AttractionDetail() {
 
       {/* Hero Image */}
       <div className="mb-6">
-        <img 
-          src={attractionData.imageUrl || attractionData.image_url} 
-          alt={attractionData.nameKey || attractionData.name_key}
+        <AdminImageWrapper 
+          imageId={attractionData.id + 1000}
+          category="attractions"
+          imageUrl={attractionData.imageUrl || attractionData.image_url}
           className="w-full h-48 object-cover rounded-2xl mb-4"
-          onError={(e) => {
-            const target = e.target as HTMLImageElement;
-            target.src = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400";
-          }}
-        />
+        >
+          <img 
+            src={attractionData.imageUrl || attractionData.image_url} 
+            alt={attractionData.nameKey || attractionData.name_key}
+            className="w-full h-48 object-cover rounded-2xl mb-4"
+            onError={(e) => {
+              const target = e.target as HTMLImageElement;
+              target.src = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400";
+            }}
+          />
+        </AdminImageWrapper>
       </div>
 
       {/* Attraction Information */}
