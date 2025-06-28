@@ -1015,10 +1015,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validatedData = insertRestaurantSchema.parse(req.body);
       const restaurant = await storage.createRestaurant(validatedData);
+      appCache.clear();
       res.json(restaurant);
     } catch (error) {
       console.error("Error creating restaurant:", error);
       res.status(500).json({ message: "Failed to create restaurant" });
+    }
+  });
+
+  app.put('/api/admin/restaurants/:id', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const restaurant = await storage.updateRestaurant(id, req.body);
+      appCache.clear();
+      res.json(restaurant);
+    } catch (error) {
+      console.error("Error updating restaurant:", error);
+      res.status(500).json({ message: "Failed to update restaurant" });
+    }
+  });
+
+  app.delete('/api/admin/restaurants/:id', isAuthenticated, requireAdmin, async (req: any, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      await storage.deleteRestaurant(id);
+      appCache.clear();
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting restaurant:", error);
+      res.status(500).json({ message: "Failed to delete restaurant" });
     }
   });
 

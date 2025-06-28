@@ -70,6 +70,8 @@ export interface IStorage {
   getRestaurantsByDestination(destinationId: number): Promise<Restaurant[]>;
   getAllRestaurants(): Promise<Restaurant[]>;
   createRestaurant(restaurant: InsertRestaurant): Promise<Restaurant>;
+  updateRestaurant(id: number, restaurant: Partial<InsertRestaurant>): Promise<Restaurant>;
+  deleteRestaurant(id: number): Promise<void>;
   
   // Transport
   getTransportOptions(): Promise<TransportOption[]>;
@@ -262,6 +264,18 @@ export class DatabaseStorage implements IStorage {
   async createRestaurant(restaurant: InsertRestaurant): Promise<Restaurant> {
     const [newRestaurant] = await db.insert(restaurants).values(restaurant).returning();
     return newRestaurant;
+  }
+
+  async updateRestaurant(id: number, restaurant: Partial<InsertRestaurant>): Promise<Restaurant> {
+    const [updatedRestaurant] = await db.update(restaurants)
+      .set(restaurant)
+      .where(eq(restaurants.id, id))
+      .returning();
+    return updatedRestaurant;
+  }
+
+  async deleteRestaurant(id: number): Promise<void> {
+    await db.delete(restaurants).where(eq(restaurants.id, id));
   }
 
   // Transport
