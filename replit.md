@@ -111,6 +111,16 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- June 28, 2025: **Hardcoded URL Image Replacement System - Fully Functional**
+  - Successfully transitioned from API-based dynamic system to hardcoded URL approach per user requirement
+  - Created comprehensive hardcoded URL system that writes image URLs directly to imageUrls.ts source code
+  - Fixed front page destinations to dynamically call getDestinationImageUrl() instead of using static properties
+  - Resolved authentication errors by disabling non-existent user_profiles table queries
+  - Fixed React key duplication warnings in destinations list
+  - System now provides instant image updates via Vite hot reloading without page refresh
+  - Admin users can replace any destination image and changes persist across page refreshes
+  - Both front page and individual destination pages use same hardcoded URL source for consistency
+
 - June 27, 2025: **Complete Image Replacement System - All Pages Functional**
   - Fixed critical "category undefined" error in ImageReplaceOverlay component
   - Added comprehensive AdminImageWrapper support to ALL pages and components:
