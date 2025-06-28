@@ -101,6 +101,15 @@ export default function TravelPeriodSelector() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-4">
+      {/* Logo above travel period component */}
+      <div className="mb-4 flex justify-center">
+        <img 
+          src="https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images/logo/stack.png"
+          alt="Leo Loves Travel"
+          className="w-full max-w-sm h-auto"
+        />
+      </div>
+      
       <Card className="bg-white shadow-sm border border-gray-100 mb-4">
         <CardContent className="p-4">
           <h3 className="font-semibold text-darkText mb-3 flex items-center">
