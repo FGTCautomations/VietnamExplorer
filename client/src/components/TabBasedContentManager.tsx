@@ -42,18 +42,22 @@ export default function TabBasedContentManager({ onBack }: Props) {
       if (!session?.access_token) throw new Error('No authentication token');
       
       const response = await fetch('/api/admin/users', {
+        method: 'GET',
         headers: {
           'Authorization': `Bearer ${session.access_token}`,
+          'Content-Type': 'application/json'
         },
       });
       
       if (!response.ok) {
-        throw new Error(`Failed to fetch users: ${response.statusText}`);
+        const errorText = await response.text();
+        throw new Error(`Failed to fetch users: ${response.status} ${errorText}`);
       }
       
       return response.json();
     },
     retry: false,
+    enabled: activeTab === 'users'
   });
 
   // Fetch restaurants with destination filter

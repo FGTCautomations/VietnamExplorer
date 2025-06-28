@@ -1284,7 +1284,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Admin - Populate Content Management with Authentic Data
-  app.post('/api/admin/populate-content', isAuthenticated, requireAdmin, async (req: any, res) => {
+  app.post('/api/admin/populate-content', supabaseAuth, async (req: any, res) => {
     try {
       // Add authentic Vietnamese restaurants
       const restaurants = [
@@ -1492,7 +1492,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Admin User Management Routes
-  app.get("/api/admin/users", isAuthenticated, requireAdmin, async (req: any, res) => {
+  app.get("/api/admin/users", supabaseAuth, async (req: any, res) => {
     try {
       // Get users from Supabase Auth
       const { data: { users }, error } = await supabaseAdmin.auth.admin.listUsers();
@@ -1517,7 +1517,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/admin/users", isAuthenticated, requireAdmin, async (req: any, res) => {
+  app.post("/api/admin/users", supabaseAuth, async (req: any, res) => {
     try {
       // Check if user is admin
       if (!req.user?.isAdmin) {
