@@ -40,13 +40,13 @@ interface FestivalModalProps {
 }
 
 export default function FestivalModal({ festival, isOpen, onClose }: FestivalModalProps) {
-  if (!festival) return null;
-
   // Fetch festival images from API
   const { data: festivalImages = [] } = useQuery({
     queryKey: ["/api/app-images", "festivals"],
     retry: false,
   });
+
+  if (!festival) return null;
 
   // Get image URL for festival by ID
   const getFestivalImageUrl = (festivalId: number) => {
