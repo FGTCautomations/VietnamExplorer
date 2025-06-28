@@ -8,6 +8,7 @@ export const fallbackDestinations = [
     imageUrl: "https://images.unsplash.com/photo-1583417267826-aebc4d1542e1?auto=format&fit=crop&w=800&q=80",
     category: "city",
     isFeatured: true,
+    attractionCount: 6,
     bestTimeToVisit: "December to April",
     averageTemperature: "27°C",
     timeZone: "GMT+7",
@@ -24,6 +25,7 @@ export const fallbackDestinations = [
     imageUrl: "https://images.unsplash.com/photo-1509463382043-47c8b04fa8a9?auto=format&fit=crop&w=800&q=80",
     category: "city",
     isFeatured: true,
+    attractionCount: 6,
     bestTimeToVisit: "September to November",
     averageTemperature: "24°C",
     timeZone: "GMT+7",
@@ -40,6 +42,7 @@ export const fallbackDestinations = [
     imageUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80",
     category: "nature",
     isFeatured: true,
+    attractionCount: 5,
     bestTimeToVisit: "October to December",
     averageTemperature: "23°C",
     timeZone: "GMT+7",
@@ -56,6 +59,7 @@ export const fallbackDestinations = [
     imageUrl: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=800&q=80",
     category: "cultural",
     isFeatured: true,
+    attractionCount: 6,
     bestTimeToVisit: "February to August",
     averageTemperature: "26°C",
     timeZone: "GMT+7",
@@ -72,6 +76,7 @@ export const fallbackDestinations = [
     imageUrl: "https://images.unsplash.com/photo-1583417267826-aebc4d1542e1?auto=format&fit=crop&w=800&q=80",
     category: "nature",
     isFeatured: true,
+    attractionCount: 6,
     bestTimeToVisit: "September to November",
     averageTemperature: "16°C",
     timeZone: "GMT+7",
@@ -88,6 +93,7 @@ export const fallbackDestinations = [
     imageUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80",
     category: "beach",
     isFeatured: true,
+    attractionCount: 5,
     bestTimeToVisit: "February to May",
     averageTemperature: "26°C",
     timeZone: "GMT+7",
@@ -1365,6 +1371,32 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   
+  // Hoi An - add 2 more attractions to reach 6 total
+  {
+    id: 101,
+    nameKey: "Tra Que Vegetable Village",
+    descriptionKey: "Organic farming village with traditional Vietnamese agriculture",
+    destinationId: 4,
+    category: "Cultural Site",
+    rating: "4.5",
+    imageUrl: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=800&q=80",
+    price: "100,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 102,
+    nameKey: "Basket Boat Tour",
+    descriptionKey: "Traditional coconut basket boat ride through mangrove forests",
+    destinationId: 4,
+    category: "Activity",
+    rating: "4.6",
+    imageUrl: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80",
+    price: "200,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+
   // Ha Long Bay attractions (destinationId: 3)
   {
     id: 17,
@@ -1415,6 +1447,32 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
 
+  // Ha Long Bay - add 2 more attractions to reach 5 total
+  {
+    id: 103,
+    nameKey: "Dau Go Cave",
+    descriptionKey: "Historic wooden stakes cave with fascinating legends",
+    destinationId: 3,
+    category: "Cave",
+    rating: "4.2",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "150,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 104,
+    nameKey: "Cat Ba Island",
+    descriptionKey: "Largest island in Ha Long Bay with beaches and national park",
+    destinationId: 3,
+    category: "Island",
+    rating: "4.5",
+    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+    price: "200,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+
   // Sapa attractions (destinationId: 5)
   {
     id: 21,
@@ -1461,6 +1519,712 @@ export const fallbackAttractions = [
     rating: "4.3",
     imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
     price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 105,
+    nameKey: "Ta Phin Village",
+    descriptionKey: "Traditional Red Dao ethnic village in the mountains",
+    destinationId: 5,
+    category: "Cultural Village",
+    rating: "4.3",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "150,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 106,
+    nameKey: "Golden Bridge Ban Co Peak",
+    descriptionKey: "Famous golden hands bridge with panoramic mountain views",
+    destinationId: 5,
+    category: "Landmark",
+    rating: "4.7",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "650,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+
+  // Da Nang attractions (destinationId: 6)
+  {
+    id: 107,
+    nameKey: "Dragon Bridge",
+    descriptionKey: "Iconic dragon-shaped bridge that breathes fire on weekends",
+    destinationId: 6,
+    category: "Landmark",
+    rating: "4.5",
+    imageUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 108,
+    nameKey: "Marble Mountains",
+    descriptionKey: "Five limestone hills with caves, tunnels, and Buddhist sanctuaries",
+    destinationId: 6,
+    category: "Natural Site",
+    rating: "4.4",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "40,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 109,
+    nameKey: "My Khe Beach",
+    descriptionKey: "Pristine white sand beach with crystal clear waters",
+    destinationId: 6,
+    category: "Beach",
+    rating: "4.6",
+    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 110,
+    nameKey: "Ba Na Hills",
+    descriptionKey: "French colonial hill station with Golden Bridge",
+    destinationId: 6,
+    category: "Mountain Resort",
+    rating: "4.3",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "750,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 111,
+    nameKey: "Lady Buddha Statue",
+    descriptionKey: "67-meter tall Buddhist statue overlooking the city",
+    destinationId: 6,
+    category: "Religious Site",
+    rating: "4.5",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+
+  // Hue attractions (destinationId: 7) - Adding complete set
+  {
+    id: 112,
+    nameKey: "Imperial City",
+    descriptionKey: "UNESCO World Heritage royal palace complex",
+    destinationId: 7,
+    category: "Historic Site",
+    rating: "4.6",
+    imageUrl: "https://images.unsplash.com/photo-1588756492515-b8e5c31e82cf?auto=format&fit=crop&w=800&q=80",
+    price: "200,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 113,
+    nameKey: "Thien Mu Pagoda",
+    descriptionKey: "Historic seven-story pagoda on Perfume River",
+    destinationId: 7,
+    category: "Religious Site",
+    rating: "4.5",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 114,
+    nameKey: "Royal Tombs",
+    descriptionKey: "Elaborate tombs of Nguyen Dynasty emperors",
+    destinationId: 7,
+    category: "Historic Site",
+    rating: "4.4",
+    imageUrl: "https://images.unsplash.com/photo-1588756492515-b8e5c31e82cf?auto=format&fit=crop&w=800&q=80",
+    price: "150,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 115,
+    nameKey: "Perfume River",
+    descriptionKey: "Scenic river cruise through historic Hue",
+    destinationId: 7,
+    category: "River",
+    rating: "4.3",
+    imageUrl: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80",
+    price: "200,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 116,
+    nameKey: "Dong Ba Market",
+    descriptionKey: "Traditional market with local specialties and crafts",
+    destinationId: 7,
+    category: "Market",
+    rating: "4.2",
+    imageUrl: "https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+
+  // Nha Trang attractions (destinationId: 8) - Adding complete set
+  {
+    id: 117,
+    nameKey: "Nha Trang Beach",
+    descriptionKey: "6km stretch of golden sand beach with clear waters",
+    destinationId: 8,
+    category: "Beach",
+    rating: "4.5",
+    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 118,
+    nameKey: "Po Nagar Cham Towers",
+    descriptionKey: "Ancient Cham temple complex dating from 8th century",
+    destinationId: 8,
+    category: "Historic Site",
+    rating: "4.3",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "30,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 119,
+    nameKey: "Vinpearl Cable Car",
+    descriptionKey: "Longest over-sea cable car to Vinpearl Island",
+    destinationId: 8,
+    category: "Transportation",
+    rating: "4.4",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "900,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 120,
+    nameKey: "Long Son Pagoda",
+    descriptionKey: "Buddhist temple with giant white Buddha statue",
+    destinationId: 8,
+    category: "Religious Site",
+    rating: "4.2",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 121,
+    nameKey: "Monkey Island",
+    descriptionKey: "Island sanctuary with over 1,000 monkeys and beaches",
+    destinationId: 8,
+    category: "Island",
+    rating: "4.1",
+    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+    price: "250,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+
+  // Can Tho attractions (destinationId: 9) - Adding complete set
+  {
+    id: 122,
+    nameKey: "Cai Rang Floating Market",
+    descriptionKey: "Largest floating market in the Mekong Delta",
+    destinationId: 9,
+    category: "Market",
+    rating: "4.3",
+    imageUrl: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80",
+    price: "200,000 VND boat tour",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 123,
+    nameKey: "Ninh Kieu Wharf",
+    descriptionKey: "Scenic riverfront promenade along Hau River",
+    destinationId: 9,
+    category: "Waterfront",
+    rating: "4.2",
+    imageUrl: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 124,
+    nameKey: "Bang Lang Bird Sanctuary",
+    descriptionKey: "Protected wetland habitat for migratory birds",
+    destinationId: 9,
+    category: "Nature Reserve",
+    rating: "4.4",
+    imageUrl: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=800&q=80",
+    price: "50,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 125,
+    nameKey: "Ong Temple",
+    descriptionKey: "Chinese temple dedicated to General Ma Tien",
+    destinationId: 9,
+    category: "Religious Site",
+    rating: "4.1",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 126,
+    nameKey: "Phong Dien Floating Market",
+    descriptionKey: "Traditional floating market with authentic local atmosphere",
+    destinationId: 9,
+    category: "Market",
+    rating: "4.3",
+    imageUrl: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80",
+    price: "150,000 VND boat tour",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+
+  // Dalat attractions (destinationId: 10) - Adding complete set
+  {
+    id: 127,
+    nameKey: "Crazy House",
+    descriptionKey: "Bizarre guesthouse designed like a fairy tale tree house",
+    destinationId: 10,
+    category: "Architecture",
+    rating: "4.2",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "60,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 128,
+    nameKey: "Xuan Huong Lake",
+    descriptionKey: "Scenic crescent-shaped lake in the city center",
+    destinationId: 10,
+    category: "Lake",
+    rating: "4.3",
+    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 129,
+    nameKey: "Valley of Love",
+    descriptionKey: "Romantic valley with lakes, hills, and gardens",
+    destinationId: 10,
+    category: "Natural Site",
+    rating: "4.1",
+    imageUrl: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=800&q=80",
+    price: "50,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 130,
+    nameKey: "Dalat Railway Station",
+    descriptionKey: "Historic French colonial railway station from 1938",
+    destinationId: 10,
+    category: "Historic Building",
+    rating: "4.0",
+    imageUrl: "https://images.unsplash.com/photo-1588756492515-b8e5c31e82cf?auto=format&fit=crop&w=800&q=80",
+    price: "Free to visit",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 131,
+    nameKey: "Elephant Falls",
+    descriptionKey: "Multi-tiered waterfall accessible by hiking trail",
+    destinationId: 10,
+    category: "Waterfall",
+    rating: "4.4",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "20,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+
+  // Mui Ne attractions (destinationId: 11) - Adding complete set
+  {
+    id: 132,
+    nameKey: "Red Sand Dunes",
+    descriptionKey: "Spectacular red sand dunes perfect for sandboarding",
+    destinationId: 11,
+    category: "Natural Wonder",
+    rating: "4.3",
+    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 133,
+    nameKey: "White Sand Dunes",
+    descriptionKey: "Pristine white sand dunes with quad bike adventures",
+    destinationId: 11,
+    category: "Natural Wonder",
+    rating: "4.4",
+    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 134,
+    nameKey: "Fairy Stream",
+    descriptionKey: "Small stream flowing through red and white canyon",
+    destinationId: 11,
+    category: "Natural Site",
+    rating: "4.2",
+    imageUrl: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 135,
+    nameKey: "Po Sah Inu Cham Towers",
+    descriptionKey: "Ancient Cham temple complex from 8th century",
+    destinationId: 11,
+    category: "Historic Site",
+    rating: "4.1",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "30,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 136,
+    nameKey: "Mui Ne Beach",
+    descriptionKey: "Long sandy beach popular for kitesurfing and windsurfing",
+    destinationId: 11,
+    category: "Beach",
+    rating: "4.5",
+    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+
+  // Vung Tau attractions (destinationId: 12) - Adding complete set
+  {
+    id: 137,
+    nameKey: "Christ the King Statue",
+    descriptionKey: "32-meter tall statue overlooking the city and sea",
+    destinationId: 12,
+    category: "Religious Site",
+    rating: "4.3",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 138,
+    nameKey: "Front Beach",
+    descriptionKey: "Main beach with cafes, restaurants, and water sports",
+    destinationId: 12,
+    category: "Beach",
+    rating: "4.1",
+    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 139,
+    nameKey: "White Palace",
+    descriptionKey: "Former French governor's residence with ocean views",
+    destinationId: 12,
+    category: "Historic Building",
+    rating: "4.0",
+    imageUrl: "https://images.unsplash.com/photo-1588756492515-b8e5c31e82cf?auto=format&fit=crop&w=800&q=80",
+    price: "30,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 140,
+    nameKey: "Vung Tau Lighthouse",
+    descriptionKey: "Historic lighthouse built by French in 1910",
+    destinationId: 12,
+    category: "Lighthouse",
+    rating: "4.2",
+    imageUrl: "https://images.unsplash.com/photo-1588756492515-b8e5c31e82cf?auto=format&fit=crop&w=800&q=80",
+    price: "20,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 141,
+    nameKey: "Niet Ban Tinh Xa Pagoda",
+    descriptionKey: "Buddhist temple with reclining Buddha statue",
+    destinationId: 12,
+    category: "Religious Site",
+    rating: "4.4",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+
+  // Bien Hoa attractions (destinationId: 13) - Adding complete set
+  {
+    id: 142,
+    nameKey: "Thanh Da Peninsula",
+    descriptionKey: "Peaceful island peninsula with gardens and restaurants",
+    destinationId: 13,
+    category: "Natural Site",
+    rating: "4.2",
+    imageUrl: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 143,
+    nameKey: "Binh An Beach",
+    descriptionKey: "Clean suburban beach away from city crowds",
+    destinationId: 13,
+    category: "Beach",
+    rating: "4.0",
+    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 144,
+    nameKey: "Dong Nai Culture and Nature Reserve",
+    descriptionKey: "Protected forest area with hiking trails and wildlife",
+    destinationId: 13,
+    category: "Nature Reserve",
+    rating: "4.1",
+    imageUrl: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=800&q=80",
+    price: "50,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 145,
+    nameKey: "Bien Hoa Market",
+    descriptionKey: "Traditional market with local produce and crafts",
+    destinationId: 13,
+    category: "Market",
+    rating: "3.9",
+    imageUrl: "https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 146,
+    nameKey: "Giac Lam Pagoda",
+    descriptionKey: "Historic Buddhist temple complex",
+    destinationId: 13,
+    category: "Religious Site",
+    rating: "4.2",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+
+  // Ninh Binh attractions (destinationId: 14) - Adding complete set
+  {
+    id: 147,
+    nameKey: "Trang An Scenic Landscape",
+    descriptionKey: "UNESCO World Heritage boat tours through limestone karsts",
+    destinationId: 14,
+    category: "Natural Wonder",
+    rating: "4.7",
+    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+    price: "250,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 148,
+    nameKey: "Tam Coc",
+    descriptionKey: "Scenic boat ride through rice paddies and limestone caves",
+    destinationId: 14,
+    category: "Natural Site",
+    rating: "4.5",
+    imageUrl: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80",
+    price: "150,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 149,
+    nameKey: "Bai Dinh Pagoda",
+    descriptionKey: "Largest Buddhist temple complex in Vietnam",
+    destinationId: 14,
+    category: "Religious Site",
+    rating: "4.4",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 150,
+    nameKey: "Hoa Lu Ancient Capital",
+    descriptionKey: "Historic capital of Vietnam in 10th and 11th centuries",
+    destinationId: 14,
+    category: "Historic Site",
+    rating: "4.2",
+    imageUrl: "https://images.unsplash.com/photo-1588756492515-b8e5c31e82cf?auto=format&fit=crop&w=800&q=80",
+    price: "30,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 151,
+    nameKey: "Mua Cave",
+    descriptionKey: "Cave with 500-step climb to panoramic viewpoint",
+    destinationId: 14,
+    category: "Cave",
+    rating: "4.6",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "100,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+
+  // Cat Ba attractions (destinationId: 15) - Adding complete set
+  {
+    id: 152,
+    nameKey: "Cat Ba National Park",
+    descriptionKey: "UNESCO Biosphere Reserve with hiking trails and wildlife",
+    destinationId: 15,
+    category: "National Park",
+    rating: "4.4",
+    imageUrl: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=800&q=80",
+    price: "80,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 153,
+    nameKey: "Cat Co Beaches",
+    descriptionKey: "Three beautiful beaches with clear water and white sand",
+    destinationId: 15,
+    category: "Beach",
+    rating: "4.3",
+    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 154,
+    nameKey: "Hospital Cave",
+    descriptionKey: "Secret wartime hospital built inside limestone cave",
+    destinationId: 15,
+    category: "Historic Cave",
+    rating: "4.1",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "30,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 155,
+    nameKey: "Cannon Fort",
+    descriptionKey: "Historic fort with panoramic views over Ha Long Bay",
+    destinationId: 15,
+    category: "Historic Site",
+    rating: "4.2",
+    imageUrl: "https://images.unsplash.com/photo-1588756492515-b8e5c31e82cf?auto=format&fit=crop&w=800&q=80",
+    price: "30,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 156,
+    nameKey: "Cat Ba Town",
+    descriptionKey: "Charming fishing town with seafood restaurants and cafes",
+    destinationId: 15,
+    category: "Town",
+    rating: "4.0",
+    imageUrl: "https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+
+  // Phu Quoc attractions (destinationId: 16) - Adding complete set
+  {
+    id: 157,
+    nameKey: "Sao Beach",
+    descriptionKey: "Pristine white sand beach with crystal clear waters",
+    destinationId: 16,
+    category: "Beach",
+    rating: "4.6",
+    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 158,
+    nameKey: "Cable Car to Hon Thom Island",
+    descriptionKey: "World's longest over-sea cable car system",
+    destinationId: 16,
+    category: "Transportation",
+    rating: "4.5",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "700,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 159,
+    nameKey: "Phu Quoc Night Market",
+    descriptionKey: "Bustling night market with fresh seafood and local specialties",
+    destinationId: 16,
+    category: "Market",
+    rating: "4.2",
+    imageUrl: "https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=800&q=80",
+    price: "Free entry",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 160,
+    nameKey: "Pepper Farm",
+    descriptionKey: "Organic pepper plantation with tours and tastings",
+    destinationId: 16,
+    category: "Agricultural Site",
+    rating: "4.1",
+    imageUrl: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=800&q=80",
+    price: "50,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 161,
+    nameKey: "Suoi Tranh Waterfall",
+    descriptionKey: "Beautiful waterfall surrounded by tropical forest",
+    destinationId: 16,
+    category: "Waterfall",
+    rating: "4.3",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "15,000 VND",
     websiteUrl: null,
     createdAt: new Date('2024-01-01')
   }
