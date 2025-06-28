@@ -226,11 +226,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Admin user management routes
+  // Admin user management routes with proper Supabase integration
   app.get('/api/admin/users', supabaseAuth, async (req, res) => {
     try {
-      const users = await storage.getAllUsers();
-      res.json(users);
+      // First try to get users from Supabase Auth directly
+      const { data: { users }, error } = await supabaseAdmin.auth.admin.listUsers();
+      
+      if (error) {
+        console.error('Supabase listUsers error:', error);
+        throw error;
+      }
+
+      // Map Supabase users to our user format
+      const mappedUsers = users.map(user => ({
+        id: user.id,
+        email: user.email || '',
+        firstName: user.user_metadata?.first_name || '',
+        lastName: user.user_metadata?.last_name || '',
+        isAdmin: user.email === 'ddevlaam@hotmail.com', // Admin based on email
+        hasPaidAccess: true, // All users have paid access for now
+        createdAt: new Date(user.created_at),
+        updatedAt: new Date(user.updated_at || user.created_at)
+      }));
+
+      res.json(mappedUsers);
     } catch (error) {
       console.error('Error fetching users:', error);
       res.status(500).json({ message: 'Failed to fetch users' });

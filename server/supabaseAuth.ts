@@ -42,16 +42,15 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
     const authHeader = req.headers.authorization;
     
     if (!authHeader?.startsWith('Bearer ')) {
-      console.log('No Bearer token provided');
       return res.status(401).json({ message: 'Unauthorized' });
     }
 
     const token = authHeader.split(' ')[1];
     
+    // Use supabaseAdmin with proper JWT verification
     const { data: { user }, error } = await supabaseAdmin.auth.getUser(token);
     
     if (error || !user) {
-      console.log('Supabase auth error:', error?.message || 'No user found');
       return res.status(401).json({ message: 'Unauthorized' });
     }
 
