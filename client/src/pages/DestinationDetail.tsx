@@ -59,35 +59,24 @@ export default function DestinationDetail() {
     retry: false,
   });
 
-  // Fetch festivals for this destination with date filtering
+  // Fetch festivals for this destination
   const { data: festivals = [], isLoading: festivalsLoading } = useQuery({
-    queryKey: ["/api/destinations", (destination as any)?.id, "festivals", travelPeriod],
-    queryFn: async () => {
-      if (!(destination as any)?.id) return [];
-      
-      const baseUrl = `/api/destinations/${(destination as any).id}/festivals`;
-      
-      // Add date parameters if travel period is set
-      if ((travelPeriod as any)?.startDate && (travelPeriod as any)?.endDate) {
-        const startDate = new Date((travelPeriod as any).startDate);
-        const endDate = new Date((travelPeriod as any).endDate);
-        
-        const params = new URLSearchParams({
-          startMonth: (startDate.getMonth() + 1).toString(),
-          endMonth: (endDate.getMonth() + 1).toString(),
-          startDay: startDate.getDate().toString(),
-          endDay: endDate.getDate().toString()
-        });
-        
-        const response = await fetch(`${baseUrl}?${params}`);
-        return response.json();
-      }
-      
-      const response = await fetch(baseUrl);
-      return response.json();
-    },
+    queryKey: ["/api/destinations", (destination as any)?.id, "festivals"],
     enabled: !!(destination as any)?.id,
     retry: false,
+  });
+
+  // Filter festivals based on user's travel period
+  const filteredFestivals = (festivals as any[]).filter((festival: any) => {
+    if (!travelPeriod || !(travelPeriod as any)?.startDate) return true; // Show all if no travel period set
+    
+    const travelStartDate = new Date((travelPeriod as any).startDate);
+    const travelEndDate = new Date((travelPeriod as any).endDate);
+    const travelStartMonth = travelStartDate.getMonth() + 1; // JavaScript months are 0-indexed
+    const travelEndMonth = travelEndDate.getMonth() + 1;
+    
+    // Check if festival overlaps with travel period
+    return (festival.startMonth <= travelEndMonth && festival.endMonth >= travelStartMonth);
   });
 
   // Using hardcoded image URLs from imageUrls.ts
@@ -289,9 +278,9 @@ export default function DestinationDetail() {
                     </div>
                   ))}
                 </div>
-              ) : (festivals as any[]) && (festivals as any[]).length > 0 ? (
+              ) : filteredFestivals && filteredFestivals.length > 0 ? (
                 <div className="grid gap-4">
-                  {(festivals as any[]).map((festival: any) => (
+                  {filteredFestivals.map((festival: any) => (
                     <div 
                       key={festival.id} 
                       className="border rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer"
