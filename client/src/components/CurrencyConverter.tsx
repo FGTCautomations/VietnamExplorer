@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, ArrowUpDown } from "lucide-react";
+import { useTranslation } from "@/lib/translationSystem";
 
 interface CurrencyRate {
   code: string;
@@ -32,6 +33,7 @@ const defaultCurrencies: CurrencyRate[] = [
 ];
 
 export default function CurrencyConverter() {
+  const { t } = useTranslation();
   const [amount, setAmount] = useState<string>('100000');
   const [fromCurrency, setFromCurrency] = useState<string>('VND');
   const [toCurrency, setToCurrency] = useState<string>('USD');
@@ -128,13 +130,13 @@ export default function CurrencyConverter() {
     <Card className="max-w-md mx-auto">
       <CardHeader>
         <CardTitle className="flex items-center justify-between">
-          Currency Converter
+          {t('currency.converter')}
           <div className="text-xs text-gray-500">
-            Updated: {lastUpdated.toLocaleTimeString()}
+            {t('currency.updated')}: {lastUpdated.toLocaleTimeString()}
           </div>
         </CardTitle>
         <div className="text-xs text-gray-400">
-          Exchange rates from European Central Bank & Bank of Vietnam
+          {t('currency.exchange_rates')}
         </div>
       </CardHeader>
       <CardContent className="space-y-4">

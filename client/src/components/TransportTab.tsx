@@ -131,8 +131,8 @@ export default function TransportTab() {
                 <span className="text-white font-bold text-lg">G</span>
               </div>
               <div>
-                <h4 className="font-semibold text-darkText">Grab - Southeast Asia's Super App</h4>
-                <p className="text-sm text-gray-600">Safe, reliable transportation & food delivery</p>
+                <h4 className="font-semibold text-darkText">{t('transport.grab_super_app')}</h4>
+                <p className="text-sm text-gray-600">{t('transport.safe_reliable')}</p>
               </div>
             </div>
             
@@ -142,21 +142,21 @@ export default function TransportTab() {
                 onClick={() => window.open('https://apps.apple.com/app/grab-app/id647268330', '_blank')}
               >
                 <ExternalLink className="w-4 h-4 mr-2" />
-                App Store
+{t('transport.app_store')}
               </Button>
               <Button
                 className="bg-green-600 hover:bg-green-700 text-white"
                 onClick={() => window.open('https://play.google.com/store/apps/details?id=com.grabtaxi.passenger', '_blank')}
               >
                 <ExternalLink className="w-4 h-4 mr-2" />
-                Google Play
+{t('transport.google_play')}
               </Button>
             </div>
             
             <div className="text-xs text-gray-600 space-y-1">
-              <p>• Available in Ho Chi Minh City, Hanoi, Da Nang & more</p>
-              <p>• Book rides, order food, and make payments</p>
-              <p>• Supports English language for tourists</p>
+              <p>{t('transport.available_cities')}</p>
+              <p>{t('transport.book_rides')}</p>
+              <p>{t('transport.english_support')}</p>
             </div>
           </div>
         </CardContent>
