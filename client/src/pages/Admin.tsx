@@ -62,7 +62,7 @@ export default function Admin() {
           <img 
             src={horizontalLogo} 
             alt="Leo Loves Travel" 
-            className="h-6 w-auto object-contain"
+            className="h-10 w-auto object-contain"
           />
           <div className="flex items-center space-x-2">
             <Shield className="w-4 h-4 text-primary" />

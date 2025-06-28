@@ -44,7 +44,7 @@ export default function Header() {
             <img 
               src={horizontalLogo} 
               alt="Leo Loves Travel" 
-              className="h-8 w-auto object-contain"
+              className="h-10 w-auto object-contain"
             />
           </div>
           

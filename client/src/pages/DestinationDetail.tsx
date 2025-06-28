@@ -169,7 +169,7 @@ export default function DestinationDetail() {
           <img 
             src={horizontalLogo} 
             alt="Leo Loves Travel" 
-            className="h-6 w-auto object-contain"
+            className="h-10 w-auto object-contain"
           />
           <div className="w-10"></div> {/* Spacer for centering */}
         </div>
