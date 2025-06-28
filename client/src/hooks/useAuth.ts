@@ -183,7 +183,8 @@ export function useAuth() {
         emailRedirectTo: `${currentDomain}/login?verified=true`,
         data: {
           app_name: 'Vietnam Travel Guide',
-          welcome_message: 'Welcome to Vietnam Travel Guide! Please verify your email to complete your registration.'
+          site_url: currentDomain,
+          confirmation_url: `${currentDomain}/login?verified=true`
         }
       }
     });

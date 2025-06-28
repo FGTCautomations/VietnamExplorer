@@ -19,6 +19,7 @@ import fs from "fs";
 import { supabaseStorage } from "./supabaseStorage";
 import { appCache } from "./cache";
 import { persistentImageCache } from "./persistentCache";
+import { persistentLoginCodeCache } from "./loginCodeCache";
 import { fallbackDestinations, fallbackRestaurants, fallbackAppImages, fallbackTransportOptions, fallbackAttractions, fallbackFestivals } from "./fallbackData";
 import { googlePlacesService } from "./googlePlacesService";
 
@@ -297,19 +298,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
           console.log(`✅ Stored login code ${loginCode} for user ${userId} in user_profiles table`);
         } catch (supabaseError) {
-          console.error('Supabase storage failed, using in-memory cache:', supabaseError);
+          console.error('Supabase storage failed, using persistent cache:', supabaseError);
           
-          // Store in application cache as fallback
-          appCache.set(`login-code-${email.toLowerCase()}`, {
+          // Store in persistent cache as fallback
+          persistentLoginCodeCache.setLoginCode(email.toLowerCase(), {
             userId,
             loginCode,
             loginCodeExpiry: loginCodeExpiry.toISOString(),
             email: email.toLowerCase(),
             hasPaidAccess: true,
             isAdmin: false
-          }, 7 * 24 * 60 * 60 * 1000); // 7 days
-          
-          console.log(`✅ Stored login code ${loginCode} for ${email} in fallback cache`);
+          });
         }
 
         res.json({ loginCode, message: 'Payment processed successfully' });

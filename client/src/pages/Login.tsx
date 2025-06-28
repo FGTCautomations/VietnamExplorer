@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -7,7 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/useAuth';
 import { Link, useLocation } from 'wouter';
-import { Eye, EyeOff, Mail, Lock, KeyRound } from 'lucide-react';
+import { Eye, EyeOff, Mail, Lock, KeyRound, CheckCircle } from 'lucide-react';
 
 export default function Login() {
   const [, setLocation] = useLocation();
@@ -18,6 +18,19 @@ export default function Login() {
   const [isLoading, setIsLoading] = useState(false);
   const { signIn, signInWithLoginCode } = useAuth();
   const { toast } = useToast();
+
+  // Check for email verification success
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('verified') === 'true') {
+      toast({
+        title: "Email verified successfully!",
+        description: "Your email has been confirmed. You can now sign in with your password.",
+      });
+      // Clean up URL
+      window.history.replaceState({}, '', '/login');
+    }
+  }, [toast]);
 
   const handlePasswordLogin = async (e: React.FormEvent) => {
     e.preventDefault();
