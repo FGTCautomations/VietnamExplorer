@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { useTranslation } from "@/lib/translationSystem";
+import { useTranslation } from "@/lib/translations";
 import { 
   Plus, 
   MapPin, 
