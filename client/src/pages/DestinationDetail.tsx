@@ -68,19 +68,21 @@ export default function DestinationDetail() {
       const baseUrl = `/api/destinations/${(destination as any).id}/festivals`;
       
       // Add date parameters if travel period is set
-      if (travelPeriod && (travelPeriod as any)?.startDate) {
-        const travelStartDate = new Date((travelPeriod as any).startDate);
-        const travelEndDate = new Date((travelPeriod as any).endDate);
-        const startMonth = travelStartDate.getMonth() + 1;
-        const endMonth = travelEndDate.getMonth() + 1;
-        const startDay = travelStartDate.getDate();
-        const endDay = travelEndDate.getDate();
+      if ((travelPeriod as any)?.startDate && (travelPeriod as any)?.endDate) {
+        const startDate = new Date((travelPeriod as any).startDate);
+        const endDate = new Date((travelPeriod as any).endDate);
         
-        const response = await fetch(`${baseUrl}?startMonth=${startMonth}&endMonth=${endMonth}&startDay=${startDay}&endDay=${endDay}`);
+        const params = new URLSearchParams({
+          startMonth: (startDate.getMonth() + 1).toString(),
+          endMonth: (endDate.getMonth() + 1).toString(),
+          startDay: startDate.getDate().toString(),
+          endDay: endDate.getDate().toString()
+        });
+        
+        const response = await fetch(`${baseUrl}?${params}`);
         return response.json();
       }
       
-      // Fall back to all festivals if no travel period
       const response = await fetch(baseUrl);
       return response.json();
     },
