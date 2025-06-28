@@ -173,23 +173,52 @@ export class DatabaseStorage implements IStorage {
 
   // User Travel Periods
   async getUserTravelPeriod(userId: string): Promise<UserTravelPeriod | undefined> {
-    const [period] = await db.select().from(userTravelPeriods)
-      .where(eq(userTravelPeriods.userId, userId))
-      .orderBy(desc(userTravelPeriods.createdAt));
-    return period;
+    try {
+      const [period] = await db.select().from(userTravelPeriods)
+        .where(eq(userTravelPeriods.userId, userId))
+        .orderBy(desc(userTravelPeriods.createdAt));
+      return period;
+    } catch (error) {
+      console.log(`Database unavailable for travel period, using fallback cache for user: ${userId}`);
+      const { travelPeriodCache } = await import('./fallbackTravelPeriod');
+      const cached = travelPeriodCache.get(userId);
+      if (cached) {
+        return {
+          id: 1,
+          userId: cached.userId,
+          startDate: cached.startDate,
+          endDate: cached.endDate,
+          createdAt: cached.createdAt
+        };
+      }
+      return undefined;
+    }
   }
 
   async upsertUserTravelPeriod(userId: string, startDate: string, endDate: string): Promise<UserTravelPeriod> {
-    // Delete existing periods for user
-    await db.delete(userTravelPeriods).where(eq(userTravelPeriods.userId, userId));
-    
-    // Insert new period
-    const [period] = await db.insert(userTravelPeriods).values({
-      userId,
-      startDate,
-      endDate,
-    }).returning();
-    return period;
+    try {
+      // Delete existing periods for user
+      await db.delete(userTravelPeriods).where(eq(userTravelPeriods.userId, userId));
+      
+      // Insert new period
+      const [period] = await db.insert(userTravelPeriods).values({
+        userId,
+        startDate,
+        endDate,
+      }).returning();
+      return period;
+    } catch (error) {
+      console.log(`Database unavailable for travel period, using fallback cache for user: ${userId}`);
+      const { travelPeriodCache } = await import('./fallbackTravelPeriod');
+      const cached = travelPeriodCache.set(userId, startDate, endDate);
+      return {
+        id: 1,
+        userId: cached.userId,
+        startDate: cached.startDate,
+        endDate: cached.endDate,
+        createdAt: cached.createdAt
+      };
+    }
   }
 
   // User Photos

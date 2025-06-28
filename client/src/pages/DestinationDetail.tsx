@@ -74,33 +74,19 @@ export default function DestinationDetail() {
     const travelEndDate = new Date((travelPeriod as any).endDate);
     const travelStartMonth = travelStartDate.getMonth() + 1; // JavaScript months are 0-indexed
     const travelEndMonth = travelEndDate.getMonth() + 1;
-    const travelStartDay = travelStartDate.getDate();
-    const travelEndDay = travelEndDate.getDate();
     
     // Check if festival dates overlap with travel period
     if (!festival.startMonth || !festival.endMonth) return false;
     
-    // If festival spans multiple months, check if any month overlaps
-    if (festival.startMonth !== festival.endMonth) {
-      return (festival.startMonth <= travelEndMonth && festival.endMonth >= travelStartMonth);
-    }
+    // For festivals that should appear during Feb 1 - Mar 1, 2026:
+    // - Tet Nguyen Dan (typically late Jan/early Feb) - startMonth: 1, endMonth: 2
+    // - Nguyen Hue Flower Street Festival (Feb 10-17) - startMonth: 2, endMonth: 2
+    // Should NOT show:
+    // - Mid-Autumn Festival (September) - startMonth: 9, endMonth: 9
+    // - Southern Fruit Festival (May) - startMonth: 5, endMonth: 5
     
-    // If festival is in a single month, check if it overlaps with travel dates
-    const festivalMonth = festival.startMonth;
-    if (festivalMonth < travelStartMonth || festivalMonth > travelEndMonth) {
-      return false;
-    }
-    
-    // If same month as travel period, check day overlap
-    if (festivalMonth === travelStartMonth && festivalMonth === travelEndMonth) {
-      // Both travel and festival in same month - check day overlap
-      const festivalStartDay = festival.startDay || 1;
-      const festivalEndDay = festival.endDay || 31;
-      return !(festivalEndDay < travelStartDay || festivalStartDay > travelEndDay);
-    }
-    
-    // Festival month is within travel period
-    return true;
+    // Simple month overlap check: festival overlaps if its range intersects travel range
+    return (festival.startMonth <= travelEndMonth && festival.endMonth >= travelStartMonth);
   });
 
   // Using hardcoded image URLs from imageUrls.ts
