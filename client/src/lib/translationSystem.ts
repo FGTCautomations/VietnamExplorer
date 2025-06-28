@@ -107,7 +107,7 @@ export const translations = {
     es: 'Comida Callejera Vietnamita',
     fr: 'Cuisine de Rue Vietnamienne'
   },
-  'food.restaurants': {
+  'food.top_restaurants': {
     en: 'Top Restaurants',
     vi: 'Nhà Hàng Hàng Đầu',
     zh: '顶级餐厅',
@@ -380,7 +380,7 @@ export const translations = {
     es: 'Cocina vietnamita',
     fr: 'Cuisine vietnamienne'
   },
-  'food.restaurants': {
+  'food.all_restaurants': {
     en: 'Restaurants',
     vi: 'Nhà hàng',
     zh: '餐厅',
