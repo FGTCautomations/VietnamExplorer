@@ -73,8 +73,10 @@ export default function DestinationDetail() {
         const travelEndDate = new Date((travelPeriod as any).endDate);
         const startMonth = travelStartDate.getMonth() + 1;
         const endMonth = travelEndDate.getMonth() + 1;
+        const startDay = travelStartDate.getDate();
+        const endDay = travelEndDate.getDate();
         
-        const response = await fetch(`${baseUrl}?startMonth=${startMonth}&endMonth=${endMonth}`);
+        const response = await fetch(`${baseUrl}?startMonth=${startMonth}&endMonth=${endMonth}&startDay=${startDay}&endDay=${endDay}`);
         return response.json();
       }
       

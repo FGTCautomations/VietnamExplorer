@@ -613,15 +613,59 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/destinations/:id/festivals', async (req, res) => {
     try {
       const destinationId = parseInt(req.params.id);
-      const { startMonth, endMonth } = req.query;
+      const { startMonth, endMonth, startDay, endDay } = req.query;
+      const cacheKey = `festivals-dest-${destinationId}-${startMonth || 'all'}-${endMonth || 'all'}`;
       
-      let festivals;
-      if (startMonth && endMonth) {
-        // Filter festivals by date range if travel period provided
-        festivals = await storage.getFestivalsByDateRange(destinationId, parseInt(startMonth as string), parseInt(endMonth as string));
-      } else {
-        // Return all festivals for destination if no date range specified
-        festivals = await storage.getFestivalsByDestination(destinationId);
+      let festivals = appCache.get(cacheKey);
+      if (!festivals) {
+        try {
+          if (startMonth && endMonth) {
+            // Filter festivals by date range if travel period provided
+            festivals = await storage.getFestivalsByDateRange(destinationId, parseInt(startMonth as string), parseInt(endMonth as string));
+          } else {
+            // Return all festivals for destination if no date range specified
+            festivals = await storage.getFestivalsByDestination(destinationId);
+          }
+          appCache.set(cacheKey, festivals, 3 * 60 * 1000);
+        } catch (dbError) {
+          console.log("Database unavailable, using fallback festivals for destination:", destinationId);
+          const { fallbackFestivals } = await import('./fallbackData');
+          let destinationFestivals = fallbackFestivals.filter(f => f.destinationId === destinationId || f.destinationId === null);
+          
+          // Apply date filtering to fallback data if travel period provided
+          if (startMonth && endMonth && startDay && endDay) {
+            const userStartMonth = parseInt(startMonth as string);
+            const userEndMonth = parseInt(endMonth as string);
+            const userStartDay = parseInt(startDay as string);
+            const userEndDay = parseInt(endDay as string);
+            
+            destinationFestivals = destinationFestivals.filter(festival => {
+              // Check if festival overlaps with user's travel period
+              const festivalStartMonth = festival.startMonth;
+              const festivalEndMonth = festival.endMonth;
+              const festivalStartDay = festival.startDay;
+              const festivalEndDay = festival.endDay;
+              
+              // Simple overlap check: festival starts before user period ends AND festival ends after user period starts
+              if (festivalStartMonth < userStartMonth || festivalEndMonth > userEndMonth) {
+                return false;
+              }
+              
+              if (festivalStartMonth === userStartMonth && festivalStartDay < userStartDay) {
+                return false;
+              }
+              
+              if (festivalEndMonth === userEndMonth && festivalEndDay > userEndDay) {
+                return false;
+              }
+              
+              return true;
+            });
+          }
+          
+          festivals = destinationFestivals;
+          appCache.set(cacheKey, festivals, 30 * 1000);
+        }
       }
       
       res.json(festivals);

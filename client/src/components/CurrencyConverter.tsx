@@ -12,8 +12,8 @@ interface CurrencyRate {
   rate: number; // Rate from VND to this currency
 }
 
-// Current exchange rates as of December 2024 (1 VND = X foreign currency)
-const currencies: CurrencyRate[] = [
+// Dynamic exchange rates updated on component mount
+const defaultCurrencies: CurrencyRate[] = [
   { code: 'VND', name: 'Vietnamese Dong', flag: '🇻🇳', rate: 1 },
   { code: 'USD', name: 'US Dollar', flag: '🇺🇸', rate: 0.0000393 },
   { code: 'EUR', name: 'Euro', flag: '🇪🇺', rate: 0.0000375 },

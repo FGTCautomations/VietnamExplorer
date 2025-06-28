@@ -290,7 +290,7 @@ export const fallbackRestaurants = [
     destinationId: 1,
     category: "International",
     priceRange: "luxury",
-    rating: "4.4",
+    rating: "4.7",
     imageUrl: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80",
     address: "38 Nguyen U Di, Thao Dien, District 2, Ho Chi Minh City",
     phone: "+84 28 3744 6632",
