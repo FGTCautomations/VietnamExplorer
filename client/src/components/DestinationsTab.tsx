@@ -8,11 +8,13 @@ import { useLocation } from "wouter";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
 import { getDestinationImageUrl } from "@/lib/imageUrls";
 import { useTranslation } from "@/lib/translationSystem";
+import { useDatabaseTranslation } from "@/lib/databaseTranslationService";
 
 export default function DestinationsTab() {
   const [searchQuery, setSearchQuery] = useState("");
   const [, setLocation] = useLocation();
   const { t } = useTranslation();
+  const { translateDestination } = useDatabaseTranslation();
 
   // Fetch destinations
   const { data: destinations = [], isLoading } = useQuery({
@@ -171,7 +173,7 @@ export default function DestinationsTab() {
               </AdminImageWrapper>
               <CardContent className="p-4">
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="font-semibold text-darkText">{destination.nameKey || destination.name_key}</h4>
+                  <h4 className="font-semibold text-darkText">{translateDestination(destination).translatedName}</h4>
                   <div className="flex items-center">
                     <Star className="text-yellow-400 w-4 h-4 mr-1" />
                     <span className="text-xs font-medium">{destination.rating}</span>
