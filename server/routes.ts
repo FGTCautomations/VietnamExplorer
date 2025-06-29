@@ -2350,7 +2350,7 @@ export function getRestaurantImageUrl(restaurantId: number): string {
     }
   });
 
-  app.post('/api/translations/bulk-create', supabaseAuth, async (req: any, res) => {
+  app.post('/api/translations/bulk-create', isAuthenticated, async (req: any, res) => {
     try {
       const user = req.user;
       
@@ -2364,12 +2364,10 @@ export function getRestaurantImageUrl(restaurantId: number): string {
         return res.status(400).json({ message: 'Translations must be an array' });
       }
 
-      const { data, error } = await supabase
-        .from('translations')
-        .insert(translations);
+      const data = await storage.bulkCreateTranslations(translations);
 
-      if (error) {
-        console.error('Error creating translations:', error);
+      if (!data) {
+        console.error('Error creating translations');
         return res.status(500).json({ message: 'Failed to create translations' });
       }
       
@@ -2387,18 +2385,13 @@ export function getRestaurantImageUrl(restaurantId: number): string {
     try {
       const { language } = req.params;
       
-      const { data, error } = await supabase
-        .from('translations')
-        .select('*')
-        .eq('language', language)
-        .order('key');
-
-      if (error) {
-        console.error(`Error fetching ${language} translations:`, error);
-        return res.status(500).json({ message: `Failed to fetch ${language} translations` });
-      }
+      const translations = await storage.getTranslations(language);
+      const translationMap: Record<string, string> = {};
+      translations.forEach(t => {
+        translationMap[t.key] = t.value;
+      });
       
-      res.json(data || []);
+      res.json(translationMap);
     } catch (error) {
       console.error('Error fetching translations:', error);
       res.status(500).json({ message: 'Failed to fetch translations' });

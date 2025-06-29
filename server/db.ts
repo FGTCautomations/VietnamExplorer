@@ -2,31 +2,27 @@ import { Pool } from 'pg';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import * as schema from "@shared/schema";
 
-// Try Supabase connection first, fallback to existing database
-const supabaseUrl = process.env.SUPABASE_DATABASE_URL || process.env.SUPABASE_CONNECTION_STRING;
-const fallbackUrl = process.env.DATABASE_URL;
-
-// Use the provided Supabase database URL directly
-let databaseUrl = supabaseUrl || fallbackUrl;
+// Use Neon database for translations and main data
+const databaseUrl = process.env.DATABASE_URL;
 
 if (!databaseUrl) {
   throw new Error(
-    "DATABASE_URL or SUPABASE_DATABASE_URL must be set. Please set up your Supabase database connection.",
+    "DATABASE_URL must be set. Please check your Neon database connection.",
   );
 }
 
 console.log('Connecting to database...');
-console.log('Using database:', databaseUrl.includes('supabase') ? 'Supabase' : 'Fallback database');
+console.log('Using database: Neon');
 
 export const pool = new Pool({ 
   connectionString: databaseUrl,
-  max: 5,
-  min: 1,
-  idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 10000,
+  max: 10,
+  min: 2,
+  idleTimeoutMillis: 60000,
+  connectionTimeoutMillis: 20000,
   allowExitOnIdle: false,
   keepAlive: true,
-  ssl: databaseUrl?.includes('supabase') ? { rejectUnauthorized: false } : false
+  ssl: { rejectUnauthorized: false }
 });
 
 // Add connection pool monitoring
