@@ -37,13 +37,13 @@ app.use((req, res, next) => {
 });
 
 (async () => {
-  // Initialize Supabase translation system
+  // Initialize direct Supabase translation system
   try {
-    const { supabaseTranslationService } = await import('./supabaseTranslations');
-    await supabaseTranslationService.initializeSupabaseTranslations();
-    console.log("Supabase translation system initialized");
+    const { directSupabaseTranslationService } = await import('./directSupabaseTranslations');
+    await directSupabaseTranslationService.initialize();
+    console.log("Direct Supabase translation system ready");
   } catch (error) {
-    console.error("Failed to initialize Supabase translations:", error);
+    console.error("Translation system initialization failed:", error);
   }
 
   const server = await registerRoutes(app);

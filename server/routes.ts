@@ -396,35 +396,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Translation routes
+  // Clean Supabase translation routes
   app.get('/api/translations/:language', async (req, res) => {
     try {
       const { language } = req.params;
-      const { supabaseTranslationService } = await import('./supabaseTranslations');
       
-      const translations = await supabaseTranslationService.getAllTranslations(language);
+      // Validate language
+      if (!['en', 'vi', 'zh', 'es', 'fr'].includes(language)) {
+        return res.status(400).json({ error: 'Invalid language code' });
+      }
       
-      // Convert array to object for easier frontend consumption
-      const translationObject = translations.reduce((acc, translation) => {
-        acc[translation.key] = translation.value;
-        return acc;
-      }, {} as Record<string, string>);
+      const { directSupabaseTranslationService } = await import('./directSupabaseTranslations');
+      const translations = await directSupabaseTranslationService.getTranslations(language);
       
-      res.json(translationObject);
+      res.json(translations);
     } catch (error) {
-      console.error(`Failed to get Supabase translations for ${req.params.language}:`, error);
-      
-      // Return minimal fallback translations
-      const fallbackTranslations = {
-        'nav.destinations': 'Destinations',
-        'nav.food': 'Food',
-        'nav.calendar': 'Calendar',
-        'nav.transport': 'Transport',
-        'nav.photos': 'Photos',
-        'nav.culture': 'Culture',
-        'nav.currency': 'Currency'
-      };
-      res.json(fallbackTranslations);
+      console.error(`Error fetching ${req.params.language} translations:`, error);
+      res.status(500).json({ error: 'Failed to fetch translations' });
     }
   });
 
