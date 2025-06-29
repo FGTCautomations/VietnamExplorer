@@ -2394,7 +2394,7 @@ function getCategoryFromKey(key: string): string {
   if (key.startsWith('button.')) return 'buttons';
   if (key.startsWith('common.')) return 'common';
   if (key.startsWith('landing.')) return 'landing';
-  if (key.startsWith('travel_period.')) return 'travel_period';
+  if (key.startsWith('travel_period.') || key.startsWith('travel.')) return 'travel';
   if (key.startsWith('language.')) return 'language';
   if (key.startsWith('payment.')) return 'payment';
   if (key.startsWith('home.')) return 'home';
