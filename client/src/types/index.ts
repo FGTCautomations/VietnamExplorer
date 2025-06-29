@@ -161,6 +161,68 @@ export interface PaginatedResponse<T> {
   hasPrev: boolean;
 }
 
+// Form types for creating new entities
+export interface CreateDestinationForm {
+  nameKey: string;
+  descriptionKey: string;
+  imageUrl?: string;
+  rating?: string;
+  category?: string;
+}
+
+export interface CreateRestaurantForm {
+  nameKey: string;
+  destinationId: number;
+  rating?: string;
+  priceRange?: string;
+  address?: string;
+  phone?: string;
+  openingHours?: string;
+  specialties?: string;
+  ambiance?: string;
+  dietaryOptions?: string;
+  amenities?: string;
+  descriptionKey: string;
+  category: string;
+}
+
+export interface CreateAttractionForm {
+  nameKey: string;
+  destinationId: number;
+  category: string;
+  descriptionKey: string;
+  imageUrl?: string;
+  rating?: string;
+  price?: string;
+  openingHours?: string;
+  address?: string;
+  websiteUrl?: string;
+  culturalSignificance?: string;
+}
+
+export interface CreateFestivalForm {
+  nameKey: string;
+  destinationId: number;
+  startMonth: number;
+  endMonth: number;
+  descriptionKey?: string;
+  imageUrl?: string;
+  location?: string;
+  ticketPrice?: string;
+  duration?: string;
+  culturalImportance?: string;
+  activities?: string;
+  category?: string;
+}
+
+export interface CreateItineraryEntryForm {
+  date: string;
+  title: string;
+  description?: string;
+  location?: string;
+  time?: string;
+}
+
 // Form types
 export interface CreateDestinationForm {
   nameKey: string;

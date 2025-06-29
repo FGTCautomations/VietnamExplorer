@@ -54,13 +54,17 @@ export const API_ENDPOINTS = {
   },
   festivals: {
     list: '/api/festivals',
+    byId: (id: number) => `/api/festivals/${id}`,
     byDestination: (destinationId: number) => `/api/festivals/destination/${destinationId}`,
     byDateRange: '/api/festivals/date-range'
   },
   travel: {
     period: '/api/travel-period',
-    itinerary: '/api/itinerary',
     photos: '/api/photos'
+  },
+  itinerary: {
+    list: '/api/itinerary',
+    byId: (id: number) => `/api/itinerary/${id}`
   },
   admin: {
     images: '/api/admin/images',
