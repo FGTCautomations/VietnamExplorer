@@ -2292,7 +2292,7 @@ export function getRestaurantImageUrl(restaurantId: number): string {
           try {
             // Insert translations directly into current database
             for (const translation of batch) {
-              await storage.upsertTranslation(translation);
+              await storage.createTranslation(translation.key, translation.language, translation.value, translation.category);
             }
 
             seededCount += batch.length;
@@ -2317,34 +2317,24 @@ export function getRestaurantImageUrl(restaurantId: number): string {
     }
   });
 
-  app.get('/api/translations/missing/:language', supabaseAuth, async (req: any, res) => {
+  app.get('/api/translations/missing/:language', isAuthenticated, async (req: any, res) => {
     try {
       const { language } = req.params;
       
-      // Get all English keys as the base
-      const { data: englishKeys, error: englishError } = await supabase
-        .from('translations')
-        .select('key')
-        .eq('language', 'en');
+      // Get all English keys as the base from Neon database
+      const englishTranslations = await storage.getTranslations('en');
+      const englishKeys = englishTranslations.map(t => t.key);
 
-      if (englishError) {
-        console.error('Error fetching English translation keys:', englishError);
-        return res.status(500).json({ message: 'Failed to fetch translation keys' });
+      if (!englishKeys.length) {
+        return res.status(500).json({ message: 'Failed to fetch English translation keys' });
       }
 
-      // Get existing keys for the requested language
-      const { data: languageKeys, error: languageError } = await supabase
-        .from('translations')
-        .select('key')
-        .eq('language', language);
+      // Get existing keys for the requested language from Neon database
+      const languageTranslations = await storage.getTranslations(language);
+      const languageKeys = languageTranslations.map(t => t.key);
 
-      if (languageError) {
-        console.error(`Error fetching ${language} translation keys:`, languageError);
-        return res.status(500).json({ message: `Failed to fetch ${language} translation keys` });
-      }
-
-      const allKeys = englishKeys?.map((row: any) => row.key) || [];
-      const existingKeys = new Set(languageKeys?.map((row: any) => row.key) || []);
+      const allKeys = englishKeys || [];
+      const existingKeys = new Set(languageKeys || []);
       const missingKeys = allKeys.filter((key: any) => !existingKeys.has(key));
       
       res.json({ 
