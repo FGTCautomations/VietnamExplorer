@@ -2,17 +2,19 @@ import { Pool } from 'pg';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import * as schema from "@shared/schema";
 
-// Use Supabase database for translations and main data
-const databaseUrl = process.env.SUPABASE_DATABASE_URL || process.env.DATABASE_URL;
+// Use Supabase database for translations and main data, with Neon fallback
+const supabaseUrl = process.env.SUPABASE_DATABASE_URL;
+const neonUrl = process.env.DATABASE_URL;
+const databaseUrl = supabaseUrl || neonUrl;
 
 if (!databaseUrl) {
   throw new Error(
-    "SUPABASE_DATABASE_URL must be set. Please check your Supabase database connection.",
+    "Either SUPABASE_DATABASE_URL or DATABASE_URL must be set.",
   );
 }
 
 console.log('Connecting to database...');
-console.log('Using database: Supabase');
+console.log('Using database:', supabaseUrl ? 'Supabase' : 'Neon (fallback)');
 
 export const pool = new Pool({ 
   connectionString: databaseUrl,
