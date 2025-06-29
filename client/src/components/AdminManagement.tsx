@@ -135,6 +135,7 @@ function DestinationsManagement() {
 
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const createMutation = useMutation({
     mutationFn: async (data: any) => {
@@ -290,6 +291,7 @@ function AttractionsManagement() {
 
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const { t } = useTranslation();
   
   const { data: destinations = [] } = useQuery({
     queryKey: ['/api/destinations'],
