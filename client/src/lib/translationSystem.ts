@@ -1,4 +1,5 @@
 import React from "react";
+import { supabaseTranslationService } from './supabaseTranslationService';
 
 export type Language = 'en' | 'vi' | 'zh' | 'es' | 'fr';
 
