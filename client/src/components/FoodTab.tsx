@@ -170,7 +170,7 @@ export default function FoodTab() {
                 onClick={() => handleRestaurantClick(restaurant)}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-medium text-darkText">{translateRestaurant(restaurant).translatedName}</span>
+                  <span className="font-medium text-darkText">{restaurant.nameKey}</span>
                   {getRatingDisplay(restaurant) && (
                     <div className="flex items-center">
                       <Star className="text-yellow-400 w-4 h-4 mr-1" />
@@ -178,7 +178,7 @@ export default function FoodTab() {
                     </div>
                   )}
                 </div>
-                <p className="text-xs text-gray-600 mb-2">{translateRestaurant(restaurant).translatedDescription}</p>
+                <p className="text-xs text-gray-600 mb-2">{restaurant.descriptionKey}</p>
                 <Badge className={`text-xs ${getCategoryColor('Vietnamese')}`}>
                   {t('restaurant.category.vietnamese')}
                 </Badge>
