@@ -2182,6 +2182,216 @@ export function getRestaurantImageUrl(restaurantId: number): string {
     }
   });
 
+  // Translation management routes for Supabase migration
+  app.post('/api/translations/seed', supabaseAuth, async (req: any, res) => {
+    try {
+      const user = req.user;
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: 'Admin access required' });
+      }
+
+      // Import the local translations
+      const fs = await import('fs');
+      const path = await import('path');
+      
+      // Read the translation system file to extract translations
+      const translationFilePath = path.join(process.cwd(), 'client/src/lib/translationSystem.ts');
+      const translationContent = fs.readFileSync(translationFilePath, 'utf8');
+      
+      // Extract translations object (this is a simplified approach)
+      const translationsMatch = translationContent.match(/export const translations = ({[\s\S]*?}) as const;/);
+      
+      if (!translationsMatch) {
+        return res.status(500).json({ message: 'Could not extract translations from source file' });
+      }
+
+      // Parse and seed translations
+      let seededCount = 0;
+      try {
+        // Use eval carefully in controlled environment (only for admin users)
+        const translationsData = eval(`(${translationsMatch[1]})`);
+        
+        const translationsToInsert: Array<{
+          key: string;
+          language: string;
+          value: string;
+          category: string;
+          created_at: Date;
+          updated_at: Date;
+        }> = [];
+        
+        Object.entries(translationsData).forEach(([key, languageMap]: [string, any]) => {
+          Object.entries(languageMap).forEach(([lang, value]: [string, any]) => {
+            translationsToInsert.push({
+              key,
+              language: lang,
+              value: value as string,
+              category: getCategoryFromKey(key),
+              created_at: new Date(),
+              updated_at: new Date()
+            });
+          });
+        });
+
+        // Insert in batches
+        const batchSize = 100;
+        for (let i = 0; i < translationsToInsert.length; i += batchSize) {
+          const batch = translationsToInsert.slice(i, i + batchSize);
+          
+          try {
+            const { data, error } = await supabase
+              .from('translations')
+              .upsert(batch, { 
+                onConflict: 'key,language',
+                ignoreDuplicates: false 
+              });
+
+            if (error) {
+              console.error(`Error seeding translation batch ${i}-${i + batchSize}:`, error);
+            } else {
+              seededCount += batch.length;
+              console.log(`Seeded translation batch ${i}-${i + batchSize}`);
+            }
+          } catch (batchError) {
+            console.error(`Failed to seed translation batch ${i}-${i + batchSize}:`, batchError);
+          }
+        }
+
+        res.json({ 
+          message: 'Translations seeded successfully', 
+          totalSeeded: seededCount,
+          totalTranslations: translationsToInsert.length
+        });
+      } catch (parseError) {
+        console.error('Error parsing translations:', parseError);
+        res.status(500).json({ message: 'Failed to parse translations' });
+      }
+    } catch (error) {
+      console.error('Error seeding translations:', error);
+      res.status(500).json({ message: 'Failed to seed translations' });
+    }
+  });
+
+  app.get('/api/translations/missing/:language', supabaseAuth, async (req: any, res) => {
+    try {
+      const { language } = req.params;
+      
+      // Get all English keys as the base
+      const { data: englishKeys, error: englishError } = await supabase
+        .from('translations')
+        .select('key')
+        .eq('language', 'en');
+
+      if (englishError) {
+        console.error('Error fetching English translation keys:', englishError);
+        return res.status(500).json({ message: 'Failed to fetch translation keys' });
+      }
+
+      // Get existing keys for the requested language
+      const { data: languageKeys, error: languageError } = await supabase
+        .from('translations')
+        .select('key')
+        .eq('language', language);
+
+      if (languageError) {
+        console.error(`Error fetching ${language} translation keys:`, languageError);
+        return res.status(500).json({ message: `Failed to fetch ${language} translation keys` });
+      }
+
+      const allKeys = englishKeys?.map(row => row.key) || [];
+      const existingKeys = new Set(languageKeys?.map(row => row.key) || []);
+      const missingKeys = allKeys.filter(key => !existingKeys.has(key));
+      
+      res.json({ 
+        language, 
+        missingKeys, 
+        count: missingKeys.length,
+        totalKeys: allKeys.length,
+        existingKeys: existingKeys.size
+      });
+    } catch (error) {
+      console.error('Error checking missing translations:', error);
+      res.status(500).json({ message: 'Failed to check missing translations' });
+    }
+  });
+
+  app.post('/api/translations/bulk-create', supabaseAuth, async (req: any, res) => {
+    try {
+      const user = req.user;
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: 'Admin access required' });
+      }
+
+      const { translations } = req.body;
+      
+      if (!Array.isArray(translations)) {
+        return res.status(400).json({ message: 'Translations must be an array' });
+      }
+
+      const { data, error } = await supabase
+        .from('translations')
+        .insert(translations);
+
+      if (error) {
+        console.error('Error creating translations:', error);
+        return res.status(500).json({ message: 'Failed to create translations' });
+      }
+      
+      res.json({ 
+        message: 'Translations created successfully',
+        count: translations.length
+      });
+    } catch (error) {
+      console.error('Error creating translations:', error);
+      res.status(500).json({ message: 'Failed to create translations' });
+    }
+  });
+
+  app.get('/api/translations/:language', async (req, res) => {
+    try {
+      const { language } = req.params;
+      
+      const { data, error } = await supabase
+        .from('translations')
+        .select('*')
+        .eq('language', language)
+        .order('key');
+
+      if (error) {
+        console.error(`Error fetching ${language} translations:`, error);
+        return res.status(500).json({ message: `Failed to fetch ${language} translations` });
+      }
+      
+      res.json(data || []);
+    } catch (error) {
+      console.error('Error fetching translations:', error);
+      res.status(500).json({ message: 'Failed to fetch translations' });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
+}
+
+// Helper function to categorize translation keys
+function getCategoryFromKey(key: string): string {
+  if (key.startsWith('nav.')) return 'navigation';
+  if (key.startsWith('destinations.')) return 'destinations';
+  if (key.startsWith('food.')) return 'food';
+  if (key.startsWith('calendar.')) return 'calendar';
+  if (key.startsWith('transport.')) return 'transport';
+  if (key.startsWith('currency.')) return 'currency';
+  if (key.startsWith('photos.')) return 'photos';
+  if (key.startsWith('culture.')) return 'culture';
+  if (key.startsWith('admin.')) return 'admin';
+  if (key.startsWith('button.')) return 'buttons';
+  if (key.startsWith('common.')) return 'common';
+  if (key.startsWith('landing.')) return 'landing';
+  if (key.startsWith('travel_period.')) return 'travel_period';
+  if (key.startsWith('language.')) return 'language';
+  if (key.startsWith('payment.')) return 'payment';
+  if (key.startsWith('home.')) return 'home';
+  return 'ui';
 }
