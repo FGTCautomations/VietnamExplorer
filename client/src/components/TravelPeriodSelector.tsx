@@ -69,8 +69,8 @@ export default function TravelPeriodSelector() {
   const handleSave = () => {
     if (!startDate || !endDate) {
       toast({
-        title: "Missing Dates",
-        description: "Please select both start and end dates.",
+        title: t('travel.missing_dates_title'),
+        description: t('travel.missing_dates_desc'),
         variant: "destructive",
       });
       return;
@@ -78,8 +78,8 @@ export default function TravelPeriodSelector() {
 
     if (new Date(startDate) >= new Date(endDate)) {
       toast({
-        title: "Invalid Dates",
-        description: "End date must be after start date.",
+        title: t('travel.invalid_dates_title'),
+        description: t('travel.invalid_dates_desc'),
         variant: "destructive",
       });
       return;
@@ -156,7 +156,7 @@ export default function TravelPeriodSelector() {
               disabled={updatePeriodMutation.isPending}
               className="w-full mb-3 bg-primary hover:bg-blue-600 text-white text-sm"
             >
-              {updatePeriodMutation.isPending ? "Saving..." : "Save Travel Dates"}
+              {updatePeriodMutation.isPending ? t('travel.saving_button') : t('travel.save_dates_button')}
             </Button>
           )}
           
