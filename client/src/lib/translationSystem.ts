@@ -853,7 +853,15 @@ class TranslationService {
   }
 
   translate(key: string, fallback?: string): string {
-    // For synchronous calls, use local translations
+    // First check if database service has the translation
+    if (this.initialized && this.isSupabaseEnabled) {
+      const dbTranslation = databaseTranslationService.getCachedTranslation(key, this.currentLanguage);
+      if (dbTranslation) {
+        return dbTranslation;
+      }
+    }
+
+    // Fall back to local translations
     const translationObj = translations[key as keyof typeof translations];
     if (translationObj && translationObj[this.currentLanguage]) {
       return translationObj[this.currentLanguage];

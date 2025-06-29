@@ -38,12 +38,20 @@ class DatabaseTranslationService {
           throw new Error(`Failed to fetch ${language} translations`);
         }
         
-        const translationsData: DatabaseTranslation[] = await response.json();
+        const translationsData = await response.json();
         const languageMap = new Map<string, string>();
         
-        translationsData.forEach(translation => {
-          languageMap.set(translation.key, translation.value);
-        });
+        // Handle both object format and array format
+        if (Array.isArray(translationsData)) {
+          translationsData.forEach(translation => {
+            languageMap.set(translation.key, translation.value);
+          });
+        } else if (typeof translationsData === 'object') {
+          // Direct object format from API
+          Object.entries(translationsData).forEach(([key, value]) => {
+            languageMap.set(key, value as string);
+          });
+        }
         
         this.cache.set(language, languageMap);
         console.log(`Loaded ${translationsData.length} ${language} translations from database`);
@@ -114,6 +122,23 @@ class DatabaseTranslationService {
 
   getAllTranslations(language: Language): Map<string, string> {
     return this.cache.get(language) || new Map();
+  }
+
+  getCachedTranslation(key: string, language: Language): string | null {
+    const languageMap = this.cache.get(language);
+    if (languageMap && languageMap.has(key)) {
+      return languageMap.get(key)!;
+    }
+    
+    // Try fallback to English if available
+    if (language !== 'en') {
+      const englishMap = this.cache.get('en');
+      if (englishMap && englishMap.has(key)) {
+        return englishMap.get(key)!;
+      }
+    }
+    
+    return null;
   }
 }
 
