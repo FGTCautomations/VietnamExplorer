@@ -506,7 +506,7 @@ export class DatabaseStorage implements IStorage {
 
   async updateTranslation(key: string, language: string, value: string): Promise<Translation> {
     const [translation] = await db.update(translations)
-      .set({ value, updatedAt: new Date() })
+      .set({ value })
       .where(and(eq(translations.key, key), eq(translations.language, language)))
       .returning();
     return translation;

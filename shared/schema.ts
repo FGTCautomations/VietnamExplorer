@@ -52,7 +52,6 @@ export const translations = pgTable("translations", {
   category: varchar("category", { length: 100 }).default("ui"),
   context: text("context"),
   createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
 }, (table) => [
   index("idx_translations_key_language").on(table.key, table.language),
   index("idx_translations_language").on(table.language),
