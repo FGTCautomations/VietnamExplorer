@@ -57,9 +57,12 @@ export default function TravelPeriodSelector() {
 
   // Initialize form with existing data
   useEffect(() => {
-    if (travelPeriod) {
-      setStartDate(travelPeriod.startDate);
-      setEndDate(travelPeriod.endDate);
+    if (travelPeriod && typeof travelPeriod === 'object' && travelPeriod !== null) {
+      const period = travelPeriod as any;
+      if (period.startDate && period.endDate) {
+        setStartDate(period.startDate);
+        setEndDate(period.endDate);
+      }
     }
   }, [travelPeriod]);
 
@@ -146,7 +149,8 @@ export default function TravelPeriodSelector() {
             </div>
           </div>
 
-          {(startDate !== travelPeriod?.startDate || endDate !== travelPeriod?.endDate) && (
+          {(startDate !== (travelPeriod && typeof travelPeriod === 'object' && travelPeriod !== null ? (travelPeriod as any).startDate : '') || 
+            endDate !== (travelPeriod && typeof travelPeriod === 'object' && travelPeriod !== null ? (travelPeriod as any).endDate : '')) && (
             <Button 
               onClick={handleSave}
               disabled={updatePeriodMutation.isPending}
