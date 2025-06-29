@@ -54,7 +54,7 @@ class DatabaseTranslationService {
         }
         
         this.cache.set(language, languageMap);
-        console.log(`Loaded ${translationsData.length} ${language} translations from database`);
+        console.log(`Loaded ${languageMap.size} ${language} translations from database`);
       } catch (error) {
         console.error(`Error loading ${language} translations:`, error);
       }
