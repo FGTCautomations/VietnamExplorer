@@ -208,7 +208,7 @@ export default function DestinationDetail() {
         <p className="text-gray-600 mb-4">{translateDestination(destination).translatedDescription}</p>
         <div className="flex items-center text-sm text-gray-500">
           <MapPin className="w-4 h-4 mr-1" />
-          <span>{destination.attractionCount || destination.attraction_count} attractions available</span>
+          <span>{(destination as any)?.attractionCount || (destination as any)?.attraction_count || (attractions as any[])?.length || 0} attractions available</span>
         </div>
       </div>
 

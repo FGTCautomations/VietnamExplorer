@@ -171,8 +171,8 @@ export async function seedContentData() {
       try {
         await storage.createRestaurant(restaurant);
         console.log(`✓ Added restaurant: ${restaurant.nameKey}`);
-      } catch (error) {
-        console.log(`Restaurant ${restaurant.nameKey} already exists or error:`, error.message);
+      } catch (error: any) {
+        console.log(`Restaurant ${restaurant.nameKey} already exists or error:`, error?.message || error);
       }
     }
     
@@ -181,8 +181,8 @@ export async function seedContentData() {
       try {
         await storage.createAttraction(attraction);
         console.log(`✓ Added attraction: ${attraction.nameKey}`);
-      } catch (error) {
-        console.log(`Attraction ${attraction.nameKey} already exists or error:`, error.message);
+      } catch (error: any) {
+        console.log(`Attraction ${attraction.nameKey} already exists or error:`, error?.message || error);
       }
     }
     
@@ -191,8 +191,8 @@ export async function seedContentData() {
       try {
         await storage.createFestival(festival);
         console.log(`✓ Added festival: ${festival.nameKey}`);
-      } catch (error) {
-        console.log(`Festival ${festival.nameKey} already exists or error:`, error.message);
+      } catch (error: any) {
+        console.log(`Festival ${festival.nameKey} already exists or error:`, error?.message || error);
       }
     }
     

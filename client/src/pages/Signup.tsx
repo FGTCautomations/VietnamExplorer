@@ -36,13 +36,13 @@ export default function Signup() {
         return;
       }
 
-      if (data.user && !data.session) {
+      if (data && data.user && !data.session) {
         toast({
           title: "Check your email",
           description: "We've sent you a confirmation link.",
         });
         setStep('payment');
-      } else if (data.session) {
+      } else if (data && data.session) {
         setStep('payment');
       }
     } catch (error: any) {

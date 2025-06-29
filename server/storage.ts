@@ -451,10 +451,7 @@ export class DatabaseStorage implements IStorage {
     if (image.filename !== undefined) updateData.filename = image.filename;
     if (image.originalName !== undefined) updateData.originalName = image.originalName;
     if (image.url !== undefined) updateData.url = image.url;
-    if (image.title !== undefined) updateData.title = image.title;
-    if (image.description !== undefined) updateData.description = image.description;
     if (image.altText !== undefined) updateData.altText = image.altText;
-    if (image.usageContext !== undefined) updateData.usageContext = image.usageContext;
     if (image.category !== undefined) updateData.category = image.category;
 
     const [updatedImage] = await db.update(appImages)

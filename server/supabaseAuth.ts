@@ -1,9 +1,9 @@
 import { createClient } from '@supabase/supabase-js';
 import type { RequestHandler } from 'express';
 
-const supabaseUrl = process.env.SUPABASE_URL || process.env.SUPABASE_DATABASE_URL?.replace('postgresql://', '').split('@')[1]?.split('/')[0] 
-  ? `https://${process.env.SUPABASE_DATABASE_URL.replace('postgresql://', '').split('@')[1].split('/')[0].split('.')[0]}.supabase.co`
-  : 'https://wakwpailldteitdgxina.supabase.co';
+const supabaseUrl = process.env.SUPABASE_URL || (process.env.SUPABASE_DATABASE_URL?.replace('postgresql://', '').split('@')[1]?.split('/')[0] 
+  ? `https://${process.env.SUPABASE_DATABASE_URL?.replace('postgresql://', '').split('@')[1].split('/')[0].split('.')[0]}.supabase.co`
+  : 'https://wakwpailldteitdgxina.supabase.co');
 
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
