@@ -122,8 +122,10 @@ export const vietnameseAttractions = [
 export const vietnameseFestivals = [
   {
     nameKey: "Tet Nguyen Dan",
+    startMonth: 1,
+    endMonth: 2,
     destinationId: 1, // Ho Chi Minh City
-    description: "Vietnamese New Year celebration, most important holiday",
+    descriptionKey: "Vietnamese New Year celebration, most important holiday",
     startDate: "January 29",
     endDate: "February 2",
     location: "Citywide celebrations",
@@ -134,8 +136,10 @@ export const vietnameseFestivals = [
   },
   {
     nameKey: "Mid-Autumn Festival",
+    startMonth: 9,
+    endMonth: 9,
     destinationId: 1, // Ho Chi Minh City
-    description: "Children's festival with lanterns and moon cake celebrations",
+    descriptionKey: "Children's festival with lanterns and moon cake celebrations",
     startDate: "September 17",
     endDate: "September 17",
     location: "Parks and family homes citywide",
@@ -146,8 +150,10 @@ export const vietnameseFestivals = [
   },
   {
     nameKey: "Hanoi Liberation Day",
+    startMonth: 10,
+    endMonth: 10,
     destinationId: 2, // Hanoi
-    description: "Commemoration of Hanoi's liberation from French colonial rule",
+    descriptionKey: "Commemoration of Hanoi's liberation from French colonial rule",
     startDate: "October 10",
     endDate: "October 10",
     location: "Ba Dinh Square and city center",
@@ -158,8 +164,10 @@ export const vietnameseFestivals = [
   },
   {
     nameKey: "Hoi An Lantern Festival",
+    startMonth: 1,
+    endMonth: 12,
     destinationId: 4, // Hoi An
-    description: "Monthly full moon festival with colorful lanterns",
+    descriptionKey: "Monthly full moon festival with colorful lanterns",
     startDate: "14th day of lunar month",
     endDate: "14th day of lunar month",
     location: "Hoi An Ancient Town",

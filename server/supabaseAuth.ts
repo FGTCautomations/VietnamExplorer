@@ -89,8 +89,8 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
       email: user.email || '',
       isAdmin: userProfile?.isAdmin || isAdminEmail,
       hasPaidAccess: userProfile?.hasPaidAccess || isAdminEmail,
-      stripeCustomerId: userProfile?.stripeCustomerId,
-      stripePaymentIntentId: userProfile?.stripePaymentIntentId,
+      stripeCustomerId: userProfile?.stripeCustomerId ?? undefined,
+      stripePaymentIntentId: userProfile?.stripePaymentIntentId ?? undefined,
       createdAt: userProfile?.createdAt || new Date(user.created_at)
     };
 
