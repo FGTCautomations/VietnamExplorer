@@ -244,29 +244,7 @@ export interface CreateAttractionForm {
   address?: string;
 }
 
-export interface CreateRestaurantForm {
-  nameKey: string;
-  destinationId: number;
-  rating: string;
-  priceRange: string;
-  address: string;
-  phone?: string;
-  description?: string;
-  specialties?: string;
-  ambiance?: string;
-  imageUrl?: string;
-}
-
-export interface CreateFestivalForm {
-  nameKey: string;
-  destinationId: number;
-  startDate: string;
-  endDate: string;
-  description?: string;
-  location?: string;
-  ticketPrice?: string;
-  duration?: string;
-}
+// Note: CreateRestaurantForm and other form interfaces are defined above to avoid duplicates
 
 // Error types
 export interface AppError extends Error {

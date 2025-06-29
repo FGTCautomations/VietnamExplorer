@@ -3,11 +3,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Star, Utensils, MapPin, ExternalLink } from "lucide-react";
-import { useQuery } from "@tanstack/react-query";
 import RestaurantModal from "./RestaurantModal";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
 import { useTranslation } from "@/lib/translationSystem";
 import { useDatabaseTranslation } from "@/lib/databaseTranslationService";
+import { useRestaurants } from "@/hooks/api/useRestaurants";
+import { Formatter } from "@/utils/formatting";
+import type { Restaurant } from "@/types";
 
 // Vietnamese street food data
 const mockStreetFood = [
@@ -53,11 +55,8 @@ export default function FoodTab() {
   const { t } = useTranslation();
   const { translateRestaurant } = useDatabaseTranslation();
 
-  // Fetch food images from API
-  const { data: foodImages = [] } = useQuery({
-    queryKey: ["/api/app-images", "food"],
-    retry: false,
-  });
+  // Use mock food images for now - will be replaced with proper API integration
+  const foodImages: any[] = [];
 
   // Get image URL for food item by ID
   const getFoodImageUrl = (foodId: number) => {
@@ -67,23 +66,20 @@ export default function FoodTab() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   // Fetch restaurants
-  const { data: allRestaurants = [], isLoading } = useQuery({
-    queryKey: ["/api/restaurants"],
-    retry: false,
-  });
+  const { data: allRestaurants = [], isLoading } = useRestaurants();
 
   // Get top 10 highest-rated restaurants based on Google ratings
   const topRestaurants = allRestaurants
-    .filter(restaurant => restaurant.rating && parseFloat(restaurant.rating) > 0)
-    .sort((a, b) => {
-      const getRatingScore = (restaurant) => {
-        return parseFloat(restaurant.rating) || 0;
+    .filter((restaurant: Restaurant) => restaurant.rating && parseFloat(String(restaurant.rating)) > 0)
+    .sort((a: Restaurant, b: Restaurant) => {
+      const getRatingScore = (restaurant: Restaurant) => {
+        return parseFloat(String(restaurant.rating || '0')) || 0;
       };
       return getRatingScore(b) - getRatingScore(a);
     })
     .slice(0, 10);
 
-  const getGoogleMapsUrl = (address) => {
+  const getGoogleMapsUrl = (address: string) => {
     if (!address) return null;
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
   };
