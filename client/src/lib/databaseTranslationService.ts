@@ -1,7 +1,7 @@
-import { translations, type Language } from './translationSystem';
+import { Language } from './translationSystem';
+import { translations } from './translationSystem';
 
-export interface DatabaseTranslation {
-  id: number;
+interface DatabaseTranslation {
   key: string;
   language: string;
   value: string;
@@ -28,40 +28,32 @@ class DatabaseTranslationService {
   }
 
   private async loadAllTranslations() {
-    const languages = ['en', 'vi', 'zh', 'es', 'fr'];
+    const languages: Language[] = ['en', 'vi', 'zh', 'es', 'fr'];
     
     for (const language of languages) {
       try {
         const response = await fetch(`/api/translations/${language}`);
-        if (!response.ok) {
-          throw new Error(`Failed to fetch ${language} translations`);
-        }
-        
-        const translationsData = await response.json();
-        const languageMap = new Map<string, string>();
-        
-        // Handle both object format and array format
-        if (Array.isArray(translationsData)) {
-          translationsData.forEach(translation => {
-            languageMap.set(translation.key, translation.value);
-          });
-        } else if (typeof translationsData === 'object') {
-          // Direct object format from API
-          Object.entries(translationsData).forEach(([key, value]) => {
+        if (response.ok) {
+          const data = await response.json();
+          const languageMap = new Map<string, string>();
+          
+          Object.entries(data).forEach(([key, value]) => {
             languageMap.set(key, value as string);
           });
-        }
         
-        this.cache.set(language, languageMap);
-        console.log(`Loaded ${languageMap.size} ${language} translations from database`);
-        
-        // Debug: Log some key translations to verify loading
-        if (language === 'en') {
-          console.log('Sample translations:', {
-            'travel.your_travel_period': languageMap.get('travel.your_travel_period'),
-            'destinations.all': languageMap.get('destinations.all'),
-            'nav.destinations': languageMap.get('nav.destinations')
-          });
+          this.cache.set(language, languageMap);
+          console.log(`Loaded ${languageMap.size} ${language} translations from database`);
+          
+          // Debug: Log some key translations to verify loading
+          if (language === 'en') {
+            console.log('Sample translations:', {
+              'travel.your_travel_period': languageMap.get('travel.your_travel_period'),
+              'destinations.all': languageMap.get('destinations.all'),
+              'nav.destinations': languageMap.get('nav.destinations')
+            });
+          }
+        } else {
+          console.error(`Failed to load ${language} translations:`, response.status);
         }
       } catch (error) {
         console.error(`Error loading ${language} translations:`, error);
@@ -122,39 +114,19 @@ class DatabaseTranslationService {
           });
           
           this.cache.set(language, languageMap);
+          console.log(`Refreshed ${languageMap.size} ${language} translations`);
         }
       } catch (error) {
         console.error(`Error refreshing ${language} translations:`, error);
       }
     } else {
+      // Refresh all languages
       await this.loadAllTranslations();
     }
   }
 
-  hasTranslation(key: string, language: Language): boolean {
-    const languageMap = this.cache.get(language);
-    return languageMap ? languageMap.has(key) : false;
-  }
-
-  getAllTranslations(language: Language): Map<string, string> {
+  getLanguageTranslations(language: string): Map<string, string> {
     return this.cache.get(language) || new Map();
-  }
-
-  getCachedTranslation(key: string, language: Language): string | null {
-    const languageMap = this.cache.get(language);
-    if (languageMap && languageMap.has(key)) {
-      return languageMap.get(key)!;
-    }
-    
-    // Try fallback to English if available
-    if (language !== 'en') {
-      const englishMap = this.cache.get('en');
-      if (englishMap && englishMap.has(key)) {
-        return englishMap.get(key)!;
-      }
-    }
-    
-    return null;
   }
 }
 

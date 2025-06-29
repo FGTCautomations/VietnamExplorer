@@ -865,11 +865,17 @@ class TranslationService {
   }
 
   translate(key: string, fallback?: string): string {
-    // Always prioritize database translations when the service is ready
-    if (this.translationsReady) {
-      const dbTranslation = databaseTranslationService.getCachedTranslation(key, this.currentLanguage);
-      if (dbTranslation) {
-        return dbTranslation;
+    // Always check database translations first, regardless of ready state
+    const dbTranslation = databaseTranslationService.getCachedTranslation(key, this.currentLanguage);
+    if (dbTranslation) {
+      return dbTranslation;
+    }
+
+    // Try English from database as fallback
+    if (this.currentLanguage !== 'en') {
+      const dbEnglishTranslation = databaseTranslationService.getCachedTranslation(key, 'en');
+      if (dbEnglishTranslation) {
+        return dbEnglishTranslation;
       }
     }
 
