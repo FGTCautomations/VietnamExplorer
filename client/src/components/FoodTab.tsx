@@ -6,7 +6,6 @@ import { Star, Utensils, MapPin, ExternalLink } from "lucide-react";
 import RestaurantModal from "./RestaurantModal";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
 import { useTranslation } from "@/lib/translationSystem";
-import { useDatabaseTranslation } from "@/lib/databaseTranslationService";
 import { useRestaurants } from "@/hooks/api/useRestaurants";
 import { Formatter } from "@/utils/formatting";
 import type { Restaurant } from "@/types";
@@ -53,7 +52,6 @@ const mockStreetFood = [
 export default function FoodTab() {
   const [selectedRestaurant, setSelectedRestaurant] = useState<any>(null);
   const { t } = useTranslation();
-  const { translateRestaurant } = useDatabaseTranslation();
 
   // Use mock food images for now - will be replaced with proper API integration
   const foodImages: any[] = [];

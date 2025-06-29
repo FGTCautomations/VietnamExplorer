@@ -1231,6 +1231,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Translation API endpoints for database-based translations
+  app.get('/api/translations/:language', async (req, res) => {
+    try {
+      const { language } = req.params;
+      const translations = await storage.getTranslations(language);
+      res.json(translations);
+    } catch (error) {
+      console.error('Error fetching translations:', error);
+      res.status(500).json({ message: 'Failed to fetch translations' });
+    }
+  });
+
+  app.get('/api/translations/:language/:category', async (req, res) => {
+    try {
+      const { language, category } = req.params;
+      const translations = await storage.getTranslationsByCategory(language, category);
+      res.json(translations);
+    } catch (error) {
+      console.error('Error fetching translations by category:', error);
+      res.status(500).json({ message: 'Failed to fetch translations' });
+    }
+  });
+
   // Restaurant CRUD routes for tab-based management
   app.get('/api/restaurants', async (req, res) => {
     try {

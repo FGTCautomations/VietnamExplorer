@@ -1,5 +1,5 @@
 import React from "react";
-import { supabaseTranslationService } from './supabaseTranslationService';
+import { databaseTranslationService } from './databaseTranslationService';
 
 export type Language = 'en' | 'vi' | 'zh' | 'es' | 'fr';
 
@@ -831,7 +831,7 @@ class TranslationService {
     // Initialize Supabase translation service
     if (!this.initialized) {
       try {
-        await supabaseTranslationService.initialize();
+        await databaseTranslationService.initialize();
         console.log('Translation service connected to Supabase');
         this.initialized = true;
       } catch (error) {
@@ -875,9 +875,9 @@ class TranslationService {
 
     if (this.isSupabaseEnabled) {
       try {
-        return await supabaseTranslationService.getTranslation(key, this.currentLanguage);
+        return await databaseTranslationService.translate(key, this.currentLanguage);
       } catch (error) {
-        console.warn(`Supabase translation failed for key: ${key}`, error);
+        console.warn(`Database translation failed for key: ${key}`, error);
         // Fall back to local translations
       }
     }

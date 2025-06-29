@@ -8,13 +8,11 @@ import { useLocation } from "wouter";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
 import { getDestinationImageUrl } from "@/lib/imageUrls";
 import { useTranslation } from "@/lib/translationSystem";
-import { useDatabaseTranslation } from "@/lib/databaseTranslationService";
 
 export default function DestinationsTab() {
   const [searchQuery, setSearchQuery] = useState("");
   const [, setLocation] = useLocation();
   const { t } = useTranslation();
-  const { translateDestination } = useDatabaseTranslation();
 
   // Fetch destinations
   const { data: destinations = [], isLoading } = useQuery({
