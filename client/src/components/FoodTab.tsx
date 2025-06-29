@@ -84,13 +84,13 @@ export default function FoodTab() {
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
   };
 
-  const handleRestaurantClick = (restaurant) => {
+  const handleRestaurantClick = (restaurant: Restaurant) => {
     setSelectedRestaurant(restaurant);
     setIsModalOpen(true);
   };
 
-  const getRatingDisplay = (restaurant) => {
-    const rating = parseFloat(restaurant.rating);
+  const getRatingDisplay = (restaurant: Restaurant) => {
+    const rating = Formatter.rating(restaurant.rating);
     
     if (rating && rating > 0) {
       return `${rating}/5`;
@@ -181,8 +181,8 @@ export default function FoodTab() {
                   )}
                 </div>
                 <p className="text-xs text-gray-600 mb-2">{translateRestaurant(restaurant).translatedDescription}</p>
-                <Badge className={`text-xs ${getCategoryColor(restaurant.category)}`}>
-                  {t(`restaurant.category.${restaurant.category.toLowerCase().replace(' ', '_')}`)}
+                <Badge className={`text-xs ${getCategoryColor('Vietnamese')}`}>
+                  {t('restaurant.category.vietnamese')}
                 </Badge>
               </div>
             ))}
