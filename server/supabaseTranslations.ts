@@ -1,18 +1,6 @@
-import { createClient } from '@supabase/supabase-js';
-
-const supabaseUrl = process.env.SUPABASE_URL || 'https://wakwpailldteitdgxina.supabase.co';
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
-
-if (!supabaseServiceKey) {
-  throw new Error('Missing SUPABASE_SERVICE_ROLE_KEY or SUPABASE_ANON_KEY environment variable');
-}
-
-const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey, {
-  auth: {
-    autoRefreshToken: false,
-    persistSession: false
-  }
-});
+import { db } from './db';
+import { translations } from '../shared/schema';
+import { eq, and } from 'drizzle-orm';
 
 export interface SupabaseTranslation {
   id: number;
@@ -26,79 +14,97 @@ export interface SupabaseTranslation {
 
 class SupabaseTranslationService {
   async createTranslationsTable() {
-    const { error } = await supabaseAdmin.rpc('create_translations_table');
-    if (error && !error.message.includes('already exists')) {
-      console.error('Error creating translations table:', error);
-      throw error;
-    }
+    // Table already exists in Supabase
+    return Promise.resolve();
   }
 
   async getAllTranslations(language: string): Promise<SupabaseTranslation[]> {
-    const { data, error } = await supabaseAdmin
-      .from('translations')
-      .select('*')
-      .eq('language', language)
-      .order('key');
-
-    if (error) {
+    try {
+      const result = await db.select().from(translations).where(eq(translations.language, language));
+      
+      return result.map(row => ({
+        id: row.id,
+        key: row.key,
+        language: row.language,
+        value: row.value,
+        category: row.category || 'ui',
+        created_at: row.createdAt?.toISOString() || new Date().toISOString(),
+      }));
+    } catch (error) {
       console.error(`Error fetching ${language} translations:`, error);
       throw error;
     }
-
-    return data || [];
   }
 
   async getTranslation(key: string, language: string): Promise<SupabaseTranslation | null> {
-    const { data, error } = await supabaseAdmin
-      .from('translations')
-      .select('*')
-      .eq('key', key)
-      .eq('language', language)
-      .single();
-
-    if (error && error.code !== 'PGRST116') {
+    try {
+      const result = await db.select().from(translations).where(
+        and(eq(translations.key, key), eq(translations.language, language))
+      );
+      
+      if (result.length === 0) {
+        return null;
+      }
+      
+      const row = result[0];
+      return {
+        id: row.id,
+        key: row.key,
+        language: row.language,
+        value: row.value,
+        category: row.category || 'ui',
+        created_at: row.createdAt?.toISOString() || new Date().toISOString(),
+      };
+    } catch (error) {
       console.error(`Error fetching translation ${key}:`, error);
-      throw error;
+      return null;
     }
-
-    return data || null;
   }
 
   async createTranslation(key: string, language: string, value: string, category: string = 'ui'): Promise<SupabaseTranslation> {
-    const { data, error } = await supabaseAdmin
-      .from('translations')
-      .insert({
+    try {
+      const result = await db.insert(translations).values({
         key,
         language,
         value,
         category
-      })
-      .select()
-      .single();
+      }).returning();
 
-    if (error) {
+      const row = result[0];
+      return {
+        id: row.id,
+        key: row.key,
+        language: row.language,
+        value: row.value,
+        category: row.category || 'ui',
+        created_at: row.createdAt?.toISOString() || new Date().toISOString(),
+      };
+    } catch (error) {
       console.error('Error creating translation:', error);
       throw error;
     }
-
-    return data;
   }
 
   async updateTranslation(key: string, language: string, value: string): Promise<SupabaseTranslation> {
-    const { data, error } = await supabaseAdmin
-      .from('translations')
-      .update({ value })
-      .eq('key', key)
-      .eq('language', language)
-      .select()
-      .single();
+    try {
+      const result = await db.update(translations)
+        .set({ value })
+        .where(and(eq(translations.key, key), eq(translations.language, language)))
+        .returning();
 
-    if (error) {
+      const row = result[0];
+      return {
+        id: row.id,
+        key: row.key,
+        language: row.language,
+        value: row.value,
+        category: row.category || 'ui',
+        created_at: row.createdAt?.toISOString() || new Date().toISOString(),
+      };
+    } catch (error) {
       console.error('Error updating translation:', error);
       throw error;
     }
-
-    return data;
   }
 
   async deleteTranslation(key: string, language: string): Promise<void> {
