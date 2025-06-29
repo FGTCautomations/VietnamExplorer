@@ -37,6 +37,23 @@ export interface AuthUser {
   createdAt: Date;
 }
 
+// Extend Express Request interface to include user properties
+declare global {
+  namespace Express {
+    interface User {
+      id?: string;
+      email?: string;
+      isAdmin?: boolean;
+      hasPaidAccess?: boolean;
+      stripeCustomerId?: string;
+      stripePaymentIntentId?: string;
+      loginCode?: string;
+      loginCodeExpiry?: Date;
+      createdAt?: Date;
+    }
+  }
+}
+
 export const isAuthenticated: RequestHandler = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;

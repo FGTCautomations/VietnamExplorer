@@ -28,34 +28,37 @@ export const vietnameseRestaurants = [
   },
   {
     nameKey: "Bun Cha Hanoi",
+    category: "Vietnamese",
     destinationId: 2, // Hanoi
-    rating: 4.4,
+    rating: "4.4",
     priceRange: "40,000 - 90,000 VND",
     address: "67 Hang Quat, Hoan Kiem, Hanoi",
     phone: "+84 24 3828 9506",
-    description: "Authentic Hanoi-style bun cha grilled pork with noodles",
+    descriptionKey: "Authentic Hanoi-style bun cha grilled pork with noodles",
     specialties: "Bun Cha, Nem Ran, Vietnamese Herbs",
     ambiance: "Traditional Hanoi street food stall atmosphere"
   },
   {
     nameKey: "Green Dragon Water Puppet Theatre Restaurant",
+    category: "Vietnamese",
     destinationId: 2, // Hanoi
-    rating: 4.1,
+    rating: "4.1",
     priceRange: "200,000 - 400,000 VND",
     address: "57B Dinh Tien Hoang, Hoan Kiem, Hanoi",
     phone: "+84 24 3824 9494",
-    description: "Fine dining with traditional water puppet shows",
+    descriptionKey: "Fine dining with traditional water puppet shows",
     specialties: "Imperial Vietnamese Cuisine, Set Menus",
     ambiance: "Cultural dining experience with traditional performances"
   },
   {
     nameKey: "Cao Lau Thanh",
+    category: "Vietnamese",
     destinationId: 4, // Hoi An
-    rating: 4.5,
+    rating: "4.5",
     priceRange: "25,000 - 60,000 VND",
     address: "26 Thai Phien, Hoi An Ancient Town",
     phone: "+84 235 3861 366",
-    description: "Authentic Hoi An cao lau noodles made with local well water",
+    descriptionKey: "Authentic Hoi An cao lau noodles made with local well water",
     specialties: "Cao Lau, White Rose Dumplings, Hoi An Specialties",
     ambiance: "Family-run restaurant in ancient town setting"
   }
@@ -65,8 +68,9 @@ export const vietnameseRestaurants = [
 export const vietnameseAttractions = [
   {
     nameKey: "Jade Emperor Pagoda",
+    category: "Temple",
     destinationId: 1, // Ho Chi Minh City
-    description: "Ancient Taoist temple filled with statues and incense smoke",
+    descriptionKey: "Ancient Taoist temple filled with statues and incense smoke",
     ticketPrice: "Free",
     openingHours: "Daily 6:00 AM - 6:00 PM",
     address: "73 Mai Thi Luu, District 1, Ho Chi Minh City",
@@ -74,8 +78,9 @@ export const vietnameseAttractions = [
   },
   {
     nameKey: "Cu Chi Tunnels",
+    category: "Historical",
     destinationId: 1, // Ho Chi Minh City
-    description: "Underground tunnel network used during Vietnam War",
+    descriptionKey: "Underground tunnel network used during Vietnam War",
     ticketPrice: "110,000 VND",
     openingHours: "Daily 7:00 AM - 5:00 PM",
     address: "Phu Hiep Commune, Cu Chi District, Ho Chi Minh City",
@@ -83,8 +88,9 @@ export const vietnameseAttractions = [
   },
   {
     nameKey: "Temple of Literature",
+    category: "Temple",
     destinationId: 2, // Hanoi
-    description: "Vietnam's first university, dedicated to Confucius and literature",
+    descriptionKey: "Vietnam's first university, dedicated to Confucius and literature",
     ticketPrice: "30,000 VND",
     openingHours: "Daily 8:00 AM - 5:00 PM",
     address: "58 Quoc Tu Giam, Dong Da, Hanoi",
@@ -92,8 +98,9 @@ export const vietnameseAttractions = [
   },
   {
     nameKey: "One Pillar Pagoda",
+    category: "Temple",
     destinationId: 2, // Hanoi
-    description: "Historic Buddhist temple built to resemble lotus blossom",
+    descriptionKey: "Historic Buddhist temple built to resemble lotus blossom",
     ticketPrice: "Free",
     openingHours: "Daily 8:00 AM - 5:00 PM",
     address: "Chua Mot Cot, Ba Dinh, Hanoi",
@@ -101,8 +108,9 @@ export const vietnameseAttractions = [
   },
   {
     nameKey: "Japanese Covered Bridge",
+    category: "Historical",
     destinationId: 4, // Hoi An
-    description: "400-year-old bridge connecting Japanese and Chinese quarters",
+    descriptionKey: "400-year-old bridge connecting Japanese and Chinese quarters",
     ticketPrice: "120,000 VND (Old Town ticket)",
     openingHours: "Daily 24 hours",
     address: "Chua Cau, Hoi An Ancient Town",
