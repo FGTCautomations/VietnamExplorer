@@ -127,17 +127,22 @@ class DatabaseTranslationService {
   getCachedTranslation(key: string, language: Language): string | null {
     const languageMap = this.cache.get(language);
     if (languageMap && languageMap.has(key)) {
-      return languageMap.get(key)!;
+      const translation = languageMap.get(key)!;
+      console.log(`Found database translation for ${key} (${language}): ${translation}`);
+      return translation;
     }
     
     // Try fallback to English if available
     if (language !== 'en') {
       const englishMap = this.cache.get('en');
       if (englishMap && englishMap.has(key)) {
-        return englishMap.get(key)!;
+        const translation = englishMap.get(key)!;
+        console.log(`Found English fallback for ${key}: ${translation}`);
+        return translation;
       }
     }
     
+    console.log(`No database translation found for ${key} (${language})`);
     return null;
   }
 }

@@ -832,8 +832,14 @@ class TranslationService {
     if (!this.initialized) {
       try {
         await databaseTranslationService.initialize();
-        console.log('Translation service connected to Supabase');
+        // Wait a bit to ensure translations are loaded
+        await new Promise(resolve => setTimeout(resolve, 100));
+        this.isSupabaseEnabled = true;
         this.initialized = true;
+        console.log('Translation service connected to Supabase');
+        
+        // Trigger re-render of components that use translations
+        window.dispatchEvent(new CustomEvent('translationsLoaded'));
       } catch (error) {
         console.warn('Failed to connect to Supabase, using local translations:', error);
         this.isSupabaseEnabled = false;
@@ -853,15 +859,13 @@ class TranslationService {
   }
 
   translate(key: string, fallback?: string): string {
-    // First check if database service has the translation
-    if (this.initialized && this.isSupabaseEnabled) {
-      const dbTranslation = databaseTranslationService.getCachedTranslation(key, this.currentLanguage);
-      if (dbTranslation) {
-        return dbTranslation;
-      }
+    // Always try database translations first if available
+    const dbTranslation = databaseTranslationService.getCachedTranslation(key, this.currentLanguage);
+    if (dbTranslation) {
+      return dbTranslation;
     }
 
-    // Fall back to local translations
+    // Fall back to local translations only if database doesn't have the key
     const translationObj = translations[key as keyof typeof translations];
     if (translationObj && translationObj[this.currentLanguage]) {
       return translationObj[this.currentLanguage];
@@ -902,6 +906,7 @@ export function useTranslation() {
   const [language, setLanguageState] = React.useState<Language>(
     translationService.getCurrentLanguage()
   );
+  const [translationsLoaded, setTranslationsLoaded] = React.useState(false);
 
   React.useEffect(() => {
     translationService.initializeLanguage();
@@ -911,9 +916,16 @@ export function useTranslation() {
       setLanguageState(event.detail.language);
     };
 
+    const handleTranslationsLoaded = () => {
+      setTranslationsLoaded(true);
+    };
+
     window.addEventListener('languageChange', handleLanguageChange as EventListener);
+    window.addEventListener('translationsLoaded', handleTranslationsLoaded as EventListener);
+    
     return () => {
       window.removeEventListener('languageChange', handleLanguageChange as EventListener);
+      window.removeEventListener('translationsLoaded', handleTranslationsLoaded as EventListener);
     };
   }, []);
 
@@ -922,9 +934,9 @@ export function useTranslation() {
     setLanguageState(newLanguage);
   };
 
-  const t = (key: string, fallback?: string): string => {
+  const t = React.useCallback((key: string, fallback?: string): string => {
     return translationService.translate(key, fallback);
-  };
+  }, [language, translationsLoaded]);
 
   return {
     language,
