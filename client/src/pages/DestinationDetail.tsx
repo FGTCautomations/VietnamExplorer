@@ -14,7 +14,7 @@ import { getDestinationImageUrl } from "@/lib/imageUrls";
 import { Footer } from "@/components/Footer";
 import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
 import { useTranslation } from "@/lib/translationSystem";
-import { useDatabaseTranslation } from "@/lib/databaseTranslationService";
+
 
 const getMonthName = (month: number): string => {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
