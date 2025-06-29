@@ -293,7 +293,7 @@ function AttractionsManagement() {
   const { toast } = useToast();
   const { t } = useTranslation();
   
-  const { data: destinations = [] } = useQuery({
+  const { data: destinations = [] } = useQuery<any[]>({
     queryKey: ['/api/destinations'],
   });
 
@@ -492,11 +492,11 @@ function RestaurantsManagement() {
   const { toast } = useToast();
   const { t } = useTranslation();
   
-  const { data: destinations = [] } = useQuery({
+  const { data: destinations = [] } = useQuery<any[]>({
     queryKey: ['/api/destinations'],
   });
 
-  const { data: restaurants = [] } = useQuery({
+  const { data: restaurants = [] } = useQuery<any[]>({
     queryKey: ['/api/restaurants'],
     select: (data: any[]) => selectedDestination 
       ? data.filter(r => r.destinationId === parseInt(selectedDestination))
