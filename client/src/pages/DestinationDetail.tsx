@@ -26,7 +26,7 @@ export default function DestinationDetail() {
   const [, setLocation] = useLocation();
   const slug = params?.slug;
   const { t } = useTranslation();
-  const { translateDestination, translateAttraction, translateRestaurant, translateFestival } = useDatabaseTranslation();
+
   
   // Modal state
   const [selectedFestival, setSelectedFestival] = useState<any>(null);

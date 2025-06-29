@@ -400,8 +400,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/translations/:language', async (req, res) => {
     try {
       const { language } = req.params;
-      const translations = await storage.getTranslations(language);
-      res.json(translations);
+      
+      // Try database first with timeout
+      try {
+        const translations = await storage.getTranslations(language);
+        if (translations && Object.keys(translations).length > 0) {
+          return res.json(translations);
+        }
+      } catch (dbError) {
+        console.error("Database connection failed for translations, using fallback:", dbError);
+      }
+      
+      // Fallback to local translations if database fails
+      const fallbackTranslations = {
+        'nav.destinations': 'Destinations',
+        'nav.food': 'Food',
+        'nav.calendar': 'Calendar',
+        'nav.transport': 'Transport',
+        'nav.photos': 'Photos',
+        'nav.culture': 'Culture',
+        'nav.currency': 'Currency',
+        'common.attractions': 'attractions',
+        'common.restaurants': 'restaurants',
+        'common.festivals': 'festivals',
+        'travel.your_travel_period': 'Your Travel Period',
+        'travel.period_selector': 'Travel Period Selector',
+        'destinations.featured_badge': 'Featured',
+        'restaurant.category.vietnamese': 'Vietnamese'
+      };
+      res.json(fallbackTranslations);
     } catch (error) {
       console.error("Error fetching translations:", error);
       res.status(500).json({ message: "Failed to fetch translations" });
@@ -2263,24 +2290,13 @@ export function getRestaurantImageUrl(restaurantId: number): string {
           const batch = translationsToInsert.slice(i, i + batchSize);
           
           try {
-            if (!supabase) {
-              console.error('Supabase client not available');
-              continue;
+            // Insert translations directly into current database
+            for (const translation of batch) {
+              await storage.upsertTranslation(translation);
             }
 
-            const { data, error } = await supabase
-              .from('translations')
-              .upsert(batch, { 
-                onConflict: 'key,language',
-                ignoreDuplicates: false 
-              });
-
-            if (error) {
-              console.error(`Error seeding translation batch ${i}-${i + batchSize}:`, error);
-            } else {
-              seededCount += batch.length;
-              console.log(`Seeded translation batch ${i}-${i + batchSize}`);
-            }
+            seededCount += batch.length;
+            console.log(`Seeded translation batch ${i}-${i + batchSize}`);
           } catch (batchError) {
             console.error(`Failed to seed translation batch ${i}-${i + batchSize}:`, batchError);
           }

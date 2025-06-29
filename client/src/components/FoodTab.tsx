@@ -178,7 +178,7 @@ export default function FoodTab() {
                     </div>
                   )}
                 </div>
-                <p className="text-xs text-gray-600 mb-2">{restaurant.descriptionKey}</p>
+                <p className="text-xs text-gray-600 mb-2">{restaurant.description}</p>
                 <Badge className={`text-xs ${getCategoryColor('Vietnamese')}`}>
                   {t('restaurant.category.vietnamese')}
                 </Badge>
