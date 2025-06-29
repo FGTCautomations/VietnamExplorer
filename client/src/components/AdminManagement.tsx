@@ -129,7 +129,7 @@ function DestinationsManagement() {
     isFeatured: false,
   });
 
-  const { data: destinations = [], isLoading } = useQuery({
+  const { data: destinations = [], isLoading } = useQuery<any[]>({
     queryKey: ['/api/destinations'],
   });
 
@@ -297,7 +297,7 @@ function AttractionsManagement() {
     queryKey: ['/api/destinations'],
   });
 
-  const { data: attractions = [] } = useQuery({
+  const { data: attractions = [] } = useQuery<any[]>({
     queryKey: ['/api/destinations', selectedDestination, 'attractions'],
     enabled: !!selectedDestination,
   });
@@ -490,6 +490,7 @@ function RestaurantsManagement() {
 
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const { t } = useTranslation();
   
   const { data: destinations = [] } = useQuery({
     queryKey: ['/api/destinations'],
@@ -750,8 +751,9 @@ function TranslationsManagement() {
 
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const { t } = useTranslation();
 
-  const { data: translations = [] } = useQuery({
+  const { data: translations = [] } = useQuery<any[]>({
     queryKey: ['/api/translations', selectedLanguage],
   });
 
