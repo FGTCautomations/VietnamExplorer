@@ -908,18 +908,24 @@ export function useTranslation() {
   const [language, setLanguageState] = React.useState<Language>(
     translationService.getCurrentLanguage()
   );
-  const [translationsLoaded, setTranslationsLoaded] = React.useState(false);
+  const [, forceUpdate] = React.useState({});
 
   React.useEffect(() => {
-    translationService.initializeLanguage();
-    setLanguageState(translationService.getCurrentLanguage());
+    // Wait for translations to be ready before initializing
+    const initializeTranslations = async () => {
+      await translationService.initializeLanguage();
+      setLanguageState(translationService.getCurrentLanguage());
+      forceUpdate({}); // Force re-render after translations are loaded
+    };
+    
+    initializeTranslations();
 
     const handleLanguageChange = (event: CustomEvent) => {
       setLanguageState(event.detail.language);
     };
 
     const handleTranslationsLoaded = () => {
-      setTranslationsLoaded(true);
+      forceUpdate({}); // Force re-render when translations are loaded
     };
 
     window.addEventListener('languageChange', handleLanguageChange as EventListener);
@@ -936,9 +942,9 @@ export function useTranslation() {
     setLanguageState(newLanguage);
   };
 
-  const t = React.useCallback((key: string, fallback?: string): string => {
+  const t = (key: string, fallback?: string): string => {
     return translationService.translate(key, fallback);
-  }, [language, translationsLoaded]);
+  };
 
   return {
     language,
