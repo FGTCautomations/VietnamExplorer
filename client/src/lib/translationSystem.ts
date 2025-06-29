@@ -815,15 +815,30 @@ export const translations = {
 
 class TranslationService {
   private currentLanguage: Language = 'en';
+  private isSupabaseEnabled = true;
+  private initialized = false;
 
   constructor() {
     this.initializeLanguage();
   }
 
-  initializeLanguage(): void {
+  async initializeLanguage(): Promise<void> {
     const savedLanguage = localStorage.getItem('leo-travel-language') as Language;
     if (savedLanguage && ['en', 'vi', 'zh', 'es', 'fr'].includes(savedLanguage)) {
       this.currentLanguage = savedLanguage;
+    }
+
+    // Initialize Supabase translation service
+    if (!this.initialized) {
+      try {
+        await supabaseTranslationService.initialize();
+        console.log('Translation service connected to Supabase');
+        this.initialized = true;
+      } catch (error) {
+        console.warn('Failed to connect to Supabase, using local translations:', error);
+        this.isSupabaseEnabled = false;
+        this.initialized = true;
+      }
     }
   }
 
@@ -838,6 +853,7 @@ class TranslationService {
   }
 
   translate(key: string, fallback?: string): string {
+    // For synchronous calls, use local translations
     const translationObj = translations[key as keyof typeof translations];
     if (translationObj && translationObj[this.currentLanguage]) {
       return translationObj[this.currentLanguage];
@@ -850,6 +866,24 @@ class TranslationService {
     
     // Return fallback or key
     return fallback || key;
+  }
+
+  async translateAsync(key: string, fallback?: string): Promise<string> {
+    if (!this.initialized) {
+      await this.initializeLanguage();
+    }
+
+    if (this.isSupabaseEnabled) {
+      try {
+        return await supabaseTranslationService.getTranslation(key, this.currentLanguage);
+      } catch (error) {
+        console.warn(`Supabase translation failed for key: ${key}`, error);
+        // Fall back to local translations
+      }
+    }
+
+    // Local translation fallback
+    return this.translate(key, fallback);
   }
 }
 

@@ -150,6 +150,10 @@ class SupabaseTranslationService {
 
   async updateTranslation(key: string, language: Language, value: string): Promise<void> {
     try {
+      if (!supabase) {
+        throw new Error('Supabase client not available');
+      }
+
       const { error } = await supabase
         .from('translations')
         .update({ value, updated_at: new Date().toISOString() })
@@ -175,6 +179,10 @@ class SupabaseTranslationService {
 
   async deleteTranslation(key: string, language: Language): Promise<void> {
     try {
+      if (!supabase) {
+        throw new Error('Supabase client not available');
+      }
+
       const { error } = await supabase
         .from('translations')
         .delete()
@@ -206,6 +214,10 @@ class SupabaseTranslationService {
     category?: string;
   }>): Promise<void> {
     try {
+      if (!supabase) {
+        throw new Error('Supabase client not available');
+      }
+
       const { error } = await supabase
         .from('translations')
         .insert(translationsData);
@@ -239,6 +251,11 @@ class SupabaseTranslationService {
 
   async getTranslationsByCategory(language: Language, category: string): Promise<Map<string, string>> {
     try {
+      if (!supabase) {
+        console.error('Supabase client not available for category translations');
+        return new Map();
+      }
+
       const { data, error } = await supabase
         .from('translations')
         .select('key, value')
@@ -264,6 +281,11 @@ class SupabaseTranslationService {
 
   async getAllTranslationKeys(): Promise<string[]> {
     try {
+      if (!supabase) {
+        console.error('Supabase client not available for translation keys');
+        return [];
+      }
+
       const { data, error } = await supabase
         .from('translations')
         .select('key')
@@ -315,6 +337,11 @@ class SupabaseTranslationService {
     for (let i = 0; i < translationsToSeed.length; i += batchSize) {
       const batch = translationsToSeed.slice(i, i + batchSize);
       try {
+        if (!supabase) {
+          console.error('Supabase client not available for seeding batch');
+          continue;
+        }
+
         const { error } = await supabase
           .from('translations')
           .upsert(batch, { 
