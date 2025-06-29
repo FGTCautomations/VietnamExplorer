@@ -2240,6 +2240,11 @@ export function getRestaurantImageUrl(restaurantId: number): string {
           const batch = translationsToInsert.slice(i, i + batchSize);
           
           try {
+            if (!supabase) {
+              console.error('Supabase client not available');
+              continue;
+            }
+
             const { data, error } = await supabase
               .from('translations')
               .upsert(batch, { 
@@ -2299,9 +2304,9 @@ export function getRestaurantImageUrl(restaurantId: number): string {
         return res.status(500).json({ message: `Failed to fetch ${language} translation keys` });
       }
 
-      const allKeys = englishKeys?.map(row => row.key) || [];
-      const existingKeys = new Set(languageKeys?.map(row => row.key) || []);
-      const missingKeys = allKeys.filter(key => !existingKeys.has(key));
+      const allKeys = englishKeys?.map((row: any) => row.key) || [];
+      const existingKeys = new Set(languageKeys?.map((row: any) => row.key) || []);
+      const missingKeys = allKeys.filter((key: any) => !existingKeys.has(key));
       
       res.json({ 
         language, 
