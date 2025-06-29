@@ -38,13 +38,7 @@ export function useCreateDestination() {
   
   return useMutation({
     mutationFn: async (data: CreateDestinationForm) => {
-      return apiRequest(API_ENDPOINTS.destinations.list, {
-        method: 'POST',
-        body: JSON.stringify(data),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
+      return apiRequest(API_ENDPOINTS.destinations.list, 'POST', data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [API_ENDPOINTS.destinations.list] });
@@ -58,13 +52,7 @@ export function useUpdateDestination() {
   
   return useMutation({
     mutationFn: async ({ id, data }: { id: number; data: Partial<CreateDestinationForm> }) => {
-      return apiRequest(API_ENDPOINTS.destinations.byId(id), {
-        method: 'PATCH',
-        body: JSON.stringify(data),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
+      return apiRequest(API_ENDPOINTS.destinations.byId(id), 'PATCH', data);
     },
     onSuccess: (_, { id }) => {
       queryClient.invalidateQueries({ queryKey: [API_ENDPOINTS.destinations.list] });
@@ -79,9 +67,7 @@ export function useDeleteDestination() {
   
   return useMutation({
     mutationFn: async (id: number) => {
-      return apiRequest(API_ENDPOINTS.destinations.byId(id), {
-        method: 'DELETE',
-      });
+      return apiRequest(API_ENDPOINTS.destinations.byId(id), 'DELETE');
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [API_ENDPOINTS.destinations.list] });
