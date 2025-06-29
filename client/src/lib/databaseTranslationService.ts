@@ -13,10 +13,9 @@ class DatabaseTranslationService {
   private isInitialized = false;
 
   async initialize() {
-    if (this.isInitialized) return;
-    
     try {
       console.log('Initializing database translation service...');
+      this.cache.clear(); // Clear cache to force fresh load
       await this.loadAllTranslations();
       this.isInitialized = true;
       console.log('Database translation service initialized successfully');
@@ -55,6 +54,15 @@ class DatabaseTranslationService {
         
         this.cache.set(language, languageMap);
         console.log(`Loaded ${languageMap.size} ${language} translations from database`);
+        
+        // Debug: Log some key translations to verify loading
+        if (language === 'en') {
+          console.log('Sample translations:', {
+            'travel.your_travel_period': languageMap.get('travel.your_travel_period'),
+            'destinations.all': languageMap.get('destinations.all'),
+            'nav.destinations': languageMap.get('nav.destinations')
+          });
+        }
       } catch (error) {
         console.error(`Error loading ${language} translations:`, error);
       }
@@ -127,22 +135,17 @@ class DatabaseTranslationService {
   getCachedTranslation(key: string, language: Language): string | null {
     const languageMap = this.cache.get(language);
     if (languageMap && languageMap.has(key)) {
-      const translation = languageMap.get(key)!;
-      console.log(`Found database translation for ${key} (${language}): ${translation}`);
-      return translation;
+      return languageMap.get(key)!;
     }
     
     // Try fallback to English if available
     if (language !== 'en') {
       const englishMap = this.cache.get('en');
       if (englishMap && englishMap.has(key)) {
-        const translation = englishMap.get(key)!;
-        console.log(`Found English fallback for ${key}: ${translation}`);
-        return translation;
+        return englishMap.get(key)!;
       }
     }
     
-    console.log(`No database translation found for ${key} (${language})`);
     return null;
   }
 }

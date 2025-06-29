@@ -817,6 +817,7 @@ class TranslationService {
   private currentLanguage: Language = 'en';
   private isSupabaseEnabled = true;
   private initialized = false;
+  private translationsReady = false;
 
   constructor() {
     this.initializeLanguage();
@@ -832,10 +833,9 @@ class TranslationService {
     if (!this.initialized) {
       try {
         await databaseTranslationService.initialize();
-        // Wait a bit to ensure translations are loaded
-        await new Promise(resolve => setTimeout(resolve, 100));
         this.isSupabaseEnabled = true;
         this.initialized = true;
+        this.translationsReady = true;
         console.log('Translation service connected to Supabase');
         
         // Trigger re-render of components that use translations
@@ -859,10 +859,12 @@ class TranslationService {
   }
 
   translate(key: string, fallback?: string): string {
-    // Always try database translations first if available
-    const dbTranslation = databaseTranslationService.getCachedTranslation(key, this.currentLanguage);
-    if (dbTranslation) {
-      return dbTranslation;
+    // Always prioritize database translations when the service is ready
+    if (this.translationsReady) {
+      const dbTranslation = databaseTranslationService.getCachedTranslation(key, this.currentLanguage);
+      if (dbTranslation) {
+        return dbTranslation;
+      }
     }
 
     // Fall back to local translations only if database doesn't have the key
