@@ -83,6 +83,14 @@ class DatabaseTranslationService {
     });
   }
 
+  getCachedTranslation(key: string, language: string): string | null {
+    const languageMap = this.cache.get(language);
+    if (languageMap && languageMap.has(key)) {
+      return languageMap.get(key) || null;
+    }
+    return null;
+  }
+
   translate(key: string, language: Language, fallback?: string): string {
     const languageMap = this.cache.get(language);
     if (languageMap && languageMap.has(key)) {

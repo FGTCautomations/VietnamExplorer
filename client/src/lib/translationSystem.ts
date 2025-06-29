@@ -840,6 +840,12 @@ class TranslationService {
         
         // Trigger re-render of components that use translations
         window.dispatchEvent(new CustomEvent('translationsLoaded'));
+        
+        // Force immediate re-render by dispatching multiple events
+        setTimeout(() => {
+          window.dispatchEvent(new CustomEvent('translationsLoaded'));
+          window.dispatchEvent(new CustomEvent('languageChange', { detail: { language: this.currentLanguage } }));
+        }, 100);
       } catch (error) {
         console.warn('Failed to connect to Supabase, using local translations:', error);
         this.isSupabaseEnabled = false;
@@ -911,27 +917,36 @@ export function useTranslation() {
   const [, forceUpdate] = React.useState({});
 
   React.useEffect(() => {
+    let mounted = true;
+    
     // Wait for translations to be ready before initializing
     const initializeTranslations = async () => {
       await translationService.initializeLanguage();
-      setLanguageState(translationService.getCurrentLanguage());
-      forceUpdate({}); // Force re-render after translations are loaded
+      if (mounted) {
+        setLanguageState(translationService.getCurrentLanguage());
+        forceUpdate({}); // Force re-render after translations are loaded
+      }
     };
     
     initializeTranslations();
 
     const handleLanguageChange = (event: CustomEvent) => {
-      setLanguageState(event.detail.language);
+      if (mounted) {
+        setLanguageState(event.detail.language);
+      }
     };
 
     const handleTranslationsLoaded = () => {
-      forceUpdate({}); // Force re-render when translations are loaded
+      if (mounted) {
+        forceUpdate({}); // Force re-render when translations are loaded
+      }
     };
 
     window.addEventListener('languageChange', handleLanguageChange as EventListener);
     window.addEventListener('translationsLoaded', handleTranslationsLoaded as EventListener);
     
     return () => {
+      mounted = false;
       window.removeEventListener('languageChange', handleLanguageChange as EventListener);
       window.removeEventListener('translationsLoaded', handleTranslationsLoaded as EventListener);
     };
