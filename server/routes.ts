@@ -400,18 +400,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/translations/:language', async (req, res) => {
     try {
       const { language } = req.params;
+      const { supabaseTranslationService } = await import('./supabaseTranslations');
       
-      // Try database first with timeout
-      try {
-        const translations = await storage.getTranslations(language);
-        if (translations && Object.keys(translations).length > 0) {
-          return res.json(translations);
-        }
-      } catch (dbError) {
-        console.error("Database connection failed for translations, using fallback:", dbError);
-      }
+      const translations = await supabaseTranslationService.getAllTranslations(language);
       
-      // Fallback to local translations if database fails
+      // Convert array to object for easier frontend consumption
+      const translationObject = translations.reduce((acc, translation) => {
+        acc[translation.key] = translation.value;
+        return acc;
+      }, {} as Record<string, string>);
+      
+      res.json(translationObject);
+    } catch (error) {
+      console.error(`Failed to get Supabase translations for ${req.params.language}:`, error);
+      
+      // Return minimal fallback translations
       const fallbackTranslations = {
         'nav.destinations': 'Destinations',
         'nav.food': 'Food',
@@ -419,19 +422,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         'nav.transport': 'Transport',
         'nav.photos': 'Photos',
         'nav.culture': 'Culture',
-        'nav.currency': 'Currency',
-        'common.attractions': 'attractions',
-        'common.restaurants': 'restaurants',
-        'common.festivals': 'festivals',
-        'travel.your_travel_period': 'Your Travel Period',
-        'travel.period_selector': 'Travel Period Selector',
-        'destinations.featured_badge': 'Featured',
-        'restaurant.category.vietnamese': 'Vietnamese'
+        'nav.currency': 'Currency'
       };
       res.json(fallbackTranslations);
-    } catch (error) {
-      console.error("Error fetching translations:", error);
-      res.status(500).json({ message: "Failed to fetch translations" });
     }
   });
 
