@@ -814,7 +814,7 @@ export const translations = {
 } as const;
 
 class TranslationService {
-  private currentLanguage: Language = 'en';
+  private currentLanguage: Language = 'vi';
   private isSupabaseEnabled = true;
   private initialized = false;
   private translationsReady = false;
@@ -827,6 +827,10 @@ class TranslationService {
     const savedLanguage = localStorage.getItem('leo-travel-language') as Language;
     if (savedLanguage && ['en', 'vi', 'zh', 'es', 'fr'].includes(savedLanguage)) {
       this.currentLanguage = savedLanguage;
+    } else {
+      // Default to Vietnamese for Vietnam travel app
+      this.currentLanguage = 'vi';
+      localStorage.setItem('leo-travel-language', 'vi');
     }
 
     // Initialize Supabase translation service
