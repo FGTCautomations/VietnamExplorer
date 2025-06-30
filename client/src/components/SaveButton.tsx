@@ -42,21 +42,12 @@ export default function SaveButton({
   // Save item mutation
   const saveMutation = useMutation({
     mutationFn: async () => {
-      const response = await fetch('/api/saved-items', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          itemType,
-          itemId,
-          itemName,
-          itemImage
-        })
+      const response = await apiRequest('POST', '/api/saved-items', {
+        itemType,
+        itemId,
+        itemName,
+        itemImage
       });
-      if (!response.ok) {
-        throw new Error(`${response.status}: ${response.statusText}`);
-      }
       return response.json();
     },
     onSuccess: () => {
@@ -83,12 +74,7 @@ export default function SaveButton({
   // Remove item mutation
   const removeMutation = useMutation({
     mutationFn: async () => {
-      const response = await fetch(`/api/saved-items/${itemType}/${itemId}`, {
-        method: 'DELETE',
-      });
-      if (!response.ok) {
-        throw new Error(`${response.status}: ${response.statusText}`);
-      }
+      const response = await apiRequest('DELETE', `/api/saved-items/${itemType}/${itemId}`);
       return response.json();
     },
     onSuccess: () => {

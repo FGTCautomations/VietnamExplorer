@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Calendar, Bus, Utensils, Camera, Calculator, Users, Heart } from "lucide-react";
 import { useTranslation } from "@/lib/translationSystem";
+import { useLocation } from "wouter";
 
 type TabType = 'destinations' | 'calendar' | 'transport' | 'food' | 'photos' | 'currency' | 'culture' | 'saved';
 
