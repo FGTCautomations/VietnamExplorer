@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLocation } from 'wouter';
 import { Footer } from '@/components/Footer';
+import TabNavigation from '@/components/TabNavigation';
 import horizontalLogo from '@assets/horizontal_1_1751096550001.png';
 import { useTranslation } from '@/lib/translationSystem';
 
@@ -49,6 +50,10 @@ export default function Offline() {
         </div>
       </div>
 
+      <TabNavigation 
+        activeTab="destinations" 
+        onTabChange={() => {}} 
+      />
       <Footer />
     </div>
   );

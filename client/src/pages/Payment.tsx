@@ -7,6 +7,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useLocation } from 'wouter';
 import { CheckCircle, CreditCard } from 'lucide-react';
 import { Footer } from '@/components/Footer';
+import TabNavigation from '@/components/TabNavigation';
 import stackLogo from "@assets/stack-circle_1751096550003.png";
 
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY!);
@@ -200,10 +201,17 @@ export default function Payment() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-lightBg to-white flex items-center justify-center px-4 py-8">
-      <Elements stripe={stripePromise} options={options}>
-        <PaymentForm clientSecret={clientSecret} email={email} />
-      </Elements>
+    <div className="min-h-screen bg-gradient-to-b from-lightBg to-white flex flex-col">
+      <div className="flex-1 flex items-center justify-center px-4 py-8">
+        <Elements stripe={stripePromise} options={options}>
+          <PaymentForm clientSecret={clientSecret} email={email} />
+        </Elements>
+      </div>
+      <TabNavigation 
+        activeTab="destinations" 
+        onTabChange={() => {}} 
+      />
+      <Footer />
     </div>
   );
 }

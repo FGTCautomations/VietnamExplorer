@@ -162,6 +162,10 @@ export default function Admin() {
         </div>
       </div>
       
+      <TabNavigation 
+        activeTab="destinations" 
+        onTabChange={() => {}} 
+      />
       <Footer />
     </div>
   );
