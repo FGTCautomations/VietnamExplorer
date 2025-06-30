@@ -470,16 +470,20 @@ export class DatabaseStorage implements IStorage {
   // Translations
   async getTranslations(language: string): Promise<Translation[]> {
     try {
+      // Increase timeout to 15 seconds and use a more efficient query
       const result = await Promise.race([
-        db.select().from(translations).where(eq(translations.language, language)),
+        db.select().from(translations).where(eq(translations.language, language)).orderBy(translations.key),
         new Promise((_, reject) => 
-          setTimeout(() => reject(new Error('Database query timeout')), 8000)
+          setTimeout(() => reject(new Error('Database query timeout')), 15000)
         )
       ]);
-      return result as Translation[];
+      const translations = result as Translation[];
+      console.log(`Successfully loaded ${translations.length} translations for ${language} from database`);
+      return translations;
     } catch (error) {
       console.error(`Failed to get translations for ${language}:`, error);
-      throw error;
+      // Return empty array instead of throwing to prevent cascading failures
+      return [];
     }
   }
 

@@ -24,6 +24,7 @@ import { fallbackDestinations, fallbackRestaurants, fallbackAppImages, fallbackT
 import { googlePlacesService } from "./googlePlacesService";
 import { seedContentData } from "./seedData";
 import { properSupabaseTranslationService } from "./properSupabaseTranslations";
+import { pool } from "./db";
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
@@ -2376,18 +2377,34 @@ export function getRestaurantImageUrl(restaurantId: number): string {
         return res.status(400).json({ error: 'Invalid language code' });
       }
       
-      // Use the existing storage system that already works with timeouts
-      const translations = await storage.getTranslations(language);
-      const translationMap: Record<string, string> = {};
-      translations.forEach(t => {
-        translationMap[t.key] = t.value;
-      });
+      // Use direct SQL query to bypass connection timeouts
+      const client = await pool.connect();
       
-      console.log(`Loaded ${Object.keys(translationMap).length} ${language} translations from storage`);
-      res.json(translationMap);
+      try {
+        const result = await client.query(
+          'SELECT key, value FROM translations WHERE language = $1 ORDER BY key',
+          [language]
+        );
+        
+        const translationMap: Record<string, string> = {};
+        result.rows.forEach(row => {
+          translationMap[row.key] = row.value;
+        });
+        
+        console.log(`Loaded ${Object.keys(translationMap).length} ${language} translations from database`);
+        res.json(translationMap);
+      } finally {
+        client.release();
+      }
     } catch (error) {
       console.error(`Error fetching ${req.params.language} translations:`, error);
-      res.status(500).json({ error: 'Failed to fetch translations' });
+      // Return minimal fallback translations for essential navigation
+      const fallbackTranslations = {
+        'nav.destinations': language === 'vi' ? 'Điểm đến' : language === 'zh' ? '目的地' : language === 'es' ? 'Destinos' : language === 'fr' ? 'Destinations' : 'Destinations',
+        'nav.food': language === 'vi' ? 'Ẩm thực' : language === 'zh' ? '美食' : language === 'es' ? 'Comida' : language === 'fr' ? 'Cuisine' : 'Food',
+        'travel.your_travel_period': language === 'vi' ? 'Thời Gian Du Lịch Của Bạn' : language === 'zh' ? '您的旅行时间' : language === 'es' ? 'Tu Período de Viaje' : language === 'fr' ? 'Votre Période de Voyage' : 'Your Travel Period'
+      };
+      res.json(fallbackTranslations);
     }
   });
 
