@@ -138,7 +138,7 @@ class InMemoryCache {
     
     if (!exists) {
       existing.unshift(item);
-      this.set(key, existing, 24 * 60 * 60 * 1000); // 24 hours
+      this.set(key, existing, 365 * 24 * 60 * 60 * 1000); // 1 year - persistent until user removes
     }
   }
 
@@ -153,7 +153,7 @@ class InMemoryCache {
     const filtered = existing.filter(item => 
       !(item.itemType === itemType && item.itemId === itemId)
     );
-    this.set(key, filtered, 24 * 60 * 60 * 1000);
+    this.set(key, filtered, 365 * 24 * 60 * 60 * 1000); // 1 year - persistent until user removes
   }
 
   isSaved(userId: string, itemType: string, itemId: number): boolean {

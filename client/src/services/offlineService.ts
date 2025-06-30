@@ -82,30 +82,35 @@ class OfflineService {
     console.log(`Starting download for destination ${destinationId}`);
     
     try {
-      // Fetch destination data
-      const destinationResponse = await fetch(`/api/destinations/${destinationId}`);
-      const destination = await destinationResponse.json();
+      // Fetch all destination data in parallel for much faster download
+      const [destinationResponse, attractionsResponse, restaurantsResponse, festivalsResponse] = await Promise.all([
+        fetch(`/api/destinations/${destinationId}`),
+        fetch(`/api/destinations/${destinationId}/attractions`),
+        fetch(`/api/destinations/${destinationId}/restaurants`),
+        fetch(`/api/destinations/${destinationId}/festivals`)
+      ]);
 
-      // Fetch attractions
-      const attractionsResponse = await fetch(`/api/destinations/${destinationId}/attractions`);
-      const attractions = await attractionsResponse.json();
+      const [destination, attractions, restaurants, festivals] = await Promise.all([
+        destinationResponse.json(),
+        attractionsResponse.json(),
+        restaurantsResponse.json(),
+        festivalsResponse.json()
+      ]);
 
-      // Fetch restaurants
-      const restaurantsResponse = await fetch(`/api/destinations/${destinationId}/restaurants`);
-      const restaurants = await restaurantsResponse.json();
-
-      // Fetch festivals
-      const festivalsResponse = await fetch(`/api/destinations/${destinationId}/festivals`);
-      const festivals = await festivalsResponse.json();
-
-      // Fetch translations for all languages
+      // Fetch translations for all languages in parallel for faster download
       const translations: Record<string, any> = {};
       const languages = ['en', 'vi', 'zh', 'es', 'fr'];
       
-      for (const lang of languages) {
+      const translationPromises = languages.map(async (lang) => {
         const translationResponse = await fetch(`/api/translations/${lang}`);
-        translations[lang] = await translationResponse.json();
-      }
+        const data = await translationResponse.json();
+        return { lang, data };
+      });
+      
+      const translationResults = await Promise.all(translationPromises);
+      translationResults.forEach(({ lang, data }) => {
+        translations[lang] = data;
+      });
 
       // Generate map data
       const mapData = await this.generateMapData(destination);
