@@ -2437,6 +2437,10 @@ export function getRestaurantImageUrl(restaurantId: number): string {
 
   app.post('/api/saved-items', supabaseAuth, async (req: any, res) => {
     try {
+      console.log('POST /api/saved-items - Request received');
+      console.log('Request user:', req.user ? { id: req.user.id, email: req.user.email, hasPaidAccess: req.user.hasPaidAccess } : 'No user');
+      console.log('Request body:', req.body);
+      
       const userId = req.user.id;
       const { itemType, itemId, itemName, itemImage } = req.body;
 

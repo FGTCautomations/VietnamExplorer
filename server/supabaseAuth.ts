@@ -95,7 +95,7 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
       console.log('Authentication successful for user:', user.email);
 
       // Fallback authentication with admin email hardcoded for reliability
-      let userProfile;
+      let userProfile: any = null;
       try {
         const profileTimeout = new Promise((_, reject) => 
           setTimeout(() => reject(new Error('Profile timeout')), 2000)
@@ -109,7 +109,7 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
           profileTimeout
         ]);
         
-        userProfile = profileResult;
+        userProfile = profileResult as any;
       } catch (error: any) {
         if (error.message === 'Profile timeout' || error.message === 'Database timeout') {
           console.log('Database connection failed, using fallback authentication for user:', user.email);
@@ -124,7 +124,7 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
       // Grant paid access to current authenticated user as fallback
       const isPaidUser = user.email === 'info@dldv.nl' || isAdminEmail;
 
-      req.user = {
+      (req as any).user = {
         id: user.id,
         email: user.email || '',
         isAdmin: userProfile?.isAdmin || isAdminEmail,
