@@ -14,6 +14,7 @@ import { getDestinationImageUrl } from "@/lib/imageUrls";
 import { Footer } from "@/components/Footer";
 import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
 import { useTranslation } from "@/lib/translationSystem";
+import { useContentTranslation } from "@/hooks/useContentTranslation";
 
 
 const getMonthName = (month: number): string => {
@@ -26,6 +27,7 @@ export default function DestinationDetail() {
   const [, setLocation] = useLocation();
   const slug = params?.slug;
   const { t } = useTranslation();
+  const { translateContent } = useContentTranslation();
 
   
   // Modal state
@@ -199,13 +201,17 @@ export default function DestinationDetail() {
           />
         </AdminImageWrapper>
         <div className="flex items-center justify-between mb-2">
-          <h2 className="text-2xl font-bold text-darkText">{(destination as any)?.name || (destination as any)?.nameKey}</h2>
+          <h2 className="text-2xl font-bold text-darkText">
+            {translateContent((destination as any)?.name || (destination as any)?.nameKey || '', 'destinations')}
+          </h2>
           <div className="flex items-center">
             <Star className="text-yellow-400 w-5 h-5 mr-1" />
             <span className="font-medium">{(destination as any)?.rating || '4.0'}</span>
           </div>
         </div>
-        <p className="text-gray-600 mb-4">{(destination as any)?.description || (destination as any)?.descriptionKey}</p>
+        <p className="text-gray-600 mb-4">
+          {translateContent((destination as any)?.description || (destination as any)?.descriptionKey || '', 'descriptions')}
+        </p>
         <div className="flex items-center text-sm text-gray-500">
           <MapPin className="w-4 h-4 mr-1" />
           <span>{(destination as any)?.attractionCount || (destination as any)?.attraction_count || (attractions as any[])?.length || 0} {t('destination.attractions_available')}</span>
