@@ -8,6 +8,7 @@ import { useLocation } from "wouter";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
 import { Footer } from "@/components/Footer";
 import SaveButton from "@/components/SaveButton";
+import TabNavigation from "@/components/TabNavigation";
 import horizontalLogo from "@assets/horizontal-rec_1751096550002.png";
 
 export default function AttractionDetail() {
@@ -632,6 +633,10 @@ export default function AttractionDetail() {
       </div>
     </div>
     
+    <TabNavigation 
+      activeTab="destinations" 
+      onTabChange={() => {}} 
+    />
     <Footer />
     </>
   );

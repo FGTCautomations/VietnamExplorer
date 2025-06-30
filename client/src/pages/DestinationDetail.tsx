@@ -13,6 +13,7 @@ import AdminImageWrapper from "@/components/AdminImageWrapper";
 import SaveButton from "@/components/SaveButton";
 import { getDestinationImageUrl } from "@/lib/imageUrls";
 import { Footer } from "@/components/Footer";
+import TabNavigation from "@/components/TabNavigation";
 import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
 import { useTranslation } from "@/lib/translationSystem";
 import { useContentTranslation } from "@/hooks/useContentTranslation";
@@ -492,6 +493,10 @@ export default function DestinationDetail() {
       />
       </div>
       
+      <TabNavigation 
+        activeTab="destinations" 
+        onTabChange={() => {}} 
+      />
       <Footer />
     </div>
   );

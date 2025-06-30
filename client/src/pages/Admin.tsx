@@ -7,6 +7,7 @@ import { Shield, MapPin, ArrowLeft, Users, Utensils, Calendar, Bus, Globe, Uploa
 import { Link } from "wouter";
 import TabBasedContentManager from "@/components/TabBasedContentManager";
 import { Footer } from "@/components/Footer";
+import TabNavigation from "@/components/TabNavigation";
 import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
 
 export default function Admin() {
