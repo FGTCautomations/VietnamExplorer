@@ -13,6 +13,7 @@ interface TabNavigationProps {
 
 export default function TabNavigation({ activeTab, onTabChange }: TabNavigationProps) {
   const { t } = useTranslation();
+  const [location, setLocation] = useLocation();
   
   const tabs = [
     { id: 'destinations' as TabType, label: t('tabs.destinations'), icon: MapPin },
@@ -25,6 +26,14 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
     { id: 'saved' as TabType, label: t('saved.title'), icon: Heart },
   ];
 
+  const handleTabClick = (tabId: TabType) => {
+    if (tabId === 'saved') {
+      setLocation('/saved');
+    } else {
+      onTabChange(tabId);
+    }
+  };
+
   return (
     <div className="max-w-md mx-auto px-4">
       <div className="flex justify-center gap-2 py-4">
@@ -36,7 +45,7 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
             <Button
               key={tab.id}
               variant="ghost"
-              onClick={() => onTabChange(tab.id)}
+              onClick={() => handleTabClick(tab.id)}
               className={`flex-shrink-0 p-4 transition-all duration-200 border-2 border-white rounded-lg ${
                 isActive
                   ? 'bg-white text-blue-600 shadow-lg scale-105'

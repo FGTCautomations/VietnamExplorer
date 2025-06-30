@@ -1,9 +1,13 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+import { useLocation } from "wouter";
+import type { SavedItem } from "@shared/schema";
 import { 
   Heart, 
   MapPin, 
@@ -15,13 +19,9 @@ import {
   ArrowLeft,
   Trash2
 } from "lucide-react";
-import { useLocation } from "wouter";
 import { Footer } from "@/components/Footer";
 import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
 import { useTranslation } from "@/lib/translationSystem";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
-import { useToast } from "@/hooks/use-toast";
 
 export default function Saved() {
   const [, setLocation] = useLocation();
@@ -38,9 +38,8 @@ export default function Saved() {
   // Remove item mutation
   const removeMutation = useMutation({
     mutationFn: async ({ itemType, itemId }: { itemType: string; itemId: number }) => {
-      await apiRequest(`/api/saved-items/${itemType}/${itemId}`, {
-        method: 'DELETE'
-      });
+      const response = await apiRequest('DELETE', `/api/saved-items/${itemType}/${itemId}`);
+      return response.json();
     },
     onSuccess: () => {
       toast({
