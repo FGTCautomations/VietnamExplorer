@@ -12,6 +12,7 @@ import Payment from "@/pages/Payment";
 import Admin from "@/pages/Admin";
 import DestinationDetail from "@/pages/DestinationDetail";
 import AttractionDetail from "@/pages/AttractionDetail";
+import Saved from "@/pages/Saved";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -43,6 +44,7 @@ function Router() {
           <Route path="/" component={Home} />
           <Route path="/destinations/:slug" component={DestinationDetail} />
           <Route path="/attraction/:id" component={AttractionDetail} />
+          <Route path="/saved" component={Saved} />
           {user?.isAdmin && <Route path="/admin" component={Admin} />}
         </>
       )}

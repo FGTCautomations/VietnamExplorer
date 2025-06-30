@@ -4,7 +4,7 @@ import { Heart, MapPin, Calendar, Utensils, Building2, Trash2 } from "lucide-rea
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { useTranslation } from "@/hooks/useTranslation";
+import { useTranslation } from "@/lib/translations";
 
 interface SavedItem {
   id: number;
