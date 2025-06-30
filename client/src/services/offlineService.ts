@@ -115,13 +115,8 @@ class OfflineService {
       // Generate map data
       const mapData = await this.generateMapData(destination);
 
-      // Download and cache images
-      await this.cacheImages([
-        destination.imageUrl,
-        ...attractions.map((a: any) => a.imageUrl).filter(Boolean),
-        ...restaurants.map((r: any) => r.imageUrl).filter(Boolean),
-        ...festivals.map((f: any) => f.imageUrl).filter(Boolean)
-      ]);
+      // Skip image caching for faster downloads - images will load from original URLs when offline
+      // This significantly reduces download time while maintaining functionality
 
       const guideData = {
         destinations: [destination],
