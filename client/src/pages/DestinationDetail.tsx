@@ -16,7 +16,7 @@ import { Footer } from "@/components/Footer";
 import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
 import { useTranslation } from "@/lib/translationSystem";
 import { useContentTranslation } from "@/hooks/useContentTranslation";
-import OfflineManager from "@/components/OfflineManager";
+
 
 
 const getMonthName = (month: number): string => {
@@ -227,14 +227,6 @@ export default function DestinationDetail() {
           <MapPin className="w-4 h-4 mr-1" />
           <span>{(destination as any)?.attractionCount || (destination as any)?.attraction_count || (attractions as any[])?.length || 0} {t('destination.attractions_available')}</span>
         </div>
-      </div>
-
-      {/* Offline Download Section */}
-      <div className="px-4 mb-6">
-        <OfflineManager 
-          destinationId={(destination as any)?.id}
-          destinationName={translateContent((destination as any)?.name || (destination as any)?.nameKey || '', 'destinations')}
-        />
       </div>
 
       {/* Attractions Section */}

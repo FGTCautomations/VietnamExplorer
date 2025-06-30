@@ -286,11 +286,15 @@ function SavedItemCard({ item, onRemove, isRemoving }: SavedItemCardProps) {
                     src={item.itemImage} 
                     alt={item.itemName}
                     className="w-full h-full object-cover"
+                    onError={(e) => {
+                      // Hide broken images
+                      (e.target as HTMLElement).style.display = 'none';
+                    }}
                   />
                 </div>
               )}
               <p className="text-sm text-gray-500">
-                Saved on {item.savedAt ? new Date(item.savedAt).toLocaleDateString() : 'Recently'}
+                Saved on {item.savedAt ? new Date(item.savedAt).toLocaleDateString() : new Date().toLocaleDateString()}
               </p>
             </div>
           </div>
