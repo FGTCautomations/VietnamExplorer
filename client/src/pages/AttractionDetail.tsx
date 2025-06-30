@@ -381,34 +381,34 @@ export default function AttractionDetail() {
         
 
         {/* Visitor Information */}
-        <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200 mb-6">
+        <Card className="bg-white border-gray-200 mb-6">
           <CardContent className="p-4">
-            <h3 className="font-semibold text-orange-800 mb-3 flex items-center">
+            <h3 className="font-semibold text-gray-900 mb-3 flex items-center">
               <Clock className="w-4 h-4 mr-2" />
               Visitor Information
             </h3>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-orange-700">Best Time to Visit:</span>
-                <span className="text-orange-800 font-medium">Early morning or late afternoon</span>
+                <span className="text-gray-600">Best Time to Visit:</span>
+                <span className="text-gray-900 font-medium">Early morning or late afternoon</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-orange-700">Typical Duration:</span>
-                <span className="text-orange-800 font-medium">
+                <span className="text-gray-600">Typical Duration:</span>
+                <span className="text-gray-900 font-medium">
                   {attractionData.category === 'Mountain' ? '4-6 hours' : 
                    attractionData.category === 'Historic Site' ? '3-4 hours' : '2-3 hours'}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-orange-700">Difficulty Level:</span>
-                <span className="text-orange-800 font-medium">
+                <span className="text-gray-600">Difficulty Level:</span>
+                <span className="text-gray-900 font-medium">
                   {attractionData.category === 'Mountain' ? 'Moderate to Hard' :
                    attractionData.category === 'Nature' ? 'Moderate' : 'Easy'}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-orange-700">Opening Hours:</span>
-                <span className="text-orange-800 font-medium">
+                <span className="text-gray-600">Opening Hours:</span>
+                <span className="text-gray-900 font-medium">
                   {(() => {
                     const details = getAttractionDetails(
                       attractionData.nameKey || attractionData.name_key,
@@ -427,16 +427,16 @@ export default function AttractionDetail() {
         </Card>
 
         {/* Ticket Information */}
-        <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200 mb-6">
+        <Card className="bg-white border-gray-200 mb-6">
           <CardContent className="p-4">
-            <h3 className="font-semibold text-green-800 mb-3 flex items-center">
+            <h3 className="font-semibold text-gray-900 mb-3 flex items-center">
               <DollarSign className="w-4 h-4 mr-2" />
               Tickets & Pricing
             </h3>
             <div className="space-y-3 text-sm">
               <div className="flex justify-between items-center">
-                <span className="text-green-700">Entry Fee:</span>
-                <span className="text-green-800 font-bold text-lg">
+                <span className="text-gray-600">Entry Fee:</span>
+                <span className="text-gray-900 font-bold text-lg">
                   {(() => {
                     const details = getAttractionDetails(
                       attractionData.nameKey || attractionData.name_key,
@@ -453,46 +453,46 @@ export default function AttractionDetail() {
                   destinationData?.nameKey || destinationData?.name_key || ''
                 );
                 return details?.lastUpdated && (
-                  <div className="border-t border-green-200 pt-2">
-                    <p className="text-green-600 text-xs">Last updated: {details.lastUpdated}</p>
+                  <div className="border-t border-gray-200 pt-2">
+                    <p className="text-gray-600 text-xs">Last updated: {details.lastUpdated}</p>
                   </div>
                 );
               })()}
               
               {attractionData.price && attractionData.price !== 'Free' && (
                 <>
-                  <div className="border-t border-green-200 pt-2">
-                    <p className="text-green-700 font-medium mb-2">Where to Purchase:</p>
+                  <div className="border-t border-gray-200 pt-2">
+                    <p className="text-gray-700 font-medium mb-2">Where to Purchase:</p>
                     <div className="space-y-1">
-                      <p className="text-green-600">• On-site ticket office (recommended)</p>
+                      <p className="text-gray-600">• On-site ticket office (recommended)</p>
                       {attractionData.category === 'Mountain' && (
-                        <p className="text-green-600">• Cable car station ticket counter</p>
+                        <p className="text-gray-600">• Cable car station ticket counter</p>
                       )}
                       {attractionData.category === 'Historic Site' && (
-                        <p className="text-green-600">• Visitor center entrance</p>
+                        <p className="text-gray-600">• Visitor center entrance</p>
                       )}
-                      <p className="text-green-600">• Online booking (some attractions)</p>
-                      <p className="text-green-600">• Hotel concierge services</p>
+                      <p className="text-gray-600">• Online booking (some attractions)</p>
+                      <p className="text-gray-600">• Hotel concierge services</p>
                     </div>
                   </div>
                   
-                  <div className="border-t border-green-200 pt-2">
-                    <p className="text-green-700 font-medium mb-1">Payment Methods:</p>
-                    <p className="text-green-600">Vietnamese Dong (VND), major credit cards accepted at most locations</p>
+                  <div className="border-t border-gray-200 pt-2">
+                    <p className="text-gray-700 font-medium mb-1">Payment Methods:</p>
+                    <p className="text-gray-600">Vietnamese Dong (VND), major credit cards accepted at most locations</p>
                   </div>
                   
                   {(attractionData.category === 'Temple' || attractionData.category === 'Historic Site') && (
-                    <div className="border-t border-green-200 pt-2">
-                      <p className="text-green-700 font-medium mb-1">Group Discounts:</p>
-                      <p className="text-green-600">Available for groups of 15+ people (contact site directly)</p>
+                    <div className="border-t border-gray-200 pt-2">
+                      <p className="text-gray-700 font-medium mb-1">Group Discounts:</p>
+                      <p className="text-gray-600">Available for groups of 15+ people (contact site directly)</p>
                     </div>
                   )}
                 </>
               )}
               
               {(!attractionData.price || attractionData.price === 'Free' || attractionData.price.includes('Free')) && (
-                <div className="border-t border-green-200 pt-2">
-                  <p className="text-green-600">This attraction offers free admission. Just show up and enjoy!</p>
+                <div className="border-t border-gray-200 pt-2">
+                  <p className="text-gray-600">This attraction offers free admission. Just show up and enjoy!</p>
                 </div>
               )}
             </div>

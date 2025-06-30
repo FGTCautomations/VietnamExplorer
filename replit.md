@@ -111,6 +111,17 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- June 30, 2025: **Enhanced Search System, Translation Keys & Consistent UI Styling - Complete Mobile Experience**
+  - Enhanced destination search to filter both names and descriptions for better Vietnamese symbol recognition
+  - Added missing translation keys: "Vietnamese" food category and "traditional" festival category
+  - Fixed Google Maps navigation for attractions to use accurate coordinates instead of text search
+  - Removed all colored cards (green, orange, yellow) from attraction pages, replacing with consistent white backgrounds
+  - Updated all attraction page styling to use gray color scheme (gray-600 text, gray-900 headings, gray-200 borders)
+  - Fixed duplicate translation key error that was causing Vite compilation warnings
+  - Search functionality now comprehensively matches destination names and descriptions for Vietnamese text
+  - Attraction pages now maintain consistent professional appearance with white cards throughout
+  - Google Maps links now provide precise location navigation using latitude/longitude coordinates
+
 - June 30, 2025: **Complete Search Functionality & Enhanced Tab Navigation - Professional Mobile UX**
   - Implemented comprehensive destination search that filters both featured and all destinations in real-time
   - Search displays results in same card structure with proper result count and dedicated "Search Results" section
