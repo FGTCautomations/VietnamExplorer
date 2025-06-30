@@ -2379,6 +2379,11 @@ export function getRestaurantImageUrl(restaurantId: number): string {
         return res.status(400).json({ error: 'Invalid language code' });
       }
       
+      // Disable caching to ensure fresh translations
+      res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+      res.set('Pragma', 'no-cache');
+      res.set('Expires', '0');
+      
       // Use complete translations dataset that contains all 77 translations per language
       const translations = completeTranslations[language as keyof typeof completeTranslations];
       if (translations) {
