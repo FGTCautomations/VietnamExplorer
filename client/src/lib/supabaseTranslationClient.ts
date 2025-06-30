@@ -4,25 +4,9 @@ class SupabaseTranslationService {
 
   async initialize() {
     if (this.isInitialized) return;
-
-    try {
-      // Initialize cache for all languages by fetching from Supabase API
-      const languages = ['en', 'vi', 'zh', 'es', 'fr'];
-      
-      for (const language of languages) {
-        try {
-          await this.loadTranslations(language);
-        } catch (error) {
-          console.error(`Error loading ${language} translations:`, error);
-        }
-      }
-
-      this.isInitialized = true;
-      console.log('Database translation service initialized successfully');
-      console.log('Translation service connected to Supabase');
-    } catch (error) {
-      console.error('Failed to initialize database translation service:', error);
-    }
+    // DISABLED: This service was competing with the complete Supabase translation dataset
+    // causing only 42 translations to load instead of all 77 per language
+    this.isInitialized = true;
   }
 
   async loadTranslations(language: string): Promise<Record<string, string>> {

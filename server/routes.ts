@@ -56,8 +56,7 @@ const upload = multer({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Initialize robust translation loader
-  await robustTranslationLoader.loadAllTranslations();
+  // Skip all other translation loaders - use only Supabase complete translations
   
   // Initialize Supabase Storage
   const storageInitialized = await supabaseStorage.initializeBucket();
