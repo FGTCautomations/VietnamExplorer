@@ -2649,8 +2649,8 @@ export function getRestaurantImageUrl(restaurantId: number): string {
         const fs = require('fs').promises;
         try {
           await fs.unlink(pdfFile.filepath);
-        } catch (fileError) {
-          console.log('Could not delete physical file:', fileError.message);
+        } catch (fileError: any) {
+          console.log('Could not delete physical file:', fileError?.message || 'Unknown error');
         }
 
         res.json({ message: 'PDF file deleted successfully' });
