@@ -710,10 +710,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Merge Google Places data with existing attraction data
-      const enhancedAttraction = googleData && googleData.googlePlaces ? {
+      const enhancedAttraction = googleData && (googleData as any).googlePlaces ? {
         ...attraction,
-        googlePlaces: googleData.googlePlaces,
-        imageUrl: googleData.imageUrl || attraction.imageUrl // Use Google photo as primary image
+        googlePlaces: (googleData as any).googlePlaces,
+        imageUrl: (googleData as any).imageUrl || attraction.imageUrl // Use Google photo as primary image
       } : attraction;
       
       res.json(enhancedAttraction);

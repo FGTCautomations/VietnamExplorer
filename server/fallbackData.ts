@@ -2072,7 +2072,7 @@ export const fallbackAttractions = [
     historicalBackground: "Red Dao people settled here 300 years ago from China. Village maintains ancient herbal medicine traditions, with village elders serving as healers using forest plants. Known for intricate embroidery and silver jewelry."
   },
   {
-    id: 117,
+    id: 176,
     nameKey: "Heaven Gate",
     descriptionKey: "Mountain pass at 1,500m offering panoramic views of Sapa valley and terraces",
     destinationId: 5,
