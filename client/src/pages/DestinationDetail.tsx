@@ -10,6 +10,7 @@ import { useLocation } from "wouter";
 import FestivalModal from "@/components/FestivalModal";
 import RestaurantModal from "@/components/RestaurantModal";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
+import SaveButton from "@/components/SaveButton";
 import { getDestinationImageUrl } from "@/lib/imageUrls";
 import { Footer } from "@/components/Footer";
 import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
@@ -319,13 +320,21 @@ export default function DestinationDetail() {
                   {filteredFestivals.map((festival: any) => (
                     <div 
                       key={festival.id} 
-                      className="border rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer"
+                      className="border rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer relative"
                       onClick={() => {
                         setSelectedFestival(festival);
                         setIsFestivalModalOpen(true);
                       }}
                     >
-                      <div className="flex justify-between items-start mb-2">
+                      <div className="absolute top-3 right-3 z-10">
+                        <SaveButton
+                          itemType="festival"
+                          itemId={festival.id}
+                          itemName={festival.nameKey}
+                          size="sm"
+                        />
+                      </div>
+                      <div className="flex justify-between items-start mb-2 pr-8">
                         <h3 className="font-semibold text-gray-800">{festival.nameKey}</h3>
                         <Badge variant="secondary" className="ml-2">
                           {festival.category}

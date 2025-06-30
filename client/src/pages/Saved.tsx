@@ -1,180 +1,315 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "wouter";
-import { Heart, MapPin, Calendar, Utensils, Building2, Trash2 } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { 
+  Heart, 
+  MapPin, 
+  Star, 
+  Calendar, 
+  PartyPopper, 
+  Utensils, 
+  Camera,
+  ArrowLeft,
+  Trash2
+} from "lucide-react";
+import { useLocation } from "wouter";
+import { Footer } from "@/components/Footer";
+import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
+import { useTranslation } from "@/lib/translationSystem";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { useTranslation } from "@/lib/translations";
-
-interface SavedItem {
-  id: number;
-  userId: string;
-  itemType: 'destination' | 'attraction' | 'restaurant' | 'festival';
-  itemId: number;
-  itemName: string;
-  itemImage?: string;
-  createdAt: string;
-}
 
 export default function Saved() {
+  const [, setLocation] = useLocation();
   const { t } = useTranslation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const { data: savedItems = [], isLoading } = useQuery<SavedItem[]>({
+  // Fetch all saved items
+  const { data: savedItems = [], isLoading } = useQuery({
     queryKey: ['/api/saved-items'],
     retry: false,
   });
 
   // Remove item mutation
   const removeMutation = useMutation({
-    mutationFn: async (item: SavedItem) => {
-      return await apiRequest(`/api/saved-items/${item.itemType}/${item.itemId}`, "DELETE");
+    mutationFn: async ({ itemType, itemId }: { itemType: string; itemId: number }) => {
+      await apiRequest(`/api/saved-items/${itemType}/${itemId}`, {
+        method: 'DELETE'
+      });
     },
     onSuccess: () => {
       toast({
-        title: t('saved.removed'),
-        description: t('saved.item_removed'),
+        title: "Success",
+        description: "Item removed from saved list",
       });
       queryClient.invalidateQueries({ queryKey: ['/api/saved-items'] });
     },
     onError: () => {
       toast({
-        title: t('error'),
-        description: t('saved.remove_error'),
+        title: "Error",
+        description: "Failed to remove item. Please try again.",
         variant: "destructive",
       });
     },
   });
 
-  const getItemIcon = (itemType: string) => {
-    switch (itemType) {
-      case 'destination':
-        return <MapPin className="w-5 h-5 text-blue-500" />;
-      case 'attraction':
-        return <Building2 className="w-5 h-5 text-green-500" />;
-      case 'restaurant':
-        return <Utensils className="w-5 h-5 text-orange-500" />;
-      case 'festival':
-        return <Calendar className="w-5 h-5 text-purple-500" />;
-      default:
-        return <Heart className="w-5 h-5 text-gray-500" />;
-    }
+  const handleRemoveItem = (itemType: string, itemId: number) => {
+    removeMutation.mutate({ itemType, itemId });
   };
 
-  const getItemTypeLabel = (itemType: string) => {
-    const labels = {
-      destination: t('nav.destinations'),
-      attraction: t('attraction'),
-      restaurant: t('restaurant'),
-      festival: t('festival')
-    };
-    return labels[itemType as keyof typeof labels] || itemType;
-  };
-
-  const getItemLink = (item: SavedItem) => {
-    switch (item.itemType) {
-      case 'destination':
-        return `/destination/${item.itemId}`;
-      case 'attraction':
-        return `/attraction/${item.itemId}`;
-      default:
-        return '#';
-    }
+  const groupedItems = {
+    destinations: (savedItems as any[]).filter(item => item.itemType === 'destination'),
+    attractions: (savedItems as any[]).filter(item => item.itemType === 'attraction'),
+    festivals: (savedItems as any[]).filter(item => item.itemType === 'festival'),
+    restaurants: (savedItems as any[]).filter(item => item.itemType === 'restaurant'),
   };
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 p-4">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center py-8">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto"></div>
-            <p className="mt-2 text-gray-600">{t('loading')}</p>
-          </div>
+      <div className="max-w-md mx-auto px-4 py-4">
+        <div className="animate-pulse space-y-4">
+          <div className="h-8 bg-gray-200 rounded"></div>
+          <div className="h-48 bg-gray-200 rounded-2xl"></div>
+          <div className="h-20 bg-gray-200 rounded"></div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4">
-      <div className="max-w-4xl mx-auto">
-        {/* Header */}
-        <div className="mb-6">
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">{t('saved.title')}</h1>
-          <p className="text-gray-600">{t('saved.description')}</p>
-        </div>
-
-        {/* Saved Items */}
-        {savedItems.length === 0 ? (
-          <div className="text-center py-12">
-            <Heart className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">{t('saved.empty_title')}</h3>
-            <p className="text-gray-600 mb-6">{t('saved.empty_description')}</p>
-            <Link href="/" className="inline-flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors">
-              {t('saved.explore_button')}
-            </Link>
-          </div>
-        ) : (
-          <div className="grid gap-4">
-            {savedItems.map((item: SavedItem) => (
-              <div key={item.id} className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
-                <div className="flex items-start gap-4">
-                  {/* Item Image */}
-                  {item.itemImage && (
-                    <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
-                      <img
-                        src={item.itemImage}
-                        alt={item.itemName}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  )}
-
-                  {/* Item Details */}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      {getItemIcon(item.itemType)}
-                      <span className="text-sm font-medium text-gray-500 uppercase tracking-wide">
-                        {getItemTypeLabel(item.itemType)}
-                      </span>
-                    </div>
-                    
-                    <h3 className="text-lg font-semibold text-gray-900 mb-1">
-                      {item.itemName}
-                    </h3>
-                    
-                    <p className="text-sm text-gray-500">
-                      {t('saved.saved_on')} {new Date(item.createdAt).toLocaleDateString()}
-                    </p>
-                  </div>
-
-                  {/* Actions */}
-                  <div className="flex items-center gap-2">
-                    {(item.itemType === 'destination' || item.itemType === 'attraction') && (
-                      <Link
-                        href={getItemLink(item)}
-                        className="px-3 py-1.5 text-sm bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200 transition-colors"
-                      >
-                        {t('saved.view')}
-                      </Link>
-                    )}
-                    
-                    <button
-                      onClick={() => removeMutation.mutate(item)}
-                      disabled={removeMutation.isPending}
-                      className="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors"
-                      title={t('saved.remove')}
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+    <div className="max-w-md mx-auto px-4 py-4">
+      {/* Header */}
+      <div className="flex items-center justify-between mb-6">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => setLocation("/")}
+          className="p-2"
+        >
+          <ArrowLeft className="w-5 h-5" />
+        </Button>
+        <img 
+          src={horizontalLogo} 
+          alt="Leo Loves Travel" 
+          className="h-8"
+        />
+        <div className="w-9" />
       </div>
+
+      {/* Page Title */}
+      <div className="text-center mb-6">
+        <h1 className="text-2xl font-bold text-gray-900 mb-2">
+          <Heart className="w-6 h-6 inline mr-2 text-red-500" />
+          Saved Items
+        </h1>
+        <p className="text-gray-600">Your favorite places and experiences</p>
+      </div>
+
+      {savedItems.length === 0 ? (
+        <Card className="text-center py-12">
+          <CardContent>
+            <Heart className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold text-gray-600 mb-2">No saved items yet</h3>
+            <p className="text-gray-500 mb-4">Start exploring and save your favorite destinations, attractions, festivals, and restaurants!</p>
+            <Button onClick={() => setLocation("/")} className="bg-blue-600 hover:bg-blue-700">
+              Explore Vietnam
+            </Button>
+          </CardContent>
+        </Card>
+      ) : (
+        <Tabs defaultValue="all" className="w-full">
+          <TabsList className="grid w-full grid-cols-5 mb-6">
+            <TabsTrigger value="all">All</TabsTrigger>
+            <TabsTrigger value="destinations">
+              <MapPin className="w-4 h-4" />
+            </TabsTrigger>
+            <TabsTrigger value="attractions">
+              <Camera className="w-4 h-4" />
+            </TabsTrigger>
+            <TabsTrigger value="festivals">
+              <PartyPopper className="w-4 h-4" />
+            </TabsTrigger>
+            <TabsTrigger value="restaurants">
+              <Utensils className="w-4 h-4" />
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="all" className="space-y-4">
+            {savedItems.map((item: any) => (
+              <SavedItemCard
+                key={`${item.itemType}-${item.itemId}`}
+                item={item}
+                onRemove={handleRemoveItem}
+                isRemoving={removeMutation.isPending}
+              />
+            ))}
+          </TabsContent>
+
+          <TabsContent value="destinations" className="space-y-4">
+            {groupedItems.destinations.map((item: any) => (
+              <SavedItemCard
+                key={`${item.itemType}-${item.itemId}`}
+                item={item}
+                onRemove={handleRemoveItem}
+                isRemoving={removeMutation.isPending}
+              />
+            ))}
+            {groupedItems.destinations.length === 0 && (
+              <p className="text-gray-500 text-center py-8">No saved destinations</p>
+            )}
+          </TabsContent>
+
+          <TabsContent value="attractions" className="space-y-4">
+            {groupedItems.attractions.map((item: any) => (
+              <SavedItemCard
+                key={`${item.itemType}-${item.itemId}`}
+                item={item}
+                onRemove={handleRemoveItem}
+                isRemoving={removeMutation.isPending}
+              />
+            ))}
+            {groupedItems.attractions.length === 0 && (
+              <p className="text-gray-500 text-center py-8">No saved attractions</p>
+            )}
+          </TabsContent>
+
+          <TabsContent value="festivals" className="space-y-4">
+            {groupedItems.festivals.map((item: any) => (
+              <SavedItemCard
+                key={`${item.itemType}-${item.itemId}`}
+                item={item}
+                onRemove={handleRemoveItem}
+                isRemoving={removeMutation.isPending}
+              />
+            ))}
+            {groupedItems.festivals.length === 0 && (
+              <p className="text-gray-500 text-center py-8">No saved festivals</p>
+            )}
+          </TabsContent>
+
+          <TabsContent value="restaurants" className="space-y-4">
+            {groupedItems.restaurants.map((item: any) => (
+              <SavedItemCard
+                key={`${item.itemType}-${item.itemId}`}
+                item={item}
+                onRemove={handleRemoveItem}
+                isRemoving={removeMutation.isPending}
+              />
+            ))}
+            {groupedItems.restaurants.length === 0 && (
+              <p className="text-gray-500 text-center py-8">No saved restaurants</p>
+            )}
+          </TabsContent>
+        </Tabs>
+      )}
+
+      <Footer />
     </div>
+  );
+}
+
+interface SavedItemCardProps {
+  item: any;
+  onRemove: (itemType: string, itemId: number) => void;
+  isRemoving: boolean;
+}
+
+function SavedItemCard({ item, onRemove, isRemoving }: SavedItemCardProps) {
+  const [, setLocation] = useLocation();
+
+  const getItemIcon = (itemType: string) => {
+    switch (itemType) {
+      case 'destination':
+        return <MapPin className="w-5 h-5 text-blue-600" />;
+      case 'attraction':
+        return <Camera className="w-5 h-5 text-green-600" />;
+      case 'festival':
+        return <PartyPopper className="w-5 h-5 text-purple-600" />;
+      case 'restaurant':
+        return <Utensils className="w-5 h-5 text-orange-600" />;
+      default:
+        return <Heart className="w-5 h-5 text-red-500" />;
+    }
+  };
+
+  const getItemBadgeColor = (itemType: string) => {
+    switch (itemType) {
+      case 'destination':
+        return 'bg-blue-100 text-blue-800';
+      case 'attraction':
+        return 'bg-green-100 text-green-800';
+      case 'festival':
+        return 'bg-purple-100 text-purple-800';
+      case 'restaurant':
+        return 'bg-orange-100 text-orange-800';
+      default:
+        return 'bg-gray-100 text-gray-800';
+    }
+  };
+
+  const handleCardClick = () => {
+    if (item.itemType === 'destination') {
+      setLocation(`/destination/${item.itemId}`);
+    } else if (item.itemType === 'attraction') {
+      setLocation(`/attraction/${item.itemId}`);
+    }
+    // For festivals and restaurants, they open in modals from their parent pages
+  };
+
+  return (
+    <Card 
+      className="hover:shadow-md transition-shadow cursor-pointer"
+      onClick={handleCardClick}
+    >
+      <CardContent className="p-4">
+        <div className="flex items-start justify-between">
+          <div className="flex items-start space-x-3 flex-1">
+            <div className="mt-1">
+              {getItemIcon(item.itemType)}
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center space-x-2 mb-1">
+                <h3 className="font-semibold text-gray-900 truncate">
+                  {item.itemName}
+                </h3>
+                <Badge className={`text-xs ${getItemBadgeColor(item.itemType)}`}>
+                  {item.itemType}
+                </Badge>
+              </div>
+              {item.itemImage && (
+                <div className="w-full h-24 bg-gray-200 rounded-lg mb-2 overflow-hidden">
+                  <img 
+                    src={item.itemImage} 
+                    alt={item.itemName}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
+              <p className="text-sm text-gray-500">
+                Saved on {new Date(item.savedAt).toLocaleDateString()}
+              </p>
+            </div>
+          </div>
+          
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              onRemove(item.itemType, item.itemId);
+            }}
+            disabled={isRemoving}
+            className="text-red-500 hover:text-red-700 hover:bg-red-50 ml-2"
+          >
+            <Trash2 className="w-4 h-4" />
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
   );
 }

@@ -126,6 +126,11 @@ export default function SaveButton({
 
   const isLoading = saveMutation.isPending || removeMutation.isPending;
 
+  // Only show save button for non-admin accounts
+  if (user?.isAdmin) {
+    return null;
+  }
+
   return (
     <button
       onClick={handleClick}
