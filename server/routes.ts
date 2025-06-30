@@ -698,41 +698,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let googleData = appCache.get(googleCacheKey);
       if (!googleData) {
         try {
-          const attractionName = (attraction as any).nameKey || (attraction as any).name_key;
-          let cityName = 'Vietnam';
-          
-          // Get destination info to determine city
-          try {
-            const destinations = await storage.getDestinations();
-            const destination = destinations.find((d: any) => d.id === (attraction as any).destinationId);
-            cityName = destination?.nameKey || 'Vietnam';
-          } catch {
-            console.log('Using fallback destinations for city lookup');
-            const destination = fallbackDestinations.find((d: any) => d.id === (attraction as any).destinationId);
-            cityName = destination?.nameKey || 'Vietnam';
-          }
-
-          const googlePlacesResult = await googlePlacesService.searchAttractions(attractionName, cityName);
-          
-          if (googlePlacesResult) {
-            googleData = {
-              website: googlePlacesResult.website,
-              openingHours: googlePlacesResult.opening_hours?.weekday_text,
-              phoneNumber: googlePlacesResult.formatted_phone_number,
-              rating: googlePlacesResult.rating,
-              userRatingsTotal: googlePlacesResult.user_ratings_total,
-              priceLevel: googlePlacesResult.price_level,
-              businessStatus: googlePlacesResult.business_status,
-              googleUrl: googlePlacesResult.url,
-              lastUpdated: new Date().toISOString()
-            };
-            
-            // Cache Google data for 30 minutes
-            appCache.set(googleCacheKey, googleData, 30 * 60 * 1000);
-            console.log(`Enhanced ${attractionName} with Google Places data: ${(googleData as any).website ? 'has website' : 'no website'}, ${(googleData as any).openingHours ? 'has hours' : 'no hours'}`);
+          const { googlePlacesService } = await import('./googlePlacesService');
+          googleData = await googlePlacesService.enhanceAttractionWithGoogleData(attraction);
+          if (googleData) {
+            appCache.set(googleCacheKey, googleData, 24 * 60 * 60 * 1000); // Cache for 24 hours
           }
         } catch (googleError) {
-          console.error('Error fetching Google Places data for attraction:', googleError);
+          console.log("Google Places API unavailable, using cached attraction data");
+          googleData = attraction;
         }
       }
 

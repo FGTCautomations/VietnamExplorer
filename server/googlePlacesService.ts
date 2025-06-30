@@ -240,6 +240,108 @@ class GooglePlacesService {
     return `${this.baseUrl}/photo?maxwidth=${maxWidth}&photoreference=${photoReference}&key=${this.apiKey}`;
   }
 
+  async enhanceAttractionWithGoogleData(attraction: any): Promise<any> {
+    try {
+      const googleData = await this.searchAttractions(attraction.nameKey, attraction.destinationName || "Vietnam");
+      
+      if (googleData) {
+        const photoUrl = googleData.photos && googleData.photos[0] 
+          ? this.getPhotoUrl(googleData.photos[0].photo_reference, 800)
+          : attraction.imageUrl;
+
+        return {
+          ...attraction,
+          googlePlaceId: googleData.place_id,
+          googleRating: googleData.rating,
+          googleReviewCount: googleData.user_ratings_total,
+          googlePhoneNumber: googleData.formatted_phone_number || googleData.international_phone_number,
+          googleWebsite: googleData.website,
+          googleOpeningHours: googleData.opening_hours?.weekday_text?.join(', '),
+          googleMapsUrl: googleData.url,
+          isOpenNow: googleData.opening_hours?.open_now,
+          businessStatus: googleData.business_status,
+          imageUrl: photoUrl, // Use authentic Google photo
+          lastUpdatedFromGoogle: new Date().toISOString(),
+          ticketPricing: googleData.ticket_pricing
+        };
+      }
+      
+      return attraction;
+    } catch (error) {
+      console.error('Error enhancing attraction with Google data:', error);
+      return attraction;
+    }
+  }
+
+  async searchNearbyAttractions(latitude: number, longitude: number, radius: number = 5000): Promise<GooglePlace[]> {
+    if (!this.apiKey) return [];
+    
+    try {
+      const response = await fetch(
+        `${this.baseUrl}/nearbysearch/json?location=${latitude},${longitude}&radius=${radius}&type=tourist_attraction&key=${this.apiKey}`
+      );
+      
+      if (!response.ok) {
+        throw new Error(`Google Places API error: ${response.status}`);
+      }
+      
+      const data: GooglePlacesResponse = await response.json();
+      return data.results || [];
+    } catch (error) {
+      console.error('Error searching nearby attractions:', error);
+      return [];
+    }
+  }
+
+  convertToAttraction(place: GooglePlace, destinationId: number, index: number): any {
+    const photoUrl = place.photos && place.photos[0] 
+      ? this.getPhotoUrl(place.photos[0].photo_reference, 800)
+      : '';
+
+    return {
+      id: 1000 + index, // Use high IDs to avoid conflicts
+      nameKey: place.name,
+      descriptionKey: `Authentic ${place.types?.join(', ') || 'attraction'} in Vietnam`,
+      destinationId,
+      category: this.determineAttractionCategory(place.types || []),
+      rating: place.rating?.toString() || "4.0",
+      imageUrl: photoUrl,
+      googlePlaceId: place.place_id,
+      googleMapsUrl: place.url,
+      googleRating: place.rating,
+      googleReviewCount: place.user_ratings_total,
+      businessStatus: place.business_status,
+      isOpenNow: place.opening_hours?.open_now,
+      priceLevel: place.price_level,
+      vicinity: place.vicinity,
+      types: place.types,
+      createdAt: new Date(),
+      sourceType: 'google_places'
+    };
+  }
+
+  private determineAttractionCategory(types: string[]): string {
+    const categoryMap: { [key: string]: string } = {
+      'museum': 'Museum',
+      'place_of_worship': 'Temple',
+      'tourist_attraction': 'Attraction',
+      'park': 'Park',
+      'amusement_park': 'Theme Park',
+      'zoo': 'Zoo',
+      'aquarium': 'Aquarium',
+      'art_gallery': 'Gallery',
+      'natural_feature': 'Natural',
+      'point_of_interest': 'POI'
+    };
+
+    for (const type of types) {
+      if (categoryMap[type]) {
+        return categoryMap[type];
+      }
+    }
+    return 'Attraction';
+  }
+
   // Convert Google Place to our restaurant format
   convertToRestaurant(place: GooglePlace, destinationId: number, index: number): any {
     const priceRange = place.price_level ? '$'.repeat(place.price_level) : '$$';

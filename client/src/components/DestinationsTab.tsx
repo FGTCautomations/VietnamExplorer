@@ -40,7 +40,7 @@ export default function DestinationsTab() {
       descriptionKey: "Vietnam's bustling economic center with modern skyscrapers, historic landmarks, and vibrant street life.",
       imageUrl: getDestinationImageUrl(1) || "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
       rating: "4.7",
-      attractionCount: 15,
+      attractionCount: 18,
       categories: ["Culture", "History"]
     },
     {
@@ -50,7 +50,7 @@ export default function DestinationsTab() {
       descriptionKey: "Vietnam's capital city blending ancient traditions with French colonial architecture and modern development.",
       imageUrl: getDestinationImageUrl(2) || "https://images.unsplash.com/photo-1509114397022-ed747cca3f65?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
       rating: "4.8",
-      attractionCount: 18,
+      attractionCount: 15,
       categories: ["Historic", "Food"]
     },
     {
@@ -60,7 +60,7 @@ export default function DestinationsTab() {
       descriptionKey: "Ancient trading port with well-preserved architecture, colorful lanterns, and riverside charm.",
       imageUrl: getDestinationImageUrl(3) || "https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
       rating: "4.8",
-      attractionCount: 12,
+      attractionCount: 14,
       categories: ["Ancient", "Shopping"]
     },
     {
@@ -70,20 +70,20 @@ export default function DestinationsTab() {
       descriptionKey: "UNESCO World Heritage site featuring thousands of limestone karsts and emerald waters.",
       imageUrl: getDestinationImageUrl(4) || "https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
       rating: "4.9",
-      attractionCount: 8,
+      attractionCount: 12,
       categories: ["Nature", "Cruise"]
     }
   ];
 
   const mockOtherDestinations = [
-    { id: 5, name: "Sapa", slug: "sapa", attractions: 12, imageUrl: getDestinationImageUrl(5) || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 6, name: "Đà Nẵng", slug: "da-nang", attractions: 12, imageUrl: getDestinationImageUrl(6) || "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 7, name: "Huế", slug: "hue", attractions: 12, imageUrl: getDestinationImageUrl(7) || "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 8, name: "Phú Quốc", slug: "phu-quoc", attractions: 12, imageUrl: getDestinationImageUrl(8) || "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 9, name: "Cần Thơ", slug: "can-tho", attractions: 12, imageUrl: getDestinationImageUrl(9) || "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 12, name: "Hải Phòng", slug: "haiphong", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 13, name: "Biên Hòa", slug: "bien-hoa", attractions: 12, imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 10, name: "Ninh Bình", slug: "ninh-binh", attractions: 12, imageUrl: getDestinationImageUrl(10) || "https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 5, name: "Sapa", slug: "sapa", attractions: 10, imageUrl: getDestinationImageUrl(5) || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 6, name: "Đà Nẵng", slug: "da-nang", attractions: 11, imageUrl: getDestinationImageUrl(6) || "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 7, name: "Huế", slug: "hue", attractions: 6, imageUrl: getDestinationImageUrl(7) || "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 8, name: "Phú Quốc", slug: "phu-quoc", attractions: 6, imageUrl: getDestinationImageUrl(8) || "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 9, name: "Cần Thơ", slug: "can-tho", attractions: 6, imageUrl: getDestinationImageUrl(9) || "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 12, name: "Hải Phòng", slug: "haiphong", attractions: 6, imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 13, name: "Biên Hòa", slug: "bien-hoa", attractions: 6, imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
+    { id: 10, name: "Ninh Bình", slug: "ninh-binh", attractions: 6, imageUrl: getDestinationImageUrl(10) || "https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
   ];
 
   // Combine all destinations for searching
