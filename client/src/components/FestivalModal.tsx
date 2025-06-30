@@ -71,14 +71,23 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
             <DialogTitle className="text-lg font-bold text-darkText pr-8">
               {festival.nameKey}
             </DialogTitle>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onClose}
-              className="h-6 w-6 p-0"
-            >
-              <X className="h-4 w-4" />
-            </Button>
+            <div className="flex items-center space-x-2">
+              <SaveButton
+                itemType="festival"
+                itemId={festival.id}
+                itemName={festival.nameKey}
+                itemImage={getFestivalImageUrl(festival.id) || festival.imageUrl}
+                size="sm"
+              />
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onClose}
+                className="h-6 w-6 p-0"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
           </div>
           <DialogDescription className="sr-only">
             Detailed information about {festival.nameKey} including dates, location, cultural significance, and visitor information.
