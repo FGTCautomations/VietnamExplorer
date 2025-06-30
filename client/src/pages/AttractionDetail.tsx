@@ -7,6 +7,7 @@ import { ArrowLeft, Star, MapPin, Clock, DollarSign, ExternalLink, Navigation } 
 import { useLocation } from "wouter";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
 import { Footer } from "@/components/Footer";
+import SaveButton from "@/components/SaveButton";
 import horizontalLogo from "@assets/horizontal-rec_1751096550002.png";
 
 export default function AttractionDetail() {
@@ -256,7 +257,21 @@ export default function AttractionDetail() {
       return;
     }
     
-    // Otherwise use text search which is more reliable than 0,0 coordinates
+    // Use precise coordinates if available
+    if (details && details.lat && details.lng && details.lat !== 0 && details.lng !== 0) {
+      const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${details.lat},${details.lng}`;
+      window.open(googleMapsUrl, '_blank');
+      return;
+    }
+    
+    // For nation-wide locations, show all of Vietnam
+    if (destinationName.toLowerCase().includes('nation') || destinationName.toLowerCase().includes('wide')) {
+      const vietnamViewUrl = `https://www.google.com/maps/@16.047079,107.834821,6z`;
+      window.open(vietnamViewUrl, '_blank');
+      return;
+    }
+    
+    // Otherwise use text search
     const query = encodeURIComponent(`${attractionName}, ${destinationName}, Vietnam`);
     const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${query}`;
     window.open(googleMapsUrl, '_blank');
@@ -346,9 +361,18 @@ export default function AttractionDetail() {
       <div className="mb-6">
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-2xl font-bold text-darkText">{attractionData.nameKey || attractionData.name_key}</h2>
-          <div className="flex items-center">
-            <Star className="text-yellow-400 w-5 h-5 mr-1" />
-            <span className="font-medium">{attractionData.rating}</span>
+          <div className="flex items-center space-x-3">
+            <SaveButton
+              itemType="attraction"
+              itemId={attractionData.id}
+              itemName={attractionData.nameKey || attractionData.name_key}
+              itemImage={attractionData.imageUrl || attractionData.image_url}
+              size="sm"
+            />
+            <div className="flex items-center">
+              <Star className="text-yellow-400 w-5 h-5 mr-1" />
+              <span className="font-medium">{attractionData.rating}</span>
+            </div>
           </div>
         </div>
 

@@ -189,7 +189,17 @@ export default function DestinationsTab() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-4">
-      
+      {/* Search Input */}
+      <div className="relative mb-6">
+        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+        <Input
+          type="text"
+          placeholder={t('destinations.search_placeholder')}
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="pl-10 pr-4 py-2 w-full border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+        />
+      </div>
 
       {/* Search Results or Featured Destinations */}
       {searchQuery ? (
@@ -264,21 +274,32 @@ export default function DestinationsTab() {
                   className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all transform hover:-translate-y-1 cursor-pointer"
                   onClick={() => handleDestinationClick(destination)}
                 >
-                  <AdminImageWrapper
-                    imageId={destination.id}
-                    imageUrl={getDestinationImageUrl(destination.id) || destination.imageUrl || destination.image_url}
-                    category="destinations"
-                  >
-                    <img 
-                      src={getDestinationImageUrl(destination.id) || destination.imageUrl || destination.image_url} 
-                      alt={destination.nameKey}
-                      className="w-full h-32 object-cover"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.src = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200";
-                      }}
-                    />
-                  </AdminImageWrapper>
+                  <div className="relative">
+                    <AdminImageWrapper
+                      imageId={destination.id}
+                      imageUrl={getDestinationImageUrl(destination.id) || destination.imageUrl || destination.image_url}
+                      category="destinations"
+                    >
+                      <img 
+                        src={getDestinationImageUrl(destination.id) || destination.imageUrl || destination.image_url} 
+                        alt={destination.nameKey}
+                        className="w-full h-32 object-cover"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.src = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200";
+                        }}
+                      />
+                    </AdminImageWrapper>
+                    <div className="absolute top-2 right-2">
+                      <SaveButton
+                        itemType="destination"
+                        itemId={destination.id}
+                        itemName={destination.nameKey}
+                        itemImage={getDestinationImageUrl(destination.id) || destination.imageUrl || destination.image_url}
+                        size="sm"
+                      />
+                    </div>
+                  </div>
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between mb-2">
                       <h4 className="font-semibold text-darkText">{destination.nameKey}</h4>
@@ -315,26 +336,37 @@ export default function DestinationsTab() {
                 className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all cursor-pointer"
                 onClick={() => handleDestinationClick(destination)}
               >
-                <AdminImageWrapper
-                imageId={destination.id}
-                imageUrl={getDestinationImageUrl(destination.id) || destination.imageUrl}
-                category="destinations"
-                className="h-20 relative overflow-hidden flex items-center justify-center p-4"
-              >
-                <div 
+                <div className="relative">
+                  <AdminImageWrapper
+                  imageId={destination.id}
+                  imageUrl={getDestinationImageUrl(destination.id) || destination.imageUrl}
+                  category="destinations"
                   className="h-20 relative overflow-hidden flex items-center justify-center p-4"
-                  style={{
-                    backgroundImage: `url(${getDestinationImageUrl(destination.id) || destination.imageUrl})`,
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center'
-                  }}
                 >
-                  <div className="absolute inset-0 bg-black bg-opacity-40"></div>
-                  <h4 className="relative z-10 font-bold text-white text-center text-lg leading-tight drop-shadow-lg">
-                    {destination.name}
-                  </h4>
+                  <div 
+                    className="h-20 relative overflow-hidden flex items-center justify-center p-4"
+                    style={{
+                      backgroundImage: `url(${getDestinationImageUrl(destination.id) || destination.imageUrl})`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center'
+                    }}
+                  >
+                    <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+                    <h4 className="relative z-10 font-bold text-white text-center text-lg leading-tight drop-shadow-lg">
+                      {destination.name}
+                    </h4>
+                  </div>
+                </AdminImageWrapper>
+                <div className="absolute top-1 right-1">
+                  <SaveButton
+                    itemType="destination"
+                    itemId={destination.id}
+                    itemName={destination.name}
+                    itemImage={getDestinationImageUrl(destination.id) || destination.imageUrl}
+                    size="sm"
+                  />
                 </div>
-              </AdminImageWrapper>
+              </div>
               <CardContent className="p-3">
                 <p className="text-xs text-gray-600 text-center">{destination.attractions} {t('common.attractions')}</p>
               </CardContent>
