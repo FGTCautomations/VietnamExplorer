@@ -30,7 +30,7 @@ export default function Saved() {
   const queryClient = useQueryClient();
 
   // Fetch all saved items
-  const { data: savedItems = [], isLoading } = useQuery({
+  const { data: savedItems = [], isLoading } = useQuery<SavedItem[]>({
     queryKey: ['/api/saved-items'],
     retry: false,
   });
@@ -62,10 +62,10 @@ export default function Saved() {
   };
 
   const groupedItems = {
-    destinations: (savedItems as any[]).filter(item => item.itemType === 'destination'),
-    attractions: (savedItems as any[]).filter(item => item.itemType === 'attraction'),
-    festivals: (savedItems as any[]).filter(item => item.itemType === 'festival'),
-    restaurants: (savedItems as any[]).filter(item => item.itemType === 'restaurant'),
+    destinations: savedItems.filter(item => item.itemType === 'destination'),
+    attractions: savedItems.filter(item => item.itemType === 'attraction'),
+    festivals: savedItems.filter(item => item.itemType === 'festival'),
+    restaurants: savedItems.filter(item => item.itemType === 'restaurant'),
   };
 
   if (isLoading) {
