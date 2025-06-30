@@ -25,6 +25,7 @@ import { googlePlacesService } from "./googlePlacesService";
 import { seedContentData } from "./seedData";
 import { properSupabaseTranslationService } from "./properSupabaseTranslations";
 import { pool } from "./db";
+import { robustTranslationLoader } from "./robustTranslationLoader";
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
@@ -54,8 +55,8 @@ const upload = multer({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Initialize proper Supabase translation system
-  await properSupabaseTranslationService.initialize();
+  // Initialize robust translation loader
+  await robustTranslationLoader.loadAllTranslations();
   
   // Initialize Supabase Storage
   const storageInitialized = await supabaseStorage.initializeBucket();
@@ -2377,34 +2378,37 @@ export function getRestaurantImageUrl(restaurantId: number): string {
         return res.status(400).json({ error: 'Invalid language code' });
       }
       
-      // Use direct SQL query to bypass connection timeouts
-      const client = await pool.connect();
-      
-      try {
-        const result = await client.query(
-          'SELECT key, value FROM translations WHERE language = $1 ORDER BY key',
-          [language]
-        );
-        
-        const translationMap: Record<string, string> = {};
-        result.rows.forEach(row => {
-          translationMap[row.key] = row.value;
-        });
-        
-        console.log(`Loaded ${Object.keys(translationMap).length} ${language} translations from database`);
-        res.json(translationMap);
-      } finally {
-        client.release();
+      // Use robust translation loader that loads all translations
+      if (robustTranslationLoader.isReady()) {
+        const translations = robustTranslationLoader.getTranslations(language);
+        console.log(`Loaded ${robustTranslationLoader.getTranslationCount(language)} ${language} translations from robust loader`);
+        res.json(translations);
+      } else {
+        // If loader failed, try direct database query
+        try {
+          const client = await pool.connect();
+          
+          const result = await client.query(
+            'SELECT key, value FROM translations WHERE language = $1 ORDER BY key',
+            [language]
+          );
+          client.release();
+          
+          const translationMap: Record<string, string> = {};
+          result.rows.forEach((row: any) => {
+            translationMap[row.key] = row.value;
+          });
+          
+          console.log(`Loaded ${Object.keys(translationMap).length} ${language} translations via direct query`);
+          res.json(translationMap);
+        } catch (dbError) {
+          console.error(`Direct query failed for ${language}:`, dbError);
+          res.status(500).json({ error: 'Failed to load translations' });
+        }
       }
     } catch (error) {
       console.error(`Error fetching ${req.params.language} translations:`, error);
-      // Return minimal fallback translations for essential navigation
-      const fallbackTranslations = {
-        'nav.destinations': language === 'vi' ? 'Điểm đến' : language === 'zh' ? '目的地' : language === 'es' ? 'Destinos' : language === 'fr' ? 'Destinations' : 'Destinations',
-        'nav.food': language === 'vi' ? 'Ẩm thực' : language === 'zh' ? '美食' : language === 'es' ? 'Comida' : language === 'fr' ? 'Cuisine' : 'Food',
-        'travel.your_travel_period': language === 'vi' ? 'Thời Gian Du Lịch Của Bạn' : language === 'zh' ? '您的旅行时间' : language === 'es' ? 'Tu Período de Viaje' : language === 'fr' ? 'Votre Période de Voyage' : 'Your Travel Period'
-      };
-      res.json(fallbackTranslations);
+      res.status(500).json({ error: 'Failed to fetch translations' });
     }
   });
 
