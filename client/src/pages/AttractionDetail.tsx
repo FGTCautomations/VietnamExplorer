@@ -348,11 +348,11 @@ export default function AttractionDetail() {
         <AdminImageWrapper 
           imageId={attractionData.id + 1000}
           category="attractions"
-          imageUrl={attractionData.imageUrl || attractionData.image_url}
+          imageUrl={attractionData.googlePlaces?.photos?.[0] || attractionData.imageUrl || attractionData.image_url}
           className="w-full h-48 object-cover rounded-2xl mb-4"
         >
           <img 
-            src={attractionData.imageUrl || attractionData.image_url} 
+            src={attractionData.googlePlaces?.photos?.[0] || attractionData.imageUrl || attractionData.image_url} 
             alt={attractionData.nameKey || attractionData.name_key}
             className="w-full h-48 object-cover rounded-2xl mb-4"
             onError={(e) => {

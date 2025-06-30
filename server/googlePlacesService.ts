@@ -252,18 +252,21 @@ class GooglePlacesService {
 
         return {
           ...attraction,
-          googlePlaceId: googleData.place_id,
-          googleRating: googleData.rating,
-          googleReviewCount: googleData.user_ratings_total,
-          googlePhoneNumber: googleData.formatted_phone_number || googleData.international_phone_number,
-          googleWebsite: googleData.website,
-          googleOpeningHours: googleData.opening_hours?.weekday_text?.join(', '),
-          googleMapsUrl: googleData.url,
-          isOpenNow: googleData.opening_hours?.open_now,
-          businessStatus: googleData.business_status,
-          imageUrl: photoUrl, // Use authentic Google photo
-          lastUpdatedFromGoogle: new Date().toISOString(),
-          ticketPricing: googleData.ticket_pricing
+          googlePlaces: {
+            placeId: googleData.place_id,
+            rating: googleData.rating,
+            userRatingsTotal: googleData.user_ratings_total,
+            phoneNumber: googleData.formatted_phone_number || googleData.international_phone_number,
+            website: googleData.website,
+            openingHours: googleData.opening_hours?.weekday_text,
+            googleUrl: googleData.url,
+            isOpenNow: googleData.opening_hours?.open_now,
+            businessStatus: googleData.business_status,
+            photos: googleData.photos ? [this.getPhotoUrl(googleData.photos[0].photo_reference, 800)] : [],
+            lastUpdated: new Date().toISOString(),
+            ticketPricing: googleData.ticket_pricing
+          },
+          imageUrl: photoUrl // Use authentic Google photo as main image
         };
       }
       
