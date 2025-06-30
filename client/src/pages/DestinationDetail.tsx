@@ -244,16 +244,20 @@ export default function DestinationDetail() {
               >
                 <CardContent className="p-4">
                   <div className="flex justify-between items-start mb-2">
-                    <h4 className="font-semibold text-darkText">{attraction.nameKey}</h4>
+                    <h4 className="font-semibold text-darkText">
+                      {translateContent(attraction.nameKey || '', 'attractions')}
+                    </h4>
                     <div className="flex items-center">
                       <Star className="text-yellow-400 w-4 h-4 mr-1" />
                       <span className="text-xs font-medium">{attraction.rating}</span>
                     </div>
                   </div>
-                  <p className="text-xs text-gray-600 mb-2">{attraction.descriptionKey}</p>
+                  <p className="text-xs text-gray-600 mb-2">
+                    {translateContent(attraction.descriptionKey || '', 'attractionDescriptions')}
+                  </p>
                   <div className="flex items-center justify-between">
                     <Badge className="px-2 py-1 text-xs bg-blue-100 text-blue-700">
-                      {attraction.category}
+                      {translateContent(attraction.category || '', 'categories')}
                     </Badge>
                     {attraction.price && (
                       <span className="text-xs text-vietnamRed font-medium">{attraction.price}</span>
