@@ -1,6 +1,15 @@
 {
   "3e9131a2-740e-40c7-8730-8e2269ab210c": [
     {
+      "id": 1751280075186,
+      "userId": "3e9131a2-740e-40c7-8730-8e2269ab210c",
+      "createdAt": "2025-06-30T10:41:15.186Z",
+      "itemType": "attraction",
+      "itemId": 1,
+      "itemName": "War Remnants Museum",
+      "itemImage": "https://images.unsplash.com/photo-1588756492515-b8e5c31e82cf?auto=format&fit=crop&w=800&q=80"
+    },
+    {
       "id": 1751279336455,
       "userId": "3e9131a2-740e-40c7-8730-8e2269ab210c",
       "createdAt": "2025-06-30T10:28:56.455Z",
