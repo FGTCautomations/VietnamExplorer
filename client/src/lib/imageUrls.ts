@@ -4,7 +4,7 @@ export const HARDCODED_IMAGE_URLS: Record<string, string> = {
   'hero-1': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//1751014074198-download.jpeg',
   
   // Destination images  
-  'destination-1': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//Proposal%20HCM%20AI.png', // Ho Chi Minh City
+  'destination-1': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//hcm%203.jpg', // Ho Chi Minh City
   'destination-2': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//hanoi.jpg', // Hanoi
   'destination-3': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//Ha%20long%20bay%20stock.jpg', // Da Nang
   'destination-4': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//Hoi%20An%20Bridge.jpeg', // Hoi An

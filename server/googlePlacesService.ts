@@ -40,6 +40,12 @@ interface GooglePlaceDetails {
   price_level?: number;
   business_status?: string;
   types: string[];
+  ticket_pricing?: {
+    adult_price?: string;
+    student_price?: string;
+    child_price?: string;
+    general_admission?: string;
+  };
 }
 
 interface GooglePlacesResponse {
@@ -104,18 +110,94 @@ class GooglePlacesService {
     if (!this.apiKey) return null;
 
     try {
-      const fields = 'place_id,name,formatted_address,website,url,opening_hours,formatted_phone_number,international_phone_number,rating,user_ratings_total,price_level,business_status,types';
+      const fields = 'place_id,name,formatted_address,website,url,opening_hours,formatted_phone_number,international_phone_number,rating,user_ratings_total,price_level,business_status,types,editorial_summary,reviews';
       const url = `${this.baseUrl}/details/json?place_id=${placeId}&fields=${fields}&key=${this.apiKey}`;
       const response = await fetch(url);
       const data = await response.json();
 
       if (data.status === 'OK') {
-        return data.result;
+        const place = data.result;
+        
+        // Try to extract ticket pricing from reviews and editorial summary
+        const ticketPricing = this.extractTicketPricing(place);
+        
+        return {
+          ...place,
+          ticket_pricing: ticketPricing
+        };
       }
       return null;
     } catch (error) {
       console.error('Error fetching place details:', error);
       return null;
+    }
+  }
+
+  private extractTicketPricing(place: any): { adult_price?: string; student_price?: string; child_price?: string; general_admission?: string; } | undefined {
+    try {
+      const pricePatterns = [
+        /ticket[s]?\s*:?\s*(\d+[,.]?\d*)\s*(vnd|dong|₫)/gi,
+        /admission[s]?\s*:?\s*(\d+[,.]?\d*)\s*(vnd|dong|₫)/gi,
+        /entry[s]?\s*:?\s*(\d+[,.]?\d*)\s*(vnd|dong|₫)/gi,
+        /adult[s]?\s*:?\s*(\d+[,.]?\d*)\s*(vnd|dong|₫)/gi,
+        /student[s]?\s*:?\s*(\d+[,.]?\d*)\s*(vnd|dong|₫)/gi,
+        /child[ren]*\s*:?\s*(\d+[,.]?\d*)\s*(vnd|dong|₫)/gi
+      ];
+
+      let extractedPricing: any = {};
+      
+      // Check editorial summary
+      if (place.editorial_summary?.overview) {
+        const text = place.editorial_summary.overview;
+        
+        pricePatterns.forEach(pattern => {
+          const matches = [...text.matchAll(pattern)];
+          matches.forEach(match => {
+            const price = `${match[1].replace(',', '.')} ${match[2].toUpperCase()}`;
+            
+            if (pattern.source.includes('adult')) {
+              extractedPricing.adult_price = price;
+            } else if (pattern.source.includes('student')) {
+              extractedPricing.student_price = price;
+            } else if (pattern.source.includes('child')) {
+              extractedPricing.child_price = price;
+            } else {
+              extractedPricing.general_admission = price;
+            }
+          });
+        });
+      }
+
+      // Check recent reviews for pricing mentions
+      if (place.reviews && place.reviews.length > 0) {
+        const recentReviews = place.reviews.slice(0, 5); // Check first 5 reviews
+        
+        recentReviews.forEach((review: any) => {
+          if (review.text) {
+            pricePatterns.forEach(pattern => {
+              const matches = [...review.text.matchAll(pattern)];
+              matches.forEach(match => {
+                const price = `${match[1].replace(',', '.')} ${match[2].toUpperCase()}`;
+                
+                if (pattern.source.includes('adult') && !extractedPricing.adult_price) {
+                  extractedPricing.adult_price = price;
+                } else if (pattern.source.includes('student') && !extractedPricing.student_price) {
+                  extractedPricing.student_price = price;
+                } else if (pattern.source.includes('child') && !extractedPricing.child_price) {
+                  extractedPricing.child_price = price;
+                } else if (!extractedPricing.general_admission) {
+                  extractedPricing.general_admission = price;
+                }
+              });
+            });
+          }
+        });
+      }
+
+      return Object.keys(extractedPricing).length > 0 ? extractedPricing : undefined;
+    } catch (error) {
+      console.error('Error extracting ticket pricing:', error);
+      return undefined;
     }
   }
 

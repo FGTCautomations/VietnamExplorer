@@ -99,13 +99,43 @@ export default function DestinationsTab() {
     }))
   ];
 
-  // Filter destinations based on search query - include name and description
-  const filteredDestinations = allDestinations.filter(dest => {
-    const searchLower = searchQuery.toLowerCase();
-    const nameMatch = dest.nameKey?.toLowerCase().includes(searchLower);
-    const descriptionMatch = dest.descriptionKey?.toLowerCase().includes(searchLower);
-    return nameMatch || descriptionMatch;
-  });
+  // Vietnamese alternative names mapping
+  const vietnameseAlternatives: Record<string, string[]> = {
+    "Ho Chi Minh City": ["saigon", "ho chi minh", "hcmc", "sài gòn", "thành phố hồ chí minh"],
+    "Da Nang": ["danang", "da nang", "đà nẵng"],
+    "Hoi An": ["hoi an", "hội an", "hoian"],
+    "Ha Long Bay": ["halong", "ha long", "hạ long", "vịnh hạ long"],
+    "Hanoi": ["ha noi", "hà nội", "thủ đô"],
+    "Hue": ["huế", "thành phố huế"],
+    "Nha Trang": ["nhatrang", "nha trang"],
+    "Can Tho": ["cantho", "cần thơ"],
+    "Vung Tau": ["vungtau", "vũng tàu"],
+    "Mui Ne": ["muine", "mũi né"],
+    "Dalat": ["da lat", "đà lạt"],
+    "Phu Quoc": ["phuquoc", "phú quốc"]
+  };
+
+  // Enhanced search function with Vietnamese alternative names
+  const matchesSearch = (destination: any, searchTerm: string): boolean => {
+    const searchLower = searchTerm.toLowerCase().trim();
+    
+    // Direct name match
+    const nameMatch = destination.nameKey?.toLowerCase().includes(searchLower);
+    const descriptionMatch = destination.descriptionKey?.toLowerCase().includes(searchLower);
+    
+    // Alternative names match
+    const alternatives = vietnameseAlternatives[destination.nameKey] || [];
+    const alternativeMatch = alternatives.some(alt => 
+      alt.toLowerCase().includes(searchLower) || searchLower.includes(alt.toLowerCase())
+    );
+    
+    return nameMatch || descriptionMatch || alternativeMatch;
+  };
+
+  // Filter destinations based on search query with enhanced matching
+  const filteredDestinations = allDestinations.filter(dest => 
+    matchesSearch(dest, searchQuery)
+  );
 
   // Separate filtered results into featured and regular
   const filteredFeatured = filteredDestinations.filter(dest => 
