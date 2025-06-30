@@ -35,8 +35,8 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
   };
 
   return (
-    <div className="max-w-md mx-auto px-4">
-      <div className="flex justify-center gap-2 py-4">
+    <div className="max-w-md mx-auto px-2">
+      <div className="flex justify-center gap-1 py-3">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -46,14 +46,14 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
               key={tab.id}
               variant="ghost"
               onClick={() => handleTabClick(tab.id)}
-              className={`flex-shrink-0 p-4 transition-all duration-200 border-2 border-white rounded-lg ${
+              className={`flex-shrink-0 p-2 transition-all duration-200 border-2 border-white rounded-lg ${
                 isActive
                   ? 'bg-white text-blue-600 shadow-lg scale-105'
                   : 'bg-blue-500 text-white hover:bg-blue-600 hover:scale-105'
               }`}
               title={tab.label}
             >
-              <Icon className="w-10 h-10" />
+              <Icon className="w-7 h-7" />
             </Button>
           );
         })}

@@ -290,7 +290,7 @@ function SavedItemCard({ item, onRemove, isRemoving }: SavedItemCardProps) {
                 </div>
               )}
               <p className="text-sm text-gray-500">
-                Saved on {new Date(item.savedAt).toLocaleDateString()}
+                Saved on {item.savedAt ? new Date(item.savedAt).toLocaleDateString() : 'Recently'}
               </p>
             </div>
           </div>
