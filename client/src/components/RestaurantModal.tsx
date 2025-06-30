@@ -39,13 +39,13 @@ interface RestaurantModalProps {
 export default function RestaurantModal({ restaurant, isOpen, onClose }: RestaurantModalProps) {
   const { t } = useTranslation();
   
-  if (!restaurant) return null;
-
-  // Fetch restaurant images from API
+  // Fetch restaurant images from API - must be called before any conditional returns
   const { data: restaurantImages = [] } = useQuery({
     queryKey: ["/api/app-images", "restaurants"],
     retry: false,
   });
+  
+  if (!restaurant) return null;
 
   // Get image URL for restaurant by ID
   const getRestaurantImageUrl = (restaurantId: number) => {

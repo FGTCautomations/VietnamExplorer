@@ -49,7 +49,7 @@ class CleanSupabaseTranslationService {
         }
 
         const translationMap: Record<string, string> = {};
-        translations?.forEach((t: CleanTranslation) => {
+        translations?.forEach((t: any) => {
           translationMap[t.key] = t.value;
         });
 
