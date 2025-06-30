@@ -492,12 +492,11 @@ export class DatabaseStorage implements IStorage {
     return translation;
   }
 
-  async createTranslation(key: string, language: string, value: string, category: string = "ui"): Promise<Translation> {
+  async createTranslation(key: string, language: string, value: string): Promise<Translation> {
     const [translation] = await db.insert(translations).values({
       key,
       language,
       value,
-      category,
     }).returning();
     return translation;
   }
@@ -515,14 +514,9 @@ export class DatabaseStorage implements IStorage {
       .where(and(eq(translations.key, key), eq(translations.language, language)));
   }
 
-  async bulkCreateTranslations(translationsData: Array<{key: string, language: string, value: string, category?: string}>): Promise<Translation[]> {
+  async bulkCreateTranslations(translationsData: Array<{key: string, language: string, value: string}>): Promise<Translation[]> {
     const results = await db.insert(translations)
-      .values(translationsData.map(t => ({
-        key: t.key,
-        language: t.language,
-        value: t.value,
-        category: t.category || "ui"
-      })))
+      .values(translationsData)
       .returning();
     return results;
   }

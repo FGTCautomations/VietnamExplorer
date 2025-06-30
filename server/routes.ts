@@ -404,21 +404,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Translation endpoint removed - using enhanced Supabase version below
 
-  app.get('/api/translations/:language/category/:category', async (req, res) => {
-    try {
-      const { language, category } = req.params;
-      const translations = await storage.getTranslationsByCategory(language, category);
-      res.json(translations);
-    } catch (error) {
-      console.error("Error fetching translations by category:", error);
-      res.status(500).json({ message: "Failed to fetch translations" });
-    }
-  });
-
   app.post('/api/translations', isAuthenticated, async (req, res) => {
     try {
-      const { key, language, value, category } = req.body;
-      const translation = await storage.createTranslation(key, language, value, category);
+      const { key, language, value } = req.body;
+      const translation = await storage.createTranslation(key, language, value);
       res.json(translation);
     } catch (error) {
       console.error("Error creating translation:", error);
@@ -1303,16 +1292,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/translations/:language/:category', async (req, res) => {
-    try {
-      const { language, category } = req.params;
-      const translations = await storage.getTranslationsByCategory(language, category);
-      res.json(translations);
-    } catch (error) {
-      console.error('Error fetching translations by category:', error);
-      res.status(500).json({ message: 'Failed to fetch translations' });
-    }
-  });
+  // Removed category-based translation endpoint - using simplified structure
 
   // Restaurant CRUD routes for tab-based management
   app.get('/api/restaurants', async (req, res) => {
