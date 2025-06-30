@@ -1678,7 +1678,7 @@ export const fallbackAttractions = [
     historicalBackground: "Terraces built over 700 years by H'mong, Dao, and other ethnic groups. UNESCO considers nomination for World Heritage status. Ancient irrigation system still functions using traditional knowledge."
   },
   {
-    id: 115,
+    id: 173,
     nameKey: "Silver Waterfall",
     descriptionKey: "100-meter cascade flowing from Fansipan mountain through lush forest",
     destinationId: 5,
@@ -1692,7 +1692,7 @@ export const fallbackAttractions = [
     historicalBackground: "Fed by mountain springs from Fansipan peak. Local Red Dao people consider waterfall sacred, believing its mist carries blessings from mountain spirits. Traditional site for healing rituals."
   },
   {
-    id: 116,
+    id: 174,
     nameKey: "Ta Phin Village",
     descriptionKey: "Red Dao ethnic village known for herbal medicine and traditional crafts",
     destinationId: 5,
@@ -2044,7 +2044,7 @@ export const fallbackAttractions = [
     historicalBackground: "Terraces built over 700 years by H'mong, Dao, and other ethnic groups. UNESCO considers nomination for World Heritage status. Ancient irrigation system still functions using traditional knowledge."
   },
   {
-    id: 115,
+    id: 175,
     nameKey: "Silver Waterfall",
     descriptionKey: "100-meter cascade flowing from Fansipan mountain through lush forest",
     destinationId: 5,
