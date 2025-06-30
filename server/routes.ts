@@ -2450,22 +2450,17 @@ export function getRestaurantImageUrl(restaurantId: number): string {
       const userId = req.user.id;
       const { itemType, itemId } = req.params;
 
-      const { error } = await supabaseAdmin
-        .from('saved_items')
-        .delete()
-        .eq('userId', userId)
-        .eq('itemType', itemType)
-        .eq('itemId', parseInt(itemId));
-
-      if (error) {
-        console.error('Error removing saved item:', error);
-        return res.status(500).json({ message: 'Failed to remove saved item' });
+      if (!itemType || !itemId) {
+        return res.status(400).json({ message: 'itemType and itemId are required' });
       }
 
+      // Use cache for saved items due to database connection issues
+      appCache.removeSavedItem(userId, itemType, parseInt(itemId));
+      console.log(`Removed saved item from cache: ${itemType}:${itemId} for user: ${userId}`);
       res.json({ message: 'Item removed from saved items' });
     } catch (error) {
-      console.error('Error in remove saved item route:', error);
-      res.status(500).json({ message: 'Failed to remove saved item' });
+      console.error('Error in delete saved item route:', error);
+      res.status(500).json({ message: 'Failed to delete saved item' });
     }
   });
 
@@ -2474,10 +2469,16 @@ export function getRestaurantImageUrl(restaurantId: number): string {
       const userId = req.user.id;
       const { itemType, itemId } = req.params;
 
-      // Bypass database due to connection issues - return false for now
-      console.log('Database unavailable, returning false for saved items check');
-      res.json({ isSaved: false });
+      if (!itemType || !itemId) {
+        return res.status(400).json({ message: 'itemType and itemId are required' });
+      }
+
+      // Use cache for saved items due to database connection issues
+      const isSaved = appCache.isSaved(userId, itemType, parseInt(itemId));
+      console.log(`Checked saved item in cache: ${itemType}:${itemId} for user: ${userId}, result: ${isSaved}`);
+      res.json({ isSaved });
     } catch (error) {
+      console.error('Error in check saved item route:', error);
       res.json({ isSaved: false });
     }
   });
