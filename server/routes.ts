@@ -402,25 +402,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Clean Supabase translation routes
-  app.get('/api/translations/:language', async (req, res) => {
-    try {
-      const { language } = req.params;
-      
-      // Validate language
-      if (!['en', 'vi', 'zh', 'es', 'fr'].includes(language)) {
-        return res.status(400).json({ error: 'Invalid language code' });
-      }
-      
-      const { directSupabaseTranslationService } = await import('./directSupabaseTranslations');
-      const translations = await directSupabaseTranslationService.getTranslations(language);
-      
-      res.json(translations);
-    } catch (error) {
-      console.error(`Error fetching ${req.params.language} translations:`, error);
-      res.status(500).json({ error: 'Failed to fetch translations' });
-    }
-  });
+  // Translation endpoint removed - using enhanced Supabase version below
 
   app.get('/api/translations/:language/category/:category', async (req, res) => {
     try {
@@ -1148,43 +1130,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let loadedFromDatabase = false;
       
       try {
-        console.log(`Attempting to load ${language} translations from Supabase...`);
+        console.log(`Attempting to load ${language} translations from database using PostgreSQL connection...`);
         
-        // Use Supabase client instead of PostgreSQL pool to ensure same database connection
-        const { createClient } = await import('@supabase/supabase-js');
-        const supabaseUrl = 'https://wakwpailldteitdgxina.supabase.co';
-        const supabaseKey = process.env.SUPABASE_ANON_KEY;
+        // Use direct PostgreSQL connection to access the database where translations table exists
+        const { Pool } = await import('pg');
+        const directPool = new Pool({
+          connectionString: process.env.SUPABASE_DATABASE_URL || process.env.DATABASE_URL,
+          ssl: { rejectUnauthorized: false },
+          connectionTimeoutMillis: 10000,
+          idleTimeoutMillis: 30000
+        });
         
-        console.log(`Supabase URL: ${supabaseUrl}`);
-        console.log(`Supabase key exists: ${!!supabaseKey}`);
-        
-        if (supabaseKey) {
-          const supabase = createClient(supabaseUrl, supabaseKey);
-          console.log(`Created Supabase client for ${language} translations`);
+        try {
+          const result = await directPool.query('SELECT key, value FROM translations WHERE lang = $1', [language]);
           
-          const { data: translations, error } = await supabase
-            .from('translations')
-            .select('key, value')
-            .eq('lang', language);
+          result.rows.forEach(row => {
+            translationMap[row.key] = row.value;
+          });
           
-          console.log(`Supabase query result: error=${!!error}, data count=${translations?.length || 0}`);
-          
-          if (error) {
-            console.error(`Supabase error loading ${language} translations:`, error);
-          } else if (translations && translations.length > 0) {
-            translations.forEach(row => {
-              translationMap[row.key] = row.value;
-            });
+          if (result.rows.length > 0) {
             loadedFromDatabase = true;
-            console.log(`✓ SUCCESS: Loaded ${Object.keys(translationMap).length} ${language} translations from Supabase client`);
+            console.log(`✓ SUCCESS: Loaded ${Object.keys(translationMap).length} ${language} translations from database`);
           } else {
-            console.log(`No translations found in Supabase for language: ${language}`);
+            console.log(`No translations found in database for language: ${language}`);
           }
-        } else {
-          console.error('SUPABASE_ANON_KEY not found in environment variables');
+          
+          await directPool.end();
+        } catch (dbError) {
+          console.error(`Direct database query failed for ${language} translations:`, dbError);
+          await directPool.end();
         }
-      } catch (supabaseError) {
-        console.error(`Supabase client error for ${language} translations:`, supabaseError);
+      } catch (connectionError) {
+        console.error(`Database connection error for ${language} translations:`, connectionError);
         loadedFromDatabase = false;
       }
       
@@ -2437,35 +2414,7 @@ export function getRestaurantImageUrl(restaurantId: number): string {
     }
   });
 
-  app.get('/api/translations/:language', async (req, res) => {
-    try {
-      const { language } = req.params;
-      
-      // Validate language parameter
-      const validLanguages = ['en', 'vi', 'zh', 'es', 'fr'];
-      if (!validLanguages.includes(language)) {
-        return res.status(400).json({ error: 'Invalid language code' });
-      }
-      
-      // Disable caching to ensure fresh translations
-      res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
-      res.set('Pragma', 'no-cache');
-      res.set('Expires', '0');
-      
-      // Use complete translations dataset that contains all 77 translations per language
-      const translations = completeTranslations[language as keyof typeof completeTranslations];
-      if (translations) {
-        console.log(`Loaded ${Object.keys(translations).length} ${language} translations from complete dataset`);
-        res.json(translations);
-      } else {
-        console.error(`No translations found for language: ${language}`);
-        res.status(404).json({ error: 'Language not found' });
-      }
-    } catch (error) {
-      console.error(`Error fetching ${req.params.language} translations:`, error);
-      res.status(500).json({ error: 'Failed to fetch translations' });
-    }
-  });
+  // Old translation endpoint removed - enhanced Supabase version used above
 
   const httpServer = createServer(app);
   return httpServer;
