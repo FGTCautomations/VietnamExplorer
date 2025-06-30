@@ -25,30 +25,28 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
 
   return (
     <div className="max-w-md mx-auto px-4">
-      <Card className="bg-white shadow-sm border border-gray-100 overflow-hidden">
-        <div className="flex justify-center">
-          {tabs.map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            
-            return (
-              <Button
-                key={tab.id}
-                variant="ghost"
-                onClick={() => onTabChange(tab.id)}
-                className={`flex-shrink-0 px-2 py-3 font-medium text-sm transition-colors border-b-2 rounded-none ${
-                  isActive
-                    ? 'bg-primary text-white border-primary'
-                    : 'text-gray-600 border-transparent hover:bg-gray-50'
-                }`}
-                title={tab.label}
-              >
-                <Icon className="w-5 h-5" />
-              </Button>
-            );
-          })}
-        </div>
-      </Card>
+      <div className="flex justify-center gap-2 py-4">
+        {tabs.map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.id;
+          
+          return (
+            <Button
+              key={tab.id}
+              variant="ghost"
+              onClick={() => onTabChange(tab.id)}
+              className={`flex-shrink-0 p-4 transition-all duration-200 border-2 border-white rounded-lg ${
+                isActive
+                  ? 'bg-blue-600 text-white shadow-lg scale-105'
+                  : 'bg-blue-500 text-white hover:bg-blue-600 hover:scale-105'
+              }`}
+              title={tab.label}
+            >
+              <Icon className="w-10 h-10" />
+            </Button>
+          );
+        })}
+      </div>
     </div>
   );
 }
