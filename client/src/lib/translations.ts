@@ -251,6 +251,32 @@ export const baseTranslations: Record<string, Translation> = {
     fr: "Commencer"
   },
 
+  // Search functionality
+  "destinations.search_placeholder": {
+    key: "destinations.search_placeholder",
+    en: "Search destinations...",
+    vi: "Tìm kiếm điểm đến...",
+    zh: "搜索目的地...",
+    es: "Buscar destinos...",
+    fr: "Rechercher des destinations..."
+  },
+  "destinations.search_results": {
+    key: "destinations.search_results",
+    en: "Search Results",
+    vi: "Kết Quả Tìm Kiếm",
+    zh: "搜索结果",
+    es: "Resultados de Búsqueda",
+    fr: "Résultats de Recherche"
+  },
+  "destinations.explore_badge": {
+    key: "destinations.explore_badge",
+    en: "Explore",
+    vi: "Khám Phá",
+    zh: "探索",
+    es: "Explorar",
+    fr: "Explorer"
+  },
+
   // Admin Panel
   "admin.back_to_dashboard": {
     key: "admin.back_to_dashboard",
