@@ -23,7 +23,7 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
     { id: 'culture' as TabType, label: t('tabs.culture'), icon: Users },
     { id: 'photos' as TabType, label: t('tabs.photos'), icon: Camera },
     { id: 'currency' as TabType, label: t('tabs.currency'), icon: Calculator },
-    { id: 'saved' as TabType, label: t('saved.title'), icon: Heart },
+    { id: 'saved' as TabType, label: t('nav.saved', 'Saved'), icon: Heart },
   ];
 
   const handleTabClick = (tabId: TabType) => {

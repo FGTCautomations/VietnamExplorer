@@ -62,6 +62,13 @@ export const translations = {
     es: 'Admin',
     fr: 'Admin'
   },
+  'nav.saved': {
+    en: 'Saved',
+    vi: 'Đã Lưu',
+    zh: '已保存',
+    es: 'Guardado',
+    fr: 'Sauvegardé'
+  },
 
   // Destinations tab
   'destinations.search_placeholder': {
