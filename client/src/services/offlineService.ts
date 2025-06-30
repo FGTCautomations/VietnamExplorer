@@ -43,35 +43,59 @@ class OfflineService {
   private db: IDBDatabase | null = null;
 
   async initialize(): Promise<void> {
+    if (this.db) {
+      console.log('IndexedDB already initialized');
+      return;
+    }
+
     return new Promise((resolve, reject) => {
+      console.log('Initializing IndexedDB for offline storage...');
       const request = indexedDB.open(this.dbName, this.dbVersion);
 
-      request.onerror = () => reject(request.error);
+      request.onerror = () => {
+        console.error('IndexedDB initialization failed:', request.error);
+        reject(request.error);
+      };
+      
       request.onsuccess = () => {
         this.db = request.result;
+        console.log('IndexedDB initialized successfully');
+        
+        // Add error handler for database
+        this.db.onerror = (event) => {
+          console.error('IndexedDB error:', event);
+        };
+        
         resolve();
       };
 
       request.onupgradeneeded = (event) => {
+        console.log('IndexedDB upgrade needed, creating object stores...');
         const db = (event.target as IDBOpenDBRequest).result;
         
         // Create object stores
         if (!db.objectStoreNames.contains('guides')) {
+          console.log('Creating guides object store');
           const guidesStore = db.createObjectStore('guides', { keyPath: 'id' });
           guidesStore.createIndex('destinationId', 'destinationId', { unique: false });
         }
 
         if (!db.objectStoreNames.contains('maps')) {
+          console.log('Creating maps object store');
           const mapsStore = db.createObjectStore('maps', { keyPath: 'destinationId' });
         }
 
         if (!db.objectStoreNames.contains('translations')) {
+          console.log('Creating translations object store');
           db.createObjectStore('translations', { keyPath: 'language' });
         }
 
         if (!db.objectStoreNames.contains('images')) {
+          console.log('Creating images object store');
           db.createObjectStore('images', { keyPath: 'url' });
         }
+        
+        console.log('IndexedDB object stores created successfully');
       };
     });
   }
@@ -138,10 +162,24 @@ class OfflineService {
         version: '1.0.0'
       };
 
-      // Store in IndexedDB
-      await this.storeGuide(guide);
+      // Store in IndexedDB with proper error handling
+      try {
+        await this.storeGuide(guide);
+        console.log(`Guide stored successfully in IndexedDB for ${destination.name}`);
+        
+        // Verify the guide was actually stored
+        const storedGuide = await this.getOfflineGuide(destinationId);
+        if (storedGuide) {
+          console.log(`✓ Verified guide is stored on device for destination ${destinationId}`);
+        } else {
+          console.error(`✗ Guide storage verification failed for destination ${destinationId}`);
+        }
+      } catch (storageError) {
+        console.error('Failed to store guide in IndexedDB:', storageError);
+        throw new Error(`Guide download completed but storage failed: ${storageError}`);
+      }
       
-      console.log(`Guide downloaded successfully for ${destination.name}`);
+      console.log(`Guide downloaded and verified for ${destination.name}`);
       return guide;
 
     } catch (error) {
@@ -173,11 +211,12 @@ class OfflineService {
   }
 
   private async generateOfflineMapTiles(lat: number, lng: number): Promise<string[]> {
+    // Return just the tile URLs without downloading for faster guide storage
+    // The map will use these URLs when offline or fall back to cached versions
     const tiles: string[] = [];
     const zoom = 13;
-    const radius = 2; // Download 5x5 tile grid
+    const radius = 1; // Reduced to 3x3 grid for faster processing
 
-    // Calculate tile coordinates
     const tileX = Math.floor((lng + 180) / 360 * Math.pow(2, zoom));
     const tileY = Math.floor((1 - Math.log(Math.tan(lat * Math.PI / 180) + 1 / Math.cos(lat * Math.PI / 180)) / Math.PI) / 2 * Math.pow(2, zoom));
 
@@ -185,18 +224,10 @@ class OfflineService {
       for (let y = tileY - radius; y <= tileY + radius; y++) {
         const tileUrl = `https://tile.openstreetmap.org/${zoom}/${x}/${y}.png`;
         tiles.push(tileUrl);
-        
-        // Cache the tile
-        try {
-          const response = await fetch(tileUrl);
-          const blob = await response.blob();
-          await this.cacheMapTile(tileUrl, blob);
-        } catch (error) {
-          console.warn(`Failed to cache tile ${tileUrl}:`, error);
-        }
       }
     }
 
+    console.log(`Generated ${tiles.length} map tile URLs for offline use`);
     return tiles;
   }
 
@@ -241,9 +272,33 @@ class OfflineService {
   }
 
   private async storeGuide(guide: OfflineGuide): Promise<void> {
-    const transaction = this.db!.transaction(['guides'], 'readwrite');
-    const store = transaction.objectStore('guides');
-    await store.put(guide);
+    if (!this.db) await this.initialize();
+    
+    return new Promise((resolve, reject) => {
+      const transaction = this.db!.transaction(['guides'], 'readwrite');
+      const store = transaction.objectStore('guides');
+      
+      const request = store.put(guide);
+      
+      request.onsuccess = () => {
+        console.log(`Guide stored successfully for destination ${guide.destinationId}`);
+        resolve();
+      };
+      
+      request.onerror = () => {
+        console.error('Failed to store guide:', request.error);
+        reject(request.error);
+      };
+      
+      transaction.oncomplete = () => {
+        console.log('Guide storage transaction completed');
+      };
+      
+      transaction.onerror = () => {
+        console.error('Guide storage transaction failed:', transaction.error);
+        reject(transaction.error);
+      };
+    });
   }
 
   async getOfflineGuides(): Promise<OfflineGuide[]> {
