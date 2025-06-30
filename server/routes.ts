@@ -1143,33 +1143,52 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.set('Pragma', 'no-cache');
       res.set('Expires', '0');
       
-      // Load translations directly from Supabase database with increased timeout
+      // Load translations directly from Supabase using the same client that created the table
       let translationMap: Record<string, string> = {};
       let loadedFromDatabase = false;
       
       try {
-        // Create a new client with longer timeout for this specific query
-        const client = await pool.connect();
-        try {
-          // Set statement timeout to 30 seconds for this query
-          await client.query('SET statement_timeout = 30000');
-          const result = await client.query('SELECT key, value FROM translations WHERE lang = $1', [language]);
+        console.log(`Attempting to load ${language} translations from Supabase...`);
+        
+        // Use Supabase client instead of PostgreSQL pool to ensure same database connection
+        const { createClient } = await import('@supabase/supabase-js');
+        const supabaseUrl = 'https://wakwpailldteitdgxina.supabase.co';
+        const supabaseKey = process.env.SUPABASE_ANON_KEY;
+        
+        console.log(`Supabase URL: ${supabaseUrl}`);
+        console.log(`Supabase key exists: ${!!supabaseKey}`);
+        
+        if (supabaseKey) {
+          const supabase = createClient(supabaseUrl, supabaseKey);
+          console.log(`Created Supabase client for ${language} translations`);
           
-          result.rows.forEach(row => {
-            translationMap[row.key] = row.value;
-          });
+          const { data: translations, error } = await supabase
+            .from('translations')
+            .select('key, value')
+            .eq('lang', language);
           
-          loadedFromDatabase = true;
-          console.log(`✓ Loaded ${Object.keys(translationMap).length} ${language} translations from Supabase database`);
-        } finally {
-          client.release();
+          console.log(`Supabase query result: error=${!!error}, data count=${translations?.length || 0}`);
+          
+          if (error) {
+            console.error(`Supabase error loading ${language} translations:`, error);
+          } else if (translations && translations.length > 0) {
+            translations.forEach(row => {
+              translationMap[row.key] = row.value;
+            });
+            loadedFromDatabase = true;
+            console.log(`✓ SUCCESS: Loaded ${Object.keys(translationMap).length} ${language} translations from Supabase client`);
+          } else {
+            console.log(`No translations found in Supabase for language: ${language}`);
+          }
+        } else {
+          console.error('SUPABASE_ANON_KEY not found in environment variables');
         }
-      } catch (dbError) {
-        console.error(`Database connection failed for ${language} translations:`, dbError);
+      } catch (supabaseError) {
+        console.error(`Supabase client error for ${language} translations:`, supabaseError);
         loadedFromDatabase = false;
       }
       
-      // If database failed, use complete translations dataset as fallback
+      // If Supabase failed, use complete translations dataset as fallback
       if (!loadedFromDatabase || Object.keys(translationMap).length === 0) {
         const translations = completeTranslations[language as keyof typeof completeTranslations];
         if (translations) {
