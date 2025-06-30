@@ -3,6 +3,7 @@ import { Heart } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
 
 interface SaveButtonProps {
   itemType: 'destination' | 'attraction' | 'restaurant' | 'festival';
@@ -24,6 +25,7 @@ export default function SaveButton({
   const [isSaved, setIsSaved] = useState(false);
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const { user } = useAuth();
 
   // Check if item is saved
   const { data: savedStatus } = useQuery({

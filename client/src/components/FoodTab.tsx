@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Star, Utensils, MapPin, ExternalLink } from "lucide-react";
 import RestaurantModal from "./RestaurantModal";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
+import SaveButton from "@/components/SaveButton";
 import { useTranslation } from "@/lib/translationSystem";
 import { useRestaurants } from "@/hooks/api/useRestaurants";
 import { Formatter } from "@/utils/formatting";
@@ -166,10 +167,19 @@ export default function FoodTab() {
             {topRestaurants.map((restaurant) => (
               <div 
                 key={restaurant.id} 
-                className="p-3 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer"
+                className="p-3 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer relative"
                 onClick={() => handleRestaurantClick(restaurant)}
               >
-                <div className="flex items-center justify-between mb-2">
+                <div className="absolute top-2 right-2" onClick={(e) => e.stopPropagation()}>
+                  <SaveButton
+                    itemType="restaurant"
+                    itemId={restaurant.id}
+                    itemName={restaurant.nameKey}
+                    itemImage={restaurant.imageUrl}
+                    size="sm"
+                  />
+                </div>
+                <div className="flex items-center justify-between mb-2 pr-8">
                   <span className="font-medium text-darkText">{restaurant.nameKey}</span>
                   {getRatingDisplay(restaurant) && (
                     <div className="flex items-center">
