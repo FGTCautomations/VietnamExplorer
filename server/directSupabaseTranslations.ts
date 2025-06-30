@@ -83,22 +83,67 @@ class DirectSupabaseTranslationService {
     try {
       console.log('Setting up direct Supabase translation system...');
       
-      // Try to create table and populate in background
-      this.setupSupabaseTable().catch(error => {
-        console.log('Background Supabase setup failed:', error.message);
-      });
-      
-      // Pre-populate cache
-      this.preloadCache();
+      // Load all translations from Supabase database
+      await this.loadTranslationsFromDatabase();
       
       this.initialized = true;
-      console.log('Direct translation system ready with 290 translations');
+      const totalTranslations = Array.from(this.cache.values()).reduce((sum, lang) => sum + Object.keys(lang).length, 0);
+      console.log(`Direct translation system ready with ${totalTranslations} translations loaded from Supabase`);
     } catch (error) {
       console.error('Error initializing translation service:', error);
+      // Only use hardcoded fallback if database completely fails
+      this.preloadCache();
+      this.initialized = true;
+    }
+  }
+
+  private async loadTranslationsFromDatabase(): Promise<void> {
+    try {
+      const { data: translations, error } = await supabase
+        .from('translations')
+        .select('key, language, value');
+
+      if (error) {
+        console.error('Error loading translations from Supabase:', error);
+        throw error;
+      }
+
+      // Clear existing cache
+      this.cache.clear();
+
+      // Group translations by language
+      const translationsByLang = new Map<string, Record<string, string>>();
+      
+      for (const translation of translations || []) {
+        if (!translationsByLang.has(translation.language)) {
+          translationsByLang.set(translation.language, {});
+        }
+        translationsByLang.get(translation.language)![translation.key] = translation.value;
+      }
+
+      // Store in cache
+      for (const [language, translationMap] of translationsByLang) {
+        this.cache.set(language, translationMap);
+        console.log(`Loaded ${Object.keys(translationMap).length} ${language} translations from Supabase`);
+      }
+
+      // Ensure we have all required languages
+      const requiredLanguages = ['en', 'vi', 'zh', 'es', 'fr'];
+      for (const lang of requiredLanguages) {
+        if (!this.cache.has(lang)) {
+          this.cache.set(lang, {});
+          console.log(`Initialized empty cache for language: ${lang}`);
+        }
+      }
+
+    } catch (error) {
+      console.error('Database error loading translations:', error);
+      throw error;
     }
   }
 
   private preloadCache(): void {
+    console.log('Using hardcoded fallback translations');
     const languages = ['en', 'vi', 'zh', 'es', 'fr'];
     
     languages.forEach(language => {

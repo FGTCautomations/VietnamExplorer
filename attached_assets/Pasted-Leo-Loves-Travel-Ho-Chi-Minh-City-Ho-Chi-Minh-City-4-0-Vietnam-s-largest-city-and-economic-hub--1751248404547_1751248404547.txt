@@ -1,0 +1,119 @@
+Leo Loves Travel
+Ho Chi Minh City
+Ho Chi Minh City
+4.0
+Vietnam's largest city and economic hub, formerly known as Saigon
+
+6 destination.attractions_available
+🎯 destination.top_attractions
+War Remnants Museum
+4.6
+Comprehensive museum documenting the Vietnam War with artifacts and exhibits
+
+Museum
+40,000 VND
+Ben Thanh Market
+4.3
+Historic market offering local goods, food, and souvenirs
+
+Market
+Free
+
+destination.view_all_attractions
+🎉 destination.local_festivals
+Tet Nguyen Dan
+traditional
+Vietnamese Lunar New Year - the most important celebration
+
+1st day of 1st lunar month
+common.view_details
+Nguyen Hue Flower Street Festival
+traditional
+Annual flower street festival during Tet with elaborate floral displays
+
+February 10-17
+common.view_details
+🍜 destination.local_restaurants
+Vị Sài Gòn Restaurant & Café
+4.9/5
+Authentic Vị Sài Gòn Restaurant & Café in Vietnam. Rated 4.9/5 by 973 Google users.
+
+Vietnamese
+$$
+Maps
+common.view_details
+Pandan Leaf Saigon Restaurant & Rooftop Bar
+4.9/5
+Authentic Pandan Leaf Saigon Restaurant & Rooftop Bar in Vietnam. Rated 4.9/5 by 2769 Google users.
+
+Vietnamese
+$$
+Maps
+common.view_details
+A Taste Of Saigon - Old Market
+4.9/5
+Authentic A Taste Of Saigon - Old Market in Vietnam. Rated 4.9/5 by 2715 Google users.
+
+Vietnamese
+$$
+Maps
+common.view_details
+Cloud Nine Restaurant Sai Gon
+4.9/5
+Authentic Cloud Nine Restaurant Sai Gon in Vietnam. Rated 4.9/5 by 327 Google users.
+
+Vietnamese
+$$
+Maps
+common.view_details
+Nông Thôn Đại Việt - The Rice Restaurant
+4.9/5
+Authentic Nông Thôn Đại Việt - The Rice Restaurant in Vietnam. Rated 4.9/5 by 1630 Google users.
+
+Vietnamese
+$$
+Maps
+common.view_details
+Nam Mê Saigon
+4.9/5
+Authentic Nam Mê Saigon in Vietnam. Rated 4.9/5 by 1233 Google users.
+
+Vietnamese
+$$
+Maps
+common.view_details
+Home Saigon Restaurant
+4.8/5
+Authentic Home Saigon Restaurant in Vietnam. Rated 4.8/5 by 4023 Google users.
+
+Vietnamese
+$$
+Maps
+common.view_details
+Sol Kitchen & Bar
+4.8/5
+Authentic Sol Kitchen & Bar in Vietnam. Rated 4.8/5 by 2842 Google users.
+
+Vietnamese
+$$
+Maps
+common.view_details
+Nhà Hàng Lúa Đại Việt
+4.8/5
+Authentic Nhà Hàng Lúa Đại Việt in Vietnam. Rated 4.8/5 by 5318 Google users.
+
+Vietnamese
+$$
+Maps
+common.view_details
+Noir. Dining in the Dark
+4.7/5
+Authentic Noir. Dining in the Dark in Vietnam. Rated 4.7/5 by 1459 Google users.
+
+Vietnamese
+$$$
+Maps
+common.view_details
+destination.plan_visitdestination.back_to_destinations
+Leo Loves Travel
+© 2025 Leo Loves Travel — All rights reserved.
