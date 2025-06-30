@@ -205,9 +205,18 @@ export default function DestinationDetail() {
           <h2 className="text-2xl font-bold text-darkText">
             {translateContent((destination as any)?.name || (destination as any)?.nameKey || '', 'destinations')}
           </h2>
-          <div className="flex items-center">
-            <Star className="text-yellow-400 w-5 h-5 mr-1" />
-            <span className="font-medium">{(destination as any)?.rating || '4.0'}</span>
+          <div className="flex items-center space-x-3">
+            <div className="flex items-center">
+              <Star className="text-yellow-400 w-5 h-5 mr-1" />
+              <span className="font-medium">{(destination as any)?.rating || '4.0'}</span>
+            </div>
+            <SaveButton
+              itemType="destination"
+              itemId={(destination as any)?.id}
+              itemName={translateContent((destination as any)?.name || (destination as any)?.nameKey || '', 'destinations')}
+              itemImage={getDestinationImageUrl((destination as any)?.id)}
+              size="lg"
+            />
           </div>
         </div>
         <p className="text-gray-600 mb-4">

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Star, MapPin, Clock, Phone, ExternalLink, X, Wifi, Car, Globe, Users, Timer, Utensils } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
+import SaveButton from "@/components/SaveButton";
 import horizontalLogo from "@assets/horizontal-rec_1751096550002.png";
 import { useTranslation } from "@/lib/translationSystem";
 
@@ -84,14 +85,23 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
             <DialogTitle className="text-lg font-bold text-leo-dark pr-8">
               {restaurant.nameKey}
             </DialogTitle>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onClose}
-              className="h-6 w-6 p-0 hover:bg-leo-accent"
-            >
-              <X className="h-4 w-4" />
-            </Button>
+            <div className="flex items-center space-x-2">
+              <SaveButton
+                itemType="restaurant"
+                itemId={restaurant.id}
+                itemName={restaurant.nameKey}
+                itemImage={getRestaurantImageUrl(restaurant.id) || restaurant.imageUrl}
+                size="sm"
+              />
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onClose}
+                className="h-6 w-6 p-0 hover:bg-leo-accent"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
           </div>
           <DialogDescription className="sr-only">
             Restaurant information and details

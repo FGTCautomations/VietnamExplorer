@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Clock, ExternalLink, X } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
+import SaveButton from "@/components/SaveButton";
 import { useTranslation } from "@/lib/translationSystem";
 
 const getMonthName = (month: number): string => {
