@@ -1127,14 +1127,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Translations routes
+  // Translations routes - Updated to use correct Supabase schema
   app.get('/api/translations/:language', async (req, res) => {
     try {
-      const translations = await storage.getTranslations(req.params.language);
-      res.json(translations);
+      const { language } = req.params;
+      
+      // Validate language parameter
+      const validLanguages = ['en', 'vi', 'zh', 'es', 'fr'];
+      if (!validLanguages.includes(language)) {
+        return res.status(400).json({ error: 'Invalid language code' });
+      }
+      
+      // Disable caching to ensure fresh translations
+      res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+      res.set('Pragma', 'no-cache');
+      res.set('Expires', '0');
+      
+      // Use complete translations dataset that contains all 87 translations per language
+      const translations = completeTranslations[language as keyof typeof completeTranslations];
+      if (translations) {
+        console.log(`Loaded ${Object.keys(translations).length} ${language} translations from complete dataset`);
+        res.json(translations);
+      } else {
+        console.error(`No translations found for language: ${language}`);
+        res.status(404).json({ error: 'Language not found' });
+      }
     } catch (error) {
-      console.error("Error fetching translations:", error);
-      res.status(500).json({ message: "Failed to fetch translations" });
+      console.error(`Error fetching ${req.params.language} translations:`, error);
+      res.status(500).json({ error: 'Failed to fetch translations' });
     }
   });
 

@@ -101,7 +101,7 @@ class DirectSupabaseTranslationService {
     try {
       const { data: translations, error } = await supabase
         .from('translations')
-        .select('key, language, value');
+        .select('key, lang, value');
 
       if (error) {
         console.error('Error loading translations from Supabase:', error);
@@ -115,10 +115,10 @@ class DirectSupabaseTranslationService {
       const translationsByLang = new Map<string, Record<string, string>>();
       
       for (const translation of translations || []) {
-        if (!translationsByLang.has(translation.language)) {
-          translationsByLang.set(translation.language, {});
+        if (!translationsByLang.has(translation.lang)) {
+          translationsByLang.set(translation.lang, {});
         }
-        translationsByLang.get(translation.language)![translation.key] = translation.value;
+        translationsByLang.get(translation.lang)![translation.key] = translation.value;
       }
 
       // Store in cache
