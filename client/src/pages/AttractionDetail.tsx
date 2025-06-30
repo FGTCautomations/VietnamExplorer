@@ -73,7 +73,13 @@ export default function AttractionDetail() {
            googleData.priceLevel === 2 ? '100,000-200,000 VND' :
            googleData.priceLevel === 3 ? '200,000-500,000 VND' :
            googleData.priceLevel === 4 ? '500,000+ VND' : 'Price varies') : "Couldn't find pricing",
-        openingHours: googleData.openingHours ? formatOpeningHours(googleData.openingHours) : "Couldn't find hours",
+        openingHours: googleData.openingHours ? (
+          Array.isArray(googleData.openingHours) ? 
+            (googleData.openingHours.length <= 3 ? 
+              googleData.openingHours.join('\n') : 
+              `Daily: ${googleData.openingHours[0]?.replace(/^[A-Za-z]+:\s*/, '') || 'Contact for hours'}`
+            ) : googleData.openingHours
+        ) : "Couldn't find hours",
         officialWebsite: googleData.website,
         googleUrl: googleData.googleUrl,
         lastUpdated: 'Live from Google Maps'
