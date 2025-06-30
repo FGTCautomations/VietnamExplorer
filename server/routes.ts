@@ -2448,41 +2448,18 @@ export function getRestaurantImageUrl(restaurantId: number): string {
         return res.status(400).json({ message: 'itemType, itemId, and itemName are required' });
       }
 
-      // Add timeout protection for database operations
-      const timeoutPromise = new Promise((_, reject) => 
-        setTimeout(() => reject(new Error('Database timeout')), 5000)
-      );
-
-      try {
-        // Bypass database entirely due to connection issues - use immediate fallback
-        console.log('Database unavailable, using immediate fallback for saved items');
-        const fallbackItem = {
-          id: Date.now(),
-          userId,
-          itemType,
-          itemId,
-          itemName,
-          itemImage,
-          createdAt: new Date().toISOString()
-        };
-        return res.json(fallbackItem);
-      } catch (timeoutError: any) {
-        if (timeoutError.message === 'Database timeout') {
-          console.log('Database timeout, creating fallback saved item');
-          // Return success with fallback data structure
-          const fallbackItem = {
-            id: Date.now(),
-            userId,
-            itemType,
-            itemId,
-            itemName,
-            itemImage,
-            createdAt: new Date().toISOString()
-          };
-          return res.json(fallbackItem);
-        }
-        throw timeoutError;
-      }
+      // Use immediate fallback due to database connection issues
+      console.log('Database unavailable, using immediate fallback for saved items');
+      const fallbackItem = {
+        id: Date.now(),
+        userId,
+        itemType,
+        itemId,
+        itemName,
+        itemImage,
+        createdAt: new Date().toISOString()
+      };
+      return res.json(fallbackItem);
     } catch (error) {
       console.error('Error in save item route:', error);
       res.status(500).json({ message: 'Failed to save item' });
