@@ -111,6 +111,18 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- June 30, 2025: **Complete Text Documentation & Vietnamese Database Content Translation System**
+  - Created comprehensive text documentation covering all 625 translations across 5 languages
+  - Successfully implemented Vietnamese database content translation system for destinations and attractions
+  - Fixed Vietnamese default language - app now properly defaults to Vietnamese ('vi') for Vietnam travel context
+  - Updated DestinationDetail component to translate destination names: "Ho Chi Minh City" → "Thành phố Hồ Chí Minh"
+  - Added attraction name translations: "War Remnants Museum" → "Bảo tàng Chứng tích Chiến tranh"
+  - Implemented category translations: "Museum" → "Bảo tàng", "Market" → "Chợ", "Temple" → "Đền"
+  - Complete text documentation now available covering all app content, UI elements, and database translations
+  - Vietnamese content now displays correctly when Vietnamese language is selected
+  - Two-layer translation system complete: UI translations (working) + content translations (implemented)
+  - Documentation includes navigation, destinations, attractions, restaurants, admin interface, and payment text
+
 - June 30, 2025: **Complete Translation System Implementation - 625 Translations Live in Supabase Database**
   - Successfully expanded translation system from 485 to 625 translations (125 per language across 5 languages)
   - Added 40+ missing translation keys for attractions, festivals, restaurants, and UI elements identified by user
