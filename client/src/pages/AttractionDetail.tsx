@@ -378,28 +378,7 @@ export default function AttractionDetail() {
           </div>
         </div>
 
-        {/* Key Information Cards */}
-        <div className="grid grid-cols-2 gap-3 mb-6">
-          {/* Price Card */}
-          <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
-            <CardContent className="p-4 text-center">
-              <DollarSign className="w-6 h-6 text-green-600 mx-auto mb-2" />
-              <p className="text-xs text-green-700 mb-1">Entry Fee</p>
-              <p className="font-bold text-green-800">
-                {attractionData.price || 'Free Entry'}
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Category Card */}
-          <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
-            <CardContent className="p-4 text-center">
-              <MapPin className="w-6 h-6 text-blue-600 mx-auto mb-2" />
-              <p className="text-xs text-blue-700 mb-1">Category</p>
-              <p className="font-bold text-blue-800">{attractionData.category}</p>
-            </CardContent>
-          </Card>
-        </div>
+        
 
         {/* Visitor Information */}
         <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200 mb-6">

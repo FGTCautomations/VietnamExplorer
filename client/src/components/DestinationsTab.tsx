@@ -99,10 +99,13 @@ export default function DestinationsTab() {
     }))
   ];
 
-  // Filter destinations based on search query
-  const filteredDestinations = allDestinations.filter(dest =>
-    dest.nameKey.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  // Filter destinations based on search query - include name and description
+  const filteredDestinations = allDestinations.filter(dest => {
+    const searchLower = searchQuery.toLowerCase();
+    const nameMatch = dest.nameKey?.toLowerCase().includes(searchLower);
+    const descriptionMatch = dest.descriptionKey?.toLowerCase().includes(searchLower);
+    return nameMatch || descriptionMatch;
+  });
 
   // Separate filtered results into featured and regular
   const filteredFeatured = filteredDestinations.filter(dest => 

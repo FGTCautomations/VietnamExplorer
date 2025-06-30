@@ -277,6 +277,26 @@ export const baseTranslations: Record<string, Translation> = {
     fr: "Explorer"
   },
 
+  // Food categories
+  "food.category.vietnamese": {
+    key: "food.category.vietnamese",
+    en: "Vietnamese",
+    vi: "Việt Nam",
+    zh: "越南",
+    es: "Vietnamita",
+    fr: "Vietnamien"
+  },
+
+  // Festival categories
+  "festival.category.traditional": {
+    key: "festival.category.traditional",
+    en: "Traditional",
+    vi: "Truyền Thống",
+    zh: "传统",
+    es: "Tradicional",
+    fr: "Traditionnel"
+  },
+
   // Admin Panel
   "admin.back_to_dashboard": {
     key: "admin.back_to_dashboard",
