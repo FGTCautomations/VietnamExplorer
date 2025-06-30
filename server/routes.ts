@@ -25,7 +25,6 @@ import { fallbackDestinations, fallbackRestaurants, fallbackAppImages, fallbackT
 import { googlePlacesService } from "./googlePlacesService";
 import { seedContentData } from "./seedData";
 import { properSupabaseTranslationService } from "./properSupabaseTranslations";
-import { pool } from "./db";
 import { robustTranslationLoader } from "./robustTranslationLoader";
 import { completeTranslations } from "./completeTranslations";
 
@@ -1144,30 +1143,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.set('Pragma', 'no-cache');
       res.set('Expires', '0');
       
-      // Load translations directly from Supabase database using main connection pool
+      // Load translations directly from Supabase database with increased timeout
+      let translationMap: Record<string, string> = {};
+      let loadedFromDatabase = false;
+      
       try {
-        const result = await pool.query('SELECT key, value FROM translations WHERE lang = $1', [language]);
-        
-        const translationMap: Record<string, string> = {};
-        result.rows.forEach(row => {
-          translationMap[row.key] = row.value;
-        });
-        
-        console.log(`Loaded ${Object.keys(translationMap).length} ${language} translations from Supabase database`);
-        res.json(translationMap);
+        // Create a new client with longer timeout for this specific query
+        const client = await pool.connect();
+        try {
+          // Set statement timeout to 30 seconds for this query
+          await client.query('SET statement_timeout = 30000');
+          const result = await client.query('SELECT key, value FROM translations WHERE lang = $1', [language]);
+          
+          result.rows.forEach(row => {
+            translationMap[row.key] = row.value;
+          });
+          
+          loadedFromDatabase = true;
+          console.log(`✓ Loaded ${Object.keys(translationMap).length} ${language} translations from Supabase database`);
+        } finally {
+          client.release();
+        }
       } catch (dbError) {
-        console.error(`Database error loading ${language} translations:`, dbError);
-        
-        // Fallback to complete translations dataset
+        console.error(`Database connection failed for ${language} translations:`, dbError);
+        loadedFromDatabase = false;
+      }
+      
+      // If database failed, use complete translations dataset as fallback
+      if (!loadedFromDatabase || Object.keys(translationMap).length === 0) {
         const translations = completeTranslations[language as keyof typeof completeTranslations];
         if (translations) {
           console.log(`Using fallback: Loaded ${Object.keys(translations).length} ${language} translations from complete dataset`);
-          res.json(translations);
+          translationMap = translations;
         } else {
           console.error(`No translations found for language: ${language}`);
-          res.status(404).json({ error: 'Language not found' });
+          return res.status(404).json({ error: 'Language not found' });
         }
       }
+      
+      res.json(translationMap);
     } catch (error) {
       console.error(`Error fetching ${req.params.language} translations:`, error);
       res.status(500).json({ error: 'Failed to fetch translations' });
