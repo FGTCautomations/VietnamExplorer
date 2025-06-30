@@ -13,6 +13,7 @@ import Admin from "@/pages/Admin";
 import DestinationDetail from "@/pages/DestinationDetail";
 import AttractionDetail from "@/pages/AttractionDetail";
 import Saved from "@/pages/Saved";
+import Offline from "@/pages/Offline";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -45,6 +46,7 @@ function Router() {
           <Route path="/destinations/:slug" component={DestinationDetail} />
           <Route path="/attraction/:id" component={AttractionDetail} />
           <Route path="/saved" component={Saved} />
+          <Route path="/offline" component={Offline} />
           {user?.isAdmin && <Route path="/admin" component={Admin} />}
         </>
       )}
