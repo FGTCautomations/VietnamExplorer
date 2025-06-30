@@ -14,6 +14,28 @@ export default function AttractionDetail() {
   const [, setLocation] = useLocation();
   const attractionId = params?.id;
 
+  // Format opening hours for better readability
+  const formatOpeningHours = (hours: string[] | string): string => {
+    if (typeof hours === 'string') return hours;
+    if (!hours || hours.length === 0) return "Couldn't find hours";
+    
+    // If we have array of daily hours, format them nicely
+    if (hours.length <= 3) {
+      // Show first few days if short list
+      return hours.join('\n');
+    } else {
+      // For longer lists, show summary format
+      const firstDay = hours[0] || '';
+      const hasVariation = hours.some(day => day !== firstDay);
+      
+      if (!hasVariation && firstDay) {
+        return `Daily: ${firstDay.replace(/^[A-Za-z]+:\s*/, '')}`;
+      } else {
+        return hours.slice(0, 2).join('\n') + (hours.length > 2 ? '\n+ more...' : '');
+      }
+    }
+  };
+
   // Fetch attraction details
   const { data: attraction, isLoading: attractionLoading } = useQuery({
     queryKey: ["/api/attractions", attractionId],
@@ -50,8 +72,8 @@ export default function AttractionDetail() {
           (googleData.priceLevel === 1 ? '50,000-100,000 VND' :
            googleData.priceLevel === 2 ? '100,000-200,000 VND' :
            googleData.priceLevel === 3 ? '200,000-500,000 VND' :
-           googleData.priceLevel === 4 ? '500,000+ VND' : 'Price varies') : 'Contact for pricing',
-        openingHours: googleData.openingHours ? googleData.openingHours.join(', ') : 'Contact for hours',
+           googleData.priceLevel === 4 ? '500,000+ VND' : 'Price varies') : "Couldn't find pricing",
+        openingHours: googleData.openingHours ? formatOpeningHours(googleData.openingHours) : "Couldn't find hours",
         officialWebsite: googleData.website,
         googleUrl: googleData.googleUrl,
         lastUpdated: 'Live from Google Maps'
@@ -66,6 +88,7 @@ export default function AttractionDetail() {
       openingHours: string;
       bookingUrl?: string;
       officialWebsite?: string;
+      googleUrl?: string;
       lastUpdated: string;
     } } = {
       // Ho Chi Minh City attractions with verified 2024 data
@@ -221,16 +244,16 @@ export default function AttractionDetail() {
   const handleGoogleMapsNavigation = (attractionName: string, destinationName: string) => {
     const details = getAttractionDetails(attractionName, destinationName);
     
-    if (details) {
-      // Use specific coordinates for more accurate location
-      const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${details.lat},${details.lng}`;
-      window.open(googleMapsUrl, '_blank');
-    } else {
-      // Fallback to text search
-      const query = encodeURIComponent(`${attractionName}, ${destinationName}, Vietnam`);
-      const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${query}`;
-      window.open(googleMapsUrl, '_blank');
+    // If we have Google Places data with URL, use that for most accurate location
+    if (details && details.googleUrl) {
+      window.open(details.googleUrl, '_blank');
+      return;
     }
+    
+    // Otherwise use text search which is more reliable than 0,0 coordinates
+    const query = encodeURIComponent(`${attractionName}, ${destinationName}, Vietnam`);
+    const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${query}`;
+    window.open(googleMapsUrl, '_blank');
   };
 
   const handleWebsiteClick = (url: string) => {
