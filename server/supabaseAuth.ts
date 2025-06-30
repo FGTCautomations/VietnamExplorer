@@ -134,7 +134,8 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
         createdAt: userProfile?.createdAt || new Date(user.created_at)
       };
 
-      console.log('Authentication successful for user:', user.email, 'hasPaidAccess:', req.user.hasPaidAccess);
+      console.log('Authentication successful for user:', user.email, 'hasPaidAccess:', (req as any).user.hasPaidAccess);
+      console.log('Calling next() to proceed to route handler');
       next();
     } catch (timeoutError: any) {
       if (timeoutError.message === 'Auth timeout') {
