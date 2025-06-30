@@ -1,9 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { MapPin, Calendar, Bus, Utensils, Camera, Calculator, Users } from "lucide-react";
+import { MapPin, Calendar, Bus, Utensils, Camera, Calculator, Users, Heart } from "lucide-react";
 import { useTranslation } from "@/lib/translationSystem";
 
-type TabType = 'destinations' | 'calendar' | 'transport' | 'food' | 'photos' | 'currency' | 'culture';
+type TabType = 'destinations' | 'calendar' | 'transport' | 'food' | 'photos' | 'currency' | 'culture' | 'saved';
 
 interface TabNavigationProps {
   activeTab: TabType;
@@ -21,6 +21,7 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
     { id: 'culture' as TabType, label: t('tabs.culture'), icon: Users },
     { id: 'photos' as TabType, label: t('tabs.photos'), icon: Camera },
     { id: 'currency' as TabType, label: t('tabs.currency'), icon: Calculator },
+    { id: 'saved' as TabType, label: t('saved.title'), icon: Heart },
   ];
 
   return (

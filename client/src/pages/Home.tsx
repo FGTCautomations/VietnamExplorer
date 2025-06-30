@@ -12,8 +12,9 @@ import CultureTab from "@/components/CultureTab";
 import CurrencyConverter from "@/components/CurrencyConverter";
 import FloatingButtons from "@/components/FloatingButtons";
 import BottomNavigation from "@/components/BottomNavigation";
+import Saved from "@/pages/Saved";
 
-type TabType = 'destinations' | 'calendar' | 'transport' | 'food' | 'photos' | 'currency' | 'culture';
+type TabType = 'destinations' | 'calendar' | 'transport' | 'food' | 'photos' | 'currency' | 'culture' | 'saved';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<TabType>('destinations');
@@ -34,6 +35,8 @@ export default function Home() {
         return <PhotosTab />;
       case 'currency':
         return <div className="px-4"><CurrencyConverter /></div>;
+      case 'saved':
+        return <Saved />;
       default:
         return <DestinationsTab />;
     }
