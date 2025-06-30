@@ -2148,7 +2148,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 107,
+    id: 120,
     nameKey: "Ba Na Hills Golden Bridge",
     descriptionKey: "Spectacular golden bridge held by giant stone hands offering breathtaking mountain views",
     destinationId: 6,
@@ -2214,7 +2214,7 @@ export const fallbackAttractions = [
     historicalBackground: "Built 1804-1945 for Nguyen Dynasty emperors. Each tomb reflects emperor's personality: Tu Duc (poetic), Khai Dinh (Western-influenced), Minh Mang (traditional). Complex demonstrates evolution of Vietnamese imperial architecture over 150 years."
   },
   {
-    id: 115,
+    id: 171,
     nameKey: "Perfume River",
     descriptionKey: "Scenic river cruise through historic Hue",
     destinationId: 7,
@@ -2226,7 +2226,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 116,
+    id: 172,
     nameKey: "Dong Ba Market",
     descriptionKey: "Traditional market with local specialties and crafts",
     destinationId: 7,
@@ -2240,7 +2240,7 @@ export const fallbackAttractions = [
 
   // Nha Trang attractions (destinationId: 8) - Adding complete set
   {
-    id: 117,
+    id: 170,
     nameKey: "Nha Trang Beach",
     descriptionKey: "6km stretch of golden sand beach with clear waters",
     destinationId: 8,
