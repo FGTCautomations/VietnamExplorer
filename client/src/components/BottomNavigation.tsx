@@ -2,9 +2,11 @@ import { Button } from "@/components/ui/button";
 import { Home, Heart, User, Settings } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useState } from "react";
+import { useLocation } from "wouter";
 
 export default function BottomNavigation() {
   const { user } = useAuth();
+  const [location, setLocation] = useLocation();
   const [activeTab, setActiveTab] = useState("home");
 
   const handleSettingsClick = () => {
@@ -20,8 +22,11 @@ export default function BottomNavigation() {
   };
 
   const handleSavedClick = () => {
-    // TODO: Implement saved destinations functionality
-    console.log("Saved destinations clicked");
+    setLocation('/saved');
+  };
+
+  const handleHomeClick = () => {
+    setLocation('/');
   };
 
   const tabs = [
@@ -29,7 +34,7 @@ export default function BottomNavigation() {
       id: "home",
       label: "Home",
       icon: Home,
-      onClick: () => setActiveTab("home"),
+      onClick: handleHomeClick,
     },
     {
       id: "saved",
