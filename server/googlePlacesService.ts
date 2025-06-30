@@ -40,6 +40,7 @@ interface GooglePlaceDetails {
   price_level?: number;
   business_status?: string;
   types: string[];
+  photos?: GooglePlacePhoto[];
   ticket_pricing?: {
     adult_price?: string;
     student_price?: string;

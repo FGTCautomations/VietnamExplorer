@@ -250,29 +250,34 @@ export default function AttractionDetail() {
   };
 
   const handleGoogleMapsNavigation = (attractionName: string, destinationName: string) => {
+    // First check if we have enhanced Google Places data from the API
+    if ((attraction as any)?.googlePlaces?.googleUrl) {
+      window.open((attraction as any).googlePlaces.googleUrl, '_blank');
+      return;
+    }
+    
+    // Check if we have coordinates from Google Places enhancement
+    if ((attraction as any)?.latitude && (attraction as any)?.longitude) {
+      const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${(attraction as any).latitude},${(attraction as any).longitude}`;
+      window.open(googleMapsUrl, '_blank');
+      return;
+    }
+    
+    // Fallback to hardcoded data if available
     const details = getAttractionDetails(attractionName, destinationName);
     
-    // If we have Google Places data with URL, use that for most accurate location
     if (details && details.googleUrl) {
       window.open(details.googleUrl, '_blank');
       return;
     }
     
-    // Use precise coordinates if available
     if (details && details.lat && details.lng && details.lat !== 0 && details.lng !== 0) {
       const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${details.lat},${details.lng}`;
       window.open(googleMapsUrl, '_blank');
       return;
     }
     
-    // For nation-wide locations, show all of Vietnam
-    if (destinationName.toLowerCase().includes('nation') || destinationName.toLowerCase().includes('wide')) {
-      const vietnamViewUrl = `https://www.google.com/maps/@16.047079,107.834821,6z`;
-      window.open(vietnamViewUrl, '_blank');
-      return;
-    }
-    
-    // Otherwise use text search
+    // Use text search as final fallback
     const query = encodeURIComponent(`${attractionName}, ${destinationName}, Vietnam`);
     const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${query}`;
     window.open(googleMapsUrl, '_blank');
@@ -384,6 +389,54 @@ export default function AttractionDetail() {
         <p className="text-gray-600 mb-6 leading-relaxed">
           {attractionData.descriptionKey || attractionData.description_key}
         </p>
+
+        {/* Google Places Information */}
+        {attractionData.googlePlaces && (
+          <div className="bg-green-50 border border-green-200 rounded-xl p-4 mb-6">
+            <h3 className="font-semibold text-green-800 mb-3">📍 Live Information</h3>
+            <div className="space-y-2 text-sm">
+              {attractionData.googlePlaces.rating && (
+                <div className="flex items-center">
+                  <Star className="w-4 h-4 text-yellow-400 mr-2" />
+                  <span className="text-green-700">
+                    {attractionData.googlePlaces.rating} stars ({attractionData.googlePlaces.userRatingsTotal} reviews)
+                  </span>
+                </div>
+              )}
+              {attractionData.googlePlaces.openingHours && (
+                <div className="flex items-start">
+                  <Clock className="w-4 h-4 text-green-600 mr-2 mt-0.5" />
+                  <div className="text-green-700">
+                    <div className="font-medium">Opening Hours:</div>
+                    <div className="whitespace-pre-line text-xs">
+                      {formatOpeningHours(attractionData.googlePlaces.openingHours)}
+                    </div>
+                  </div>
+                </div>
+              )}
+              {attractionData.googlePlaces.website && (
+                <div className="flex items-center">
+                  <ExternalLink className="w-4 h-4 text-green-600 mr-2" />
+                  <button
+                    onClick={() => handleWebsiteClick(attractionData.googlePlaces.website)}
+                    className="text-green-700 underline text-xs hover:text-green-800"
+                  >
+                    Official Website
+                  </button>
+                </div>
+              )}
+              {attractionData.googlePlaces.phoneNumber && (
+                <div className="flex items-center">
+                  <span className="w-4 h-4 text-green-600 mr-2 text-center">📞</span>
+                  <span className="text-green-700 text-xs">{attractionData.googlePlaces.phoneNumber}</span>
+                </div>
+              )}
+              <div className="text-xs text-green-600 mt-2">
+                Data from Google Places • Updated: {attractionData.googlePlaces.lastUpdated ? new Date(attractionData.googlePlaces.lastUpdated).toLocaleDateString() : 'Recently'}
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Cultural Significance */}
         {attractionData.culturalSignificance && (
