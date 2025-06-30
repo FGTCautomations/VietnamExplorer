@@ -13,18 +13,9 @@ class DatabaseTranslationService {
   private isInitialized = false;
 
   async initialize() {
-    try {
-      console.log('Initializing database translation service...');
-      this.cache.clear(); // Clear cache to force fresh load
-      await this.loadAllTranslations();
-      this.isInitialized = true;
-      console.log('Database translation service initialized successfully');
-    } catch (error) {
-      console.error('Failed to initialize database translation service:', error);
-      // Fall back to local translations if database fails
-      this.loadLocalTranslations();
-      this.isInitialized = true;
-    }
+    // DISABLED: This service was competing with the complete Supabase translation dataset
+    // causing only 42 translations to load instead of all 77 per language from Supabase
+    this.isInitialized = true;
   }
 
   private async loadAllTranslations() {
