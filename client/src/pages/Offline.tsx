@@ -2,7 +2,6 @@ import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLocation } from 'wouter';
-import OfflineManager from '@/components/OfflineManager';
 import { Footer } from '@/components/Footer';
 import horizontalLogo from '@assets/horizontal_1_1751096550001.png';
 import { useTranslation } from '@/lib/translationSystem';
@@ -28,16 +27,28 @@ export default function Offline() {
             alt="Leo Loves Travel" 
             className="h-10 w-auto object-contain"
           />
-          <div className="w-10"></div> {/* Spacer for centering */}
+          <div className="w-9" />
         </div>
       </div>
 
-      {/* Main Content */}
-      <div className="px-4 py-6">
-        <OfflineManager />
+      {/* Page Content */}
+      <div className="px-4 py-8">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-gray-900 mb-4">
+            {t('offline.title', 'Offline Mode')}
+          </h1>
+          <p className="text-gray-600 mb-6">
+            {t('offline.unavailable', 'Offline download functionality has been removed. Please use the app while connected to the internet for the best experience.')}
+          </p>
+          <Button 
+            onClick={() => setLocation("/")}
+            className="bg-blue-600 hover:bg-blue-700 text-white"
+          >
+            {t('common.back_to_home', 'Back to Home')}
+          </Button>
+        </div>
       </div>
 
-      {/* Footer */}
       <Footer />
     </div>
   );
