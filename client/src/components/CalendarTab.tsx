@@ -41,13 +41,13 @@ export default function CalendarTab() {
   });
 
   // Fetch itinerary entries
-  const { data: entries = [], isLoading: entriesLoading } = useQuery({
+  const { data: entries = [], isLoading: entriesLoading } = useQuery<ItineraryEntry[]>({
     queryKey: ['/api/itinerary'],
     enabled: true
   });
 
   // Fetch uploaded PDFs
-  const { data: pdfs = [], isLoading: pdfsLoading } = useQuery({
+  const { data: pdfs = [], isLoading: pdfsLoading } = useQuery<PdfFile[]>({
     queryKey: ['/api/itinerary/pdfs'],
     enabled: true
   });
@@ -87,8 +87,14 @@ export default function CalendarTab() {
   // Delete entry mutation
   const deleteEntryMutation = useMutation({
     mutationFn: (entryId: number) =>
-      apiRequest(`/api/itinerary/${entryId}`, {
-        method: 'DELETE'
+      fetch(`/api/itinerary/${entryId}`, {
+        method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+        }
+      }).then(res => {
+        if (!res.ok) throw new Error('Failed to delete entry');
+        return res.json();
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/itinerary'] });
@@ -138,8 +144,14 @@ export default function CalendarTab() {
   // Delete PDF mutation
   const deletePdfMutation = useMutation({
     mutationFn: (pdfId: number) =>
-      apiRequest(`/api/itinerary/pdfs/${pdfId}`, {
-        method: 'DELETE'
+      fetch(`/api/itinerary/pdfs/${pdfId}`, {
+        method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+        }
+      }).then(res => {
+        if (!res.ok) throw new Error('Failed to delete PDF');
+        return res.json();
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/itinerary/pdfs'] });

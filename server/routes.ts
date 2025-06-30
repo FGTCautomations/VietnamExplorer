@@ -11,14 +11,17 @@ import {
   insertAttractionSchema,
   insertRestaurantSchema,
   insertFestivalSchema,
-  insertTransportOptionSchema
+  insertTransportOptionSchema,
+  itineraryEntries,
+  pdfFiles
 } from "@shared/schema";
+import { eq, and } from "drizzle-orm";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
 import { supabaseStorage } from "./supabaseStorage";
 import { appCache } from "./cache";
-import { pool } from "./db";
+import { pool, db } from "./db";
 import { persistentImageCache } from "./persistentCache";
 import { persistentLoginCodeCache } from "./loginCodeCache";
 import { persistentSavedItemsCache } from "./savedItemsCache";
@@ -2476,6 +2479,188 @@ export function getRestaurantImageUrl(restaurantId: number): string {
     } catch (error) {
       console.error('Error in check saved item route:', error);
       res.json({ isSaved: false });
+    }
+  });
+
+  // Itinerary routes
+  app.get('/api/itinerary', supabaseAuth, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      
+      try {
+        const entries = await db.select()
+          .from(itineraryEntries)
+          .where(eq(itineraryEntries.userId, userId))
+          .orderBy(itineraryEntries.date, itineraryEntries.time);
+        
+        res.json(entries);
+      } catch (dbError) {
+        console.log('Database unavailable for itinerary, returning empty array');
+        res.json([]);
+      }
+    } catch (error) {
+      console.error('Error fetching itinerary entries:', error);
+      res.status(500).json({ message: 'Failed to fetch itinerary entries' });
+    }
+  });
+
+  app.post('/api/itinerary', supabaseAuth, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const { title, description, date, time, location } = req.body;
+
+      if (!title || !date) {
+        return res.status(400).json({ message: 'Title and date are required' });
+      }
+
+      try {
+        const [newEntry] = await db.insert(itineraryEntries).values({
+          userId,
+          title,
+          description: description || '',
+          date,
+          time: time || '',
+          location: location || ''
+        }).returning();
+
+        res.json(newEntry);
+      } catch (dbError) {
+        console.log('Database unavailable for itinerary creation');
+        res.status(503).json({ message: 'Database temporarily unavailable' });
+      }
+    } catch (error) {
+      console.error('Error creating itinerary entry:', error);
+      res.status(500).json({ message: 'Failed to create itinerary entry' });
+    }
+  });
+
+  app.delete('/api/itinerary/:id', supabaseAuth, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const entryId = parseInt(req.params.id);
+
+      if (!entryId) {
+        return res.status(400).json({ message: 'Entry ID is required' });
+      }
+
+      try {
+        await db.delete(itineraryEntries)
+          .where(and(
+            eq(itineraryEntries.id, entryId),
+            eq(itineraryEntries.userId, userId)
+          ));
+
+        res.json({ message: 'Itinerary entry deleted successfully' });
+      } catch (dbError) {
+        console.log('Database unavailable for itinerary deletion');
+        res.status(503).json({ message: 'Database temporarily unavailable' });
+      }
+    } catch (error) {
+      console.error('Error deleting itinerary entry:', error);
+      res.status(500).json({ message: 'Failed to delete itinerary entry' });
+    }
+  });
+
+  // PDF file routes
+  app.get('/api/itinerary/pdfs', supabaseAuth, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      
+      try {
+        const pdfs = await db.select()
+          .from(pdfFiles)
+          .where(eq(pdfFiles.userId, userId))
+          .orderBy(pdfFiles.uploadDate);
+        
+        res.json(pdfs);
+      } catch (dbError) {
+        console.log('Database unavailable for PDF files, returning empty array');
+        res.json([]);
+      }
+    } catch (error) {
+      console.error('Error fetching PDF files:', error);
+      res.status(500).json({ message: 'Failed to fetch PDF files' });
+    }
+  });
+
+  app.post('/api/itinerary/upload-pdf', supabaseAuth, upload.single('pdf'), async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const file = req.file;
+
+      if (!file) {
+        return res.status(400).json({ message: 'PDF file is required' });
+      }
+
+      if (file.mimetype !== 'application/pdf') {
+        return res.status(400).json({ message: 'Only PDF files are allowed' });
+      }
+
+      try {
+        const [newPdf] = await db.insert(pdfFiles).values({
+          userId,
+          filename: file.filename,
+          originalName: file.originalname,
+          filepath: file.path,
+          size: file.size
+        }).returning();
+
+        res.json(newPdf);
+      } catch (dbError) {
+        console.log('Database unavailable for PDF upload');
+        res.status(503).json({ message: 'Database temporarily unavailable' });
+      }
+    } catch (error) {
+      console.error('Error uploading PDF:', error);
+      res.status(500).json({ message: 'Failed to upload PDF' });
+    }
+  });
+
+  app.delete('/api/itinerary/pdfs/:id', supabaseAuth, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const pdfId = parseInt(req.params.id);
+
+      if (!pdfId) {
+        return res.status(400).json({ message: 'PDF ID is required' });
+      }
+
+      try {
+        // Get file info before deleting
+        const [pdfFile] = await db.select()
+          .from(pdfFiles)
+          .where(and(
+            eq(pdfFiles.id, pdfId),
+            eq(pdfFiles.userId, userId)
+          ));
+
+        if (!pdfFile) {
+          return res.status(404).json({ message: 'PDF file not found' });
+        }
+
+        // Delete from database
+        await db.delete(pdfFiles)
+          .where(and(
+            eq(pdfFiles.id, pdfId),
+            eq(pdfFiles.userId, userId)
+          ));
+
+        // Delete physical file
+        const fs = require('fs').promises;
+        try {
+          await fs.unlink(pdfFile.filepath);
+        } catch (fileError) {
+          console.log('Could not delete physical file:', fileError.message);
+        }
+
+        res.json({ message: 'PDF file deleted successfully' });
+      } catch (dbError) {
+        console.log('Database unavailable for PDF deletion');
+        res.status(503).json({ message: 'Database temporarily unavailable' });
+      }
+    } catch (error) {
+      console.error('Error deleting PDF file:', error);
+      res.status(500).json({ message: 'Failed to delete PDF file' });
     }
   });
 
