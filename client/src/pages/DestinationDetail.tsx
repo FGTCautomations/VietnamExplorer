@@ -150,9 +150,9 @@ export default function DestinationDetail() {
   if (!destination) {
     return (
       <div className="max-w-md mx-auto px-4 py-8 text-center">
-        <h2 className="text-xl font-bold text-gray-800 mb-4">Destination Not Found</h2>
+        <h2 className="text-xl font-bold text-gray-800 mb-4">{t('destination.not_found')}</h2>
         <Button onClick={() => setLocation("/")} className="bg-vietnamRed text-white">
-          Back to Home
+          {t('common.back_to_home')}
         </Button>
       </div>
     );
@@ -328,14 +328,14 @@ export default function DestinationDetail() {
                           <span>{formatFestivalDate(festival)}</span>
                         </div>
                         <Button variant="link" size="sm" className="text-blue-600 hover:text-blue-800 p-0">
-                          View Details
+                          {t('common.view_details')}
                         </Button>
                       </div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-gray-500 text-center py-4">No festivals available for this destination.</p>
+                <p className="text-gray-500 text-center py-4">{t('destination.no_festivals')}</p>
               )}
             </CardContent>
           </CollapsibleContent>
@@ -350,7 +350,7 @@ export default function DestinationDetail() {
               <CardTitle className="flex items-center justify-between text-lg">
                 <div className="flex items-center">
                   <Utensils className="w-5 h-5 mr-2 text-orange-600" />
-                  🍜 Local Restaurants
+                  🍜 {t('destination.local_restaurants')}
                 </div>
                 {isRestaurantsOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
               </CardTitle>
@@ -413,11 +413,11 @@ export default function DestinationDetail() {
                               }}
                             >
                               <ExternalLink className="w-3 h-3 mr-1" />
-                              Maps
+                              {t('common.maps', 'Maps')}
                             </Button>
                           )}
                           <Button variant="link" size="sm" className="text-blue-600 hover:text-blue-800 p-0">
-                            View Details
+                            {t('common.view_details')}
                           </Button>
                         </div>
                       </div>
@@ -425,7 +425,7 @@ export default function DestinationDetail() {
                   ))}
                 </div>
               ) : (
-                <p className="text-gray-500 text-center py-4">No restaurants available for this destination.</p>
+                <p className="text-gray-500 text-center py-4">{t('destination.no_restaurants', 'No restaurants available for this destination.')}</p>
               )}
             </CardContent>
           </CollapsibleContent>
@@ -438,14 +438,14 @@ export default function DestinationDetail() {
           className="w-full bg-vietnamRed text-white"
           onClick={() => setLocation("/")}
         >
-          Plan Your Visit
+          {t('destination.plan_visit')}
         </Button>
         <Button 
           variant="outline" 
           className="w-full"
           onClick={() => setLocation("/")}
         >
-          Back to All Destinations
+          {t('destination.back_to_destinations')}
         </Button>
       </div>
 
