@@ -90,12 +90,11 @@ export interface IStorage {
   
   // Translations
   getTranslations(language: string): Promise<Translation[]>;
-  getTranslationsByCategory(language: string, category: string): Promise<Translation[]>;
   getTranslation(key: string, language: string): Promise<Translation | undefined>;
-  createTranslation(key: string, language: string, value: string, category?: string): Promise<Translation>;
+  createTranslation(key: string, language: string, value: string): Promise<Translation>;
   updateTranslation(key: string, language: string, value: string): Promise<Translation>;
   deleteTranslation(key: string, language: string): Promise<void>;
-  bulkCreateTranslations(translations: Array<{key: string, language: string, value: string, category?: string}>): Promise<Translation[]>;
+  bulkCreateTranslations(translations: Array<{key: string, language: string, value: string}>): Promise<Translation[]>;
   
   // Festivals
   getFestivalsByDestination(destinationId: number): Promise<Festival[]>;
@@ -477,19 +476,14 @@ export class DatabaseStorage implements IStorage {
           setTimeout(() => reject(new Error('Database query timeout')), 15000)
         )
       ]);
-      const translations = result as Translation[];
-      console.log(`Successfully loaded ${translations.length} translations for ${language} from database`);
-      return translations;
+      const translationRows = result as Translation[];
+      console.log(`Successfully loaded ${translationRows.length} translations for ${language} from database`);
+      return translationRows;
     } catch (error) {
       console.error(`Failed to get translations for ${language}:`, error);
       // Return empty array instead of throwing to prevent cascading failures
       return [];
     }
-  }
-
-  async getTranslationsByCategory(language: string, category: string): Promise<Translation[]> {
-    return await db.select().from(translations)
-      .where(and(eq(translations.language, language), eq(translations.category, category)));
   }
 
   async getTranslation(key: string, language: string): Promise<Translation | undefined> {

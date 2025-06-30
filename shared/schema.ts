@@ -45,17 +45,14 @@ export const users = pgTable("users", {
 });
 
 export const translations = pgTable("translations", {
-  id: serial("id").primaryKey(),
   key: varchar("key", { length: 500 }).notNull(),
-  language: varchar("language", { length: 10 }).notNull(),
   value: text("value").notNull(),
-  category: varchar("category", { length: 100 }).default("ui"),
-  context: text("context"),
-  createdAt: timestamp("created_at").defaultNow(),
+  language: varchar("language", { length: 10 }).notNull(),
+  created_at: timestamp("created_at").defaultNow(),
+  updated_at: timestamp("updated_at").defaultNow(),
 }, (table) => [
   index("idx_translations_key_language").on(table.key, table.language),
-  index("idx_translations_language").on(table.language),
-  index("idx_translations_category").on(table.category)
+  index("idx_translations_language").on(table.language)
 ]);
 
 export const destinations = pgTable("destinations", {
@@ -252,3 +249,11 @@ export const insertFestivalSchema = createInsertSchema(festivals).omit({
 
 export type Festival = typeof festivals.$inferSelect;
 export type InsertFestival = z.infer<typeof insertFestivalSchema>;
+
+// Translation types matching your Supabase structure
+export const insertTranslationSchema = createInsertSchema(translations).omit({
+  created_at: true,
+  updated_at: true,
+});
+
+export type InsertTranslation = z.infer<typeof insertTranslationSchema>;
