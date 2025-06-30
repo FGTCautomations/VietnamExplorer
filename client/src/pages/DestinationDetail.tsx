@@ -208,14 +208,14 @@ export default function DestinationDetail() {
         <p className="text-gray-600 mb-4">{destination.descriptionKey}</p>
         <div className="flex items-center text-sm text-gray-500">
           <MapPin className="w-4 h-4 mr-1" />
-          <span>{(destination as any)?.attractionCount || (destination as any)?.attraction_count || (attractions as any[])?.length || 0} attractions available</span>
+          <span>{(destination as any)?.attractionCount || (destination as any)?.attraction_count || (attractions as any[])?.length || 0} {t('destination.attractions_available')}</span>
         </div>
       </div>
 
       {/* Attractions Section */}
       {attractionsLoading ? (
         <div className="mb-6">
-          <h3 className="font-bold text-darkText mb-3">🎯 Top Attractions</h3>
+          <h3 className="font-bold text-darkText mb-3">🎯 {t('destination.top_attractions')}</h3>
           <div className="space-y-3">
             {[1, 2].map(i => (
               <div key={i} className="animate-pulse">
@@ -226,7 +226,7 @@ export default function DestinationDetail() {
         </div>
       ) : (attractions as any[]).length > 0 && (
         <div className="mb-6">
-          <h3 className="font-bold text-darkText mb-3">🎯 Top Attractions</h3>
+          <h3 className="font-bold text-darkText mb-3">🎯 {t('destination.top_attractions')}</h3>
           
           {/* Top 2 Attractions */}
           <div className="space-y-3 mb-4">
@@ -269,10 +269,10 @@ export default function DestinationDetail() {
               }}
               defaultValue=""
             >
-              <option value="" disabled>View all {(attractions as any[]).length} attractions</option>
+              <option value="" disabled>{t('destination.view_all_attractions').replace('{count}', (attractions as any[]).length.toString())}</option>
               {(attractions as any[]).map((attraction: any) => (
                 <option key={attraction.id} value={attraction.id}>
-                  {attraction.nameKey} - {attraction.price || 'Free'}
+                  {attraction.nameKey} - {attraction.price || t('common.free')}
                 </option>
               ))}
             </select>
@@ -288,7 +288,7 @@ export default function DestinationDetail() {
               <CardTitle className="flex items-center justify-between text-lg">
                 <div className="flex items-center">
                   <PartyPopper className="w-5 h-5 mr-2 text-purple-600" />
-                  🎉 Local Festivals
+                  🎉 {t('destination.local_festivals')}
                 </div>
                 {isFestivalsOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
               </CardTitle>
