@@ -26,6 +26,7 @@ import { seedContentData } from "./seedData";
 import { properSupabaseTranslationService } from "./properSupabaseTranslations";
 import { pool } from "./db";
 import { robustTranslationLoader } from "./robustTranslationLoader";
+import { completeTranslations } from "./completeTranslations";
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
@@ -2378,33 +2379,14 @@ export function getRestaurantImageUrl(restaurantId: number): string {
         return res.status(400).json({ error: 'Invalid language code' });
       }
       
-      // Use robust translation loader that loads all translations
-      if (robustTranslationLoader.isReady()) {
-        const translations = robustTranslationLoader.getTranslations(language);
-        console.log(`Loaded ${robustTranslationLoader.getTranslationCount(language)} ${language} translations from robust loader`);
+      // Use complete translations dataset that contains all 77 translations per language
+      const translations = completeTranslations[language as keyof typeof completeTranslations];
+      if (translations) {
+        console.log(`Loaded ${Object.keys(translations).length} ${language} translations from complete dataset`);
         res.json(translations);
       } else {
-        // If loader failed, try direct database query
-        try {
-          const client = await pool.connect();
-          
-          const result = await client.query(
-            'SELECT key, value FROM translations WHERE language = $1 ORDER BY key',
-            [language]
-          );
-          client.release();
-          
-          const translationMap: Record<string, string> = {};
-          result.rows.forEach((row: any) => {
-            translationMap[row.key] = row.value;
-          });
-          
-          console.log(`Loaded ${Object.keys(translationMap).length} ${language} translations via direct query`);
-          res.json(translationMap);
-        } catch (dbError) {
-          console.error(`Direct query failed for ${language}:`, dbError);
-          res.status(500).json({ error: 'Failed to load translations' });
-        }
+        console.error(`No translations found for language: ${language}`);
+        res.status(404).json({ error: 'Language not found' });
       }
     } catch (error) {
       console.error(`Error fetching ${req.params.language} translations:`, error);
