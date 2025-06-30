@@ -1256,6 +1256,34 @@ export const fallbackAttractions = [
     websiteUrl: null,
     createdAt: new Date('2024-01-01')
   },
+  {
+    id: 101,
+    nameKey: "Skydeck Bitexco Tower",
+    descriptionKey: "49th floor observation deck offering 360-degree panoramic views of Ho Chi Minh City skyline",
+    destinationId: 1,
+    category: "Viewpoint",
+    rating: "4.3",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "200,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01'),
+    culturalSignificance: "Tallest building in Vietnam offering breathtaking city views from 178 meters high",
+    historicalBackground: "Completed in 2010, Bitexco Financial Tower stands 262.5 meters tall and was designed by Carlos Zapata. The building's lotus flower-inspired design represents Vietnamese culture and rapid modernization."
+  },
+  {
+    id: 102,
+    nameKey: "Museum of Vietnamese History",
+    descriptionKey: "Comprehensive museum covering Vietnamese history from prehistoric times to 1945",
+    destinationId: 1,
+    category: "Museum",
+    rating: "4.2",
+    imageUrl: "https://images.unsplash.com/photo-1594736797933-d0ea71d55d6b?auto=format&fit=crop&w=800&q=80",
+    price: "15,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01'),
+    culturalSignificance: "Houses the largest collection of Vietnamese historical artifacts and cultural treasures",
+    historicalBackground: "Built in 1929 by French architect Auguste Delaval in Indochinese architectural style. Originally called Blanchard de la Brosse Museum, it showcases 4,000 years of Vietnamese civilization."
+  },
   
   // Hanoi attractions (destinationId: 2)
   {
@@ -1329,6 +1357,34 @@ export const fallbackAttractions = [
     price: "Free",
     websiteUrl: null,
     createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 103,
+    nameKey: "Imperial Citadel of Thang Long",
+    descriptionKey: "UNESCO World Heritage site revealing 1,300 years of Vietnamese imperial history",
+    destinationId: 2,
+    category: "Historical",
+    rating: "4.4",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "30,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01'),
+    culturalSignificance: "Archaeological site revealing continuous Vietnamese political center from 7th century",
+    historicalBackground: "Built 1010 by Ly Dynasty, served as imperial capital for 13 consecutive dynasties over 8 centuries. Archaeological excavations reveal Chinese, Vietnamese, and French colonial layers."
+  },
+  {
+    id: 104,
+    nameKey: "Lotte Tower Observation Deck",
+    descriptionKey: "65th floor observation deck with panoramic views of Hanoi from Vietnam's second tallest building",
+    destinationId: 2,
+    category: "Viewpoint",
+    rating: "4.5",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "230,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01'),
+    culturalSignificance: "Modern architectural landmark representing Hanoi's rapid urban development",
+    historicalBackground: "Completed 2014, stands 272 meters tall. Korean-invested project symbolizing Vietnam-Korea economic cooperation and Hanoi's emergence as modern capital."
   },
   
   // Hoi An attractions (destinationId: 4)
@@ -1546,6 +1602,20 @@ export const fallbackAttractions = [
   },
   {
     id: 106,
+    nameKey: "Fansipan Summit",
+    descriptionKey: "Summit viewpoint of Vietnam's highest peak at 3,147 meters offering panoramic mountain views",
+    destinationId: 5,
+    category: "Viewpoint",
+    rating: "4.7",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "750,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01'),
+    culturalSignificance: "Sacred mountain peak revered by local ethnic minorities as roof of Indochina",
+    historicalBackground: "Known as 'Roof of Indochina', Fansipan has been climbed since French colonial times. Cable car system built 2016 making summit accessible. Peak holds spiritual significance for H'mong and Red Dao peoples."
+  },
+  {
+    id: 106,
     nameKey: "Golden Bridge Ban Co Peak",
     descriptionKey: "Famous golden hands bridge with panoramic mountain views",
     destinationId: 5,
@@ -1618,6 +1688,20 @@ export const fallbackAttractions = [
     websiteUrl: null,
     createdAt: new Date('2024-01-01')
   },
+  {
+    id: 107,
+    nameKey: "Ba Na Hills Golden Bridge",
+    descriptionKey: "Spectacular golden bridge held by giant stone hands offering breathtaking mountain views",
+    destinationId: 6,
+    category: "Viewpoint",
+    rating: "4.6",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+    price: "750,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01'),
+    culturalSignificance: "Iconic architectural marvel representing Vietnam's creative tourism development",
+    historicalBackground: "Opened 2018, Golden Bridge became global sensation on social media. 150-meter long bridge designed to appear ancient but built with modern engineering. Part of Ba Na Hills French-themed resort established 1919."
+  },
 
   // Hue attractions (destinationId: 7) - Adding complete set
   {
@@ -1655,6 +1739,20 @@ export const fallbackAttractions = [
     price: "150,000 VND",
     websiteUrl: null,
     createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 108,
+    nameKey: "Royal Tombs Complex",
+    descriptionKey: "UNESCO World Heritage collection of elaborate imperial mausoleums scattered along Perfume River",
+    destinationId: 7,
+    category: "Historical",
+    rating: "4.5",
+    imageUrl: "https://images.unsplash.com/photo-1588756492515-b8e5c31e82cf?auto=format&fit=crop&w=800&q=80",
+    price: "150,000 VND each",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01'),
+    culturalSignificance: "Sacred burial sites representing pinnacle of Vietnamese royal architecture and feng shui principles",
+    historicalBackground: "Built 1804-1945 for Nguyen Dynasty emperors. Each tomb reflects emperor's personality: Tu Duc (poetic), Khai Dinh (Western-influenced), Minh Mang (traditional). Complex demonstrates evolution of Vietnamese imperial architecture over 150 years."
   },
   {
     id: 115,
