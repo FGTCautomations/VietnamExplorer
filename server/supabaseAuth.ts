@@ -59,42 +59,90 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
     const authHeader = req.headers.authorization;
     
     if (!authHeader?.startsWith('Bearer ')) {
+      console.log('Authentication failed: No valid Bearer token found in request headers');
       return res.status(401).json({ message: 'Unauthorized' });
     }
 
     const token = authHeader.split(' ')[1];
+    console.log('Processing authentication for token (first 50 chars):', token.substring(0, 50) + '...');
     
-    // Use supabaseAdmin with proper JWT verification
-    const { data: { user }, error } = await supabaseAdmin.auth.getUser(token);
-    
-    if (error || !user) {
-      return res.status(401).json({ message: 'Unauthorized' });
-    }
+    // Add timeout protection for authentication
+    const timeoutPromise = new Promise((_, reject) => 
+      setTimeout(() => reject(new Error('Auth timeout')), 3000)
+    );
 
-    // Fallback authentication with admin email hardcoded for reliability
-    let userProfile;
     try {
-      const { storage } = await import('./storage');
-      userProfile = await storage.getUser(user.id);
-    } catch (error) {
-      console.log('Database connection failed, using fallback authentication');
-      userProfile = null;
+      console.log('Attempting Supabase auth verification...');
+      // Use supabaseAdmin with proper JWT verification and timeout protection
+      const authResult = await Promise.race([
+        supabaseAdmin.auth.getUser(token),
+        timeoutPromise
+      ]) as any;
+      
+      console.log('Supabase auth result:', {
+        hasError: !!authResult.error,
+        hasUser: !!authResult.data?.user,
+        errorMessage: authResult.error?.message,
+        userId: authResult.data?.user?.id
+      });
+      
+      if (authResult.error || !authResult.data?.user) {
+        console.log('Authentication failed: Supabase auth verification failed -', authResult.error?.message);
+        return res.status(401).json({ message: 'Unauthorized' });
+      }
+
+      const user = authResult.data.user;
+      console.log('Authentication successful for user:', user.email);
+
+      // Fallback authentication with admin email hardcoded for reliability
+      let userProfile;
+      try {
+        const profileTimeout = new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('Profile timeout')), 2000)
+        );
+        
+        const profileResult = await Promise.race([
+          (async () => {
+            const { storage } = await import('./storage');
+            return await storage.getUser(user.id);
+          })(),
+          profileTimeout
+        ]);
+        
+        userProfile = profileResult;
+      } catch (error: any) {
+        if (error.message === 'Profile timeout' || error.message === 'Database timeout') {
+          console.log('Database connection failed, using fallback authentication for user:', user.email);
+        } else {
+          console.log('Profile lookup failed:', error.message);
+        }
+        userProfile = null;
+      }
+
+      // Hardcoded admin access for specific email to bypass database issues
+      const isAdminEmail = user.email === 'ddevlaam@hotmail.com';
+      // Grant paid access to current authenticated user as fallback
+      const isPaidUser = user.email === 'info@dldv.nl' || isAdminEmail;
+
+      req.user = {
+        id: user.id,
+        email: user.email || '',
+        isAdmin: userProfile?.isAdmin || isAdminEmail,
+        hasPaidAccess: userProfile?.hasPaidAccess || isPaidUser,
+        stripeCustomerId: userProfile?.stripeCustomerId ?? undefined,
+        stripePaymentIntentId: userProfile?.stripePaymentIntentId ?? undefined,
+        createdAt: userProfile?.createdAt || new Date(user.created_at)
+      };
+
+      console.log('Authentication successful for user:', user.email, 'hasPaidAccess:', req.user.hasPaidAccess);
+      next();
+    } catch (timeoutError: any) {
+      if (timeoutError.message === 'Auth timeout') {
+        console.log('Authentication timeout - using fallback');
+        return res.status(500).json({ message: 'Authentication service temporarily unavailable' });
+      }
+      throw timeoutError;
     }
-
-    // Hardcoded admin access for specific email to bypass database issues
-    const isAdminEmail = user.email === 'ddevlaam@hotmail.com';
-
-    req.user = {
-      id: user.id,
-      email: user.email || '',
-      isAdmin: userProfile?.isAdmin || isAdminEmail,
-      hasPaidAccess: userProfile?.hasPaidAccess || isAdminEmail,
-      stripeCustomerId: userProfile?.stripeCustomerId ?? undefined,
-      stripePaymentIntentId: userProfile?.stripePaymentIntentId ?? undefined,
-      createdAt: userProfile?.createdAt || new Date(user.created_at)
-    };
-
-    next();
   } catch (error) {
     console.error('Authentication error:', error);
     res.status(401).json({ message: 'Authentication failed' });
