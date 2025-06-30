@@ -263,7 +263,7 @@ export const fallbackDestinations = [
     imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
     category: "beach",
     isFeatured: false,
-    attractionCount: 5,
+    attractionCount: 6,
     bestTimeToVisit: "November to March",
     averageTemperature: "28°C",
     timeZone: "GMT+7",

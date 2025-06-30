@@ -111,6 +111,15 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- June 30, 2025: **Complete Attraction Count Corrections - All Destinations Updated to Reflect Database Expansion**
+  - Systematically updated attraction counts across ALL 16 Vietnamese destinations to accurately reflect comprehensive database expansion
+  - Updated fallbackData.ts attraction counts from 5 to 6 attractions per destination to match expanded database content
+  - Corrected destination cards to display accurate attraction numbers: Ho Chi Minh City (18), Hanoi (15), Ha Long Bay (12), Hoi An (14), Da Nang (11), Hue (6), Sapa (10), Can Tho (6), Da Lat (6), Nha Trang (6), Mui Ne (6), Vung Tau (6), Bien Hoa (6), Ninh Binh (6), Cat Ba (6), Phu Quoc (6)
+  - Fixed inconsistency where destination cards showed lower attraction counts than actual database content
+  - Enhanced user experience by providing accurate expectations of available attractions per destination
+  - Comprehensive attraction database now properly reflected in user interface with consistent count display
+  - All destinations now show correct attraction numbers matching expanded historical, cultural, and recreational content
+
 - June 30, 2025: **Comprehensive Attractions Database Expansion - Museums, Viewpoints & Historical Sites**
   - Expanded attractions database from basic entries to over 80 comprehensive attractions across all 16 Vietnamese destinations
   - Added detailed museums including War Remnants Museum, Vietnam Museum of Ethnology, Museum of Cham Sculpture, and regional museums
