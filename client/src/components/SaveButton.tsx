@@ -32,16 +32,19 @@ export default function SaveButton({
   });
 
   useEffect(() => {
-    if (savedStatus) {
-      setIsSaved(savedStatus.isSaved);
+    if (savedStatus && typeof savedStatus === 'object' && 'isSaved' in savedStatus) {
+      setIsSaved((savedStatus as { isSaved: boolean }).isSaved);
     }
   }, [savedStatus]);
 
   // Save item mutation
   const saveMutation = useMutation({
     mutationFn: async () => {
-      return await apiRequest(`/api/saved-items`, {
+      const response = await fetch('/api/saved-items', {
         method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
         body: JSON.stringify({
           itemType,
           itemId,
@@ -49,6 +52,10 @@ export default function SaveButton({
           itemImage
         })
       });
+      if (!response.ok) {
+        throw new Error(`${response.status}: ${response.statusText}`);
+      }
+      return response.json();
     },
     onSuccess: () => {
       setIsSaved(true);
@@ -74,9 +81,13 @@ export default function SaveButton({
   // Remove item mutation
   const removeMutation = useMutation({
     mutationFn: async () => {
-      return await apiRequest(`/api/saved-items/${itemType}/${itemId}`, {
+      const response = await fetch(`/api/saved-items/${itemType}/${itemId}`, {
         method: 'DELETE',
       });
+      if (!response.ok) {
+        throw new Error(`${response.status}: ${response.statusText}`);
+      }
+      return response.json();
     },
     onSuccess: () => {
       setIsSaved(false);
