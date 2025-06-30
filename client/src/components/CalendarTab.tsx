@@ -1,123 +1,239 @@
-import { useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Upload, Plus, Trash2, Calendar } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
-import { useTranslation } from "@/lib/translationSystem";
-import { useItineraryEntries, useCreateItineraryEntry, useDeleteItineraryEntry } from "@/hooks/api/useItinerary";
-import type { ItineraryEntry, CreateItineraryEntryForm } from "@/types";
+import React, { useState, useRef } from 'react';
+import { Calendar, Plus, Upload, FileText, Trash2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { useTranslation } from '@/lib/translationSystem';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
+import { toast } from '@/hooks/use-toast';
+
+interface ItineraryEntry {
+  id: number;
+  title: string;
+  description: string;
+  date: string;
+  time: string;
+  location?: string;
+  createdAt: string;
+}
+
+interface PdfFile {
+  id: number;
+  filename: string;
+  uploadDate: string;
+  size: number;
+}
 
 export default function CalendarTab() {
-  const { toast } = useToast();
   const { t } = useTranslation();
+  const queryClient = useQueryClient();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  
   const [showAddForm, setShowAddForm] = useState(false);
-  const [newEntry, setNewEntry] = useState<CreateItineraryEntryForm>({
-    date: "",
-    title: "",
-    description: "",
-    location: "",
-    time: "",
+  const [newEntry, setNewEntry] = useState({
+    title: '',
+    description: '',
+    date: '',
+    time: '',
+    location: ''
   });
 
   // Fetch itinerary entries
-  const { data: entries = [], isLoading } = useItineraryEntries();
+  const { data: entries = [], isLoading: entriesLoading } = useQuery({
+    queryKey: ['/api/itinerary'],
+    enabled: true
+  });
 
-  // Add entry mutation
-  const addEntryMutation = useCreateItineraryEntry();
-  
+  // Fetch uploaded PDFs
+  const { data: pdfs = [], isLoading: pdfsLoading } = useQuery({
+    queryKey: ['/api/itinerary/pdfs'],
+    enabled: true
+  });
+
+  // Add new entry mutation
+  const addEntryMutation = useMutation({
+    mutationFn: (entry: Omit<ItineraryEntry, 'id' | 'createdAt'>) =>
+      fetch('/api/itinerary', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+        },
+        body: JSON.stringify(entry)
+      }).then(res => {
+        if (!res.ok) throw new Error('Failed to add entry');
+        return res.json();
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/itinerary'] });
+      setShowAddForm(false);
+      setNewEntry({ title: '', description: '', date: '', time: '', location: '' });
+      toast({
+        title: "Success",
+        description: "Itinerary entry added successfully"
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to add itinerary entry",
+        variant: "destructive"
+      });
+    }
+  });
+
   // Delete entry mutation
-  const deleteEntryMutation = useDeleteItineraryEntry();
+  const deleteEntryMutation = useMutation({
+    mutationFn: (entryId: number) =>
+      apiRequest(`/api/itinerary/${entryId}`, {
+        method: 'DELETE'
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/itinerary'] });
+      toast({
+        title: "Success",
+        description: "Itinerary entry deleted successfully"
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to delete itinerary entry",
+        variant: "destructive"
+      });
+    }
+  });
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { 
-      weekday: 'short', 
-      month: 'short', 
-      day: 'numeric' 
-    });
-  };
+  // PDF upload mutation
+  const uploadPdfMutation = useMutation({
+    mutationFn: (formData: FormData) =>
+      fetch('/api/itinerary/upload-pdf', {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+        }
+      }).then(res => {
+        if (!res.ok) throw new Error('Upload failed');
+        return res.json();
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/itinerary/pdfs'] });
+      toast({
+        title: "Success",
+        description: "PDF uploaded successfully"
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to upload PDF",
+        variant: "destructive"
+      });
+    }
+  });
 
-  const getDayNumber = (dateString: string, allEntries: ItineraryEntry[]) => {
-    const sortedDates = allEntries
-      .map(entry => entry.date)
-      .sort()
-      .filter((date, index, arr) => arr.indexOf(date) === index);
-    return sortedDates.indexOf(dateString) + 1;
-  };
+  // Delete PDF mutation
+  const deletePdfMutation = useMutation({
+    mutationFn: (pdfId: number) =>
+      apiRequest(`/api/itinerary/pdfs/${pdfId}`, {
+        method: 'DELETE'
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/itinerary/pdfs'] });
+      toast({
+        title: "Success",
+        description: "PDF deleted successfully"
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to delete PDF",
+        variant: "destructive"
+      });
+    }
+  });
 
   const handleAddEntry = () => {
     if (!newEntry.title || !newEntry.date) {
       toast({
-        title: t('common.error'),
-        description: "Please fill in required fields",
-        variant: "destructive",
+        title: "Error",
+        description: "Title and date are required",
+        variant: "destructive"
+      });
+      return;
+    }
+    addEntryMutation.mutate(newEntry);
+  };
+
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (file.type !== 'application/pdf') {
+      toast({
+        title: "Error",
+        description: "Please select a PDF file",
+        variant: "destructive"
       });
       return;
     }
 
-    addEntryMutation.mutate(newEntry, {
-      onSuccess: () => {
-        toast({
-          title: "Entry Added",
-          description: "Your itinerary entry has been created.",
-        });
-        setNewEntry({
-          date: "",
-          title: "",
-          description: "",
-          location: "",
-          time: "",
-        });
-        setShowAddForm(false);
-      },
-      onError: () => {
-        toast({
-          title: t('common.error'),
-          description: "Failed to add entry. Please try again.",
-          variant: "destructive",
-        });
-      }
-    });
+    const formData = new FormData();
+    formData.append('pdf', file);
+    uploadPdfMutation.mutate(formData);
   };
 
-  const handleDeleteEntry = (entryId: number) => {
-    deleteEntryMutation.mutate(entryId, {
-      onSuccess: () => {
-        toast({
-          title: "Entry Deleted",
-          description: "Your itinerary entry has been removed.",
-        });
-      },
-      onError: () => {
-        toast({
-          title: t('common.error'),
-          description: "Failed to delete entry. Please try again.",
-          variant: "destructive",
-        });
-      }
-    });
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
   };
 
-  if (isLoading) {
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    const file = e.dataTransfer.files[0];
+    if (file && file.type === 'application/pdf') {
+      const formData = new FormData();
+      formData.append('pdf', file);
+      uploadPdfMutation.mutate(formData);
+    } else {
+      toast({
+        title: "Error",
+        description: "Please drop a PDF file",
+        variant: "destructive"
+      });
+    }
+  };
+
+  const formatFileSize = (bytes: number) => {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  };
+
+  if (entriesLoading || pdfsLoading) {
     return (
-      <div className="space-y-4">
-        <div className="animate-pulse bg-gray-200 h-32 rounded-lg"></div>
-        <div className="animate-pulse bg-gray-200 h-24 rounded-lg"></div>
+      <div className="flex items-center justify-center min-h-[400px]">
+        <div className="text-gray-500">Loading itinerary...</div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold text-darkText">{t('itinerary.title')}</h2>
-        <Button
+        <div className="flex items-center gap-3">
+          <Calendar className="w-6 h-6 text-blue-600" />
+          <h1 className="text-2xl font-bold text-gray-900">{t('itinerary.title')}</h1>
+        </div>
+        <Button 
           onClick={() => setShowAddForm(!showAddForm)}
-          className="bg-primary text-white hover:bg-primary/90"
+          className="bg-blue-600 hover:bg-blue-700"
         >
           <Plus className="w-4 h-4 mr-2" />
           {t('itinerary.add_entry')}
@@ -126,141 +242,166 @@ export default function CalendarTab() {
 
       {/* Add Entry Form */}
       {showAddForm && (
-        <Card className="bg-white shadow-sm border border-gray-100">
-          <CardContent className="p-4">
-            <h3 className="font-bold text-darkText mb-3">{t('itinerary.new_entry')}</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="date">{t('itinerary.date')} *</Label>
-                <Input
-                  id="date"
-                  type="date"
-                  value={newEntry.date}
-                  onChange={(e) => setNewEntry({ ...newEntry, date: e.target.value })}
-                  className="mt-1"
-                />
-              </div>
-              <div>
-                <Label htmlFor="time">{t('itinerary.time')}</Label>
-                <Input
-                  id="time"
-                  type="time"
-                  value={newEntry.time}
-                  onChange={(e) => setNewEntry({ ...newEntry, time: e.target.value })}
-                  className="mt-1"
-                />
-              </div>
-              <div className="md:col-span-2">
-                <Label htmlFor="title">{t('itinerary.title')} *</Label>
-                <Input
-                  id="title"
-                  value={newEntry.title}
-                  onChange={(e) => setNewEntry({ ...newEntry, title: e.target.value })}
-                  placeholder={t('itinerary.title_placeholder')}
-                  className="mt-1"
-                />
-              </div>
-              <div className="md:col-span-2">
-                <Label htmlFor="location">{t('itinerary.location')}</Label>
-                <Input
-                  id="location"
-                  value={newEntry.location}
-                  onChange={(e) => setNewEntry({ ...newEntry, location: e.target.value })}
-                  placeholder={t('itinerary.location_placeholder')}
-                  className="mt-1"
-                />
-              </div>
-              <div className="md:col-span-2">
-                <Label htmlFor="description">{t('itinerary.description')}</Label>
-                <Textarea
-                  id="description"
-                  value={newEntry.description}
-                  onChange={(e) => setNewEntry({ ...newEntry, description: e.target.value })}
-                  placeholder={t('itinerary.description_placeholder')}
-                  className="mt-1"
-                />
-              </div>
+        <Card>
+          <CardHeader>
+            <CardTitle>{t('itinerary.add_entry')}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <Input
+              placeholder="Entry title"
+              value={newEntry.title}
+              onChange={(e) => setNewEntry({ ...newEntry, title: e.target.value })}
+            />
+            <div className="grid grid-cols-2 gap-4">
+              <Input
+                type="date"
+                value={newEntry.date}
+                onChange={(e) => setNewEntry({ ...newEntry, date: e.target.value })}
+              />
+              <Input
+                type="time"
+                value={newEntry.time}
+                onChange={(e) => setNewEntry({ ...newEntry, time: e.target.value })}
+              />
             </div>
-            <div className="flex gap-2 mt-4">
-              <Button
+            <Input
+              placeholder="Location (optional)"
+              value={newEntry.location}
+              onChange={(e) => setNewEntry({ ...newEntry, location: e.target.value })}
+            />
+            <Textarea
+              placeholder="Description"
+              value={newEntry.description}
+              onChange={(e) => setNewEntry({ ...newEntry, description: e.target.value })}
+              rows={3}
+            />
+            <div className="flex gap-2">
+              <Button 
                 onClick={handleAddEntry}
                 disabled={addEntryMutation.isPending}
-                className="bg-primary text-white hover:bg-primary/90"
+                className="bg-blue-600 hover:bg-blue-700"
               >
-                {addEntryMutation.isPending ? t('common.saving') : t('common.save')}
+                {addEntryMutation.isPending ? 'Adding...' : 'Add Entry'}
               </Button>
-              <Button
-                variant="outline"
+              <Button 
+                variant="outline" 
                 onClick={() => setShowAddForm(false)}
               >
-                {t('common.cancel')}
+                Cancel
               </Button>
             </div>
           </CardContent>
         </Card>
       )}
 
-      {/* Itinerary Entries */}
-      <Card className="bg-white shadow-sm border border-gray-100">
-        <CardContent className="p-4">
-          <h3 className="font-bold text-darkText mb-4">{t('itinerary.your_itinerary')}</h3>
-          
-          <div className="space-y-3 mb-4">
-            {entries.length === 0 ? (
-              <div className="text-center py-8">
-                <Calendar className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                <p className="text-sm text-gray-500">{t('itinerary.no_entries')}</p>
-                <p className="text-xs text-gray-400">{t('itinerary.add_first_entry')}</p>
-              </div>
-            ) : (
-              entries
-                .sort((a: ItineraryEntry, b: ItineraryEntry) => new Date(a.date).getTime() - new Date(b.date).getTime())
-                .map((entry: ItineraryEntry) => (
-                <div key={entry.id} className="border-l-4 border-primary pl-4 py-2 relative group">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-medium text-darkText">{formatDate(entry.date)}</span>
-                    <div className="flex items-center space-x-2">
-                      <span className="text-xs text-gray-500">Day {getDayNumber(entry.date, entries)}</span>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => handleDeleteEntry(entry.id)}
-                        className="opacity-0 group-hover:opacity-100 transition-opacity p-1 h-auto text-red-600 hover:text-red-700"
-                        disabled={deleteEntryMutation.isPending}
-                      >
-                        <Trash2 className="w-3 h-3" />
-                      </Button>
-                    </div>
-                  </div>
-                  {entry.time && (
-                    <p className="text-xs text-gray-500 mb-1">{entry.time}</p>
-                  )}
-                  <h4 className="font-medium text-sm text-darkText mb-1">{entry.title}</h4>
-                  {entry.location && (
-                    <p className="text-xs text-gray-600 mb-1">📍 {entry.location}</p>
-                  )}
-                  {entry.description && (
-                    <p className="text-xs text-gray-600">{entry.description}</p>
-                  )}
-                </div>
-              ))
-            )}
-          </div>
-        </CardContent>
-      </Card>
-
       {/* PDF Upload Section */}
-      <Card className="bg-white shadow-sm border border-gray-100">
-        <CardContent className="p-4">
-          <h3 className="font-bold text-darkText mb-3">{t('itinerary.upload_pdf')}</h3>
-          <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-primary/50 transition-colors">
-            <Upload className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-            <p className="text-sm text-gray-600 mb-1">{t('itinerary.drag_drop_pdf')}</p>
-            <p className="text-xs text-gray-500">{t('itinerary.or_click_browse')}</p>
-            <Button variant="outline" className="mt-2">
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Upload className="w-5 h-5" />
+            {t('itinerary.upload_pdf')}
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div
+            className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-blue-400 transition-colors"
+            onDragOver={handleDragOver}
+            onDrop={handleDrop}
+            onClick={() => fileInputRef.current?.click()}
+          >
+            <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+            <p className="text-gray-600 mb-2">{t('itinerary.drag_drop_pdf')}</p>
+            <p className="text-sm text-gray-500">{t('itinerary.or_click_browse')}</p>
+            <Button variant="outline" className="mt-4">
               {t('itinerary.browse_files')}
             </Button>
           </div>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".pdf"
+            onChange={handleFileUpload}
+            className="hidden"
+          />
+        </CardContent>
+      </Card>
+
+      {/* Uploaded PDFs */}
+      {pdfs.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Uploaded PDFs</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {pdfs.map((pdf: PdfFile) => (
+                <div key={pdf.id} className="flex items-center justify-between p-3 border rounded-lg">
+                  <div className="flex items-center gap-3">
+                    <FileText className="w-5 h-5 text-red-500" />
+                    <div>
+                      <p className="font-medium">{pdf.filename}</p>
+                      <p className="text-sm text-gray-500">
+                        {formatFileSize(pdf.size)} • {new Date(pdf.uploadDate).toLocaleDateString()}
+                      </p>
+                    </div>
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => deletePdfMutation.mutate(pdf.id)}
+                    disabled={deletePdfMutation.isPending}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Itinerary Entries */}
+      <Card>
+        <CardHeader>
+          <CardTitle>{t('itinerary.your_itinerary')}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {entries.length === 0 ? (
+            <div className="text-center py-8">
+              <Calendar className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+              <p className="text-gray-500 mb-2">{t('itinerary.no_entries')}</p>
+              <p className="text-sm text-gray-400">{t('itinerary.add_first_entry')}</p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {entries.map((entry: ItineraryEntry) => (
+                <div key={entry.id} className="border rounded-lg p-4 hover:bg-gray-50 transition-colors">
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <h3 className="font-semibold text-gray-900 mb-1">{entry.title}</h3>
+                      <div className="flex items-center gap-4 text-sm text-gray-600 mb-2">
+                        <span>{new Date(entry.date).toLocaleDateString()}</span>
+                        {entry.time && <span>{entry.time}</span>}
+                        {entry.location && <span>📍 {entry.location}</span>}
+                      </div>
+                      {entry.description && (
+                        <p className="text-gray-700">{entry.description}</p>
+                      )}
+                    </div>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => deleteEntryMutation.mutate(entry.id)}
+                      disabled={deleteEntryMutation.isPending}
+                      className="ml-4"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>

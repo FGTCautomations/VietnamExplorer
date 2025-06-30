@@ -104,10 +104,21 @@ export const itineraryEntries = pgTable("itinerary_entries", {
   id: serial("id").primaryKey(),
   userId: varchar("user_id").references(() => users.id),
   date: date("date").notNull(),
+  time: varchar("time", { length: 10 }),
   title: varchar("title", { length: 255 }).notNull(),
   description: text("description"),
   location: varchar("location", { length: 255 }),
   createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const pdfFiles = pgTable("pdf_files", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id),
+  filename: varchar("filename", { length: 255 }).notNull(),
+  originalName: varchar("original_name", { length: 255 }).notNull(),
+  filepath: varchar("filepath", { length: 500 }).notNull(),
+  size: integer("size").notNull(),
+  uploadDate: timestamp("upload_date").defaultNow(),
 });
 
 export const restaurants = pgTable("restaurants", {
@@ -185,6 +196,11 @@ export const insertItineraryEntrySchema = createInsertSchema(itineraryEntries).o
   createdAt: true,
 });
 
+export const insertPdfFileSchema = createInsertSchema(pdfFiles).omit({
+  id: true,
+  uploadDate: true,
+});
+
 export const insertRestaurantSchema = createInsertSchema(restaurants).omit({
   id: true,
   createdAt: true,
@@ -204,6 +220,7 @@ export type Destination = typeof destinations.$inferSelect;
 export type Attraction = typeof attractions.$inferSelect;
 export type UserPhoto = typeof userPhotos.$inferSelect;
 export type ItineraryEntry = typeof itineraryEntries.$inferSelect;
+export type PdfFile = typeof pdfFiles.$inferSelect;
 export type Restaurant = typeof restaurants.$inferSelect;
 export type TransportOption = typeof transportOptions.$inferSelect;
 export type AppImage = typeof appImages.$inferSelect;
