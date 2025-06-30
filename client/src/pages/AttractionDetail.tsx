@@ -385,48 +385,92 @@ export default function AttractionDetail() {
           {attractionData.descriptionKey || attractionData.description_key}
         </p>
 
+        {/* Cultural Significance */}
+        {attractionData.culturalSignificance && (
+          <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6">
+            <h3 className="font-semibold text-blue-800 mb-3">🏛️ Cultural Significance</h3>
+            <p className="text-sm text-blue-700 leading-relaxed">
+              {attractionData.culturalSignificance}
+            </p>
+          </div>
+        )}
+
+        {/* Historical Background */}
+        {attractionData.historicalBackground && (
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
+            <h3 className="font-semibold text-amber-800 mb-3">📚 Historical Background</h3>
+            <p className="text-sm text-amber-700 leading-relaxed">
+              {attractionData.historicalBackground}
+            </p>
+          </div>
+        )}
+
         {/* Detailed Information Based on Attraction Type */}
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
-          <h3 className="font-semibold text-amber-800 mb-3">📍 Attraction Details</h3>
-          <div className="space-y-2 text-sm text-amber-700">
+        <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 mb-6">
+          <h3 className="font-semibold text-gray-800 mb-3">📍 Visitor Guidelines</h3>
+          <div className="space-y-2 text-sm text-gray-700">
             {attractionData.category === 'Temple' && (
               <>
-                <p><strong>Architecture:</strong> Traditional Vietnamese Buddhist architecture with intricate woodcarvings and ancient artifacts</p>
-                <p><strong>Cultural Significance:</strong> Important religious site for Vietnamese Buddhism and local worship</p>
                 <p><strong>Dress Code:</strong> Modest clothing required - cover shoulders and knees</p>
                 <p><strong>Photography:</strong> Permitted in most areas, no flash inside main halls</p>
+                <p><strong>Etiquette:</strong> Remove shoes before entering, maintain quiet reverence</p>
+                <p><strong>Best Time:</strong> Early morning for fewer crowds and peaceful atmosphere</p>
               </>
             )}
-            {attractionData.category === 'Historic Site' && (
+            {(attractionData.category === 'Historical' || attractionData.category === 'Historic Site') && (
               <>
-                <p><strong>Historical Period:</strong> {attractionData.nameKey?.includes('Cu Chi') ? 'Vietnam War era (1960s-1970s)' : 'Ancient Vietnamese civilization'}</p>
-                <p><strong>UNESCO Status:</strong> {attractionData.nameKey?.includes('My Son') ? 'World Heritage Site since 1999' : 'Nationally protected monument'}</p>
                 <p><strong>Guided Tours:</strong> Available in English, Vietnamese, and other languages</p>
                 <p><strong>Facilities:</strong> Visitor center, restrooms, souvenir shop</p>
+                <p><strong>Photography:</strong> Generally allowed, check for restricted areas</p>
+                <p><strong>Duration:</strong> Allow 2-3 hours for thorough exploration</p>
               </>
             )}
             {attractionData.category === 'Museum' && (
               <>
-                <p><strong>Collections:</strong> Vietnamese history, culture, and artifacts spanning centuries</p>
-                <p><strong>Exhibitions:</strong> Permanent and rotating displays with English descriptions</p>
+                <p><strong>Collections:</strong> Extensive historical and cultural artifacts with English descriptions</p>
                 <p><strong>Audio Guides:</strong> Available in multiple languages</p>
                 <p><strong>Group Discounts:</strong> Available for 10+ visitors</p>
+                <p><strong>Accessibility:</strong> Most areas wheelchair accessible</p>
               </>
             )}
-            {attractionData.category === 'Nature' && (
+            {(attractionData.category === 'Natural' || attractionData.category === 'Nature') && (
               <>
                 <p><strong>Best Season:</strong> October to March for cooler weather</p>
                 <p><strong>Activities:</strong> Hiking, photography, nature observation</p>
-                <p><strong>Equipment:</strong> Comfortable walking shoes recommended</p>
-                <p><strong>Safety:</strong> Stay on marked trails, carry water</p>
+                <p><strong>Equipment:</strong> Comfortable walking shoes and water bottle recommended</p>
+                <p><strong>Safety:</strong> Stay on marked trails, follow local guidelines</p>
               </>
             )}
-            {attractionData.category === 'Mountain' && (
+            {(attractionData.category === 'Viewpoint' || attractionData.category === 'Mountain') && (
               <>
-                <p><strong>Elevation:</strong> {attractionData.nameKey?.includes('Fansipan') ? '3,147 meters - highest peak in Vietnam' : 'Significant elevation with scenic views'}</p>
-                <p><strong>Cable Car:</strong> Modern cable car system with panoramic views</p>
-                <p><strong>Weather:</strong> Can be 10-15°C cooler than surrounding areas</p>
-                <p><strong>What to Bring:</strong> Warm clothing, camera, comfortable shoes</p>
+                <p><strong>Best Time:</strong> Early morning or late afternoon for optimal lighting</p>
+                <p><strong>Weather:</strong> Can be significantly cooler than surrounding areas</p>
+                <p><strong>What to Bring:</strong> Warm clothing, camera, comfortable walking shoes</p>
+                <p><strong>Duration:</strong> Allow extra time for photos and enjoying the views</p>
+              </>
+            )}
+            {attractionData.category === 'Modern' && (
+              <>
+                <p><strong>Architecture:</strong> Contemporary design with innovative features</p>
+                <p><strong>Photography:</strong> Excellent photo opportunities, especially for architecture enthusiasts</p>
+                <p><strong>Accessibility:</strong> Modern facilities with good accessibility</p>
+                <p><strong>Best Time:</strong> Varies by attraction, check specific recommendations</p>
+              </>
+            )}
+            {attractionData.category === 'Religious' && (
+              <>
+                <p><strong>Respect:</strong> Maintain respectful behavior and appropriate dress</p>
+                <p><strong>Services:</strong> Check local schedules if interested in attending services</p>
+                <p><strong>Photography:</strong> Ask permission before photographing people or ceremonies</p>
+                <p><strong>Cultural Context:</strong> Learning about the religious significance enhances the visit</p>
+              </>
+            )}
+            {attractionData.category === 'Cultural' && (
+              <>
+                <p><strong>Local Interaction:</strong> Opportunities to interact with local communities</p>
+                <p><strong>Cultural Sensitivity:</strong> Be respectful of local customs and traditions</p>
+                <p><strong>Language:</strong> Basic Vietnamese phrases are appreciated</p>
+                <p><strong>Authentic Experience:</strong> Support local artisans and traditional practices</p>
               </>
             )}
           </div>

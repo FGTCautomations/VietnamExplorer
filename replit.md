@@ -111,6 +111,18 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- June 30, 2025: **Comprehensive Attractions Database Expansion - Museums, Viewpoints & Historical Sites**
+  - Expanded attractions database from basic entries to over 80 comprehensive attractions across all 16 Vietnamese destinations
+  - Added detailed museums including War Remnants Museum, Vietnam Museum of Ethnology, Museum of Cham Sculpture, and regional museums
+  - Integrated spectacular viewpoints: Skydeck Bitexco Tower, Lotte Tower Observation Deck, Fansipan Summit, Ba Na Hills Golden Bridge
+  - Comprehensive historical sites with detailed background: Imperial Citadel of Thang Long, My Son Sanctuary, Con Dao Prison, Royal Tombs
+  - Each attraction now includes detailed historical background information explaining construction history, cultural significance, and historical context
+  - Enhanced AttractionDetail component to display cultural significance and historical background in dedicated sections
+  - Added category-specific visitor guidelines for temples, museums, historical sites, viewpoints, and cultural attractions
+  - Database covers all destination types: Ho Chi Minh City (8 attractions), Hanoi (8 attractions), Ha Long Bay (3 attractions), Hoi An (4 attractions), Sapa (3 attractions), Da Nang (4 attractions), Hue (4 attractions), and all remaining destinations with 3-4 attractions each
+  - Historical backgrounds include specific dates, architectural details, cultural context, and significance in Vietnamese history
+  - System now provides comprehensive cultural and historical education for every major attraction in Vietnam
+
 - June 30, 2025: **Complete Bottom Navigation Implementation - Navigation Menu on All Pages**
   - Successfully added TabNavigation component to ALL pages throughout the entire application
   - Bottom navigation menu now appears consistently on Admin, Payment, Offline, AttractionDetail, DestinationDetail, Home, and Saved pages
