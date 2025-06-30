@@ -18,6 +18,7 @@ import path from "path";
 import fs from "fs";
 import { supabaseStorage } from "./supabaseStorage";
 import { appCache } from "./cache";
+import { pool } from "./db";
 import { persistentImageCache } from "./persistentCache";
 import { persistentLoginCodeCache } from "./loginCodeCache";
 import { fallbackDestinations, fallbackRestaurants, fallbackAppImages, fallbackTransportOptions, fallbackAttractions, fallbackFestivals } from "./fallbackData";
@@ -1143,14 +1144,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.set('Pragma', 'no-cache');
       res.set('Expires', '0');
       
-      // Use complete translations dataset that contains all 87 translations per language
-      const translations = completeTranslations[language as keyof typeof completeTranslations];
-      if (translations) {
-        console.log(`Loaded ${Object.keys(translations).length} ${language} translations from complete dataset`);
-        res.json(translations);
-      } else {
-        console.error(`No translations found for language: ${language}`);
-        res.status(404).json({ error: 'Language not found' });
+      // Load translations directly from Supabase database using main connection pool
+      try {
+        const result = await pool.query('SELECT key, value FROM translations WHERE lang = $1', [language]);
+        
+        const translationMap: Record<string, string> = {};
+        result.rows.forEach(row => {
+          translationMap[row.key] = row.value;
+        });
+        
+        console.log(`Loaded ${Object.keys(translationMap).length} ${language} translations from Supabase database`);
+        res.json(translationMap);
+      } catch (dbError) {
+        console.error(`Database error loading ${language} translations:`, dbError);
+        
+        // Fallback to complete translations dataset
+        const translations = completeTranslations[language as keyof typeof completeTranslations];
+        if (translations) {
+          console.log(`Using fallback: Loaded ${Object.keys(translations).length} ${language} translations from complete dataset`);
+          res.json(translations);
+        } else {
+          console.error(`No translations found for language: ${language}`);
+          res.status(404).json({ error: 'Language not found' });
+        }
       }
     } catch (error) {
       console.error(`Error fetching ${req.params.language} translations:`, error);
