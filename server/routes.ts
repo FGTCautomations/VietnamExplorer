@@ -23,6 +23,7 @@ import { persistentLoginCodeCache } from "./loginCodeCache";
 import { fallbackDestinations, fallbackRestaurants, fallbackAppImages, fallbackTransportOptions, fallbackAttractions, fallbackFestivals } from "./fallbackData";
 import { googlePlacesService } from "./googlePlacesService";
 import { seedContentData } from "./seedData";
+import { properSupabaseTranslationService } from "./properSupabaseTranslations";
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
@@ -52,6 +53,9 @@ const upload = multer({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Initialize proper Supabase translation system
+  await properSupabaseTranslationService.initialize();
+  
   // Initialize Supabase Storage
   const storageInitialized = await supabaseStorage.initializeBucket();
   console.log('Supabase Storage initialized:', storageInitialized);
@@ -2366,16 +2370,24 @@ export function getRestaurantImageUrl(restaurantId: number): string {
     try {
       const { language } = req.params;
       
+      // Validate language parameter
+      const validLanguages = ['en', 'vi', 'zh', 'es', 'fr'];
+      if (!validLanguages.includes(language)) {
+        return res.status(400).json({ error: 'Invalid language code' });
+      }
+      
+      // Use the existing storage system that already works with timeouts
       const translations = await storage.getTranslations(language);
       const translationMap: Record<string, string> = {};
       translations.forEach(t => {
         translationMap[t.key] = t.value;
       });
       
+      console.log(`Loaded ${Object.keys(translationMap).length} ${language} translations from storage`);
       res.json(translationMap);
     } catch (error) {
-      console.error('Error fetching translations:', error);
-      res.status(500).json({ message: 'Failed to fetch translations' });
+      console.error(`Error fetching ${req.params.language} translations:`, error);
+      res.status(500).json({ error: 'Failed to fetch translations' });
     }
   });
 
