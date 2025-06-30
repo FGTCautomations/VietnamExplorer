@@ -37,7 +37,7 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
               onClick={() => onTabChange(tab.id)}
               className={`flex-shrink-0 p-4 transition-all duration-200 border-2 border-white rounded-lg ${
                 isActive
-                  ? 'bg-blue-600 text-white shadow-lg scale-105'
+                  ? 'bg-white text-blue-600 shadow-lg scale-105'
                   : 'bg-blue-500 text-white hover:bg-blue-600 hover:scale-105'
               }`}
               title={tab.label}

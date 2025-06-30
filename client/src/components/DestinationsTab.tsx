@@ -85,8 +85,32 @@ export default function DestinationsTab() {
     { id: 10, name: "Ninh Bình", slug: "ninh-binh", attractions: 12, imageUrl: getDestinationImageUrl(10) || "https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
   ];
 
-  const filteredDestinations = mockFeaturedDestinations.filter(dest =>
+  // Combine all destinations for searching
+  const allDestinations = [
+    ...mockFeaturedDestinations,
+    ...mockOtherDestinations.map(dest => ({
+      ...dest,
+      nameKey: dest.name,
+      descriptionKey: `Explore ${dest.name} with ${dest.attractions} unique attractions`,
+      rating: "4.6",
+      attractionCount: dest.attractions,
+      categories: ["Explore"],
+      isFeatured: false
+    }))
+  ];
+
+  // Filter destinations based on search query
+  const filteredDestinations = allDestinations.filter(dest =>
     dest.nameKey.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  // Separate filtered results into featured and regular
+  const filteredFeatured = filteredDestinations.filter(dest => 
+    mockFeaturedDestinations.some(featured => featured.id === dest.id)
+  );
+  
+  const filteredOther = filteredDestinations.filter(dest => 
+    !mockFeaturedDestinations.some(featured => featured.id === dest.id)
   );
 
   const getCategoryColor = (category: string) => {
@@ -143,66 +167,120 @@ export default function DestinationsTab() {
         <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
       </div>
 
-      {/* Featured Destinations */}
-      <div className="mb-6">
-        <h3 className="font-bold text-darkText mb-3">🌟 {t('destinations.featured')}</h3>
-        
-        <div className="space-y-4">
-          {((featuredDestinations as any[]).length > 0 ? (featuredDestinations as any[]) : filteredDestinations).map((destination: any) => (
-            <Card 
-              key={destination.id} 
-              className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all transform hover:-translate-y-1 cursor-pointer"
-              onClick={() => handleDestinationClick(destination)}
-            >
-              <AdminImageWrapper
-                imageId={destination.id}
-                imageUrl={getDestinationImageUrl(destination.id) || destination.imageUrl || destination.image_url}
-                category="destinations"
+      {/* Search Results or Featured Destinations */}
+      {searchQuery ? (
+        <div className="mb-6">
+          <h3 className="font-bold text-darkText mb-3">🔍 {t('destinations.search_results')} ({filteredDestinations.length})</h3>
+          
+          <div className="space-y-4">
+            {filteredDestinations.map((destination: any) => (
+              <Card 
+                key={destination.id} 
+                className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all transform hover:-translate-y-1 cursor-pointer"
+                onClick={() => handleDestinationClick(destination)}
               >
-                <img 
-                  src={getDestinationImageUrl(destination.id) || destination.imageUrl || destination.image_url} 
-                  alt={destination.nameKey}
-                  className="w-full h-32 object-cover"
-                  onError={(e) => {
-                    const target = e.target as HTMLImageElement;
-                    target.src = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200";
-                  }}
-                />
-              </AdminImageWrapper>
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between mb-2">
-                  <h4 className="font-semibold text-darkText">{destination.nameKey}</h4>
-                  <div className="flex items-center">
-                    <Star className="text-yellow-400 w-4 h-4 mr-1" />
-                    <span className="text-xs font-medium">{destination.rating}</span>
+                <AdminImageWrapper
+                  imageId={destination.id}
+                  imageUrl={getDestinationImageUrl(destination.id) || destination.imageUrl || destination.image_url}
+                  category="destinations"
+                >
+                  <img 
+                    src={getDestinationImageUrl(destination.id) || destination.imageUrl || destination.image_url} 
+                    alt={destination.nameKey}
+                    className="w-full h-32 object-cover"
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.src = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200";
+                    }}
+                  />
+                </AdminImageWrapper>
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <h4 className="font-semibold text-darkText">{destination.nameKey}</h4>
+                    <div className="flex items-center">
+                      <Star className="text-yellow-400 w-4 h-4 mr-1" />
+                      <span className="text-xs font-medium">{destination.rating}</span>
+                    </div>
                   </div>
-                </div>
-                <p className="text-xs text-gray-600 mb-3">{destination.descriptionKey}</p>
-                <div className="flex items-center justify-between">
-                  <div className="flex space-x-1">
-                    <Badge className="px-2 py-1 text-xs bg-blue-100 text-blue-700">
-                      {t('destinations.featured_badge')}
-                    </Badge>
+                  <p className="text-xs text-gray-600 mb-3">{destination.descriptionKey}</p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex space-x-1">
+                      <Badge className="px-2 py-1 text-xs bg-blue-100 text-blue-700">
+                        {destination.isFeatured === false ? t('destinations.explore_badge') : t('destinations.featured_badge')}
+                      </Badge>
+                    </div>
+                    <span className="text-xs text-gray-500">{destination.attractionCount || destination.attraction_count} {t('common.attractions')}</span>
                   </div>
-                  <span className="text-xs text-gray-500">{destination.attractionCount || destination.attraction_count} {t('common.attractions')}</span>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
-      </div>
+      ) : (
+        <>
+          {/* Featured Destinations */}
+          <div className="mb-6">
+            <h3 className="font-bold text-darkText mb-3">🌟 {t('destinations.featured')}</h3>
+            
+            <div className="space-y-4">
+              {((featuredDestinations as any[]).length > 0 ? (featuredDestinations as any[]) : mockFeaturedDestinations).map((destination: any) => (
+                <Card 
+                  key={destination.id} 
+                  className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all transform hover:-translate-y-1 cursor-pointer"
+                  onClick={() => handleDestinationClick(destination)}
+                >
+                  <AdminImageWrapper
+                    imageId={destination.id}
+                    imageUrl={getDestinationImageUrl(destination.id) || destination.imageUrl || destination.image_url}
+                    category="destinations"
+                  >
+                    <img 
+                      src={getDestinationImageUrl(destination.id) || destination.imageUrl || destination.image_url} 
+                      alt={destination.nameKey}
+                      className="w-full h-32 object-cover"
+                      onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        target.src = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200";
+                      }}
+                    />
+                  </AdminImageWrapper>
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <h4 className="font-semibold text-darkText">{destination.nameKey}</h4>
+                      <div className="flex items-center">
+                        <Star className="text-yellow-400 w-4 h-4 mr-1" />
+                        <span className="text-xs font-medium">{destination.rating}</span>
+                      </div>
+                    </div>
+                    <p className="text-xs text-gray-600 mb-3">{destination.descriptionKey}</p>
+                    <div className="flex items-center justify-between">
+                      <div className="flex space-x-1">
+                        <Badge className="px-2 py-1 text-xs bg-blue-100 text-blue-700">
+                          {t('destinations.featured_badge')}
+                        </Badge>
+                      </div>
+                      <span className="text-xs text-gray-500">{destination.attractionCount || destination.attraction_count} {t('common.attractions')}</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
 
-      {/* All Destinations Grid */}
-      <div className="mb-6">
-        <h3 className="font-bold text-darkText mb-3">🗺️ {t('destinations.all')}</h3>
-        <div className="grid grid-cols-2 gap-3">
-          {mockOtherDestinations.map((destination: any, index: number) => (
-            <Card 
-              key={destination.id} 
-              className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all cursor-pointer"
-              onClick={() => handleDestinationClick(destination)}
-            >
-              <AdminImageWrapper
+      {/* All Destinations Grid - Only show when not searching */}
+      {!searchQuery && (
+        <div className="mb-6">
+          <h3 className="font-bold text-darkText mb-3">🗺️ {t('destinations.all')}</h3>
+          <div className="grid grid-cols-2 gap-3">
+            {mockOtherDestinations.map((destination: any, index: number) => (
+              <Card 
+                key={destination.id} 
+                className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all cursor-pointer"
+                onClick={() => handleDestinationClick(destination)}
+              >
+                <AdminImageWrapper
                 imageId={destination.id}
                 imageUrl={getDestinationImageUrl(destination.id) || destination.imageUrl}
                 category="destinations"
@@ -227,8 +305,9 @@ export default function DestinationsTab() {
               </CardContent>
             </Card>
           ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
