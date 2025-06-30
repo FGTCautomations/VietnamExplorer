@@ -2486,8 +2486,11 @@ export function getRestaurantImageUrl(restaurantId: number): string {
           timeoutPromise
         ]) as any;
 
+        console.log('Insert result:', insertResult);
+        
         if (insertResult.error) {
           console.error('Error saving item:', insertResult.error);
+          console.error('Error details:', JSON.stringify(insertResult.error, null, 2));
           return res.status(500).json({ message: 'Failed to save item' });
         }
 
