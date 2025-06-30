@@ -251,15 +251,7 @@ export const baseTranslations: Record<string, Translation> = {
     fr: "Commencer"
   },
 
-  // Search functionality
-  "destinations.search_placeholder": {
-    key: "destinations.search_placeholder",
-    en: "Search destinations...",
-    vi: "Tìm kiếm điểm đến...",
-    zh: "搜索目的地...",
-    es: "Buscar destinos...",
-    fr: "Rechercher des destinations..."
-  },
+
   "destinations.search_results": {
     key: "destinations.search_results",
     en: "Search Results",
@@ -1247,7 +1239,9 @@ export const baseTranslations: Record<string, Translation> = {
     zh: "您已成功登出",
     es: "Ha cerrado sesión exitosamente",
     fr: "Vous avez été déconnecté avec succès"
-  }
+  },
+
+
 };
 
 export type Language = 'en' | 'vi' | 'zh' | 'es' | 'fr';

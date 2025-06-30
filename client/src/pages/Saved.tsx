@@ -17,11 +17,11 @@ interface SavedItem {
 }
 
 export default function Saved() {
-  const t = useTranslation();
+  const { t } = useTranslation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const { data: savedItems = [], isLoading } = useQuery({
+  const { data: savedItems = [], isLoading } = useQuery<SavedItem[]>({
     queryKey: ['/api/saved-items'],
     retry: false,
   });
@@ -29,9 +29,7 @@ export default function Saved() {
   // Remove item mutation
   const removeMutation = useMutation({
     mutationFn: async (item: SavedItem) => {
-      return await apiRequest(`/api/saved-items/${item.itemType}/${item.itemId}`, {
-        method: 'DELETE',
-      });
+      return await apiRequest(`/api/saved-items/${item.itemType}/${item.itemId}`, "DELETE");
     },
     onSuccess: () => {
       toast({
