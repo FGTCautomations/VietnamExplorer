@@ -125,6 +125,43 @@ class InMemoryCache {
       }
     }
   }
+
+  // Saved items management
+  addSavedItem(userId: string, item: any): void {
+    const key = `saved-items-${userId}`;
+    const existing = this.get<any[]>(key) || [];
+    
+    // Check if item already exists
+    const exists = existing.some(saved => 
+      saved.itemType === item.itemType && saved.itemId === item.itemId
+    );
+    
+    if (!exists) {
+      existing.unshift(item);
+      this.set(key, existing, 24 * 60 * 60 * 1000); // 24 hours
+    }
+  }
+
+  getSavedItems(userId: string): any[] {
+    const key = `saved-items-${userId}`;
+    return this.get<any[]>(key) || [];
+  }
+
+  removeSavedItem(userId: string, itemType: string, itemId: number): void {
+    const key = `saved-items-${userId}`;
+    const existing = this.get<any[]>(key) || [];
+    const filtered = existing.filter(item => 
+      !(item.itemType === itemType && item.itemId === itemId)
+    );
+    this.set(key, filtered, 24 * 60 * 60 * 1000);
+  }
+
+  isSaved(userId: string, itemType: string, itemId: number): boolean {
+    const savedItems = this.getSavedItems(userId);
+    return savedItems.some(item => 
+      item.itemType === itemType && item.itemId === itemId
+    );
+  }
 }
 
 export const appCache = new InMemoryCache();

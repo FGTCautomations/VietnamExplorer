@@ -2401,34 +2401,10 @@ export function getRestaurantImageUrl(restaurantId: number): string {
     try {
       const userId = req.user.id;
       
-      const timeoutPromise = new Promise((_, reject) => 
-        setTimeout(() => reject(new Error('Database timeout')), 5000)
-      );
-
-      try {
-        const result = await Promise.race([
-          supabaseAdmin
-            .from('saved_items')
-            .select('*')
-            .eq('userId', userId)
-            .order('created_at', { ascending: false }),
-          timeoutPromise
-        ]) as any;
-
-        if (result.error) {
-          console.error('Error fetching saved items:', result.error);
-          return res.status(500).json({ message: 'Failed to fetch saved items' });
-        }
-
-        res.json(result.data || []);
-      } catch (timeoutError: any) {
-        if (timeoutError.message === 'Database timeout') {
-          console.log('Database connection failed, using fallback authentication');
-          // Return empty array as fallback
-          return res.json([]);
-        }
-        throw timeoutError;
-      }
+      // Use cache for saved items due to database connection issues
+      const savedItems = appCache.getSavedItems(userId);
+      console.log(`Retrieved ${savedItems.length} saved items from cache for user: ${userId}`);
+      res.json(savedItems);
     } catch (error) {
       console.error('Error in saved items route:', error);
       res.status(500).json({ message: 'Failed to fetch saved items' });
@@ -2448,8 +2424,8 @@ export function getRestaurantImageUrl(restaurantId: number): string {
         return res.status(400).json({ message: 'itemType, itemId, and itemName are required' });
       }
 
-      // Use immediate fallback due to database connection issues
-      console.log('Database unavailable, using immediate fallback for saved items');
+      // Use cache for saved items due to database connection issues
+      console.log('Database unavailable, using cache for saved items');
       const fallbackItem = {
         id: Date.now(),
         userId,
@@ -2459,6 +2435,9 @@ export function getRestaurantImageUrl(restaurantId: number): string {
         itemImage,
         createdAt: new Date().toISOString()
       };
+      
+      // Add to cache
+      appCache.addSavedItem(userId, fallbackItem);
       return res.json(fallbackItem);
     } catch (error) {
       console.error('Error in save item route:', error);
