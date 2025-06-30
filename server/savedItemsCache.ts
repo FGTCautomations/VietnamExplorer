@@ -42,9 +42,9 @@ class PersistentSavedItemsCache {
     try {
       // Convert Map to plain object for JSON serialization
       const dataToSave: Record<string, SavedItem[]> = {};
-      for (const [userId, items] of this.cache.entries()) {
+      this.cache.forEach((items, userId) => {
         dataToSave[userId] = items;
-      }
+      });
       
       const uploadsDir = path.dirname(this.cacheFile);
       if (!fs.existsSync(uploadsDir)) {

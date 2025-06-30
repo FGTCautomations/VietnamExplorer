@@ -21,6 +21,7 @@ import { appCache } from "./cache";
 import { pool } from "./db";
 import { persistentImageCache } from "./persistentCache";
 import { persistentLoginCodeCache } from "./loginCodeCache";
+import { persistentSavedItemsCache } from "./savedItemsCache";
 import { fallbackDestinations, fallbackRestaurants, fallbackAppImages, fallbackTransportOptions, fallbackAttractions, fallbackFestivals } from "./fallbackData";
 import { googlePlacesService } from "./googlePlacesService";
 import { seedContentData } from "./seedData";
@@ -2401,9 +2402,9 @@ export function getRestaurantImageUrl(restaurantId: number): string {
     try {
       const userId = req.user.id;
       
-      // Use cache for saved items due to database connection issues
-      const savedItems = appCache.getSavedItems(userId);
-      console.log(`Retrieved ${savedItems.length} saved items from cache for user: ${userId}`);
+      // Use persistent cache for saved items
+      const savedItems = persistentSavedItemsCache.getSavedItems(userId);
+      console.log(`Retrieved ${savedItems.length} saved items from persistent cache for user: ${userId}`);
       res.json(savedItems);
     } catch (error) {
       console.error('Error in saved items route:', error);
@@ -2424,21 +2425,16 @@ export function getRestaurantImageUrl(restaurantId: number): string {
         return res.status(400).json({ message: 'itemType, itemId, and itemName are required' });
       }
 
-      // Use cache for saved items due to database connection issues
-      console.log('Database unavailable, using cache for saved items');
-      const fallbackItem = {
-        id: Date.now(),
-        userId,
+      // Use persistent cache for saved items
+      console.log('Using persistent cache for saved items');
+      const savedItem = persistentSavedItemsCache.addSavedItem(userId, {
         itemType,
         itemId,
         itemName,
-        itemImage,
-        createdAt: new Date().toISOString()
-      };
+        itemImage
+      });
       
-      // Add to cache
-      appCache.addSavedItem(userId, fallbackItem);
-      return res.json(fallbackItem);
+      return res.json(savedItem);
     } catch (error) {
       console.error('Error in save item route:', error);
       res.status(500).json({ message: 'Failed to save item' });
@@ -2454,9 +2450,9 @@ export function getRestaurantImageUrl(restaurantId: number): string {
         return res.status(400).json({ message: 'itemType and itemId are required' });
       }
 
-      // Use cache for saved items due to database connection issues
-      appCache.removeSavedItem(userId, itemType, parseInt(itemId));
-      console.log(`Removed saved item from cache: ${itemType}:${itemId} for user: ${userId}`);
+      // Use persistent cache for saved items
+      persistentSavedItemsCache.removeSavedItem(userId, itemType, parseInt(itemId));
+      console.log(`Removed saved item from persistent cache: ${itemType}:${itemId} for user: ${userId}`);
       res.json({ message: 'Item removed from saved items' });
     } catch (error) {
       console.error('Error in delete saved item route:', error);
@@ -2473,9 +2469,9 @@ export function getRestaurantImageUrl(restaurantId: number): string {
         return res.status(400).json({ message: 'itemType and itemId are required' });
       }
 
-      // Use cache for saved items due to database connection issues
-      const isSaved = appCache.isSaved(userId, itemType, parseInt(itemId));
-      console.log(`Checked saved item in cache: ${itemType}:${itemId} for user: ${userId}, result: ${isSaved}`);
+      // Use persistent cache for saved items
+      const isSaved = persistentSavedItemsCache.isSaved(userId, itemType, parseInt(itemId));
+      console.log(`Checked saved item in persistent cache: ${itemType}:${itemId} for user: ${userId}, result: ${isSaved}`);
       res.json({ isSaved });
     } catch (error) {
       console.error('Error in check saved item route:', error);
