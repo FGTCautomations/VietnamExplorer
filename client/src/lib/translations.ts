@@ -277,6 +277,120 @@ export const baseTranslations: Record<string, Translation> = {
     fr: "Explorer"
   },
 
+  // Saved items functionality
+  "saved.title": {
+    key: "saved.title",
+    en: "Saved Items",
+    vi: "Mục Đã Lưu",
+    zh: "已保存项目",
+    es: "Elementos Guardados",
+    fr: "Éléments Sauvegardés"
+  },
+  "saved.description": {
+    key: "saved.description",
+    en: "Your favorite destinations, attractions, restaurants, and festivals",
+    vi: "Điểm đến, điểm tham quan, nhà hàng và lễ hội yêu thích của bạn",
+    zh: "您最喜欢的目的地、景点、餐厅和节日",
+    es: "Tus destinos, atracciones, restaurantes y festivales favoritos",
+    fr: "Vos destinations, attractions, restaurants et festivals préférés"
+  },
+  "saved.empty_title": {
+    key: "saved.empty_title",
+    en: "No saved items yet",
+    vi: "Chưa có mục nào được lưu",
+    zh: "尚无保存的项目",
+    es: "Aún no hay elementos guardados",
+    fr: "Aucun élément sauvegardé pour le moment"
+  },
+  "saved.empty_description": {
+    key: "saved.empty_description",
+    en: "Start exploring and save your favorite places and experiences",
+    vi: "Bắt đầu khám phá và lưu những địa điểm và trải nghiệm yêu thích",
+    zh: "开始探索并保存您最喜欢的地方和体验",
+    es: "Comienza a explorar y guarda tus lugares y experiencias favoritas",
+    fr: "Commencez à explorer et sauvegardez vos lieux et expériences préférés"
+  },
+  "saved.explore_button": {
+    key: "saved.explore_button",
+    en: "Explore Vietnam",
+    vi: "Khám Phá Việt Nam",
+    zh: "探索越南",
+    es: "Explorar Vietnam",
+    fr: "Explorer le Vietnam"
+  },
+  "saved.saved_on": {
+    key: "saved.saved_on",
+    en: "Saved on",
+    vi: "Đã lưu vào",
+    zh: "保存于",
+    es: "Guardado en",
+    fr: "Sauvegardé le"
+  },
+  "saved.view": {
+    key: "saved.view",
+    en: "View",
+    vi: "Xem",
+    zh: "查看",
+    es: "Ver",
+    fr: "Voir"
+  },
+  "saved.remove": {
+    key: "saved.remove",
+    en: "Remove from saved",
+    vi: "Xóa khỏi danh sách đã lưu",
+    zh: "从已保存中移除",
+    es: "Eliminar de guardados",
+    fr: "Supprimer des sauvegardés"
+  },
+  "saved.removed": {
+    key: "saved.removed",
+    en: "Removed",
+    vi: "Đã Xóa",
+    zh: "已移除",
+    es: "Eliminado",
+    fr: "Supprimé"
+  },
+  "saved.item_removed": {
+    key: "saved.item_removed",
+    en: "Item has been removed from your saved items",
+    vi: "Mục đã được xóa khỏi danh sách đã lưu",
+    zh: "项目已从您的已保存项目中移除",
+    es: "El elemento ha sido eliminado de tus guardados",
+    fr: "L'élément a été supprimé de vos sauvegardés"
+  },
+  "saved.remove_error": {
+    key: "saved.remove_error",
+    en: "Failed to remove item. Please try again.",
+    vi: "Không thể xóa mục. Vui lòng thử lại.",
+    zh: "移除项目失败。请重试。",
+    es: "Error al eliminar el elemento. Inténtalo de nuevo.",
+    fr: "Impossible de supprimer l'élément. Veuillez réessayer."
+  },
+  attraction: {
+    key: "attraction",
+    en: "Attraction",
+    vi: "Điểm Tham Quan",
+    zh: "景点",
+    es: "Atracción",
+    fr: "Attraction"
+  },
+  restaurant: {
+    key: "restaurant",
+    en: "Restaurant",
+    vi: "Nhà Hàng",
+    zh: "餐厅",
+    es: "Restaurante",
+    fr: "Restaurant"
+  },
+  festival: {
+    key: "festival",
+    en: "Festival",
+    vi: "Lễ Hội",
+    zh: "节日",
+    es: "Festival",
+    fr: "Festival"
+  },
+
   // Food categories
   "food.category.vietnamese": {
     key: "food.category.vietnamese",

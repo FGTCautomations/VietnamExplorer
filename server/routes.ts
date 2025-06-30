@@ -2396,6 +2396,118 @@ export function getRestaurantImageUrl(restaurantId: number): string {
 
   // Old translation endpoint removed - enhanced Supabase version used above
 
+  // Saved items API endpoints
+  app.get('/api/saved-items', supabaseAuth, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      
+      const { data: savedItems, error } = await supabaseAdmin
+        .from('saved_items')
+        .select('*')
+        .eq('userId', userId)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Error fetching saved items:', error);
+        return res.status(500).json({ message: 'Failed to fetch saved items' });
+      }
+
+      res.json(savedItems || []);
+    } catch (error) {
+      console.error('Error in saved items route:', error);
+      res.status(500).json({ message: 'Failed to fetch saved items' });
+    }
+  });
+
+  app.post('/api/saved-items', supabaseAuth, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const { itemType, itemId, itemName, itemImage } = req.body;
+
+      if (!itemType || !itemId || !itemName) {
+        return res.status(400).json({ message: 'itemType, itemId, and itemName are required' });
+      }
+
+      // Check if item is already saved
+      const { data: existing } = await supabaseAdmin
+        .from('saved_items')
+        .select('id')
+        .eq('userId', userId)
+        .eq('itemType', itemType)
+        .eq('itemId', itemId)
+        .single();
+
+      if (existing) {
+        return res.status(409).json({ message: 'Item already saved' });
+      }
+
+      const { data: savedItem, error } = await supabaseAdmin
+        .from('saved_items')
+        .insert({
+          userId,
+          itemType,
+          itemId,
+          itemName,
+          itemImage
+        })
+        .select()
+        .single();
+
+      if (error) {
+        console.error('Error saving item:', error);
+        return res.status(500).json({ message: 'Failed to save item' });
+      }
+
+      res.json(savedItem);
+    } catch (error) {
+      console.error('Error in save item route:', error);
+      res.status(500).json({ message: 'Failed to save item' });
+    }
+  });
+
+  app.delete('/api/saved-items/:itemType/:itemId', supabaseAuth, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const { itemType, itemId } = req.params;
+
+      const { error } = await supabaseAdmin
+        .from('saved_items')
+        .delete()
+        .eq('userId', userId)
+        .eq('itemType', itemType)
+        .eq('itemId', parseInt(itemId));
+
+      if (error) {
+        console.error('Error removing saved item:', error);
+        return res.status(500).json({ message: 'Failed to remove saved item' });
+      }
+
+      res.json({ message: 'Item removed from saved items' });
+    } catch (error) {
+      console.error('Error in remove saved item route:', error);
+      res.status(500).json({ message: 'Failed to remove saved item' });
+    }
+  });
+
+  app.get('/api/saved-items/check/:itemType/:itemId', supabaseAuth, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const { itemType, itemId } = req.params;
+
+      const { data: savedItem } = await supabaseAdmin
+        .from('saved_items')
+        .select('id')
+        .eq('userId', userId)
+        .eq('itemType', itemType)
+        .eq('itemId', parseInt(itemId))
+        .single();
+
+      res.json({ isSaved: !!savedItem });
+    } catch (error) {
+      res.json({ isSaved: false });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

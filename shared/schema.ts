@@ -250,6 +250,25 @@ export const insertFestivalSchema = createInsertSchema(festivals).omit({
 export type Festival = typeof festivals.$inferSelect;
 export type InsertFestival = z.infer<typeof insertFestivalSchema>;
 
+// Saved items table for user favorites
+export const savedItems = pgTable("saved_items", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  itemType: varchar("item_type", { length: 50 }).notNull(), // 'destination', 'attraction', 'restaurant', 'festival'
+  itemId: integer("item_id").notNull(), // ID of the saved item
+  itemName: varchar("item_name", { length: 200 }).notNull(), // Name for display
+  itemImage: varchar("item_image", { length: 500 }), // Image URL for display
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertSavedItemSchema = createInsertSchema(savedItems).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type SavedItem = typeof savedItems.$inferSelect;
+export type InsertSavedItem = z.infer<typeof insertSavedItemSchema>;
+
 // Translation types matching your Supabase structure
 export const insertTranslationSchema = createInsertSchema(translations).omit({
   created_at: true,

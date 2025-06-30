@@ -188,17 +188,7 @@ export default function DestinationsTab() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-4">
-      {/* Search Bar */}
-      <div className="relative mb-4">
-        <Input
-          type="text"
-          placeholder={t('destinations.search_placeholder')}
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 pl-10 text-sm"
-        />
-        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-      </div>
+      
 
       {/* Search Results or Featured Destinations */}
       {searchQuery ? (
