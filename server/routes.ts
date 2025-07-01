@@ -1,7 +1,8 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import Stripe from "stripe";
-import { storage } from "./storage";
+// import { storage } from "./storage"; // Old storage with connection issues
+import { freshSupabaseStorage as storage } from "./freshSupabaseStorage"; // Use working Supabase storage
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { supabaseAdmin, isAuthenticated as supabaseAuth, requirePaidAccess } from "./supabaseAuth";
 import { directSupabaseTranslationService } from "./directSupabaseTranslations";

@@ -6,7 +6,7 @@ import * as schema from "@shared/schema";
 const projectRef = 'wakwpailldteitdgxina';
 const password = 'm9hD^SCJ54$JdPNe';
 
-// Use the exact format that matches the working connection
+// Use the exact connection string format provided by Supabase
 const freshConnectionString = `postgresql://postgres:${password}@db.${projectRef}.supabase.co:5432/postgres`;
 
 console.log('🆕 Building completely fresh Supabase connection...');
