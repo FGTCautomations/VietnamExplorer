@@ -12,6 +12,38 @@ import TabNavigation from "@/components/TabNavigation";
 import horizontalLogo from "@assets/horizontal-rec_1751096550002.png";
 import { translationService, useTranslation } from "@/lib/translationSystem";
 
+// Fallback attraction name translations
+const getAttractionName = (nameKey: string, t: any): string => {
+  const attractionNames: Record<string, string> = {
+    'attractions.war_remnants_museum': 'War Remnants Museum',
+    'attractions.ben_thanh_market': 'Ben Thanh Market',
+    'attractions.independence_palace': 'Independence Palace',
+    'attractions.cu_chi_tunnels': 'Cu Chi Tunnels',
+    'attractions.notre_dame_cathedral': 'Notre Dame Cathedral',
+    'attractions.jade_emperor_pagoda': 'Jade Emperor Pagoda',
+    'attractions.bitexco_skydeck': 'Bitexco Sky Deck',
+    'attractions.saigon_opera_house': 'Saigon Opera House',
+    'attractions.nguyen_hue_walking_street': 'Nguyen Hue Walking Street',
+    'attractions.saigon_central_post_office': 'Saigon Central Post Office',
+    'attractions.cao_dai_temple': 'Cao Dai Temple',
+    'attractions.binh_tay_market': 'Binh Tay Market',
+    'attractions.mekong_delta_day_trip': 'Mekong Delta Day Trip',
+    'attractions.giac_lam_pagoda': 'Giac Lam Pagoda',
+    'attractions.golden_dragon_water_puppet_theater': 'Golden Dragon Water Puppet Theater',
+    'attractions.lotte_tower_observation_deck': 'Lotte Tower Observation Deck',
+    'attractions.pink_church': 'Pink Church',
+    'attractions.zoo_and_botanical_gardens': 'Zoo and Botanical Gardens'
+  };
+  
+  // Try translation service first, then fallback to our mapping
+  const translated = t(nameKey);
+  if (translated !== nameKey) {
+    return translated;
+  }
+  
+  return attractionNames[nameKey] || nameKey.replace('attractions.', '').replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+};
+
 export default function AttractionDetail() {
   const [, params] = useRoute("/attraction/:id");
   const [, setLocation] = useLocation();
@@ -370,7 +402,7 @@ export default function AttractionDetail() {
       {/* Attraction Information */}
       <div className="mb-6">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-2xl font-bold text-darkText">{t(attractionData.nameKey || attractionData.name_key, attractionData.nameKey || attractionData.name_key)}</h2>
+          <h2 className="text-2xl font-bold text-darkText">{getAttractionName(attractionData.nameKey || attractionData.name_key, t)}</h2>
           <div className="flex items-center space-x-3">
             <SaveButton
               itemType="attraction"

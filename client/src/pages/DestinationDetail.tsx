@@ -50,6 +50,38 @@ const getDestinationDescription = (slug: string): string => {
   return descriptions[slug] || '';
 };
 
+// Fallback attraction name translations
+const getAttractionName = (nameKey: string, t: any): string => {
+  const attractionNames: Record<string, string> = {
+    'attractions.war_remnants_museum': 'War Remnants Museum',
+    'attractions.ben_thanh_market': 'Ben Thanh Market',
+    'attractions.independence_palace': 'Independence Palace',
+    'attractions.cu_chi_tunnels': 'Cu Chi Tunnels',
+    'attractions.notre_dame_cathedral': 'Notre Dame Cathedral',
+    'attractions.jade_emperor_pagoda': 'Jade Emperor Pagoda',
+    'attractions.bitexco_skydeck': 'Bitexco Sky Deck',
+    'attractions.saigon_opera_house': 'Saigon Opera House',
+    'attractions.nguyen_hue_walking_street': 'Nguyen Hue Walking Street',
+    'attractions.saigon_central_post_office': 'Saigon Central Post Office',
+    'attractions.cao_dai_temple': 'Cao Dai Temple',
+    'attractions.binh_tay_market': 'Binh Tay Market',
+    'attractions.mekong_delta_day_trip': 'Mekong Delta Day Trip',
+    'attractions.giac_lam_pagoda': 'Giac Lam Pagoda',
+    'attractions.golden_dragon_water_puppet_theater': 'Golden Dragon Water Puppet Theater',
+    'attractions.lotte_tower_observation_deck': 'Lotte Tower Observation Deck',
+    'attractions.pink_church': 'Pink Church',
+    'attractions.zoo_and_botanical_gardens': 'Zoo and Botanical Gardens'
+  };
+  
+  // Try translation service first, then fallback to our mapping
+  const translated = t(nameKey);
+  if (translated !== nameKey) {
+    return translated;
+  }
+  
+  return attractionNames[nameKey] || nameKey.replace('attractions.', '').replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+};
+
 export default function DestinationDetail() {
   const [, params] = useRoute("/destinations/:slug");
   const [, setLocation] = useLocation();
@@ -324,7 +356,7 @@ export default function DestinationDetail() {
               <option value="" disabled>{t('destination.view_all_attractions').replace('{count}', (attractions as any[]).length.toString())}</option>
               {(attractions as any[]).map((attraction: any) => (
                 <option key={attraction.id} value={attraction.id}>
-                  {attraction.nameKey || attraction.name_key || 'Attraction'} - {attraction.price || t('common.free')}
+                  {getAttractionName(attraction.nameKey || attraction.name_key || 'Attraction', t)} - {attraction.price || t('common.free')}
                 </option>
               ))}
             </select>
