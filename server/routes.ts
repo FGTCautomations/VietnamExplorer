@@ -877,22 +877,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
               image_url: restaurant.imageUrl
             }));
           
-          console.log(`Loaded ${restaurants?.length || 0} restaurants from comprehensive fallback data for destination ${destinationId}`);
+          console.log(`Loaded ${restaurants.length} restaurants from comprehensive fallback data for destination ${destinationId}`);
 
             
           // Enhance restaurants with Google Maps images if they have photo references
             for (let i = 0; i < restaurants.length && i < 10; i++) {
               const restaurant = restaurants[i];
-              if (restaurant.photos && restaurant.photos.length > 0) {
-                restaurant.imageUrl = restaurant.photos[0];
-              } else if (restaurant.google_place_id) {
+              if ((restaurant as any).photos && (restaurant as any).photos.length > 0) {
+                (restaurant as any).imageUrl = (restaurant as any).photos[0];
+              } else if ((restaurant as any).google_place_id) {
                 try {
-                  const details = await googlePlacesService.getPlaceDetails(restaurant.google_place_id);
+                  const details = await googlePlacesService.getPlaceDetails((restaurant as any).google_place_id);
                   if (details && details.photos && details.photos.length > 0) {
-                    restaurant.imageUrl = googlePlacesService.getPhotoUrl(details.photos[0].photo_reference, 800);
+                    (restaurant as any).imageUrl = googlePlacesService.getPhotoUrl(details.photos[0].photo_reference, 800);
                   }
-                } catch (error) {
-                  console.log(`Failed to get Google photo for restaurant ${restaurant.name_key}:`, error?.message);
+                } catch (error: any) {
+                  console.log(`Failed to get Google photo for restaurant ${(restaurant as any).name_key}:`, error?.message);
                 }
               }
             }

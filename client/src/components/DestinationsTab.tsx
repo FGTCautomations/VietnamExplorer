@@ -99,22 +99,22 @@ export default function DestinationsTab() {
   });
 
   // Enrich destinations with real attraction counts and uploaded images
-  const enrichedDestinations = destinations.map((dest: any) => ({
+  const enrichedDestinations = (destinations as any[])?.map((dest: any) => ({
     ...dest,
     imageUrl: getDestinationImageUrl(dest.id) || dest.imageUrl || dest.image_url,
-    attractionCount: attractionCounts[dest.id] || 0,
+    attractionCount: (attractionCounts as any)[dest.id] || 0,
     rating: dest.rating || "4.6"
-  }));
+  })) || [];
 
-  const enrichedFeaturedDestinations = featuredDestinations.map((dest: any) => ({
+  const enrichedFeaturedDestinations = (featuredDestinations as any[])?.map((dest: any) => ({
     ...dest,
     imageUrl: getDestinationImageUrl(dest.id) || dest.imageUrl || dest.image_url,
-    attractionCount: attractionCounts[dest.id] || 0,
+    attractionCount: (attractionCounts as any)[dest.id] || 0,
     rating: dest.rating || "4.7"
-  }));
+  })) || [];
 
   const enrichedOtherDestinations = enrichedDestinations.filter((dest: any) => 
-    !featuredDestinations.some((featured: any) => featured.id === dest.id)
+    !(featuredDestinations as any[])?.some((featured: any) => featured.id === dest.id)
   );
 
 

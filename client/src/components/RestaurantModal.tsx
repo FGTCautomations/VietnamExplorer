@@ -8,35 +8,7 @@ import AdminImageWrapper from "@/components/AdminImageWrapper";
 import SaveButton from "@/components/SaveButton";
 import horizontalLogo from "@assets/horizontal-rec_1751096550002.png";
 import { useTranslation } from "@/lib/translationSystem";
-
-interface Restaurant {
-  id: number;
-  name_key: string;
-  description_key: string;
-  destination_id: number;
-  category: string;
-  price_range?: string;
-  rating?: string;
-  image_url?: string;
-  address?: string;
-  phone?: string;
-  openingHours?: string;
-  specialties?: string;
-  ambiance?: string;
-  dietaryOptions?: string;
-  averageMealDuration?: number;
-  reservationRequired?: boolean;
-  wifiAvailable?: boolean;
-  parkingAvailable?: boolean;
-  website?: string;
-  googleMapsUrl?: string;
-}
-
-interface RestaurantModalProps {
-  restaurant: Restaurant | null;
-  isOpen: boolean;
-  onClose: () => void;
-}
+import { Restaurant, RestaurantModalProps } from "@shared/types";
 
 export default function RestaurantModal({ restaurant, isOpen, onClose }: RestaurantModalProps) {
   const { t } = useTranslation();
