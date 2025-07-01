@@ -351,7 +351,7 @@ export default function DestinationDetail() {
                         <SaveButton
                           itemType="festival"
                           itemId={festival.id}
-                          itemName={festival.nameKey}
+                          itemName={festival.name_key}
                           size="sm"
                         />
                       </div>
@@ -361,7 +361,7 @@ export default function DestinationDetail() {
                           {festival.category}
                         </Badge>
                       </div>
-                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{festival.descriptionKey}</p>
+                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{festival.description_key}</p>
                       <div className="flex items-center justify-between">
                         <div className="flex items-center text-sm text-gray-500">
                           <Calendar className="w-4 h-4 mr-1" />

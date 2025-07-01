@@ -129,7 +129,7 @@ export default function DestinationsTab() {
                   <SaveButton
                     itemType="destination"
                     itemId={destination.id}
-                    itemName={destination.nameKey}
+                    itemName={t(destination.name_key, destination.name_key)}
                     itemImage={getDestinationImageUrl(destination.id) || destination.imageUrl || destination.image_url}
                     size="sm"
                   />
@@ -137,13 +137,13 @@ export default function DestinationsTab() {
               </div>
               <CardContent className="p-4">
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="font-semibold text-darkText">{destination.name || destination.nameKey}</h4>
+                  <h4 className="font-semibold text-darkText">{t(destination.name_key, destination.name_key)}</h4>
                   <div className="flex items-center">
                     <Star className="text-yellow-400 w-4 h-4 mr-1" />
                     <span className="text-xs font-medium">{destination.rating}</span>
                   </div>
                 </div>
-                <p className="text-xs text-gray-600 mb-3">{destination.description || destination.descriptionKey}</p>
+                <p className="text-xs text-gray-600 mb-3">{t(destination.description_key, destination.description_key)}</p>
                 <div className="flex items-center justify-between">
                   <div className="flex space-x-1">
                     <Badge className="px-2 py-1 text-xs bg-blue-100 text-blue-700">
@@ -185,7 +185,7 @@ export default function DestinationsTab() {
                   >
                     <div className="absolute inset-0 bg-black bg-opacity-40"></div>
                     <h4 className="relative z-10 font-bold text-white text-center text-lg leading-tight drop-shadow-lg">
-                      {destination.name || destination.nameKey}
+                      {t(destination.name_key, destination.name_key)}
                     </h4>
                   </div>
                 </AdminImageWrapper>
@@ -193,7 +193,7 @@ export default function DestinationsTab() {
                   <SaveButton
                     itemType="destination"
                     itemId={destination.id}
-                    itemName={destination.name || destination.nameKey}
+                    itemName={t(destination.name_key, destination.name_key)}
                     itemImage={getDestinationImageUrl(destination.id) || destination.imageUrl}
                     size="sm"
                   />
