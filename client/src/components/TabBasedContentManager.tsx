@@ -492,8 +492,8 @@ export default function TabBasedContentManager({ onBack }: Props) {
                 </SelectTrigger>
                 <SelectContent>
                   {(field as any).options?.map((option: any) => (
-                    <SelectItem key={option.id} value={option.id.toString()}>
-                      {option.nameKey || option.name}
+                    <SelectItem key={option.id} value={option.id?.toString() || option.id}>
+                      {option.nameKey || option.name_key || option.name || 'Option'}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -573,8 +573,8 @@ export default function TabBasedContentManager({ onBack }: Props) {
             <SelectContent>
               <SelectItem value="all">All Destinations</SelectItem>
               {destinations.map((dest: any) => (
-                <SelectItem key={dest.id} value={dest.id.toString()}>
-                  {dest.nameKey}
+                <SelectItem key={dest.id} value={dest.id?.toString() || dest.id}>
+                  {dest.nameKey || dest.name_key || 'Destination'}
                 </SelectItem>
               ))}
             </SelectContent>
