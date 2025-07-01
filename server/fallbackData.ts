@@ -4064,8 +4064,8 @@ export const fallbackFestivals = [
   
   // Hanoi local festivals
   {
-    id: 1195,
-    nameKey: "Dong Da Hill Festival",
+    id: 1305,
+    nameKey: "Can Tho Floating Market Festival",
     descriptionKey: "Commemorates Emperor Quang Trung victory over Chinese invaders",
     startMonth: 2,
     endMonth: 2,
@@ -4087,7 +4087,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 1196,
+    id: 1306,
     nameKey: "Temple of Literature Festival",
     descriptionKey: "Academic festival honoring Confucius and Vietnamese scholars",
     startMonth: 3,
@@ -4110,7 +4110,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 1197,
+    id: 1307,
     nameKey: "Wandering Souls Day",
     descriptionKey: "Buddhist festival honoring deceased ancestors and hungry ghosts",
     startMonth: 8,
@@ -4135,7 +4135,7 @@ export const fallbackFestivals = [
 
   // Ha Long Bay local festivals
   {
-    id: 1198,
+    id: 1308,
     nameKey: "Ha Long Bay Tourism Festival",
     descriptionKey: "Annual celebration of maritime heritage and natural beauty",
     startMonth: 4,
