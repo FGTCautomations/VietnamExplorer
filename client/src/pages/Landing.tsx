@@ -59,9 +59,24 @@ export default function Landing() {
             <img 
               src={stackLogo} 
               alt="Leo Loves Travel" 
-              className="h-32 w-auto object-contain"
+              className="h-16 w-auto object-contain"
             />
           </div>
+          
+          {/* Vietnam Travel Video */}
+          <div className="mb-6">
+            <video 
+              className="w-full max-w-sm mx-auto rounded-lg shadow-lg"
+              autoPlay 
+              muted 
+              loop
+              playsInline
+            >
+              <source src="https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnamvideos//391996350497062922.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          
           <h2 className="text-3xl font-bold text-darkText mb-4">
             {t('welcome')}
           </h2>
