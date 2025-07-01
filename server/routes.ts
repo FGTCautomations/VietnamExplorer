@@ -28,6 +28,7 @@ import { persistentLoginCodeCache } from "./loginCodeCache";
 import { persistentSavedItemsCache } from "./savedItemsCache";
 // Fallback data imports removed - using exclusively Supabase database
 import { googlePlacesService } from "./googlePlacesService";
+import { freshSupabaseStorage } from "./freshSupabaseStorage";
 import { seedContentData } from "./seedData";
 import { HARDCODED_IMAGE_URLS } from "../client/src/lib/imageUrls";
 import { properSupabaseTranslationService } from "./properSupabaseTranslations";
