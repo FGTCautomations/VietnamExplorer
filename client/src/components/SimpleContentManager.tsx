@@ -19,6 +19,7 @@ interface ContentManagerProps {
 
 export default function SimpleContentManager({ onBack }: ContentManagerProps) {
   const { toast } = useToast();
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [editingUser, setEditingUser] = useState<any>(null);
   const [activeTab, setActiveTab] = useState('restaurants');
@@ -212,7 +213,7 @@ export default function SimpleContentManager({ onBack }: ContentManagerProps) {
                       <div className="flex justify-between items-start">
                         <div className="flex-1">
                           <h3 className="font-semibold text-leo-dark">
-                            {t(restaurant.nameKey || restaurant.name_key, restaurant.nameKey || restaurant.name_key)}
+                            {restaurant.nameKey || restaurant.name_key}
                           </h3>
                           <div className="flex items-center gap-2 mt-1">
                             <Badge variant="outline">{restaurant.cuisineType || restaurant.cuisine_type}</Badge>

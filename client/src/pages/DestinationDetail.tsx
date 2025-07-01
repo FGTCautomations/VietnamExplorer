@@ -418,7 +418,7 @@ export default function DestinationDetail() {
                       }}
                     >
                       <div className="flex justify-between items-start mb-2">
-                        <h3 className="font-semibold text-gray-800">{t(restaurant.nameKey, restaurant.nameKey)}</h3>
+                        <h3 className="font-semibold text-gray-800">{restaurant.nameKey}</h3>
                         <div className="flex items-center ml-2">
                           {restaurant.rating && parseFloat(restaurant.rating) > 0 && (
                             <>
@@ -428,7 +428,7 @@ export default function DestinationDetail() {
                           )}
                         </div>
                       </div>
-                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{t(restaurant.descriptionKey, restaurant.descriptionKey)}</p>
+                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{restaurant.descriptionKey}</p>
                       <div className="flex items-center justify-between">
                         <div className="flex space-x-2">
                           <Badge variant="outline" className="text-xs">
