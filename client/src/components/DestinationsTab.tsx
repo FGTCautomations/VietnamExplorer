@@ -32,73 +32,33 @@ export default function DestinationsTab() {
   };
 
   // Enhanced destinations using hardcoded URLs
-  const mockFeaturedDestinations = [
-    {
-      id: 1,
-      slug: "ho-chi-minh-city",
-      nameKey: "Ho Chi Minh City",
-      descriptionKey: "Vietnam's bustling economic center with modern skyscrapers, historic landmarks, and vibrant street life.",
-      imageUrl: getDestinationImageUrl(1) || "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
-      rating: "4.7",
-      attractionCount: 18,
-      categories: ["Culture", "History"]
-    },
-    {
-      id: 2,
-      slug: "hanoi",
-      nameKey: "Hanoi",
-      descriptionKey: "Vietnam's capital city blending ancient traditions with French colonial architecture and modern development.",
-      imageUrl: getDestinationImageUrl(2) || "https://images.unsplash.com/photo-1509114397022-ed747cca3f65?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
-      rating: "4.8",
-      attractionCount: 15,
-      categories: ["Historic", "Food"]
-    },
-    {
-      id: 3,
-      slug: "hoi-an",
-      nameKey: "Hội An",
-      descriptionKey: "Ancient trading port with well-preserved architecture, colorful lanterns, and riverside charm.",
-      imageUrl: getDestinationImageUrl(3) || "https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
-      rating: "4.8",
-      attractionCount: 14,
-      categories: ["Ancient", "Shopping"]
-    },
-    {
-      id: 4,
-      slug: "halong-bay",
-      nameKey: "Hạ Long Bay",
-      descriptionKey: "UNESCO World Heritage site featuring thousands of limestone karsts and emerald waters.",
-      imageUrl: getDestinationImageUrl(4) || "https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
-      rating: "4.9",
-      attractionCount: 12,
-      categories: ["Nature", "Cruise"]
-    }
-  ];
+  // Fetch attraction counts for all destinations
+  const { data: attractionCounts = {} } = useQuery({
+    queryKey: ["/api/destinations/attraction-counts"],
+    retry: false,
+  });
 
-  const mockOtherDestinations = [
-    { id: 5, name: "Sapa", slug: "sapa", attractions: 10, imageUrl: getDestinationImageUrl(5) || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 6, name: "Đà Nẵng", slug: "da-nang", attractions: 11, imageUrl: getDestinationImageUrl(6) || "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 7, name: "Huế", slug: "hue", attractions: 6, imageUrl: getDestinationImageUrl(7) || "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 8, name: "Phú Quốc", slug: "phu-quoc", attractions: 6, imageUrl: getDestinationImageUrl(8) || "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 9, name: "Cần Thơ", slug: "can-tho", attractions: 6, imageUrl: getDestinationImageUrl(9) || "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 12, name: "Hải Phòng", slug: "haiphong", attractions: 6, imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 13, name: "Biên Hòa", slug: "bien-hoa", attractions: 6, imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-    { id: 10, name: "Ninh Bình", slug: "ninh-binh", attractions: 6, imageUrl: getDestinationImageUrl(10) || "https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" },
-  ];
+  // Enrich destinations with real attraction counts and uploaded images
+  const enrichedDestinations = destinations.map((dest: any) => ({
+    ...dest,
+    imageUrl: getDestinationImageUrl(dest.id) || dest.imageUrl || dest.image_url,
+    attractionCount: attractionCounts[dest.id] || 0,
+    rating: dest.rating || "4.6"
+  }));
 
-  // Combine all destinations for searching
-  const allDestinations = [
-    ...mockFeaturedDestinations,
-    ...mockOtherDestinations.map(dest => ({
-      ...dest,
-      nameKey: dest.name,
-      descriptionKey: `Explore ${dest.name} with ${dest.attractions} unique attractions`,
-      rating: "4.6",
-      attractionCount: dest.attractions,
-      categories: ["Explore"],
-      isFeatured: false
-    }))
-  ];
+  const enrichedFeaturedDestinations = featuredDestinations.map((dest: any) => ({
+    ...dest,
+    imageUrl: getDestinationImageUrl(dest.id) || dest.imageUrl || dest.image_url,
+    attractionCount: attractionCounts[dest.id] || 0,
+    rating: dest.rating || "4.7"
+  }));
+
+  const enrichedOtherDestinations = enrichedDestinations.filter((dest: any) => 
+    !featuredDestinations.some((featured: any) => featured.id === dest.id)
+  );
+
+  // Use real data for searching
+  const allDestinations = enrichedDestinations;
 
   // Vietnamese alternative names mapping
   const vietnameseAlternatives: Record<string, string[]> = {
@@ -140,11 +100,11 @@ export default function DestinationsTab() {
 
   // Separate filtered results into featured and regular
   const filteredFeatured = filteredDestinations.filter(dest => 
-    mockFeaturedDestinations.some(featured => featured.id === dest.id)
+    enrichedFeaturedDestinations.some(featured => featured.id === dest.id)
   );
   
   const filteredOther = filteredDestinations.filter(dest => 
-    !mockFeaturedDestinations.some(featured => featured.id === dest.id)
+    !enrichedFeaturedDestinations.some(featured => featured.id === dest.id)
   );
 
   const getCategoryColor = (category: string) => {
@@ -268,7 +228,7 @@ export default function DestinationsTab() {
             <h3 className="font-bold text-darkText mb-3">🌟 {t('destinations.featured')}</h3>
             
             <div className="space-y-4">
-              {((featuredDestinations as any[]).length > 0 ? (featuredDestinations as any[]) : mockFeaturedDestinations).map((destination: any) => (
+              {enrichedFeaturedDestinations.map((destination: any) => (
                 <Card 
                   key={destination.id} 
                   className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all transform hover:-translate-y-1 cursor-pointer"
@@ -330,7 +290,7 @@ export default function DestinationsTab() {
         <div className="mb-6">
           <h3 className="font-bold text-darkText mb-3">🗺️ {t('destinations.all')}</h3>
           <div className="grid grid-cols-2 gap-3">
-            {mockOtherDestinations.map((destination: any, index: number) => (
+            {enrichedOtherDestinations.map((destination: any, index: number) => (
               <Card 
                 key={destination.id} 
                 className="bg-white shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all cursor-pointer"
