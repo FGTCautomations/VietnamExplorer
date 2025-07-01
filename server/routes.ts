@@ -1014,7 +1014,43 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/destinations/:id/festivals', async (req, res) => {
     try {
-      const destinationId = parseInt(req.params.id);
+      const param = req.params.id;
+      let destinationId: number;
+      
+      // Handle both slug and numeric ID
+      if (isNaN(parseInt(param))) {
+        // It's a slug, look up the destination ID using Supabase
+        try {
+          const { data: destinationData, error } = await supabase
+            .from('destinations')
+            .select('id')
+            .eq('slug', param);
+          
+          // Handle multiple results - prefer the one with a valid ID
+          let selectedDestination = null;
+          if (destinationData && destinationData.length > 0) {
+            selectedDestination = destinationData.find(dest => dest.id !== null) || destinationData[0];
+          }
+          
+          if (error || !selectedDestination) {
+            console.log("Destination slug not found:", param);
+            destinationId = 0;
+          } else {
+            destinationId = selectedDestination.id;
+            console.log(`✅ Found destination ID ${destinationId} for slug ${param}`);
+          }
+        } catch (dbError) {
+          console.log("Supabase unavailable for destination slug:", param);
+          destinationId = 0;
+        }
+      } else {
+        destinationId = parseInt(param);
+      }
+      
+      if (!destinationId) {
+        return res.status(404).json({ message: "Destination not found" });
+      }
+      
       const { startMonth, endMonth, startDay, endDay } = req.query;
       const cacheKey = `festivals-dest-${destinationId}-${startMonth || 'all'}-${endMonth || 'all'}`;
       
