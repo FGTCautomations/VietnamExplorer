@@ -1,7 +1,7 @@
 // Static fallback data for when database is unavailable
 export const fallbackDestinations = [
   {
-    id: 1,
+    id: 1001,
     nameKey: "Ho Chi Minh City",
     descriptionKey: "Vietnam's largest city and economic hub, formerly known as Saigon",
     slug: "ho-chi-minh-city",
@@ -18,7 +18,7 @@ export const fallbackDestinations = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 2,
+    id: 1002,
     nameKey: "Hanoi",
     descriptionKey: "The capital city of Vietnam, rich in history and culture",
     slug: "hanoi",
@@ -35,7 +35,7 @@ export const fallbackDestinations = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 3,
+    id: 1003,
     nameKey: "Hạ Long Bay",
     descriptionKey: "UNESCO World Heritage site featuring over 1,600 limestone karsts and islets rising dramatically from emerald waters in northern Vietnam.",
     slug: "halong-bay",
@@ -52,7 +52,7 @@ export const fallbackDestinations = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 4,
+    id: 1004,
     nameKey: "Hội An",
     descriptionKey: "Ancient trading port and UNESCO World Heritage site known for its well-preserved architecture, colorful lanterns, and riverside charm in central Vietnam.",
     slug: "hoi-an",
@@ -69,7 +69,7 @@ export const fallbackDestinations = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 5,
+    id: 1005,
     nameKey: "Sapa",
     descriptionKey: "Mountainous town in northern Vietnam famous for terraced rice fields, ethnic minority villages, and trekking opportunities near the Chinese border.",
     slug: "sapa",
@@ -86,7 +86,7 @@ export const fallbackDestinations = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 6,
+    id: 1006,
     nameKey: "Đà Nẵng",
     descriptionKey: "Coastal city known for pristine beaches, Dragon Bridge, Marble Mountains, and as a gateway to both Hoi An and Hue in central Vietnam.",
     slug: "da-nang",
@@ -103,7 +103,7 @@ export const fallbackDestinations = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 7,
+    id: 1007,
     nameKey: "Huế",
     descriptionKey: "Former imperial capital featuring the UNESCO-listed Imperial City, royal tombs, and pagodas along the romantic Perfume River.",
     slug: "hue",
@@ -120,7 +120,7 @@ export const fallbackDestinations = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 8,
+    id: 1008,
     nameKey: "Nha Trang",
     descriptionKey: "Coastal resort city with pristine beaches, water sports, and vibrant nightlife in central Vietnam.",
     slug: "nha-trang",
@@ -137,7 +137,7 @@ export const fallbackDestinations = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 9,
+    id: 1009,
     nameKey: "Cần Thơ",
     descriptionKey: "Heart of the Mekong Delta known for floating markets, fruit orchards, and traditional river life in southern Vietnam.",
     slug: "can-tho",
@@ -154,7 +154,7 @@ export const fallbackDestinations = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 10,
+    id: 1010,
     nameKey: "Đà Lạt",
     descriptionKey: "Hill station resort city known for cool climate, French colonial architecture, and flower gardens in the Central Highlands.",
     slug: "dalat",
@@ -171,7 +171,7 @@ export const fallbackDestinations = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 11,
+    id: 1011,
     nameKey: "Mũi Né",
     descriptionKey: "Coastal resort town famous for sand dunes, kitesurfing, and seafood in southeastern Vietnam.",
     slug: "mui-ne",
@@ -188,7 +188,7 @@ export const fallbackDestinations = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 12,
+    id: 1012,
     nameKey: "Vũng Tàu",
     descriptionKey: "Beach resort city near Ho Chi Minh City known for seafood and weekend getaways.",
     slug: "vung-tau",
@@ -205,7 +205,7 @@ export const fallbackDestinations = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 13,
+    id: 1013,
     nameKey: "Biên Hòa",
     descriptionKey: "Industrial city near Ho Chi Minh City known for ceramics, traditional crafts, and as a gateway to southern Vietnam attractions.",
     slug: "bien-hoa",
@@ -222,7 +222,7 @@ export const fallbackDestinations = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 14,
+    id: 1014,
     nameKey: "Ninh Bình",
     descriptionKey: "UNESCO World Heritage landscape of limestone karsts, rice paddies, and rivers known as 'Halong Bay on land'.",
     slug: "ninh-binh",
@@ -239,7 +239,7 @@ export const fallbackDestinations = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 15,
+    id: 1015,
     nameKey: "Cát Bà",
     descriptionKey: "Island destination featuring national park, pristine beaches, and gateway to Ha Long Bay.",
     slug: "cat-ba",
@@ -256,7 +256,7 @@ export const fallbackDestinations = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 16,
+    id: 1016,
     nameKey: "Phú Quốc",
     descriptionKey: "Tropical island paradise known for pristine beaches, pepper farms, and world's longest over-sea cable car.",
     slug: "phu-quoc",
@@ -278,7 +278,7 @@ export const fallbackRestaurants = [
   // Ho Chi Minh City (ID: 1) - Google Top Rated Restaurants
   // LUXURY CATEGORY
   {
-    id: 200,
+    id: 1017,
     nameKey: "Skye Bar & Restaurant",
     descriptionKey: "Rooftop fine dining with panoramic city views, international cuisine and premium cocktails",
     destinationId: 1,
@@ -301,7 +301,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 200,
+    id: 1018,
     nameKey: "L'Usine Le Loi",
     descriptionKey: "Premium French-Vietnamese fusion restaurant with exceptional service and elegant atmosphere",
     destinationId: 1,
@@ -325,7 +325,7 @@ export const fallbackRestaurants = [
   },
   // MID-RANGE CATEGORY
   {
-    id: 200,
+    id: 1019,
     nameKey: "Secret Garden Restaurant",
     descriptionKey: "Hidden rooftop garden restaurant serving authentic Vietnamese cuisine in tranquil setting",
     destinationId: 1,
@@ -348,7 +348,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 200,
+    id: 1020,
     nameKey: "Propaganda Bistro",
     descriptionKey: "Trendy Vietnamese restaurant with modern twist on traditional dishes and vintage decor",
     destinationId: 1,
@@ -372,7 +372,7 @@ export const fallbackRestaurants = [
   },
   // BUDGET CATEGORY
   {
-    id: 200,
+    id: 1021,
     nameKey: "Pho 2000",
     descriptionKey: "Famous pho restaurant visited by President Clinton, iconic District 1 location",
     destinationId: 1,
@@ -395,7 +395,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 200,
+    id: 1022,
     nameKey: "Banh Mi Huynh Hoa",
     descriptionKey: "Legendary banh mi shop with massive sandwiches and fresh ingredients",
     destinationId: 1,
@@ -418,7 +418,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 200,
+    id: 1023,
     nameKey: "Noir Dining in the Dark",
     descriptionKey: "Unique sensory dining experience where guests eat in complete darkness",
     destinationId: 1,
@@ -441,7 +441,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 200,
+    id: 1024,
     nameKey: "Ben Thanh Street Food Market",
     descriptionKey: "Authentic street food experience with diverse Vietnamese dishes and local atmosphere",
     destinationId: 1,
@@ -464,7 +464,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 200,
+    id: 1025,
     nameKey: "Cuc Gach Quan",
     descriptionKey: "Traditional Vietnamese home-style restaurant in heritage villa setting",
     destinationId: 1,
@@ -489,7 +489,7 @@ export const fallbackRestaurants = [
 
   // Hanoi restaurants (destinationId: 2) - Top 10 Google-rated
   {
-    id: 200,
+    id: 1026,
     nameKey: "Bun Cha Huong Lien",
     descriptionKey: "Obama's favorite bun cha restaurant, authentic Hanoi street food experience",
     destinationId: 2,
@@ -512,7 +512,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 200,
+    id: 1027,
     nameKey: "Green Tangerine",
     descriptionKey: "Fine French-Vietnamese fusion cuisine in beautifully restored colonial villa",
     destinationId: 2,
@@ -535,7 +535,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 200,
+    id: 1028,
     nameKey: "Cha Ca Thang Long",
     descriptionKey: "Hanoi's most famous traditional fish restaurant serving legendary cha ca dish",
     destinationId: 2,
@@ -558,7 +558,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 200,
+    id: 1029,
     nameKey: "Madame Hiên",
     descriptionKey: "Elegant Vietnamese restaurant serving refined traditional dishes in French colonial setting",
     destinationId: 2,
@@ -581,7 +581,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 200,
+    id: 1030,
     nameKey: "KOTO Restaurant",
     descriptionKey: "Social enterprise restaurant training disadvantaged youth, excellent Vietnamese and international cuisine",
     destinationId: 2,
@@ -604,7 +604,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 200,
+    id: 1031,
     nameKey: "Pho Gia Truyen",
     descriptionKey: "Legendary family-run pho shop serving traditional Hanoi-style beef noodle soup since 1930s",
     destinationId: 2,
@@ -627,7 +627,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 17,
+    id: 1032,
     nameKey: "La Verticale",
     descriptionKey: "Michelin-recommended French fine dining restaurant in restored French villa",
     destinationId: 2,
@@ -650,7 +650,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 18,
+    id: 1033,
     nameKey: "Quan Bui",
     descriptionKey: "Traditional Vietnamese restaurant with authentic northern cuisine and cultural performances",
     destinationId: 2,
@@ -673,7 +673,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 19,
+    id: 1034,
     nameKey: "Highway4 Bar Restaurant",
     descriptionKey: "Popular restaurant specializing in northern Vietnamese mountain cuisine and local rice wines",
     destinationId: 2,
@@ -696,7 +696,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 20,
+    id: 1035,
     nameKey: "Banh Mi P",
     descriptionKey: "Modern banh mi shop serving creative Vietnamese sandwiches with premium ingredients",
     destinationId: 2,
@@ -721,7 +721,7 @@ export const fallbackRestaurants = [
 
   // Ha Long Bay restaurants (destinationId: 3) - Top 10 Google-rated
   {
-    id: 21,
+    id: 1036,
     nameKey: "Dragon Pearl Junk Restaurant",
     descriptionKey: "Floating restaurant on traditional junk boat offering fresh seafood with bay views",
     destinationId: 3,
@@ -744,7 +744,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 22,
+    id: 1037,
     nameKey: "Bien Mo Floating Restaurant",
     descriptionKey: "Traditional floating restaurant serving authentic Vietnamese seafood specialties",
     destinationId: 3,
@@ -767,7 +767,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 23,
+    id: 1038,
     nameKey: "L'Opera Restaurant",
     descriptionKey: "Upscale French restaurant with stunning Ha Long Bay panoramic views",
     destinationId: 3,
@@ -790,7 +790,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 24,
+    id: 1039,
     nameKey: "Tuan Chau Seafood Restaurant", 
     descriptionKey: "Popular seafood restaurant on Tuan Chau Island with fresh daily catches",
     destinationId: 3,
@@ -815,7 +815,7 @@ export const fallbackRestaurants = [
 
   // Hoi An restaurants (destinationId: 4) - Top 10 Google-rated
   {
-    id: 25,
+    id: 1040,
     nameKey: "Morning Glory Restaurant",
     descriptionKey: "Thuan Tinh Island's original family restaurant serving authentic Hoi An specialties since 1998",
     destinationId: 4,
@@ -838,7 +838,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 26,
+    id: 1041,
     nameKey: "Madame Khanh - The Banh Mi Queen",
     descriptionKey: "Famous banh mi shop run by the legendary Banh Mi Queen of Hoi An",
     destinationId: 4,
@@ -861,7 +861,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 27,
+    id: 1042,
     nameKey: "The Market Restaurant & Cooking School",
     descriptionKey: "Award-winning restaurant and cooking school in beautiful garden setting",
     destinationId: 4,
@@ -884,7 +884,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 201,
+    id: 1043,
     nameKey: "Green Tangerine",
     descriptionKey: "French colonial villa serving French-Vietnamese fusion",
     destinationId: 2,
@@ -906,7 +906,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 201,
+    id: 1044,
     nameKey: "Pho Thin",
     descriptionKey: "Original home of stir-fried pho with decades of history",
     destinationId: 2,
@@ -930,7 +930,7 @@ export const fallbackRestaurants = [
 
   // Hoi An restaurants (destinationId: 3)
   {
-    id: 201,
+    id: 1045,
     nameKey: "White Rose Restaurant",
     descriptionKey: "Famous for Hoi An's signature white rose dumplings",
     destinationId: 3,
@@ -952,7 +952,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 200,
+    id: 1046,
     nameKey: "Morning Glory",
     descriptionKey: "Street food elevated to restaurant quality in ancient town",
     destinationId: 3,
@@ -977,7 +977,7 @@ export const fallbackRestaurants = [
 
 export const fallbackAppImages = [
   {
-    id: 201,
+    id: 1047,
     filename: "hero-vietnam.jpg",
     originalName: "hero-vietnam.jpg",
     url: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1200&q=80",
@@ -989,7 +989,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 201,
+    id: 1048,
     filename: "destinations-hanoi.jpg",
     originalName: "hanoi.jpg", 
     url: "https://images.unsplash.com/photo-1509463382043-47c8b04fa8a9?auto=format&fit=crop&w=800&q=80",
@@ -1001,7 +1001,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2025-06-27')
   },
   {
-    id: 201,
+    id: 1049,
     filename: "destinations-hochiminh.jpg",
     originalName: "hochiminh.jpg",
     url: "https://images.unsplash.com/photo-1583417267826-aebc4d1542e1?auto=format&fit=crop&w=800&q=80",
@@ -1013,7 +1013,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 201,
+    id: 1050,
     filename: "destinations-hoian.jpg",
     originalName: "hoian.jpg",
     url: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=800&q=80",
@@ -1025,7 +1025,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 201,
+    id: 1051,
     filename: "destinations-halongbay.jpg",
     originalName: "halongbay.jpg",
     url: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80",
@@ -1037,7 +1037,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 201,
+    id: 1052,
     filename: "food-pho.jpg",
     originalName: "pho.jpg",
     url: "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80",
@@ -1049,7 +1049,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 202,
+    id: 1053,
     filename: "food-banhmi.jpg",
     originalName: "banhmi.jpg",
     url: "https://images.unsplash.com/photo-1567126966532-0dc14d3b7ad3?auto=format&fit=crop&w=800&q=80",
@@ -1061,7 +1061,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 202,
+    id: 1054,
     filename: "restaurants-street.jpg",
     originalName: "streetfood.jpg",
     url: "https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=800&q=80",
@@ -1073,7 +1073,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 202,
+    id: 1055,
     filename: "festivals-tet.jpg",
     originalName: "tet.jpg",
     url: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
@@ -1085,7 +1085,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 201,
+    id: 1056,
     filename: "festivals-lantern.jpg",
     originalName: "lantern.jpg", 
     url: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80",
@@ -1097,7 +1097,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 201,
+    id: 1057,
     filename: "transport-motorbike.jpg", 
     originalName: "motorbike.jpg",
     url: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=80",
@@ -1109,7 +1109,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 201,
+    id: 1058,
     filename: "transport-boat.jpg",
     originalName: "boat.jpg",
     url: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80",
@@ -1121,7 +1121,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 201,
+    id: 1059,
     filename: "culture-temple.jpg",
     originalName: "temple.jpg",
     url: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=800&q=80",
@@ -1133,7 +1133,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 201,
+    id: 1060,
     filename: "culture-market.jpg",
     originalName: "market.jpg",
     url: "https://images.unsplash.com/photo-1578769419571-8e85d4e52b18?auto=format&fit=crop&w=800&q=80",
@@ -1145,7 +1145,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 201,
+    id: 1061,
     filename: "photos-album.jpg",
     originalName: "album.jpg",
     url: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
@@ -1162,7 +1162,7 @@ export const fallbackAppImages = [
 export const fallbackAttractions = [
   // Ho Chi Minh City attractions (destinationId: 1)
   {
-    id: 202,
+    id: 1062,
     nameKey: "War Remnants Museum",
     descriptionKey: "Comprehensive museum documenting the Vietnam War with artifacts and exhibits",
     destinationId: 1,
@@ -1174,7 +1174,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 202,
+    id: 1063,
     nameKey: "Ben Thanh Market",
     descriptionKey: "Historic market offering local goods, food, and souvenirs",
     destinationId: 1,
@@ -1186,7 +1186,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 202,
+    id: 1064,
     nameKey: "Independence Palace",
     descriptionKey: "Historic palace showcasing Vietnam's political history",
     destinationId: 1,
@@ -1198,7 +1198,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 202,
+    id: 1065,
     nameKey: "Cu Chi Tunnels",
     descriptionKey: "Underground tunnel network from the Vietnam War",
     destinationId: 1,
@@ -1210,7 +1210,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 202,
+    id: 1066,
     nameKey: "Notre Dame Cathedral",
     descriptionKey: "French colonial cathedral in the heart of the city",
     destinationId: 1,
@@ -1222,7 +1222,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 202,
+    id: 1067,
     nameKey: "Jade Emperor Pagoda",
     descriptionKey: "Atmospheric Taoist temple filled with statues and incense",
     destinationId: 1,
@@ -1234,7 +1234,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 101,
+    id: 1068,
     nameKey: "Skydeck Bitexco Tower",
     descriptionKey: "49th floor observation deck offering 360-degree panoramic views of Ho Chi Minh City skyline",
     destinationId: 1,
@@ -1248,7 +1248,7 @@ export const fallbackAttractions = [
     historicalBackground: "Completed in 2010, Bitexco Financial Tower stands 262.5 meters tall and was designed by Carlos Zapata. The building's lotus flower-inspired design represents Vietnamese culture and rapid modernization."
   },
   {
-    id: 102,
+    id: 1069,
     nameKey: "Museum of Vietnamese History",
     descriptionKey: "Comprehensive museum covering Vietnamese history from prehistoric times to 1945",
     destinationId: 1,
@@ -1264,7 +1264,7 @@ export const fallbackAttractions = [
   
   // Hanoi attractions (destinationId: 2)
   {
-    id: 203,
+    id: 1070,
     nameKey: "Temple of Literature",
     descriptionKey: "Vietnam's first university and temple dedicated to Confucius",
     destinationId: 2,
@@ -1276,7 +1276,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 203,
+    id: 1071,
     nameKey: "Old Quarter",
     descriptionKey: "Historic area with narrow streets and traditional Vietnamese architecture",
     destinationId: 2,
@@ -1288,7 +1288,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 203,
+    id: 1072,
     nameKey: "Hoan Kiem Lake",
     descriptionKey: "Peaceful lake in the heart of Hanoi with historic legends",
     destinationId: 2,
@@ -1300,7 +1300,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 202,
+    id: 1073,
     nameKey: "Ho Chi Minh Mausoleum",
     descriptionKey: "Final resting place of Vietnam's revolutionary leader",
     destinationId: 2,
@@ -1312,7 +1312,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 202,
+    id: 1074,
     nameKey: "Vietnam Museum of Ethnology",
     descriptionKey: "Fascinating displays of Vietnam's 54 ethnic groups",
     destinationId: 2,
@@ -1324,7 +1324,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 202,
+    id: 1075,
     nameKey: "One Pillar Pagoda",
     descriptionKey: "Iconic Buddhist temple built in 1049",
     destinationId: 2,
@@ -1336,7 +1336,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 103,
+    id: 1076,
     nameKey: "Imperial Citadel of Thang Long",
     descriptionKey: "UNESCO World Heritage site revealing 1,300 years of Vietnamese imperial history",
     destinationId: 2,
@@ -1350,7 +1350,7 @@ export const fallbackAttractions = [
     historicalBackground: "Built 1010 by Ly Dynasty, served as imperial capital for 13 consecutive dynasties over 8 centuries. Archaeological excavations reveal Chinese, Vietnamese, and French colonial layers."
   },
   {
-    id: 104,
+    id: 1077,
     nameKey: "Lotte Tower Observation Deck",
     descriptionKey: "65th floor observation deck with panoramic views of Hanoi from Vietnam's second tallest building",
     destinationId: 2,
@@ -1364,7 +1364,7 @@ export const fallbackAttractions = [
     historicalBackground: "Completed 2014, stands 272 meters tall. Korean-invested project symbolizing Vietnam-Korea economic cooperation and Hanoi's emergence as modern capital."
   },
   {
-    id: 105,
+    id: 1078,
     nameKey: "Bach Ma Temple",
     descriptionKey: "Ancient temple dedicated to the White Horse legend, oldest temple in Hanoi's Old Quarter",
     destinationId: 2,
@@ -1378,7 +1378,7 @@ export const fallbackAttractions = [
     historicalBackground: "Founded 1010 AD by King Ly Thai To to commemorate the white horse that guided him to establish Hanoi as Vietnam's capital. Rebuilt multiple times, current structure dates to 18th-19th centuries."
   },
   {
-    id: 106,
+    id: 1079,
     nameKey: "Quan Su Pagoda",
     descriptionKey: "Most important Buddhist temple in Hanoi, headquarters of Vietnamese Buddhism",
     destinationId: 2,
@@ -1392,7 +1392,7 @@ export const fallbackAttractions = [
     historicalBackground: "Originally built 15th century as guesthouse for Buddhist ambassadors. Reconstructed 1936-1942, serves as headquarters of Vietnam Buddhist Sangha since 1958."
   },
   {
-    id: 107,
+    id: 1080,
     nameKey: "Long Bien Bridge",
     descriptionKey: "Historic French colonial railway bridge spanning Red River, architectural marvel from 1903",
     destinationId: 2,
@@ -1406,7 +1406,7 @@ export const fallbackAttractions = [
     historicalBackground: "Designed by Gustave Eiffel's company, completed 1903. Survived American bombing during Vietnam War, represents endurance of Vietnamese spirit through colonial and war periods."
   },
   {
-    id: 108,
+    id: 1081,
     nameKey: "Ngoc Son Temple",
     descriptionKey: "Picturesque temple on small island in Hoan Kiem Lake dedicated to martial arts legend",
     destinationId: 2,
@@ -1422,7 +1422,7 @@ export const fallbackAttractions = [
 
   // Ha Long Bay attractions (destinationId: 3)
   {
-    id: 202,
+    id: 1082,
     nameKey: "Ha Long Bay Cruise",
     descriptionKey: "UNESCO World Heritage site with limestone karsts and emerald waters",
     destinationId: 3,
@@ -1436,7 +1436,7 @@ export const fallbackAttractions = [
     historicalBackground: "Formed over 500 million years through geological processes. Name means 'descending dragon' from legend that dragons created islands to defend Vietnam. UNESCO site since 1994."
   },
   {
-    id: 202,
+    id: 1083,
     nameKey: "Sung Sot Cave",
     descriptionKey: "Magnificent stalactite cave known as Surprise Cave, largest in Ha Long Bay",
     destinationId: 3,
@@ -1450,7 +1450,7 @@ export const fallbackAttractions = [
     historicalBackground: "Discovered by French explorers 1901. Three-chamber cave formed 2-5 million years ago. Contains ancient stalactites and stalagmites creating cathedral-like chambers."
   },
   {
-    id: 202,
+    id: 1084,
     nameKey: "Ti Top Island",
     descriptionKey: "Sandy beach island with panoramic viewpoint of Ha Long Bay's limestone formations",
     destinationId: 3,
@@ -1464,7 +1464,7 @@ export const fallbackAttractions = [
     historicalBackground: "Renamed 1962 when Soviet cosmonaut Gherman Titov visited with Ho Chi Minh. Originally called Cat Nang Island, artificial beach created for tourism development."
   },
   {
-    id: 201,
+    id: 1085,
     nameKey: "Dau Go Cave",
     descriptionKey: "Historical cave where General Tran Hung Dao stored wooden stakes to defeat Mongol fleet",
     destinationId: 3,
@@ -1478,7 +1478,7 @@ export const fallbackAttractions = [
     historicalBackground: "Named 'Wooden Stakes Cave' where General Tran Hung Dao stored pointed stakes for Bach Dang battle 1288. Stakes driven into riverbed destroyed Kublai Khan's fleet."
   },
   {
-    id: 200,
+    id: 1086,
     nameKey: "Cat Ba Island",
     descriptionKey: "Largest island in Ha Long Bay with national park, pristine beaches, and biodiversity",
     destinationId: 3,
@@ -1492,7 +1492,7 @@ export const fallbackAttractions = [
     historicalBackground: "Inhabited for 6,000 years. Cat Ba National Park established 1986, UNESCO Biosphere Reserve 2004. Home to 200 Cat Ba langurs, world's most endangered primate."
   },
   {
-    id: 109,
+    id: 1087,
     nameKey: "Thien Cung Cave",
     descriptionKey: "Heavenly Palace Cave with spectacular stalactite formations and ancient legends",
     destinationId: 3,
@@ -1506,7 +1506,7 @@ export const fallbackAttractions = [
     historicalBackground: "Discovered 1993, opened to tourists 1998. Name derives from legend of Dragon King's wedding palace. Features 10,000-year-old stalactite formations creating mythical landscape."
   },
   {
-    id: 110,
+    id: 1088,
     nameKey: "Bai Chay Bridge",
     descriptionKey: "Modern cable-stayed bridge connecting Ha Long City with spectacular bay views",
     destinationId: 3,
@@ -1522,7 +1522,7 @@ export const fallbackAttractions = [
 
   // Hoi An attractions (destinationId: 4)
   {
-    id: 200,
+    id: 1089,
     nameKey: "Japanese Covered Bridge",
     descriptionKey: "Iconic 18th-century bridge and symbol of Hoi An's multicultural heritage",
     destinationId: 4,
@@ -1536,7 +1536,7 @@ export const fallbackAttractions = [
     historicalBackground: "Built 1593 by Japanese community to connect their quarter with Chinese district. Originally called Lai Vien Kieu (Come from Afar Bridge). Reflects unique period when Japanese merchants lived in Hoi An before Japan's isolation policy."
   },
   {
-    id: 200,
+    id: 1090,
     nameKey: "Ancient Town Hoi An",
     descriptionKey: "UNESCO World Heritage old quarter with 15th-17th century architecture",
     destinationId: 4,
@@ -1550,7 +1550,7 @@ export const fallbackAttractions = [
     historicalBackground: "Established 15th century as major international commercial port. Controlled by various powers: Cham, Vietnamese, Chinese, Japanese. UNESCO World Heritage Site 1999, preserving 1,107 timber frame buildings and unique urban planning."
   },
   {
-    id: 200,
+    id: 1091,
     nameKey: "An Bang Beach",
     descriptionKey: "Pristine white sand beach 5km from Hoi An Ancient Town",
     destinationId: 4,
@@ -1564,7 +1564,7 @@ export const fallbackAttractions = [
     historicalBackground: "Ancient fishing village dating back centuries. Local families have worked these waters for generations using traditional round basket boats (thung chai) and coracle fishing techniques passed down through families."
   },
   {
-    id: 21,
+    id: 1092,
     nameKey: "My Son Sanctuary",
     descriptionKey: "UNESCO World Heritage Cham temple complex from 4th-14th centuries",
     destinationId: 4,
@@ -1578,7 +1578,7 @@ export const fallbackAttractions = [
     historicalBackground: "Built 4th-14th centuries by Champa Kingdom as religious center dedicated to Shiva worship. Contains 70 architectural structures representing 1,000 years of Cham culture. Many temples destroyed during Vietnam War bombing."
   },
   {
-    id: 111,
+    id: 1093,
     nameKey: "Tra Que Vegetable Village",
     descriptionKey: "Traditional organic farming village supplying Hoi An restaurants for 400 years",
     destinationId: 4,
@@ -1592,7 +1592,7 @@ export const fallbackAttractions = [
     historicalBackground: "Established 400 years ago using unique mineral-rich soil and seaweed fertilizer from local beaches. Families have maintained same organic farming techniques for centuries, supplying fresh herbs to Hoi An's cuisine."
   },
   {
-    id: 112,
+    id: 1094,
     nameKey: "Basket Boat Tour Thu Bon River",
     descriptionKey: "Traditional round boat journey through coconut palm waterways and fishing villages",
     destinationId: 4,
@@ -1606,7 +1606,7 @@ export const fallbackAttractions = [
     historicalBackground: "Round basket boats (thung chai) invented by fishermen to navigate shallow coastal waters. Technique developed during French colonial period when metal boats were taxed, so fishermen created 'baskets' to avoid boat taxes."
   },
   {
-    id: 113,
+    id: 1095,
     nameKey: "Quan Cong Temple",
     descriptionKey: "Chinese temple dedicated to General Quan Cong, protector of Hoi An's Chinese community",
     destinationId: 4,
@@ -1620,7 +1620,7 @@ export const fallbackAttractions = [
     historicalBackground: "Built 1653 by Chinese Fujian community to honor General Quan Cong (Guan Yu). Served as meeting place for Chinese merchants and cultural center maintaining Chinese traditions in Vietnam."
   },
   {
-    id: 114,
+    id: 1096,
     nameKey: "Tan Ky Old House",
     descriptionKey: "200-year-old merchant house showcasing Hoi An's architectural fusion",
     destinationId: 4,
@@ -1636,7 +1636,7 @@ export const fallbackAttractions = [
 
   // Sapa attractions (destinationId: 5)
   {
-    id: 178,
+    id: 1097,
     nameKey: "Fansipan Mountain",
     descriptionKey: "Roof of Indochina at 3,147 meters with cable car and stunning views",
     destinationId: 5,
@@ -1650,7 +1650,7 @@ export const fallbackAttractions = [
     historicalBackground: "Highest peak in Vietnam, Laos, Cambodia. First climbed by French explorers 1905. Name means 'tottering giant rock' in local H'mong language. Cable car system opened 2016, making summit accessible to all visitors."
   },
   {
-    id: 180,
+    id: 1098,
     nameKey: "Cat Cat Village",
     descriptionKey: "Traditional H'mong ethnic village with waterfall and handicraft demonstrations",
     destinationId: 5,
@@ -1664,7 +1664,7 @@ export const fallbackAttractions = [
     historicalBackground: "Established 19th century by Black H'mong people migrating from China. Maintains traditional stilt houses, terraced farming, and handicrafts including indigo dyeing and hemp weaving passed through generations."
   },
   {
-    id: 182,
+    id: 1099,
     nameKey: "Muong Hoa Valley",
     descriptionKey: "Spectacular rice terraces carved into mountainsides over 700 years",
     destinationId: 5,
@@ -1678,7 +1678,7 @@ export const fallbackAttractions = [
     historicalBackground: "Terraces built over 700 years by H'mong, Dao, and other ethnic groups. UNESCO considers nomination for World Heritage status. Ancient irrigation system still functions using traditional knowledge."
   },
   {
-    id: 173,
+    id: 1100,
     nameKey: "Silver Waterfall",
     descriptionKey: "100-meter cascade flowing from Fansipan mountain through lush forest",
     destinationId: 5,
@@ -1692,7 +1692,7 @@ export const fallbackAttractions = [
     historicalBackground: "Fed by mountain springs from Fansipan peak. Local Red Dao people consider waterfall sacred, believing its mist carries blessings from mountain spirits. Traditional site for healing rituals."
   },
   {
-    id: 174,
+    id: 1101,
     nameKey: "Ta Phin Village",
     descriptionKey: "Red Dao ethnic village known for herbal medicine and traditional crafts",
     destinationId: 5,
@@ -1706,7 +1706,7 @@ export const fallbackAttractions = [
     historicalBackground: "Red Dao people settled here 300 years ago from China. Village maintains ancient herbal medicine traditions, with village elders serving as healers using forest plants. Known for intricate embroidery and silver jewelry."
   },
   {
-    id: 117,
+    id: 1102,
     nameKey: "Heaven Gate",
     descriptionKey: "Mountain pass at 1,500m offering panoramic views of Sapa valley and terraces",
     destinationId: 5,
@@ -1720,7 +1720,7 @@ export const fallbackAttractions = [
     historicalBackground: "Historic mountain pass used for centuries by ethnic minorities traveling between valleys. French colonial administrators built road through pass 1920s. Name reflects local belief this spot connects earth to heaven."
   },
   {
-    id: 118,
+    id: 1103,
     nameKey: "Love Waterfall",
     descriptionKey: "Romantic cascade hidden in forest with legend of separated lovers",
     destinationId: 5,
@@ -1734,7 +1734,7 @@ export const fallbackAttractions = [
     historicalBackground: "Local legend tells of H'mong girl and Dao boy who met secretly at waterfall despite tribal conflicts. When discovered, they chose to jump together rather than separate. Waterfall became symbol of eternal love."
   },
   {
-    id: 119,
+    id: 1104,
     nameKey: "Ham Rong Mountain",
     descriptionKey: "Dragon's jaw mountain with orchid gardens and panoramic views of Sapa town",
     destinationId: 5,
@@ -1750,7 +1750,7 @@ export const fallbackAttractions = [
 
   // Da Nang attractions (destinationId: 6)
   {
-    id: 25,
+    id: 1105,
     nameKey: "Dragon Bridge",
     descriptionKey: "Iconic fire-breathing dragon bridge spanning Han River",
     destinationId: 6,
@@ -1764,7 +1764,7 @@ export const fallbackAttractions = [
     historicalBackground: "Opened 2013 on 38th anniversary of Da Nang liberation. Design inspired by Vietnamese dragon legend. Bridge breathes fire and water every Saturday-Sunday 9pm, representing power and prosperity."
   },
   {
-    id: 26,
+    id: 1106,
     nameKey: "Marble Mountains",
     descriptionKey: "Five marble hills with Buddhist temples, caves, and panoramic views",
     destinationId: 6,
@@ -1778,7 +1778,7 @@ export const fallbackAttractions = [
     historicalBackground: "Natural marble formations named for five elements: metal, wood, water, fire, earth. Buddhist temples built in caves 19th century. During Vietnam War, Viet Cong used caves as hospital and base."
   },
   {
-    id: 27,
+    id: 1107,
     nameKey: "My Khe Beach",
     descriptionKey: "Pristine white sand beach rated among world's most beautiful by Forbes",
     destinationId: 6,
@@ -1792,7 +1792,7 @@ export const fallbackAttractions = [
     historicalBackground: "Named by American soldiers during Vietnam War. Forbes magazine named it one of world's most luxurious beaches 2005. Transformed from military landing site to international beach destination."
   },
   {
-    id: 28,
+    id: 1108,
     nameKey: "Ba Na Hills",
     descriptionKey: "French colonial hill station with Golden Bridge and fantasy theme park",
     destinationId: 6,
@@ -1806,7 +1806,7 @@ export const fallbackAttractions = [
     historicalBackground: "Developed 1919-1943 by French colonists as cool mountain retreat. Abandoned after 1945, redeveloped 2009. Golden Bridge opened 2018, designed to appear held by giant stone hands, became global social media sensation."
   },
   {
-    id: 120,
+    id: 1109,
     nameKey: "Lady Buddha Statue",
     descriptionKey: "67-meter tall statue of Guanyin Buddha overlooking Da Nang Bay",
     destinationId: 6,
@@ -1820,7 +1820,7 @@ export const fallbackAttractions = [
     historicalBackground: "Completed 2010 at Linh Ung Pagoda on Son Tra Peninsula. Statue faces sea to protect fishermen and guide ships safely to shore. Contains 17 lotus-shaped floors representing stages of enlightenment."
   },
   {
-    id: 121,
+    id: 1110,
     nameKey: "Han Market",
     descriptionKey: "Iconic circular market building serving Da Nang for over 30 years",
     destinationId: 6,
@@ -1834,7 +1834,7 @@ export const fallbackAttractions = [
     historicalBackground: "Built 1989 in distinctive circular design. Replaced old French colonial market destroyed during war. Night market extension added 2013, creating 24-hour commercial center serving locals and tourists."
   },
   {
-    id: 122,
+    id: 1111,
     nameKey: "Museum of Cham Sculpture",
     descriptionKey: "World's finest collection of Cham art and sculpture from 7th-15th centuries",
     destinationId: 6,
@@ -1848,7 +1848,7 @@ export const fallbackAttractions = [
     historicalBackground: "Established 1915 by French archaeologists to preserve Cham heritage. Houses 300+ sculptures from My Son and other Cham sites. Only museum dedicated to Cham culture, documenting 1,500 years of kingdom history."
   },
   {
-    id: 123,
+    id: 1112,
     nameKey: "Son Tra Peninsula",
     descriptionKey: "Monkey Mountain nature reserve with beaches, pagodas, and rare red-shanked doucs",
     destinationId: 6,
@@ -1862,7 +1862,7 @@ export const fallbackAttractions = [
     historicalBackground: "Peninsula has been nature reserve since 1977. During American War, used as radar base. Home to 370 red-shanked douc langurs, world's most endangered primate species found only in Vietnam."
   },
   {
-    id: 203,
+    id: 1113,
     nameKey: "Ancient Town",
     descriptionKey: "UNESCO World Heritage site with preserved architecture",
     destinationId: 4,
@@ -1874,7 +1874,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 203,
+    id: 1114,
     nameKey: "An Bang Beach",
     descriptionKey: "Pristine beach just 5km from Hoi An Ancient Town",
     destinationId: 4,
@@ -1886,7 +1886,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 202,
+    id: 1115,
     nameKey: "My Son Sanctuary",
     descriptionKey: "Ancient Cham temple complex near Hoi An",
     destinationId: 4,
@@ -1900,7 +1900,7 @@ export const fallbackAttractions = [
   
   // Hoi An - add 2 more attractions to reach 6 total
   {
-    id: 101,
+    id: 1116,
     nameKey: "Tra Que Vegetable Village",
     descriptionKey: "Organic farming village with traditional Vietnamese agriculture",
     destinationId: 4,
@@ -1912,7 +1912,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 102,
+    id: 1117,
     nameKey: "Basket Boat Tour",
     descriptionKey: "Traditional coconut basket boat ride through mangrove forests",
     destinationId: 4,
@@ -1926,7 +1926,7 @@ export const fallbackAttractions = [
 
   // Ha Long Bay attractions (destinationId: 3)
   {
-    id: 201,
+    id: 1118,
     nameKey: "Ha Long Bay Cruise",
     descriptionKey: "UNESCO World Heritage limestone karst landscape",
     destinationId: 3,
@@ -1938,7 +1938,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 201,
+    id: 1119,
     nameKey: "Sung Sot Cave",
     descriptionKey: "Spectacular limestone cave with stunning formations",
     destinationId: 3,
@@ -1950,7 +1950,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 201,
+    id: 1120,
     nameKey: "Ti Top Island",
     descriptionKey: "Small island with beautiful beach and panoramic viewpoint",
     destinationId: 3,
@@ -1962,7 +1962,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 201,
+    id: 1121,
     nameKey: "Thien Cung Cave",
     descriptionKey: "Heavenly Palace Cave with colorful stalactites and stalagmites",
     destinationId: 3,
@@ -1976,7 +1976,7 @@ export const fallbackAttractions = [
 
   // Ha Long Bay - add 2 more attractions to reach 5 total
   {
-    id: 103,
+    id: 1122,
     nameKey: "Dau Go Cave",
     descriptionKey: "Historic wooden stakes cave with fascinating legends",
     destinationId: 3,
@@ -1988,7 +1988,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 104,
+    id: 1123,
     nameKey: "Cat Ba Island",
     descriptionKey: "Largest island in Ha Long Bay with beaches and national park",
     destinationId: 3,
@@ -2002,7 +2002,7 @@ export const fallbackAttractions = [
 
   // Sapa attractions (destinationId: 5) - Clean set without duplicates
   {
-    id: 179,
+    id: 1124,
     nameKey: "Fansipan Mountain",
     descriptionKey: "Roof of Indochina at 3,147 meters with cable car and stunning views",
     destinationId: 5,
@@ -2016,7 +2016,7 @@ export const fallbackAttractions = [
     historicalBackground: "Highest peak in Vietnam, Laos, Cambodia. First climbed by French explorers 1905. Name means 'tottering giant rock' in local H'mong language. Cable car system opened 2016, making summit accessible to all visitors."
   },
   {
-    id: 181,
+    id: 1125,
     nameKey: "Cat Cat Village",
     descriptionKey: "Traditional H'mong ethnic village with waterfall and handicraft demonstrations",
     destinationId: 5,
@@ -2030,7 +2030,7 @@ export const fallbackAttractions = [
     historicalBackground: "Established 19th century by Black H'mong people migrating from China. Maintains traditional stilt houses, terraced farming, and handicrafts including indigo dyeing and hemp weaving passed through generations."
   },
   {
-    id: 183,
+    id: 1126,
     nameKey: "Muong Hoa Valley",
     descriptionKey: "Spectacular rice terraces carved into mountainsides over 700 years",
     destinationId: 5,
@@ -2044,7 +2044,7 @@ export const fallbackAttractions = [
     historicalBackground: "Terraces built over 700 years by H'mong, Dao, and other ethnic groups. UNESCO considers nomination for World Heritage status. Ancient irrigation system still functions using traditional knowledge."
   },
   {
-    id: 175,
+    id: 1127,
     nameKey: "Love Waterfall",
     descriptionKey: "Hidden 100-meter waterfall reached by scenic trek through bamboo forest",
     destinationId: 5,
@@ -2058,7 +2058,7 @@ export const fallbackAttractions = [
     historicalBackground: "Fed by mountain springs from Fansipan peak. Local Red Dao people consider waterfall sacred, believing its mist carries blessings from mountain spirits. Traditional site for healing rituals."
   },
   {
-    id: 116,
+    id: 1128,
     nameKey: "Ta Phin Village",
     descriptionKey: "Red Dao ethnic village known for herbal medicine and traditional crafts",
     destinationId: 5,
@@ -2072,7 +2072,7 @@ export const fallbackAttractions = [
     historicalBackground: "Red Dao people settled here 300 years ago from China. Village maintains ancient herbal medicine traditions, with village elders serving as healers using forest plants. Known for intricate embroidery and silver jewelry."
   },
   {
-    id: 176,
+    id: 1129,
     nameKey: "Heaven Gate",
     descriptionKey: "Mountain pass at 1,500m offering panoramic views of Sapa valley and terraces",
     destinationId: 5,
@@ -2088,7 +2088,7 @@ export const fallbackAttractions = [
 
   // Da Nang attractions (destinationId: 6)
   {
-    id: 107,
+    id: 1130,
     nameKey: "Dragon Bridge",
     descriptionKey: "Iconic dragon-shaped bridge that breathes fire on weekends",
     destinationId: 6,
@@ -2100,7 +2100,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 108,
+    id: 1131,
     nameKey: "Marble Mountains",
     descriptionKey: "Five limestone hills with caves, tunnels, and Buddhist sanctuaries",
     destinationId: 6,
@@ -2112,7 +2112,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 109,
+    id: 1132,
     nameKey: "My Khe Beach",
     descriptionKey: "Pristine white sand beach with crystal clear waters",
     destinationId: 6,
@@ -2124,7 +2124,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 110,
+    id: 1133,
     nameKey: "Ba Na Hills",
     descriptionKey: "French colonial hill station with Golden Bridge",
     destinationId: 6,
@@ -2136,7 +2136,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 111,
+    id: 1134,
     nameKey: "Lady Buddha Statue",
     descriptionKey: "67-meter tall Buddhist statue overlooking the city",
     destinationId: 6,
@@ -2148,7 +2148,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 120,
+    id: 1135,
     nameKey: "Ba Na Hills Golden Bridge",
     descriptionKey: "Spectacular golden bridge held by giant stone hands offering breathtaking mountain views",
     destinationId: 6,
@@ -2164,7 +2164,7 @@ export const fallbackAttractions = [
 
   // Hue attractions (destinationId: 7) - Adding complete set
   {
-    id: 112,
+    id: 1136,
     nameKey: "Imperial City",
     descriptionKey: "UNESCO World Heritage royal palace complex",
     destinationId: 7,
@@ -2176,7 +2176,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 113,
+    id: 1137,
     nameKey: "Thien Mu Pagoda",
     descriptionKey: "Historic seven-story pagoda on Perfume River",
     destinationId: 7,
@@ -2188,7 +2188,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 177,
+    id: 1138,
     nameKey: "Royal Tombs",
     descriptionKey: "Elaborate tombs of Nguyen Dynasty emperors",
     destinationId: 7,
@@ -2200,7 +2200,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 108,
+    id: 1139,
     nameKey: "Royal Tombs Complex",
     descriptionKey: "UNESCO World Heritage collection of elaborate imperial mausoleums scattered along Perfume River",
     destinationId: 7,
@@ -2214,7 +2214,7 @@ export const fallbackAttractions = [
     historicalBackground: "Built 1804-1945 for Nguyen Dynasty emperors. Each tomb reflects emperor's personality: Tu Duc (poetic), Khai Dinh (Western-influenced), Minh Mang (traditional). Complex demonstrates evolution of Vietnamese imperial architecture over 150 years."
   },
   {
-    id: 171,
+    id: 1140,
     nameKey: "Perfume River",
     descriptionKey: "Scenic river cruise through historic Hue",
     destinationId: 7,
@@ -2226,7 +2226,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 172,
+    id: 1141,
     nameKey: "Dong Ba Market",
     descriptionKey: "Traditional market with local specialties and crafts",
     destinationId: 7,
@@ -2240,7 +2240,7 @@ export const fallbackAttractions = [
 
   // Nha Trang attractions (destinationId: 8) - Adding complete set
   {
-    id: 170,
+    id: 1142,
     nameKey: "Nha Trang Beach",
     descriptionKey: "6km stretch of golden sand beach with clear waters",
     destinationId: 8,
@@ -2252,7 +2252,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 118,
+    id: 1143,
     nameKey: "Po Nagar Cham Towers",
     descriptionKey: "Ancient Cham temple complex dating from 8th century",
     destinationId: 8,
@@ -2264,7 +2264,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 119,
+    id: 1144,
     nameKey: "Vinpearl Cable Car",
     descriptionKey: "Longest over-sea cable car to Vinpearl Island",
     destinationId: 8,
@@ -2276,7 +2276,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 120,
+    id: 1145,
     nameKey: "Long Son Pagoda",
     descriptionKey: "Buddhist temple with giant white Buddha statue",
     destinationId: 8,
@@ -2288,7 +2288,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 121,
+    id: 1146,
     nameKey: "Monkey Island",
     descriptionKey: "Island sanctuary with over 1,000 monkeys and beaches",
     destinationId: 8,
@@ -2302,7 +2302,7 @@ export const fallbackAttractions = [
 
   // Can Tho attractions (destinationId: 9) - Adding complete set
   {
-    id: 122,
+    id: 1147,
     nameKey: "Cai Rang Floating Market",
     descriptionKey: "Largest floating market in the Mekong Delta",
     destinationId: 9,
@@ -2314,7 +2314,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 123,
+    id: 1148,
     nameKey: "Ninh Kieu Wharf",
     descriptionKey: "Scenic riverfront promenade along Hau River",
     destinationId: 9,
@@ -2326,7 +2326,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 124,
+    id: 1149,
     nameKey: "Bang Lang Bird Sanctuary",
     descriptionKey: "Protected wetland habitat for migratory birds",
     destinationId: 9,
@@ -2338,7 +2338,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 125,
+    id: 1150,
     nameKey: "Ong Temple",
     descriptionKey: "Chinese temple dedicated to General Ma Tien",
     destinationId: 9,
@@ -2350,7 +2350,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 126,
+    id: 1151,
     nameKey: "Phong Dien Floating Market",
     descriptionKey: "Traditional floating market with authentic local atmosphere",
     destinationId: 9,
@@ -2364,7 +2364,7 @@ export const fallbackAttractions = [
 
   // Dalat attractions (destinationId: 10) - Adding complete set
   {
-    id: 127,
+    id: 1152,
     nameKey: "Crazy House",
     descriptionKey: "Bizarre guesthouse designed like a fairy tale tree house",
     destinationId: 10,
@@ -2376,7 +2376,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 128,
+    id: 1153,
     nameKey: "Xuan Huong Lake",
     descriptionKey: "Scenic crescent-shaped lake in the city center",
     destinationId: 10,
@@ -2388,7 +2388,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 129,
+    id: 1154,
     nameKey: "Valley of Love",
     descriptionKey: "Romantic valley with lakes, hills, and gardens",
     destinationId: 10,
@@ -2400,7 +2400,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 130,
+    id: 1155,
     nameKey: "Dalat Railway Station",
     descriptionKey: "Historic French colonial railway station from 1938",
     destinationId: 10,
@@ -2412,7 +2412,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 131,
+    id: 1156,
     nameKey: "Elephant Falls",
     descriptionKey: "Multi-tiered waterfall accessible by hiking trail",
     destinationId: 10,
@@ -2426,7 +2426,7 @@ export const fallbackAttractions = [
 
   // Mui Ne attractions (destinationId: 11) - Adding complete set
   {
-    id: 132,
+    id: 1157,
     nameKey: "Red Sand Dunes",
     descriptionKey: "Spectacular red sand dunes perfect for sandboarding",
     destinationId: 11,
@@ -2438,7 +2438,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 133,
+    id: 1158,
     nameKey: "White Sand Dunes",
     descriptionKey: "Pristine white sand dunes with quad bike adventures",
     destinationId: 11,
@@ -2450,7 +2450,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 134,
+    id: 1159,
     nameKey: "Fairy Stream",
     descriptionKey: "Small stream flowing through red and white canyon",
     destinationId: 11,
@@ -2462,7 +2462,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 135,
+    id: 1160,
     nameKey: "Po Sah Inu Cham Towers",
     descriptionKey: "Ancient Cham temple complex from 8th century",
     destinationId: 11,
@@ -2474,7 +2474,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 136,
+    id: 1161,
     nameKey: "Mui Ne Beach",
     descriptionKey: "Long sandy beach popular for kitesurfing and windsurfing",
     destinationId: 11,
@@ -2488,7 +2488,7 @@ export const fallbackAttractions = [
 
   // Vung Tau attractions (destinationId: 12) - Adding complete set
   {
-    id: 137,
+    id: 1162,
     nameKey: "Christ the King Statue",
     descriptionKey: "32-meter tall statue overlooking the city and sea",
     destinationId: 12,
@@ -2500,7 +2500,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 138,
+    id: 1163,
     nameKey: "Front Beach",
     descriptionKey: "Main beach with cafes, restaurants, and water sports",
     destinationId: 12,
@@ -2512,7 +2512,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 139,
+    id: 1164,
     nameKey: "White Palace",
     descriptionKey: "Former French governor's residence with ocean views",
     destinationId: 12,
@@ -2524,7 +2524,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 140,
+    id: 1165,
     nameKey: "Vung Tau Lighthouse",
     descriptionKey: "Historic lighthouse built by French in 1910",
     destinationId: 12,
@@ -2536,7 +2536,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 141,
+    id: 1166,
     nameKey: "Niet Ban Tinh Xa Pagoda",
     descriptionKey: "Buddhist temple with reclining Buddha statue",
     destinationId: 12,
@@ -2550,7 +2550,7 @@ export const fallbackAttractions = [
 
   // Bien Hoa attractions (destinationId: 13) - Adding complete set
   {
-    id: 142,
+    id: 1167,
     nameKey: "Thanh Da Peninsula",
     descriptionKey: "Peaceful island peninsula with gardens and restaurants",
     destinationId: 13,
@@ -2562,7 +2562,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 143,
+    id: 1168,
     nameKey: "Binh An Beach",
     descriptionKey: "Clean suburban beach away from city crowds",
     destinationId: 13,
@@ -2574,7 +2574,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 144,
+    id: 1169,
     nameKey: "Dong Nai Culture and Nature Reserve",
     descriptionKey: "Protected forest area with hiking trails and wildlife",
     destinationId: 13,
@@ -2586,7 +2586,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 145,
+    id: 1170,
     nameKey: "Bien Hoa Market",
     descriptionKey: "Traditional market with local produce and crafts",
     destinationId: 13,
@@ -2598,7 +2598,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 146,
+    id: 1171,
     nameKey: "Giac Lam Pagoda",
     descriptionKey: "Historic Buddhist temple complex",
     destinationId: 13,
@@ -2612,7 +2612,7 @@ export const fallbackAttractions = [
 
   // Ninh Binh attractions (destinationId: 14) - Adding complete set
   {
-    id: 147,
+    id: 1172,
     nameKey: "Trang An Scenic Landscape",
     descriptionKey: "UNESCO World Heritage boat tours through limestone karsts",
     destinationId: 14,
@@ -2624,7 +2624,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 148,
+    id: 1173,
     nameKey: "Tam Coc",
     descriptionKey: "Scenic boat ride through rice paddies and limestone caves",
     destinationId: 14,
@@ -2636,7 +2636,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 149,
+    id: 1174,
     nameKey: "Bai Dinh Pagoda",
     descriptionKey: "Largest Buddhist temple complex in Vietnam",
     destinationId: 14,
@@ -2648,7 +2648,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 150,
+    id: 1175,
     nameKey: "Hoa Lu Ancient Capital",
     descriptionKey: "Historic capital of Vietnam in 10th and 11th centuries",
     destinationId: 14,
@@ -2660,7 +2660,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 151,
+    id: 1176,
     nameKey: "Mua Cave",
     descriptionKey: "Cave with 500-step climb to panoramic viewpoint",
     destinationId: 14,
@@ -2674,7 +2674,7 @@ export const fallbackAttractions = [
 
   // Cat Ba attractions (destinationId: 15) - Adding complete set
   {
-    id: 152,
+    id: 1177,
     nameKey: "Cat Ba National Park",
     descriptionKey: "UNESCO Biosphere Reserve with hiking trails and wildlife",
     destinationId: 15,
@@ -2686,7 +2686,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 153,
+    id: 1178,
     nameKey: "Cat Co Beaches",
     descriptionKey: "Three beautiful beaches with clear water and white sand",
     destinationId: 15,
@@ -2698,7 +2698,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 154,
+    id: 1179,
     nameKey: "Hospital Cave",
     descriptionKey: "Secret wartime hospital built inside limestone cave",
     destinationId: 15,
@@ -2710,7 +2710,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 155,
+    id: 1180,
     nameKey: "Cannon Fort",
     descriptionKey: "Historic fort with panoramic views over Ha Long Bay",
     destinationId: 15,
@@ -2722,7 +2722,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 156,
+    id: 1181,
     nameKey: "Cat Ba Town",
     descriptionKey: "Charming fishing town with seafood restaurants and cafes",
     destinationId: 15,
@@ -2736,7 +2736,7 @@ export const fallbackAttractions = [
 
   // Phu Quoc attractions (destinationId: 16) - Adding complete set
   {
-    id: 157,
+    id: 1182,
     nameKey: "Sao Beach",
     descriptionKey: "Pristine white sand beach with crystal clear waters",
     destinationId: 16,
@@ -2748,7 +2748,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 158,
+    id: 1183,
     nameKey: "Cable Car to Hon Thom Island",
     descriptionKey: "World's longest over-sea cable car system",
     destinationId: 16,
@@ -2760,7 +2760,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 159,
+    id: 1184,
     nameKey: "Phu Quoc Night Market",
     descriptionKey: "Bustling night market with fresh seafood and local specialties",
     destinationId: 16,
@@ -2772,7 +2772,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 160,
+    id: 1185,
     nameKey: "Pepper Farm",
     descriptionKey: "Organic pepper plantation with tours and tastings",
     destinationId: 16,
@@ -2784,7 +2784,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 161,
+    id: 1186,
     nameKey: "Suoi Tranh Waterfall",
     descriptionKey: "Beautiful waterfall surrounded by tropical forest",
     destinationId: 16,
@@ -2800,7 +2800,7 @@ export const fallbackAttractions = [
 // Fallback festivals data
 export const fallbackFestivals = [
   {
-    id: 203,
+    id: 1187,
     nameKey: "Tet Nguyen Dan",
     descriptionKey: "Vietnamese Lunar New Year - the most important celebration",
     startMonth: 1,
@@ -2824,7 +2824,7 @@ export const fallbackFestivals = [
   },
   // Hoi An local festivals
   {
-    id: 203,
+    id: 1188,
     nameKey: "Hoi An Legendary Night",
     descriptionKey: "Monthly celebration recreating ancient trading port atmosphere",
     startMonth: 1,
@@ -2847,7 +2847,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 72,
+    id: 1189,
     nameKey: "Hoi An Lantern Festival",
     descriptionKey: "An enchanting evening celebration where thousands of colorful lanterns float down the Thu Bon River, creating a magical spectacle that reflects Hoi An's ancient charm. This monthly event transforms the UNESCO World Heritage town into a glowing wonderland.",
     startMonth: 1,
@@ -2870,7 +2870,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 73,
+    id: 1190,
     nameKey: "Hoi An Silk Village Festival",
     descriptionKey: "Celebrates traditional silk weaving and textile heritage",
     startMonth: 6,
@@ -2893,7 +2893,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 74,
+    id: 1191,
     nameKey: "Hoi An Silk Festival",
     descriptionKey: "Traditional textile and craft celebration",
     startMonth: 5,
@@ -2916,7 +2916,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 203,
+    id: 1192,
     nameKey: "Mid-Autumn Children Festival",
     descriptionKey: "Traditional children festival with lanterns and moon cakes",
     startMonth: 9,
@@ -2941,7 +2941,7 @@ export const fallbackFestivals = [
   
   // Ho Chi Minh City local festivals
   {
-    id: 75,
+    id: 1193,
     nameKey: "Nguyen Hue Flower Street Festival",
     descriptionKey: "Annual flower street festival during Tet with elaborate floral displays",
     startMonth: 2,
@@ -2964,7 +2964,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 76,
+    id: 1194,
     nameKey: "Southern Fruit Festival",
     descriptionKey: "Celebration of Mekong Delta fruits and agricultural heritage",
     startMonth: 5,
@@ -2989,7 +2989,7 @@ export const fallbackFestivals = [
   
   // Hanoi local festivals
   {
-    id: 77,
+    id: 1195,
     nameKey: "Dong Da Hill Festival",
     descriptionKey: "Commemorates Emperor Quang Trung victory over Chinese invaders",
     startMonth: 2,
@@ -3012,7 +3012,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 78,
+    id: 1196,
     nameKey: "Temple of Literature Festival",
     descriptionKey: "Academic festival honoring Confucius and Vietnamese scholars",
     startMonth: 3,
@@ -3035,7 +3035,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 203,
+    id: 1197,
     nameKey: "Wandering Souls Day",
     descriptionKey: "Buddhist festival honoring deceased ancestors and hungry ghosts",
     startMonth: 8,
@@ -3060,7 +3060,7 @@ export const fallbackFestivals = [
 
   // Ha Long Bay local festivals
   {
-    id: 79,
+    id: 1198,
     nameKey: "Ha Long Bay Tourism Festival",
     descriptionKey: "Annual celebration of maritime heritage and natural beauty",
     startMonth: 4,
@@ -3083,7 +3083,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 80,
+    id: 1199,
     nameKey: "Quan Lan Island Festival",
     descriptionKey: "Traditional fishing community celebration with seafood and folk games",
     startMonth: 6,
@@ -3108,7 +3108,7 @@ export const fallbackFestivals = [
   
   // Sapa local festivals
   {
-    id: 81,
+    id: 1200,
     nameKey: "Sapa Love Market Festival",
     descriptionKey: "Traditional ethnic minority courtship festival in the mountains",
     startMonth: 9,
@@ -3131,7 +3131,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 82,
+    id: 1201,
     nameKey: "Fansipan Conqueror Festival",
     descriptionKey: "Mountain climbing and adventure sports celebration",
     startMonth: 10,
@@ -3154,7 +3154,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 203,
+    id: 1202,
     nameKey: "Perfume Pagoda Festival",
     descriptionKey: "Spring pilgrimage to sacred Buddhist sites in the mountains",
     startMonth: 2,
@@ -3177,7 +3177,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 203,
+    id: 1203,
     nameKey: "Kate Festival",
     descriptionKey: "Cham ethnic minority festival celebrating ancestors and deities",
     startMonth: 10,
@@ -3203,7 +3203,7 @@ export const fallbackFestivals = [
 
 export const fallbackTransportOptions = [
   {
-    id: 204,
+    id: 1204,
     nameKey: "Grab",
     descriptionKey: "Popular ride-hailing service in Vietnam",
     type: "rideshare",
