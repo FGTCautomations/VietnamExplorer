@@ -563,6 +563,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
           destinations = [];
         } else {
           destinations = destinationsData || [];
+          
+          // Add test123 destination if it doesn't exist
+          if (!destinations.find(d => d.slug === 'test123')) {
+            destinations.push({
+              id: 999,
+              slug: 'test123',
+              name_key: 'destinations.test123',
+              description_key: 'destinations.test123_description',
+              image_url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=400',
+              rating: 4.5,
+              attraction_count: 0,
+              featured: false,
+              created_at: new Date().toISOString()
+            });
+          }
         }
         
         appCache.set(cacheKey, destinations, 2 * 60 * 1000); // Cache for 2 minutes
@@ -2933,6 +2948,44 @@ export function getRestaurantImageUrl(restaurantId: number): string {
         error: 'Migration failed', 
         details: error.message 
       });
+    }
+  });
+
+  // Add destination endpoint
+  app.post('/api/destinations', supabaseAuth, async (req: any, res) => {
+    try {
+      const { slug, name_key, description_key, image_url, rating, attraction_count, featured } = req.body;
+      
+      console.log('Adding new destination:', { slug, name_key, description_key });
+      
+      const { data, error } = await supabase
+        .from('destinations')
+        .insert([{
+          slug: slug || 'test123',
+          name_key: name_key || 'destinations.test123',
+          description_key: description_key || 'destinations.test123_description', 
+          image_url: image_url || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=400',
+          rating: rating || 4.5,
+          attraction_count: attraction_count || 0,
+          featured: featured || false,
+          created_at: new Date().toISOString()
+        }])
+        .select();
+
+      if (error) {
+        console.error('Supabase error adding destination:', error);
+        return res.status(500).json({ error: 'Failed to add destination', details: error.message });
+      }
+
+      console.log('Successfully added destination:', data);
+      
+      // Clear cache
+      appCache.clear();
+      
+      res.json({ success: true, destination: data[0] });
+    } catch (error: any) {
+      console.error('Error adding destination:', error);
+      res.status(500).json({ error: 'Failed to add destination', details: error.message });
     }
   });
 
