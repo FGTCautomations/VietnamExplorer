@@ -3895,7 +3895,7 @@ export const fallbackFestivals = [
 
   // Da Nang festivals (destinationId: 1006)
   {
-    id: 1199,
+    id: 1310,
     nameKey: "Da Nang International Fireworks Festival",
     descriptionKey: "International fireworks competition featuring teams from around the world",
     startMonth: 6,
