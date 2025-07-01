@@ -137,8 +137,8 @@ export default function DestinationDetail() {
   // Filter festivals based on user's travel period
   const filteredFestivals = (festivals as any[]).filter((festival: any) => {
     if (!travelPeriod || !(travelPeriod as any)?.startDate) {
-      // If no travel period set, only show February festivals as default (since this is peak travel season)
-      return festival.startMonth === 2 || festival.endMonth === 2 || (festival.startMonth === 1 && festival.endMonth === 2);
+      // If no travel period set, show major festivals throughout the year (not just February)
+      return true; // Show all festivals when no travel period is set
     }
     
     const travelStartDate = new Date((travelPeriod as any).startDate);
