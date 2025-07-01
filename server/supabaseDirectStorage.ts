@@ -252,7 +252,7 @@ export class SupabaseDirectStorage implements IStorage {
 
   async deleteFestival(id: number): Promise<void> {
     const { error } = await supabase
-      .from('festivals')
+      .from('festival')
       .delete()
       .eq('id', id);
     if (error) throw error;

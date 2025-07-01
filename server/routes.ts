@@ -909,12 +909,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
         try {
           // Direct Supabase query for festivals
           console.log(`Querying festivals for destination_id: ${destinationId}`);
+          // First, let's get all festival data to see the structure
+          const { data: festivalData, error } = await supabase
+            .from('festival')
+            .select('*')
+            .limit(5);
+          
+          console.log('Festival table structure:', { data: festivalData, error });
+          
           let query = supabase
             .from('festival')
             .select('*');
           
-          if (destinationId) {
-            query = query.eq('destination_id', destinationId);
+          if (destinationId && festivalData && festivalData.length > 0) {
+            // Check if the first record has the column we need
+            const firstRecord = festivalData[0];
+            console.log('First festival record columns:', Object.keys(firstRecord));
+            
+            if ('destinationId' in firstRecord) {
+              query = query.eq('destinationId', destinationId);
+            } else if ('destination_id' in firstRecord) {
+              query = query.eq('destination_id', destinationId);
+            } else {
+              console.log('No destination column found, returning all festivals');
+            }
           }
           
           if (startMonth && endMonth) {
@@ -924,10 +942,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
             query = query.or(`and(start_month.lte.${endMonthNum},end_month.gte.${startMonthNum})`);
           }
           
-          const { data: festivalsData, error } = await query;
+          const { data: festivalsData, error: queryError } = await query;
           
-          if (error) {
-            console.error('Supabase festivals error:', error);
+          if (queryError) {
+            console.error('Supabase festivals error:', queryError);
             festivals = [];
           } else {
             festivals = festivalsData || [];
