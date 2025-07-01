@@ -4,6 +4,7 @@ import Stripe from "stripe";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { supabaseAdmin, isAuthenticated as supabaseAuth, requirePaidAccess } from "./supabaseAuth";
+import { directSupabaseTranslationService } from "./directSupabaseTranslations";
 import { 
   insertItineraryEntrySchema, 
   insertUserPhotoSchema,
@@ -1141,53 +1142,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.set('Pragma', 'no-cache');
       res.set('Expires', '0');
       
-      // Load translations directly from Supabase using the same client that created the table
-      let translationMap: Record<string, string> = {};
-      let loadedFromDatabase = false;
-      
+      // Use the working direct Supabase translation service
       try {
-        console.log(`Attempting to load ${language} translations from database using PostgreSQL connection...`);
+        const translationMap = await directSupabaseTranslationService.getTranslations(language);
         
-        // Use direct PostgreSQL connection to access the database where translations table exists
-        const { Pool } = await import('pg');
-        const directPool = new Pool({
-          connectionString: process.env.SUPABASE_DATABASE_URL || process.env.DATABASE_URL,
-          ssl: { rejectUnauthorized: false },
-          connectionTimeoutMillis: 10000,
-          idleTimeoutMillis: 30000
-        });
-        
-        try {
-          const result = await directPool.query('SELECT key, value FROM translations WHERE lang = $1', [language]);
-          
-          result.rows.forEach(row => {
-            translationMap[row.key] = row.value;
-          });
-          
-          if (result.rows.length > 0) {
-            loadedFromDatabase = true;
-            console.log(`✓ SUCCESS: Loaded ${Object.keys(translationMap).length} ${language} translations from database`);
-          } else {
-            console.log(`No translations found in database for language: ${language}`);
-          }
-          
-          await directPool.end();
-        } catch (dbError) {
-          console.error(`Direct database query failed for ${language} translations:`, dbError);
-          await directPool.end();
+        if (!translationMap || Object.keys(translationMap).length === 0) {
+          console.error(`No translations found for language: ${language}`);
+          return res.status(500).json({ error: `No translations available for ${language}` });
         }
-      } catch (connectionError) {
-        console.error(`Database connection error for ${language} translations:`, connectionError);
-        loadedFromDatabase = false;
+        
+        console.log(`✓ SUCCESS: Loaded ${Object.keys(translationMap).length} ${language} translations from Supabase service`);
+        res.json(translationMap);
+      } catch (error) {
+        console.error(`Error loading ${language} translations from Supabase service:`, error);
+        res.status(500).json({ error: `Failed to load ${language} translations` });
       }
-      
-      // Exclusively Supabase - no fallbacks allowed
-      if (!loadedFromDatabase || Object.keys(translationMap).length === 0) {
-        console.error(`Failed to load translations for language: ${language} from Supabase database`);
-        return res.status(500).json({ error: `Failed to load ${language} translations from Supabase database` });
-      }
-      
-      res.json(translationMap);
     } catch (error) {
       console.error(`Error fetching ${req.params.language} translations:`, error);
       res.status(500).json({ error: 'Failed to fetch translations' });
