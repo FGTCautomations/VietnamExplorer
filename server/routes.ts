@@ -726,11 +726,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!attractions) {
         try {
           // Direct Supabase query for attractions
+          console.log(`Querying attractions for destination_id: ${destinationId}`);
           const { data: attractionsData, error } = await supabase
             .from('attractions')
             .select('*')
             .eq('destination_id', destinationId)
             .order('id');
+          
+          console.log('Supabase attractions result:', { data: attractionsData, error });
           
           if (error) {
             console.error('Supabase attractions error:', error);
@@ -777,17 +780,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!restaurants) {
         try {
           // Direct Supabase query for restaurants
+          console.log(`Querying restaurants for destination_id: ${destinationId}`);
           const { data: restaurantsData, error } = await supabase
             .from('restaurants')
             .select('*')
-            .eq('destination_id', destinationId)
-            .order('rating', { ascending: false });
+            .limit(5);
+          
+          console.log('Supabase restaurants result:', { data: restaurantsData, error });
+          
+          // Filter by destination after getting data
+          let filteredRestaurants = [];
+          if (restaurantsData && Array.isArray(restaurantsData)) {
+            filteredRestaurants = restaurantsData.filter(r => r.destinationId === destinationId || r.destination_id === destinationId);
+          }
           
           if (error) {
             console.error('Supabase restaurants error:', error);
             restaurants = [];
           } else {
-            restaurants = restaurantsData || [];
+            restaurants = filteredRestaurants || [];
             console.log(`Loaded ${restaurants?.length || 0} restaurants from Supabase for destination ${destinationId}`);
             
             // Enhance restaurants with Google Maps images if they have photo references
