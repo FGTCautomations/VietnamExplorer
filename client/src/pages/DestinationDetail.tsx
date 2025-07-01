@@ -298,7 +298,7 @@ export default function DestinationDetail() {
               <option value="" disabled>{t('destination.view_all_attractions').replace('{count}', (attractions as any[]).length.toString())}</option>
               {(attractions as any[]).map((attraction: any) => (
                 <option key={attraction.id} value={attraction.id}>
-                  {translationService.translate(attraction.nameKey, attraction.nameKey)} - {attraction.price || t('common.free')}
+                  {attraction.nameKey || attraction.name_key || 'Attraction'} - {attraction.price || t('common.free')}
                 </option>
               ))}
             </select>
@@ -418,7 +418,7 @@ export default function DestinationDetail() {
                       }}
                     >
                       <div className="flex justify-between items-start mb-2">
-                        <h3 className="font-semibold text-gray-800">{restaurant.name_key}</h3>
+                        <h3 className="font-semibold text-gray-800">{restaurant.nameKey || restaurant.name_key || 'Restaurant'}</h3>
                         <div className="flex items-center ml-2">
                           {restaurant.rating && parseFloat(restaurant.rating) > 0 && (
                             <>

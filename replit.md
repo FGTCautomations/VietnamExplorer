@@ -111,6 +111,15 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- July 1, 2025: **COMPLETE GOOGLE MAPS INTEGRATION & TRANSLATION SUCCESS - Visual Location Context Added**
+  - Successfully added Google Maps static images to attraction detail pages with red markers and location context
+  - Added Google Maps static images to festival modals with purple markers and navigation buttons
+  - Removed Google Maps from restaurants per user preference - restaurants now display proper restaurant images only
+  - Fixed destination name translation display on attraction detail pages using t() function instead of raw field references
+  - All attraction and festival detail pages now show visual Google Maps context with proper coordinates
+  - Enhanced user experience with "Get Directions" buttons that open Google Maps for turn-by-turn navigation
+  - Attractions and festivals provide complete location visualization while restaurants focus on food imagery
+
 - July 1, 2025: **COMPLETE RESTAURANT & ATTRACTION TRANSLATION SUCCESS - All Content Names Display Properly**
   - Successfully fixed attraction translation display system throughout all frontend components
   - Fixed AttractionDetail and DestinationDetail components to use translation service with t() function
