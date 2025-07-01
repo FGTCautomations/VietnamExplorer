@@ -319,7 +319,7 @@ export default function DestinationDetail() {
                 <CardContent className="p-4">
                   <div className="flex justify-between items-start mb-2">
                     <h4 className="font-semibold text-darkText">
-                      {t(attraction.nameKey, attraction.nameKey)}
+                      {getAttractionName(attraction.name_key || attraction.nameKey || 'Attraction', t)}
                     </h4>
                     <div className="flex items-center">
                       <Star className="text-yellow-400 w-4 h-4 mr-1" />
@@ -327,7 +327,7 @@ export default function DestinationDetail() {
                     </div>
                   </div>
                   <p className="text-xs text-gray-600 mb-2">
-                    {t(attraction.descriptionKey, attraction.descriptionKey)}
+                    {t(attraction.description_key || attraction.descriptionKey || 'attraction.description', attraction.description_key || attraction.descriptionKey || 'Attraction description')}
                   </p>
                   <div className="flex items-center justify-between">
                     <Badge className="px-2 py-1 text-xs bg-blue-100 text-blue-700">
