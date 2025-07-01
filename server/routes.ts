@@ -908,8 +908,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!festivals) {
         try {
           // Direct Supabase query for festivals
+          console.log(`Querying festivals for destination_id: ${destinationId}`);
           let query = supabase
-            .from('festivals')
+            .from('festival')
             .select('*');
           
           if (destinationId) {

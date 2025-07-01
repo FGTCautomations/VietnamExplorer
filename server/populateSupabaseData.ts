@@ -295,7 +295,7 @@ async function populateSupabaseWithCoreData() {
     // Insert festivals
     console.log('🎉 Inserting festivals...');
     const { data: festData, error: festError } = await supabase
-      .from('festivals')
+      .from('festival')
       .upsert([
         {
           id: 1,

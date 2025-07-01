@@ -209,7 +209,7 @@ export class SupabaseDirectStorage implements IStorage {
   // Festivals
   async getFestivalsByDestination(destinationId: number): Promise<Festival[]> {
     const { data, error } = await supabase
-      .from('festivals')
+      .from('festival')
       .select('*')
       .eq('destination_id', destinationId);
     if (error) {
@@ -231,7 +231,7 @@ export class SupabaseDirectStorage implements IStorage {
 
   async createFestival(festival: InsertFestival): Promise<Festival> {
     const { data, error } = await supabase
-      .from('festivals')
+      .from('festival')
       .insert(festival)
       .select()
       .single();
@@ -241,7 +241,7 @@ export class SupabaseDirectStorage implements IStorage {
 
   async updateFestival(id: number, festival: Partial<InsertFestival>): Promise<Festival> {
     const { data, error } = await supabase
-      .from('festivals')
+      .from('festival')
       .update(festival)
       .eq('id', id)
       .select()

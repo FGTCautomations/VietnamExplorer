@@ -156,7 +156,7 @@ export const transportOptions = pgTable("transport_options", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
-export const festivals = pgTable("festivals", {
+export const festivals = pgTable("festival", {
   id: serial("id").primaryKey(),
   nameKey: varchar("name_key", { length: 200 }).notNull(),
   descriptionKey: text("description_key"),
