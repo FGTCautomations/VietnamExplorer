@@ -278,7 +278,7 @@ export const fallbackRestaurants = [
   // Ho Chi Minh City (ID: 1) - Google Top Rated Restaurants
   // LUXURY CATEGORY
   {
-    id: 1,
+    id: 200,
     nameKey: "Skye Bar & Restaurant",
     descriptionKey: "Rooftop fine dining with panoramic city views, international cuisine and premium cocktails",
     destinationId: 1,
@@ -301,7 +301,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 2,
+    id: 200,
     nameKey: "L'Usine Le Loi",
     descriptionKey: "Premium French-Vietnamese fusion restaurant with exceptional service and elegant atmosphere",
     destinationId: 1,
@@ -325,7 +325,7 @@ export const fallbackRestaurants = [
   },
   // MID-RANGE CATEGORY
   {
-    id: 3,
+    id: 200,
     nameKey: "Secret Garden Restaurant",
     descriptionKey: "Hidden rooftop garden restaurant serving authentic Vietnamese cuisine in tranquil setting",
     destinationId: 1,
@@ -348,7 +348,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 4,
+    id: 200,
     nameKey: "Propaganda Bistro",
     descriptionKey: "Trendy Vietnamese restaurant with modern twist on traditional dishes and vintage decor",
     destinationId: 1,
@@ -372,7 +372,7 @@ export const fallbackRestaurants = [
   },
   // BUDGET CATEGORY
   {
-    id: 5,
+    id: 200,
     nameKey: "Pho 2000",
     descriptionKey: "Famous pho restaurant visited by President Clinton, iconic District 1 location",
     destinationId: 1,
@@ -395,7 +395,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 6,
+    id: 200,
     nameKey: "Banh Mi Huynh Hoa",
     descriptionKey: "Legendary banh mi shop with massive sandwiches and fresh ingredients",
     destinationId: 1,
@@ -418,7 +418,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 7,
+    id: 200,
     nameKey: "Noir Dining in the Dark",
     descriptionKey: "Unique sensory dining experience where guests eat in complete darkness",
     destinationId: 1,
@@ -441,7 +441,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 8,
+    id: 200,
     nameKey: "Ben Thanh Street Food Market",
     descriptionKey: "Authentic street food experience with diverse Vietnamese dishes and local atmosphere",
     destinationId: 1,
@@ -464,7 +464,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 9,
+    id: 200,
     nameKey: "Cuc Gach Quan",
     descriptionKey: "Traditional Vietnamese home-style restaurant in heritage villa setting",
     destinationId: 1,
@@ -489,7 +489,7 @@ export const fallbackRestaurants = [
 
   // Hanoi restaurants (destinationId: 2) - Top 10 Google-rated
   {
-    id: 11,
+    id: 200,
     nameKey: "Bun Cha Huong Lien",
     descriptionKey: "Obama's favorite bun cha restaurant, authentic Hanoi street food experience",
     destinationId: 2,
@@ -512,7 +512,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 12,
+    id: 200,
     nameKey: "Green Tangerine",
     descriptionKey: "Fine French-Vietnamese fusion cuisine in beautifully restored colonial villa",
     destinationId: 2,
@@ -535,7 +535,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 13,
+    id: 200,
     nameKey: "Cha Ca Thang Long",
     descriptionKey: "Hanoi's most famous traditional fish restaurant serving legendary cha ca dish",
     destinationId: 2,
@@ -558,7 +558,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 14,
+    id: 200,
     nameKey: "Madame Hiên",
     descriptionKey: "Elegant Vietnamese restaurant serving refined traditional dishes in French colonial setting",
     destinationId: 2,
@@ -581,7 +581,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 15,
+    id: 200,
     nameKey: "KOTO Restaurant",
     descriptionKey: "Social enterprise restaurant training disadvantaged youth, excellent Vietnamese and international cuisine",
     destinationId: 2,
@@ -604,7 +604,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 16,
+    id: 200,
     nameKey: "Pho Gia Truyen",
     descriptionKey: "Legendary family-run pho shop serving traditional Hanoi-style beef noodle soup since 1930s",
     destinationId: 2,
@@ -884,7 +884,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 7,
+    id: 201,
     nameKey: "Green Tangerine",
     descriptionKey: "French colonial villa serving French-Vietnamese fusion",
     destinationId: 2,
@@ -906,7 +906,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 8,
+    id: 201,
     nameKey: "Pho Thin",
     descriptionKey: "Original home of stir-fried pho with decades of history",
     destinationId: 2,
@@ -930,7 +930,7 @@ export const fallbackRestaurants = [
 
   // Hoi An restaurants (destinationId: 3)
   {
-    id: 9,
+    id: 201,
     nameKey: "White Rose Restaurant",
     descriptionKey: "Famous for Hoi An's signature white rose dumplings",
     destinationId: 3,
@@ -952,7 +952,7 @@ export const fallbackRestaurants = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 10,
+    id: 200,
     nameKey: "Morning Glory",
     descriptionKey: "Street food elevated to restaurant quality in ancient town",
     destinationId: 3,
@@ -977,7 +977,7 @@ export const fallbackRestaurants = [
 
 export const fallbackAppImages = [
   {
-    id: 1,
+    id: 201,
     filename: "hero-vietnam.jpg",
     originalName: "hero-vietnam.jpg",
     url: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1200&q=80",
@@ -989,7 +989,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 2,
+    id: 201,
     filename: "destinations-hanoi.jpg",
     originalName: "hanoi.jpg", 
     url: "https://images.unsplash.com/photo-1509463382043-47c8b04fa8a9?auto=format&fit=crop&w=800&q=80",
@@ -1001,7 +1001,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2025-06-27')
   },
   {
-    id: 3,
+    id: 201,
     filename: "destinations-hochiminh.jpg",
     originalName: "hochiminh.jpg",
     url: "https://images.unsplash.com/photo-1583417267826-aebc4d1542e1?auto=format&fit=crop&w=800&q=80",
@@ -1013,7 +1013,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 4,
+    id: 201,
     filename: "destinations-hoian.jpg",
     originalName: "hoian.jpg",
     url: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=800&q=80",
@@ -1025,7 +1025,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 5,
+    id: 201,
     filename: "destinations-halongbay.jpg",
     originalName: "halongbay.jpg",
     url: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80",
@@ -1037,7 +1037,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 6,
+    id: 201,
     filename: "food-pho.jpg",
     originalName: "pho.jpg",
     url: "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80",
@@ -1049,7 +1049,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 7,
+    id: 202,
     filename: "food-banhmi.jpg",
     originalName: "banhmi.jpg",
     url: "https://images.unsplash.com/photo-1567126966532-0dc14d3b7ad3?auto=format&fit=crop&w=800&q=80",
@@ -1061,7 +1061,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 8,
+    id: 202,
     filename: "restaurants-street.jpg",
     originalName: "streetfood.jpg",
     url: "https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=800&q=80",
@@ -1073,7 +1073,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 9,
+    id: 202,
     filename: "festivals-tet.jpg",
     originalName: "tet.jpg",
     url: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
@@ -1085,7 +1085,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 10,
+    id: 201,
     filename: "festivals-lantern.jpg",
     originalName: "lantern.jpg", 
     url: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80",
@@ -1097,7 +1097,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 11,
+    id: 201,
     filename: "transport-motorbike.jpg", 
     originalName: "motorbike.jpg",
     url: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=80",
@@ -1109,7 +1109,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 12,
+    id: 201,
     filename: "transport-boat.jpg",
     originalName: "boat.jpg",
     url: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80",
@@ -1121,7 +1121,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 13,
+    id: 201,
     filename: "culture-temple.jpg",
     originalName: "temple.jpg",
     url: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=800&q=80",
@@ -1133,7 +1133,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 14,
+    id: 201,
     filename: "culture-market.jpg",
     originalName: "market.jpg",
     url: "https://images.unsplash.com/photo-1578769419571-8e85d4e52b18?auto=format&fit=crop&w=800&q=80",
@@ -1145,7 +1145,7 @@ export const fallbackAppImages = [
     updatedAt: new Date('2024-01-01')
   },
   {
-    id: 15,
+    id: 201,
     filename: "photos-album.jpg",
     originalName: "album.jpg",
     url: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
@@ -1162,7 +1162,7 @@ export const fallbackAppImages = [
 export const fallbackAttractions = [
   // Ho Chi Minh City attractions (destinationId: 1)
   {
-    id: 1,
+    id: 202,
     nameKey: "War Remnants Museum",
     descriptionKey: "Comprehensive museum documenting the Vietnam War with artifacts and exhibits",
     destinationId: 1,
@@ -1174,7 +1174,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 2,
+    id: 202,
     nameKey: "Ben Thanh Market",
     descriptionKey: "Historic market offering local goods, food, and souvenirs",
     destinationId: 1,
@@ -1186,7 +1186,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 3,
+    id: 202,
     nameKey: "Independence Palace",
     descriptionKey: "Historic palace showcasing Vietnam's political history",
     destinationId: 1,
@@ -1198,7 +1198,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 4,
+    id: 202,
     nameKey: "Cu Chi Tunnels",
     descriptionKey: "Underground tunnel network from the Vietnam War",
     destinationId: 1,
@@ -1210,7 +1210,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 5,
+    id: 202,
     nameKey: "Notre Dame Cathedral",
     descriptionKey: "French colonial cathedral in the heart of the city",
     destinationId: 1,
@@ -1222,7 +1222,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 6,
+    id: 202,
     nameKey: "Jade Emperor Pagoda",
     descriptionKey: "Atmospheric Taoist temple filled with statues and incense",
     destinationId: 1,
@@ -1264,7 +1264,7 @@ export const fallbackAttractions = [
   
   // Hanoi attractions (destinationId: 2)
   {
-    id: 7,
+    id: 203,
     nameKey: "Temple of Literature",
     descriptionKey: "Vietnam's first university and temple dedicated to Confucius",
     destinationId: 2,
@@ -1276,7 +1276,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 8,
+    id: 203,
     nameKey: "Old Quarter",
     descriptionKey: "Historic area with narrow streets and traditional Vietnamese architecture",
     destinationId: 2,
@@ -1288,7 +1288,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 9,
+    id: 203,
     nameKey: "Hoan Kiem Lake",
     descriptionKey: "Peaceful lake in the heart of Hanoi with historic legends",
     destinationId: 2,
@@ -1300,7 +1300,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 10,
+    id: 202,
     nameKey: "Ho Chi Minh Mausoleum",
     descriptionKey: "Final resting place of Vietnam's revolutionary leader",
     destinationId: 2,
@@ -1312,7 +1312,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 11,
+    id: 202,
     nameKey: "Vietnam Museum of Ethnology",
     descriptionKey: "Fascinating displays of Vietnam's 54 ethnic groups",
     destinationId: 2,
@@ -1324,7 +1324,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 12,
+    id: 202,
     nameKey: "One Pillar Pagoda",
     descriptionKey: "Iconic Buddhist temple built in 1049",
     destinationId: 2,
@@ -1422,7 +1422,7 @@ export const fallbackAttractions = [
 
   // Ha Long Bay attractions (destinationId: 3)
   {
-    id: 13,
+    id: 202,
     nameKey: "Ha Long Bay Cruise",
     descriptionKey: "UNESCO World Heritage site with limestone karsts and emerald waters",
     destinationId: 3,
@@ -1436,7 +1436,7 @@ export const fallbackAttractions = [
     historicalBackground: "Formed over 500 million years through geological processes. Name means 'descending dragon' from legend that dragons created islands to defend Vietnam. UNESCO site since 1994."
   },
   {
-    id: 14,
+    id: 202,
     nameKey: "Sung Sot Cave",
     descriptionKey: "Magnificent stalactite cave known as Surprise Cave, largest in Ha Long Bay",
     destinationId: 3,
@@ -1450,7 +1450,7 @@ export const fallbackAttractions = [
     historicalBackground: "Discovered by French explorers 1901. Three-chamber cave formed 2-5 million years ago. Contains ancient stalactites and stalagmites creating cathedral-like chambers."
   },
   {
-    id: 15,
+    id: 202,
     nameKey: "Ti Top Island",
     descriptionKey: "Sandy beach island with panoramic viewpoint of Ha Long Bay's limestone formations",
     destinationId: 3,
@@ -1464,7 +1464,7 @@ export const fallbackAttractions = [
     historicalBackground: "Renamed 1962 when Soviet cosmonaut Gherman Titov visited with Ho Chi Minh. Originally called Cat Nang Island, artificial beach created for tourism development."
   },
   {
-    id: 16,
+    id: 201,
     nameKey: "Dau Go Cave",
     descriptionKey: "Historical cave where General Tran Hung Dao stored wooden stakes to defeat Mongol fleet",
     destinationId: 3,
@@ -1478,7 +1478,7 @@ export const fallbackAttractions = [
     historicalBackground: "Named 'Wooden Stakes Cave' where General Tran Hung Dao stored pointed stakes for Bach Dang battle 1288. Stakes driven into riverbed destroyed Kublai Khan's fleet."
   },
   {
-    id: 17,
+    id: 200,
     nameKey: "Cat Ba Island",
     descriptionKey: "Largest island in Ha Long Bay with national park, pristine beaches, and biodiversity",
     destinationId: 3,
@@ -1522,7 +1522,7 @@ export const fallbackAttractions = [
 
   // Hoi An attractions (destinationId: 4)
   {
-    id: 18,
+    id: 200,
     nameKey: "Japanese Covered Bridge",
     descriptionKey: "Iconic 18th-century bridge and symbol of Hoi An's multicultural heritage",
     destinationId: 4,
@@ -1536,7 +1536,7 @@ export const fallbackAttractions = [
     historicalBackground: "Built 1593 by Japanese community to connect their quarter with Chinese district. Originally called Lai Vien Kieu (Come from Afar Bridge). Reflects unique period when Japanese merchants lived in Hoi An before Japan's isolation policy."
   },
   {
-    id: 19,
+    id: 200,
     nameKey: "Ancient Town Hoi An",
     descriptionKey: "UNESCO World Heritage old quarter with 15th-17th century architecture",
     destinationId: 4,
@@ -1550,7 +1550,7 @@ export const fallbackAttractions = [
     historicalBackground: "Established 15th century as major international commercial port. Controlled by various powers: Cham, Vietnamese, Chinese, Japanese. UNESCO World Heritage Site 1999, preserving 1,107 timber frame buildings and unique urban planning."
   },
   {
-    id: 20,
+    id: 200,
     nameKey: "An Bang Beach",
     descriptionKey: "Pristine white sand beach 5km from Hoi An Ancient Town",
     destinationId: 4,
@@ -1862,7 +1862,7 @@ export const fallbackAttractions = [
     historicalBackground: "Peninsula has been nature reserve since 1977. During American War, used as radar base. Home to 370 red-shanked douc langurs, world's most endangered primate species found only in Vietnam."
   },
   {
-    id: 14,
+    id: 203,
     nameKey: "Ancient Town",
     descriptionKey: "UNESCO World Heritage site with preserved architecture",
     destinationId: 4,
@@ -1874,7 +1874,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 15,
+    id: 203,
     nameKey: "An Bang Beach",
     descriptionKey: "Pristine beach just 5km from Hoi An Ancient Town",
     destinationId: 4,
@@ -1886,7 +1886,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 16,
+    id: 202,
     nameKey: "My Son Sanctuary",
     descriptionKey: "Ancient Cham temple complex near Hoi An",
     destinationId: 4,
@@ -1926,7 +1926,7 @@ export const fallbackAttractions = [
 
   // Ha Long Bay attractions (destinationId: 3)
   {
-    id: 17,
+    id: 201,
     nameKey: "Ha Long Bay Cruise",
     descriptionKey: "UNESCO World Heritage limestone karst landscape",
     destinationId: 3,
@@ -1938,7 +1938,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 18,
+    id: 201,
     nameKey: "Sung Sot Cave",
     descriptionKey: "Spectacular limestone cave with stunning formations",
     destinationId: 3,
@@ -1950,7 +1950,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 19,
+    id: 201,
     nameKey: "Ti Top Island",
     descriptionKey: "Small island with beautiful beach and panoramic viewpoint",
     destinationId: 3,
@@ -1962,7 +1962,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 20,
+    id: 201,
     nameKey: "Thien Cung Cave",
     descriptionKey: "Heavenly Palace Cave with colorful stalactites and stalagmites",
     destinationId: 3,
@@ -2800,7 +2800,7 @@ export const fallbackAttractions = [
 // Fallback festivals data
 export const fallbackFestivals = [
   {
-    id: 1,
+    id: 203,
     nameKey: "Tet Nguyen Dan",
     descriptionKey: "Vietnamese Lunar New Year - the most important celebration",
     startMonth: 1,
@@ -2824,7 +2824,7 @@ export const fallbackFestivals = [
   },
   // Hoi An local festivals
   {
-    id: 2,
+    id: 203,
     nameKey: "Hoi An Legendary Night",
     descriptionKey: "Monthly celebration recreating ancient trading port atmosphere",
     startMonth: 1,
@@ -2916,7 +2916,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 3,
+    id: 203,
     nameKey: "Mid-Autumn Children Festival",
     descriptionKey: "Traditional children festival with lanterns and moon cakes",
     startMonth: 9,
@@ -3035,7 +3035,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 4,
+    id: 203,
     nameKey: "Wandering Souls Day",
     descriptionKey: "Buddhist festival honoring deceased ancestors and hungry ghosts",
     startMonth: 8,
@@ -3154,7 +3154,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 5,
+    id: 203,
     nameKey: "Perfume Pagoda Festival",
     descriptionKey: "Spring pilgrimage to sacred Buddhist sites in the mountains",
     startMonth: 2,
@@ -3177,7 +3177,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 6,
+    id: 203,
     nameKey: "Kate Festival",
     descriptionKey: "Cham ethnic minority festival celebrating ancestors and deities",
     startMonth: 10,
@@ -3203,7 +3203,7 @@ export const fallbackFestivals = [
 
 export const fallbackTransportOptions = [
   {
-    id: 1,
+    id: 204,
     nameKey: "Grab",
     descriptionKey: "Popular ride-hailing service in Vietnam",
     type: "rideshare",
