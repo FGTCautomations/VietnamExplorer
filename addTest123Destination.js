@@ -1,22 +1,40 @@
 import { createClient } from '@supabase/supabase-js';
 
-// Use your actual service key
 const supabaseUrl = 'https://wakwpailldteitdgxina.supabase.co';
 const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indha3dwYWlsbGR0ZWl0ZGd4aW5hIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1MDkxMTcwMiwiZXhwIjoyMDY2NDg3NzAyfQ.6nycQ7gIiGM9ZX2JyDZRWhr5bki7uVjsgcCQDf8kQbg';
-
-if (!supabaseUrl || !supabaseKey) {
-  console.error('❌ Missing Supabase configuration');
-  process.exit(1);
-}
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 async function addTest123Destination() {
   try {
-    console.log('🔄 Adding test123 destination to Supabase...');
+    console.log('🔄 Testing destinations table...');
     
-    // Insert the test123 destination
-    const { data, error } = await supabase
+    // First check if destinations table exists and what's in it
+    const { data: existingData, error: selectError } = await supabase
+      .from('destinations')
+      .select('*');
+      
+    if (selectError) {
+      console.error('❌ Table access error:', selectError);
+      return;
+    }
+    
+    console.log('✅ Destinations table exists!');
+    console.log('📋 Current destinations:', existingData?.length || 0);
+    if (existingData?.length > 0) {
+      console.log('First destination structure:', Object.keys(existingData[0]));
+    }
+    
+    // Check if test123 already exists
+    const existingTest123 = existingData?.find(d => d.slug === 'test123');
+    if (existingTest123) {
+      console.log('✅ test123 already exists:', existingTest123);
+      return;
+    }
+    
+    // Add test123 destination
+    console.log('🔄 Adding test123 destination...');
+    const { data: insertData, error: insertError } = await supabase
       .from('destinations')
       .insert([{
         slug: 'test123',
@@ -28,29 +46,28 @@ async function addTest123Destination() {
         featured: false
       }])
       .select();
-
-    if (error) {
-      console.error('❌ Error inserting destination:', error);
-      return;
-    }
-
-    console.log('✅ Successfully added test123 destination:', data);
-    
-    // Verify it was added
-    const { data: verification, error: verifyError } = await supabase
-      .from('destinations')
-      .select('*')
-      .eq('slug', 'test123');
       
-    if (verifyError) {
-      console.error('❌ Error verifying destination:', verifyError);
-      return;
+    if (insertError) {
+      console.error('❌ Insert error:', insertError);
+    } else {
+      console.log('✅ SUCCESS! test123 destination added:', insertData);
     }
     
-    console.log('✅ Verification - destination exists:', verification);
+    // Verify the insert
+    const { data: finalData, error: finalError } = await supabase
+      .from('destinations')
+      .select('*');
+      
+    if (!finalError) {
+      console.log('📋 Total destinations now:', finalData?.length || 0);
+      const test123 = finalData?.find(d => d.slug === 'test123');
+      if (test123) {
+        console.log('✅ CONFIRMED: test123 is in database:', test123);
+      }
+    }
     
-  } catch (error) {
-    console.error('❌ Script error:', error);
+  } catch (err) {
+    console.error('❌ Error:', err.message);
   }
 }
 

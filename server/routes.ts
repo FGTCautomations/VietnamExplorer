@@ -560,29 +560,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         if (error) {
           console.error('Supabase destinations error:', error);
-          // Return fallback destinations instead of empty array
-          destinations = [{
-            id: 1,
-            nameKey: "Ho Chi Minh City",
-            descriptionKey: "Vietnam's largest city and economic hub, formerly known as Saigon",
-            slug: "ho-chi-minh-city",
-            imageUrl: "https://images.unsplash.com/photo-1583417267826-aebc4d1542e1?auto=format&fit=crop&w=800&q=80",
-            category: "city",
-            isFeatured: true,
-            attractionCount: 63,
-            bestTimeToVisit: "December to April",
-            averageTemperature: "27°C",
-            timeZone: "GMT+7",
-            currency: "VND",
-            language: "Vietnamese",
-            createdAt: "2024-01-01T00:00:00.000Z",
-            updatedAt: "2024-01-01T00:00:00.000Z"
-          }];
-        } else {
-          destinations = destinationsData || [];
-          console.log('✅ SUCCESS: Loaded', destinations.length, 'destinations from Supabase');
+          res.status(500).json({ error: "Failed to fetch destinations from Supabase database" });
+          return;
         }
         
+        destinations = destinationsData || [];
+        console.log('✅ SUCCESS: Loaded', destinations.length, 'destinations from Supabase');
         appCache.set(cacheKey, destinations, 2 * 60 * 1000); // Cache for 2 minutes
       }
       
@@ -590,6 +573,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching destinations from Supabase:", error);
       res.status(500).json({ error: "Failed to fetch destinations from Supabase database" });
+    }
+  });
+
+  // POST endpoint for creating new destinations
+  app.post('/api/destinations', async (req, res) => {
+    try {
+      const { slug, name_key, description_key, image_url, rating, attraction_count, featured } = req.body;
+      
+      // Insert destination into Supabase
+      const { data: newDestination, error } = await supabase
+        .from('destinations')
+        .insert([{
+          slug,
+          name_key,
+          description_key,
+          image_url,
+          rating: rating || 0,
+          attraction_count: attraction_count || 0,
+          featured: featured || false
+        }])
+        .select()
+        .single();
+        
+      if (error) {
+        console.error('Error creating destination:', error);
+        res.status(500).json({ error: "Failed to create destination" });
+        return;
+      }
+      
+      // Clear destinations cache
+      appCache.clear();
+      
+      console.log('✅ Created destination:', newDestination);
+      res.json(newDestination);
+      
+    } catch (error) {
+      console.error("Error creating destination:", error);
+      res.status(500).json({ error: "Failed to create destination" });
     }
   });
 

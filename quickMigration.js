@@ -1,132 +1,63 @@
-import { Pool } from 'pg';
+import { createClient } from '@supabase/supabase-js';
 
-// Source database (DATABASE_URL)
-const sourcePool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false }
-});
+const supabaseUrl = 'https://wakwpailldteitdgxina.supabase.co';
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indha3dwYWlsbGR0ZWl0ZGd4aW5hIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1MDkxMTcwMiwiZXhwIjoyMDY2NDg3NzAyfQ.6nycQ7gIiGM9ZX2JyDZRWhr5bki7uVjsgcCQDf8kQbg';
 
-// Destination database (Supabase)
-const supabasePool = new Pool({
-  connectionString: process.env.SUPABASE_DATABASE_URL || 'postgresql://postgres:m9hD^SCJ54$JdPNe@db.wakwpailldteitdgxina.supabase.co:5432/postgres',
-  ssl: { rejectUnauthorized: false }
-});
+const supabase = createClient(supabaseUrl, supabaseKey);
 
 async function quickMigration() {
   try {
-    console.log('🚀 Starting quick database migration...');
+    console.log('🔍 Checking translations table structure...');
     
-    // Get source client
-    const sourceClient = await sourcePool.connect();
-    const supabaseClient = await supabasePool.connect();
-    
-    // 1. Migrate users
-    console.log('📍 Migrating users...');
-    const users = await sourceClient.query('SELECT * FROM users');
-    console.log(`Found ${users.rows.length} users to migrate`);
-    
-    for (const user of users.rows) {
-      await supabaseClient.query(`
-        INSERT INTO users (id, email, "hasPaidAccess", "isAdmin", "loginCode", "loginCodeExpiry", "createdAt", "updatedAt")
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-        ON CONFLICT (id) DO UPDATE SET
-          email = EXCLUDED.email,
-          "hasPaidAccess" = EXCLUDED."hasPaidAccess",
-          "isAdmin" = EXCLUDED."isAdmin",
-          "loginCode" = EXCLUDED."loginCode",
-          "loginCodeExpiry" = EXCLUDED."loginCodeExpiry",
-          "updatedAt" = EXCLUDED."updatedAt"
-      `, [user.id, user.email, user.hasPaidAccess, user.isAdmin, user.loginCode, user.loginCodeExpiry, user.createdAt, user.updatedAt]);
+    // Get one translation to see the structure
+    const { data: sampleTranslation, error: sampleError } = await supabase
+      .from('translations')
+      .select('*')
+      .limit(1);
+      
+    if (sampleError) {
+      console.error('❌ Error getting sample translation:', sampleError);
+      return;
     }
     
-    // 2. Migrate saved items
-    console.log('📍 Migrating saved items...');
-    const savedItems = await sourceClient.query('SELECT * FROM saved_items');
-    console.log(`Found ${savedItems.rows.length} saved items to migrate`);
-    
-    for (const item of savedItems.rows) {
-      await supabaseClient.query(`
-        INSERT INTO saved_items (id, "userId", "itemType", "itemId", "itemName", "itemImage", "createdAt")
-        VALUES ($1, $2, $3, $4, $5, $6, $7)
-        ON CONFLICT (id) DO UPDATE SET
-          "userId" = EXCLUDED."userId",
-          "itemType" = EXCLUDED."itemType",
-          "itemId" = EXCLUDED."itemId",
-          "itemName" = EXCLUDED."itemName",
-          "itemImage" = EXCLUDED."itemImage",
-          "createdAt" = EXCLUDED."createdAt"
-      `, [item.id, item.userId, item.itemType, item.itemId, item.itemName, item.itemImage, item.createdAt]);
+    if (sampleTranslation?.length > 0) {
+      console.log('📋 Translation table columns:', Object.keys(sampleTranslation[0]));
+      console.log('📋 Sample translation:', sampleTranslation[0]);
     }
     
-    // 3. Migrate travel periods
-    console.log('📍 Migrating travel periods...');
-    const travelPeriods = await sourceClient.query('SELECT * FROM user_travel_periods');
-    console.log(`Found ${travelPeriods.rows.length} travel periods to migrate`);
+    // Add translations using the correct column structure
+    console.log('🔄 Adding test123 translations...');
     
-    for (const period of travelPeriods.rows) {
-      await supabaseClient.query(`
-        INSERT INTO user_travel_periods (id, "userId", "startDate", "endDate", "createdAt")
-        VALUES ($1, $2, $3, $4, $5)
-        ON CONFLICT (id) DO UPDATE SET
-          "userId" = EXCLUDED."userId",
-          "startDate" = EXCLUDED."startDate",
-          "endDate" = EXCLUDED."endDate",
-          "createdAt" = EXCLUDED."createdAt"
-      `, [period.id, period.userId, period.startDate, period.endDate, period.createdAt]);
+    // Use the correct column name (likely 'lang' instead of 'language')
+    const translations = [
+      { key: 'destinations.test123', lang: 'en', value: 'Test123' },
+      { key: 'destinations.test123_description', lang: 'en', value: 'A test destination for development purposes' },
+      { key: 'destinations.test123', lang: 'vi', value: 'Test123' },
+      { key: 'destinations.test123_description', lang: 'vi', value: 'Một điểm đến thử nghiệm cho mục đích phát triển' }
+    ];
+    
+    for (const translation of translations) {
+      const { data, error } = await supabase
+        .from('translations')
+        .insert(translation);
+        
+      if (error) {
+        console.log(`❌ Error adding ${translation.lang}:`, error.code, error.message);
+      } else {
+        console.log(`✅ Added ${translation.lang}: ${translation.key}`);
+      }
     }
     
-    // 4. Migrate itinerary entries
-    console.log('📍 Migrating itinerary entries...');
-    const itineraryEntries = await sourceClient.query('SELECT * FROM itinerary_entries');
-    console.log(`Found ${itineraryEntries.rows.length} itinerary entries to migrate`);
+    // Check final count
+    const { data: allTranslations } = await supabase
+      .from('translations')
+      .select('*')
+      .like('key', 'destinations.test123%');
+      
+    console.log('✅ Added translations:', allTranslations?.length || 0);
     
-    for (const entry of itineraryEntries.rows) {
-      await supabaseClient.query(`
-        INSERT INTO itinerary_entries (id, "userId", title, description, date, "createdAt")
-        VALUES ($1, $2, $3, $4, $5, $6)
-        ON CONFLICT (id) DO UPDATE SET
-          "userId" = EXCLUDED."userId",
-          title = EXCLUDED.title,
-          description = EXCLUDED.description,
-          date = EXCLUDED.date,
-          "createdAt" = EXCLUDED."createdAt"
-      `, [entry.id, entry.userId, entry.title, entry.description, entry.date, entry.createdAt]);
-    }
-    
-    // 5. Migrate user photos
-    console.log('📍 Migrating user photos...');
-    const userPhotos = await sourceClient.query('SELECT * FROM user_photos');
-    console.log(`Found ${userPhotos.rows.length} user photos to migrate`);
-    
-    for (const photo of userPhotos.rows) {
-      await supabaseClient.query(`
-        INSERT INTO user_photos (id, "userId", filename, "originalName", "mimeType", size, "uploadedAt")
-        VALUES ($1, $2, $3, $4, $5, $6, $7)
-        ON CONFLICT (id) DO UPDATE SET
-          "userId" = EXCLUDED."userId",
-          filename = EXCLUDED.filename,
-          "originalName" = EXCLUDED."originalName",
-          "mimeType" = EXCLUDED."mimeType",
-          size = EXCLUDED.size,
-          "uploadedAt" = EXCLUDED."uploadedAt"
-      `, [photo.id, photo.userId, photo.filename, photo.originalName, photo.mimeType, photo.size, photo.uploadedAt]);
-    }
-    
-    sourceClient.release();
-    supabaseClient.release();
-    
-    console.log('✅ Migration completed successfully!');
-    console.log(`✓ Migrated ${users.rows.length} users`);
-    console.log(`✓ Migrated ${savedItems.rows.length} saved items`);
-    console.log(`✓ Migrated ${travelPeriods.rows.length} travel periods`);
-    console.log(`✓ Migrated ${itineraryEntries.rows.length} itinerary entries`);
-    console.log(`✓ Migrated ${userPhotos.rows.length} user photos`);
-    
-  } catch (error) {
-    console.error('❌ Migration failed:', error);
-  } finally {
-    await sourcePool.end();
-    await supabasePool.end();
+  } catch (err) {
+    console.error('❌ Error:', err.message);
   }
 }
 
