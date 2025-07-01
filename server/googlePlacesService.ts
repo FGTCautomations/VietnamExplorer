@@ -262,7 +262,7 @@ class GooglePlacesService {
             googleUrl: googleData.url,
             isOpenNow: googleData.opening_hours?.open_now,
             businessStatus: googleData.business_status,
-            photos: googleData.photos ? [this.getPhotoUrl(googleData.photos[0].photo_reference, 800)] : [],
+            photos: googleData.photos ? googleData.photos.slice(0, 3).map(photo => this.getPhotoUrl(photo.photo_reference, 800)) : [],
             lastUpdated: new Date().toISOString(),
             ticketPricing: googleData.ticket_pricing
           },

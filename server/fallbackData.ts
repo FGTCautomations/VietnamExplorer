@@ -8,7 +8,7 @@ export const fallbackDestinations = [
     imageUrl: "https://images.unsplash.com/photo-1583417267826-aebc4d1542e1?auto=format&fit=crop&w=800&q=80",
     category: "city",
     isFeatured: true,
-    attractionCount: 8,
+    attractionCount: 63,
     bestTimeToVisit: "December to April",
     averageTemperature: "27°C",
     timeZone: "GMT+7",
@@ -76,7 +76,7 @@ export const fallbackDestinations = [
     imageUrl: "https://images.unsplash.com/photo-1583417267826-aebc4d1542e1?auto=format&fit=crop&w=800&q=80",
     category: "nature",
     isFeatured: true,
-    attractionCount: 7,
+    attractionCount: 18,
     bestTimeToVisit: "September to November",
     averageTemperature: "16°C",
     timeZone: "GMT+7",
@@ -2188,7 +2188,7 @@ export const fallbackAttractions = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 114,
+    id: 177,
     nameKey: "Royal Tombs",
     descriptionKey: "Elaborate tombs of Nguyen Dynasty emperors",
     destinationId: 7,
