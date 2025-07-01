@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Calendar, MapPin, Clock, ExternalLink, X } from "lucide-react";
+import { Calendar, MapPin, Clock, ExternalLink, X, Camera } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
 import SaveButton from "@/components/SaveButton";
@@ -191,37 +191,31 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
             </div>
           )}
 
-          {/* Google Maps Location */}
-          {festival.location && (
-            <div className="space-y-3">
-              <h4 className="font-semibold text-darkText flex items-center">
-                <MapPin className="w-4 h-4 mr-2" />
-                Location & Navigation
-              </h4>
-              <div className="w-full h-32 bg-gray-100 rounded-lg overflow-hidden">
+          {/* Festival Photos */}
+          <div className="space-y-3">
+            <h4 className="font-semibold text-darkText flex items-center">
+              <Camera className="w-4 h-4 mr-2" />
+              Festival Gallery
+            </h4>
+            <div className="w-full h-32 bg-gray-100 rounded-lg overflow-hidden">
+              <AdminImageWrapper 
+                imageId={festival.id + 400} 
+                imageUrl={getFestivalImageUrl(festival.id) || festival.imageUrl || "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80"}
+                category="festivals"
+                className="w-full h-full"
+              >
                 <img
-                  src={`https://maps.googleapis.com/maps/api/staticmap?center=${encodeURIComponent(
-                    festival.location
-                  )}&zoom=14&size=400x150&maptype=roadmap&markers=color:purple%7C${encodeURIComponent(
-                    festival.location
-                  )}&key=AIzaSyBj4lT8y3Vm3ZnNJQnEyz_yvM8xQ7uGQwY`}
-                  alt={`Map showing location of ${festival.name || festival.nameKey || 'festival'}`}
+                  src={getFestivalImageUrl(festival.id) || festival.imageUrl || "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80"}
+                  alt={`View of ${festival.nameKey || 'festival'} celebration`}
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
-                    target.src = `https://via.placeholder.com/400x150/e5e7eb/6b7280?text=Festival+Location+Map`;
+                    target.src = "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80";
                   }}
                 />
-              </div>
-              <Button
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white"
-                onClick={() => window.open(getGoogleMapsUrl(festival.location!), '_blank')}
-              >
-                <ExternalLink className="w-4 h-4 mr-2" />
-                View on Google Maps
-              </Button>
+              </AdminImageWrapper>
             </div>
-          )}
+          </div>
         </div>
       </DialogContent>
     </Dialog>
