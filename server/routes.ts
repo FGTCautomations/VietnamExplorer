@@ -650,13 +650,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let destination = appCache.get(cacheKey);
       if (!destination) {
         try {
-          destination = await storage.getDestinationBySlug(slug);
+          // Direct Supabase query for destination by slug
+          const { data: destinationData, error } = await supabase
+            .from('destinations')
+            .select('*')
+            .eq('slug', slug)
+            .single();
+          
+          if (error) {
+            console.error('Supabase destination error:', error);
+            return res.status(404).json({ message: "Destination not found" });
+          }
+          
+          destination = destinationData;
           if (destination) {
             appCache.set(cacheKey, destination, 5 * 60 * 1000); // Cache for 5 minutes
+            console.log(`Loaded destination from Supabase: ${destination.name_key}`);
           }
         } catch (dbError) {
-          console.log("Database unavailable for destination slug:", slug);
-          // No fallback data - return error as per Supabase-only implementation
+          console.log("Supabase unavailable for destination slug:", slug);
+          return res.status(404).json({ message: "Destination not found" });
         }
       }
       
@@ -667,7 +680,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(destination);
     } catch (error) {
       console.error("Error fetching destination:", error);
-      // No fallback data - return error as per Supabase-only implementation
       res.status(500).json({ message: "Database unavailable" });
     }
   });
