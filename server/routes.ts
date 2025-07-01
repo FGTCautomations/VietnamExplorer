@@ -506,6 +506,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Supabase data seeding endpoints (admin only)
+  app.post('/api/admin/seed-supabase', isAuthenticated, async (req, res) => {
+    try {
+      const { seedSupabaseData } = await import('./supabaseDataSeeder.js');
+      const success = await seedSupabaseData();
+      
+      if (success) {
+        // Clear cache to force refresh
+        appCache.clear();
+        res.json({ success: true, message: "Supabase database seeded successfully with comprehensive Vietnam travel data" });
+      } else {
+        res.status(500).json({ success: false, message: "Failed to seed Supabase database" });
+      }
+    } catch (error: any) {
+      console.error("Error seeding Supabase:", error);
+      res.status(500).json({ success: false, message: "Error during Supabase seeding", error: error.message });
+    }
+  });
+
+  app.post('/api/admin/clear-supabase', isAuthenticated, async (req, res) => {
+    try {
+      const { clearSupabaseData } = await import('./supabaseDataSeeder.js');
+      const success = await clearSupabaseData();
+      
+      if (success) {
+        appCache.clear();
+        res.json({ success: true, message: "Supabase database cleared successfully" });
+      } else {
+        res.status(500).json({ success: false, message: "Failed to clear Supabase database" });
+      }
+    } catch (error: any) {
+      console.error("Error clearing Supabase:", error);
+      res.status(500).json({ success: false, message: "Error during Supabase clearing", error: error.message });
+    }
+  });
+
   // Destinations routes with caching
   app.get('/api/destinations', async (req, res) => {
     try {
