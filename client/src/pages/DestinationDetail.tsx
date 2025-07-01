@@ -261,7 +261,7 @@ export default function DestinationDetail() {
                 <CardContent className="p-4">
                   <div className="flex justify-between items-start mb-2">
                     <h4 className="font-semibold text-darkText">
-                      {translateContent(attraction.nameKey || '', 'attractions')}
+                      {t(attraction.nameKey, attraction.nameKey)}
                     </h4>
                     <div className="flex items-center">
                       <Star className="text-yellow-400 w-4 h-4 mr-1" />
@@ -269,11 +269,11 @@ export default function DestinationDetail() {
                     </div>
                   </div>
                   <p className="text-xs text-gray-600 mb-2">
-                    {translateContent(attraction.descriptionKey || '', 'attractionDescriptions')}
+                    {t(attraction.descriptionKey, attraction.descriptionKey)}
                   </p>
                   <div className="flex items-center justify-between">
                     <Badge className="px-2 py-1 text-xs bg-blue-100 text-blue-700">
-                      {translateContent(attraction.category || '', 'categories')}
+                      {attraction.category}
                     </Badge>
                     {attraction.price && (
                       <span className="text-xs text-vietnamRed font-medium">{attraction.price}</span>
@@ -356,7 +356,7 @@ export default function DestinationDetail() {
                         />
                       </div>
                       <div className="flex justify-between items-start mb-2 pr-8">
-                        <h3 className="font-semibold text-gray-800">{festival.nameKey}</h3>
+                        <h3 className="font-semibold text-gray-800">{festival.name_key}</h3>
                         <Badge variant="secondary" className="ml-2">
                           {festival.category}
                         </Badge>
@@ -418,7 +418,7 @@ export default function DestinationDetail() {
                       }}
                     >
                       <div className="flex justify-between items-start mb-2">
-                        <h3 className="font-semibold text-gray-800">{restaurant.nameKey}</h3>
+                        <h3 className="font-semibold text-gray-800">{restaurant.name_key}</h3>
                         <div className="flex items-center ml-2">
                           {restaurant.rating && parseFloat(restaurant.rating) > 0 && (
                             <>
@@ -428,7 +428,7 @@ export default function DestinationDetail() {
                           )}
                         </div>
                       </div>
-                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{restaurant.descriptionKey}</p>
+                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{restaurant.description_key}</p>
                       <div className="flex items-center justify-between">
                         <div className="flex space-x-2">
                           <Badge variant="outline" className="text-xs">
