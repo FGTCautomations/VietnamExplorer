@@ -380,8 +380,8 @@ class SupabaseTranslationService {
         .eq('language', language);
       
       if (error) {
-        console.error(`Error fetching ${language} translations:`, error);
-        return this.getFallbackTranslations(language);
+        console.error(`Failed to fetch ${language} translations from Supabase:`, error);
+        throw new Error(`Supabase translations unavailable for language: ${language}`);
       }
       
       const translations: Record<string, string> = {};
@@ -394,8 +394,8 @@ class SupabaseTranslationService {
       
       return translations;
     } catch (error) {
-      console.error(`Error getting ${language} translations:`, error);
-      return this.getFallbackTranslations(language);
+      console.error(`Failed to get ${language} translations from Supabase:`, error);
+      throw new Error(`Supabase translations unavailable for language: ${language}`);
     }
   }
   

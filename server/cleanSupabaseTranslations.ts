@@ -355,8 +355,8 @@ export class CleanSupabaseTranslationService {
         .eq('language', language);
 
       if (error || !data || data.length === 0) {
-        console.log(`Using fallback translations for ${language}`);
-        return this.getFallbackTranslations(language);
+        console.error(`Failed to load translations for ${language} from Supabase:`, error);
+        throw new Error(`Supabase translations unavailable for language: ${language}`);
       }
 
       // Convert to object
@@ -370,8 +370,8 @@ export class CleanSupabaseTranslationService {
       
       return translations;
     } catch (error) {
-      console.error(`Error getting ${language} translations:`, error);
-      return this.getFallbackTranslations(language);
+      console.error(`Failed to get ${language} translations from Supabase:`, error);
+      throw new Error(`Supabase translations unavailable for language: ${language}`);
     }
   }
 
