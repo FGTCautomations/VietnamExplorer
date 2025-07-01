@@ -825,46 +825,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
           
           appCache.set(cacheKey, festivals, 3 * 60 * 1000);
         } catch (dbError) {
-          console.log("Database unavailable, using fallback festivals for destination:", destinationId);
-          const { fallbackFestivals } = await import('./fallbackData');
-          let destinationFestivals = fallbackFestivals.filter(f => f.destinationId === destinationId || f.destinationId === null);
-          
-          // Apply date filtering to fallback data if travel period provided
-          if (startMonth && endMonth && startDay && endDay) {
-            const userStartMonth = parseInt(startMonth as string);
-            const userEndMonth = parseInt(endMonth as string);
-            const userStartDay = parseInt(startDay as string);
-            const userEndDay = parseInt(endDay as string);
-            
-            destinationFestivals = destinationFestivals.filter(festival => {
-              // Check if festival overlaps with user's travel period
-              const festivalStartMonth = festival.startMonth;
-              const festivalEndMonth = festival.endMonth;
-              const festivalStartDay = festival.startDay;
-              const festivalEndDay = festival.endDay;
-              
-              // Convert to comparable dates (month * 100 + day for simple comparison)
-              const userStart = userStartMonth * 100 + userStartDay;
-              const userEnd = userEndMonth * 100 + userEndDay;
-              const festivalStart = festivalStartMonth * 100 + festivalStartDay;
-              const festivalEnd = festivalEndMonth * 100 + festivalEndDay;
-              
-              // Festival overlaps if: festival starts before user period ends AND festival ends after user period starts
-              return festivalStart <= userEnd && festivalEnd >= userStart;
-            });
-          }
-          
-          festivals = destinationFestivals;
-          appCache.set(cacheKey, festivals, 30 * 1000);
+          console.log("Database unavailable for festivals, destination:", destinationId);
+          festivals = [];
         }
       }
       
       res.json(festivals);
     } catch (error) {
       console.error("Error fetching festivals:", error);
-      const { fallbackFestivals } = await import('./fallbackData');
-      const destinationFestivals = fallbackFestivals.filter(f => f.destinationId === parseInt(req.params.id) || f.destinationId === null);
-      res.json(destinationFestivals);
+      res.status(500).json({ message: "Database unavailable" });
     }
   });
 
@@ -1121,18 +1090,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
           }
           appCache.set(cacheKey, restaurants, 2 * 60 * 1000);
         } catch (dbError) {
-          console.log("Database unavailable, using fallback restaurants");
-          restaurants = destinationId ? 
-            fallbackRestaurants.filter(r => r.destinationId === parseInt(destinationId as string)) : 
-            fallbackRestaurants;
-          appCache.set(cacheKey, restaurants, 30 * 1000);
+          console.log("Database unavailable for restaurants");
+          restaurants = [];
         }
       }
       
       res.json(restaurants);
     } catch (error) {
       console.error("Error fetching restaurants:", error);
-      res.json(fallbackRestaurants);
+      res.status(500).json({ message: "Database unavailable" });
     }
   });
 
@@ -1147,9 +1113,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           options = await storage.getTransportOptions();
           appCache.set(cacheKey, options, 5 * 60 * 1000); // Cache for 5 minutes
         } catch (dbError) {
-          console.log("Database unavailable, using fallback transport options");
-          options = fallbackTransportOptions;
-          appCache.set(cacheKey, options, 60 * 1000);
+          console.log("Database unavailable for transport options");
+          options = [];
         }
       }
       
