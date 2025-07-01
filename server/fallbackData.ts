@@ -1636,7 +1636,7 @@ export const fallbackAttractions = [
 
   // Sapa attractions (destinationId: 5)
   {
-    id: 22,
+    id: 178,
     nameKey: "Fansipan Mountain",
     descriptionKey: "Roof of Indochina at 3,147 meters with cable car and stunning views",
     destinationId: 5,
@@ -1650,7 +1650,7 @@ export const fallbackAttractions = [
     historicalBackground: "Highest peak in Vietnam, Laos, Cambodia. First climbed by French explorers 1905. Name means 'tottering giant rock' in local H'mong language. Cable car system opened 2016, making summit accessible to all visitors."
   },
   {
-    id: 23,
+    id: 180,
     nameKey: "Cat Cat Village",
     descriptionKey: "Traditional H'mong ethnic village with waterfall and handicraft demonstrations",
     destinationId: 5,
@@ -1664,7 +1664,7 @@ export const fallbackAttractions = [
     historicalBackground: "Established 19th century by Black H'mong people migrating from China. Maintains traditional stilt houses, terraced farming, and handicrafts including indigo dyeing and hemp weaving passed through generations."
   },
   {
-    id: 24,
+    id: 182,
     nameKey: "Muong Hoa Valley",
     descriptionKey: "Spectacular rice terraces carved into mountainsides over 700 years",
     destinationId: 5,
@@ -2002,7 +2002,7 @@ export const fallbackAttractions = [
 
   // Sapa attractions (destinationId: 5) - Clean set without duplicates
   {
-    id: 22,
+    id: 179,
     nameKey: "Fansipan Mountain",
     descriptionKey: "Roof of Indochina at 3,147 meters with cable car and stunning views",
     destinationId: 5,
@@ -2016,7 +2016,7 @@ export const fallbackAttractions = [
     historicalBackground: "Highest peak in Vietnam, Laos, Cambodia. First climbed by French explorers 1905. Name means 'tottering giant rock' in local H'mong language. Cable car system opened 2016, making summit accessible to all visitors."
   },
   {
-    id: 23,
+    id: 181,
     nameKey: "Cat Cat Village",
     descriptionKey: "Traditional H'mong ethnic village with waterfall and handicraft demonstrations",
     destinationId: 5,
@@ -2030,7 +2030,7 @@ export const fallbackAttractions = [
     historicalBackground: "Established 19th century by Black H'mong people migrating from China. Maintains traditional stilt houses, terraced farming, and handicrafts including indigo dyeing and hemp weaving passed through generations."
   },
   {
-    id: 24,
+    id: 183,
     nameKey: "Muong Hoa Valley",
     descriptionKey: "Spectacular rice terraces carved into mountainsides over 700 years",
     destinationId: 5,
