@@ -552,6 +552,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get('/api/destinations/attraction-counts', async (req, res) => {
+    try {
+      const cacheKey = 'attraction-counts';
+      let attractionCounts = appCache.get(cacheKey);
+      
+      if (!attractionCounts) {
+        try {
+          const destinations = await storage.getDestinations();
+          attractionCounts = {};
+          
+          for (const destination of destinations) {
+            const attractions = await storage.getAttractionsByDestination(destination.id);
+            attractionCounts[destination.id] = attractions.length;
+          }
+          
+          appCache.set(cacheKey, attractionCounts, 5 * 60 * 1000); // Cache for 5 minutes
+        } catch (dbError) {
+          console.log("Database unavailable, using fallback attraction counts");
+          attractionCounts = {};
+          for (const destination of fallbackDestinations) {
+            const attractions = fallbackAttractions.filter(a => a.destinationId === destination.id);
+            attractionCounts[destination.id] = attractions.length;
+          }
+          appCache.set(cacheKey, attractionCounts, 30 * 1000);
+        }
+      }
+      
+      res.json(attractionCounts);
+    } catch (error) {
+      console.error("Error fetching attraction counts:", error);
+      const fallbackCounts = {};
+      for (const destination of fallbackDestinations) {
+        const attractions = fallbackAttractions.filter(a => a.destinationId === destination.id);
+        fallbackCounts[destination.id] = attractions.length;
+      }
+      res.json(fallbackCounts);
+    }
+  });
+
   app.get('/api/destinations/:slug', async (req, res) => {
     try {
       const slug = req.params.slug;
@@ -621,6 +660,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         try {
           attractions = await storage.getAttractionsByDestination(destinationId);
           console.log(`Loaded ${attractions?.length || 0} attractions from database for destination ${destinationId}`);
+          
+          // Enhance attractions with Google Maps images
+          for (let i = 0; i < attractions.length && i < 5; i++) {
+            try {
+              const enhanced = await googlePlacesService.enhanceAttractionWithGoogleData(attractions[i]);
+              if (enhanced) {
+                attractions[i] = enhanced;
+              }
+            } catch (error) {
+              console.log(`Failed to enhance attraction ${attractions[i].name} with Google data:`, error.message);
+            }
+          }
+          
           appCache.set(cacheKey, attractions, 3 * 60 * 1000);
         } catch (dbError) {
           console.log("Database unavailable, using fallback attractions for destination:", destinationId);
@@ -648,6 +700,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!restaurants) {
         try {
           restaurants = await storage.getRestaurantsByDestination(destinationId);
+          
+          // Enhance restaurants with Google Maps images if they have photo references
+          for (let i = 0; i < restaurants.length && i < 10; i++) {
+            const restaurant = restaurants[i];
+            if (restaurant.photos && restaurant.photos.length > 0) {
+              // Use existing Google Photos API URL directly
+              restaurant.imageUrl = restaurant.photos[0];
+            } else if (restaurant.googlePlaceId) {
+              // Try to get Google photo URL if we have place ID
+              try {
+                const details = await googlePlacesService.getPlaceDetails(restaurant.googlePlaceId);
+                if (details && details.photos && details.photos.length > 0) {
+                  restaurant.imageUrl = googlePlacesService.getPhotoUrl(details.photos[0].photo_reference, 800);
+                }
+              } catch (error) {
+                console.log(`Failed to get Google photo for restaurant ${restaurant.name}:`, error.message);
+              }
+            }
+          }
+          
           // Sort by Google rating (descending) and limit to top 10
           restaurants = (restaurants as any[])
             .sort((a: any, b: any) => parseFloat(b.rating || '0') - parseFloat(a.rating || '0'))
@@ -743,6 +815,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
             // Return all festivals for destination if no date range specified
             festivals = await storage.getFestivalsByDestination(destinationId);
           }
+          
+          // Enhance festivals with uploaded Supabase images 
+          for (let i = 0; i < festivals.length; i++) {
+            const festival = festivals[i];
+            // Check if we have uploaded image for this festival in Supabase
+            const festivalImageKey = `festival-${festival.id}`;
+            const uploadedImageUrl = getHardcodedImageUrl(festivalImageKey);
+            if (uploadedImageUrl) {
+              festival.imageUrl = uploadedImageUrl;
+            } else if (!festival.imageUrl) {
+              // Fallback to generic festival images if no specific image
+              const fallbackImages = [
+                'https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400',
+                'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400'
+              ];
+              festival.imageUrl = fallbackImages[i % fallbackImages.length];
+            }
+          }
+          
           appCache.set(cacheKey, festivals, 3 * 60 * 1000);
         } catch (dbError) {
           console.log("Database unavailable, using fallback festivals for destination:", destinationId);
