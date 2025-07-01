@@ -356,12 +356,12 @@ export default function DestinationDetail() {
                         />
                       </div>
                       <div className="flex justify-between items-start mb-2 pr-8">
-                        <h3 className="font-semibold text-gray-800">{festival.name_key}</h3>
+                        <h3 className="font-semibold text-gray-800">{festival.name_key || festival.nameKey || 'Festival'}</h3>
                         <Badge variant="secondary" className="ml-2">
                           {festival.category}
                         </Badge>
                       </div>
-                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{festival.description_key}</p>
+                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{festival.description_key || festival.descriptionKey || 'Festival description'}</p>
                       <div className="flex items-center justify-between">
                         <div className="flex items-center text-sm text-gray-500">
                           <Calendar className="w-4 h-4 mr-1" />
@@ -428,7 +428,7 @@ export default function DestinationDetail() {
                           )}
                         </div>
                       </div>
-                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{restaurant.description_key}</p>
+                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{restaurant.description_key || restaurant.descriptionKey || 'Restaurant description'}</p>
                       <div className="flex items-center justify-between">
                         <div className="flex space-x-2">
                           <Badge variant="outline" className="text-xs">

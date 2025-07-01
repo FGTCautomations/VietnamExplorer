@@ -1055,7 +1055,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const cacheKey = `festivals-dest-${destinationId}-${startMonth || 'all'}-${endMonth || 'all'}`;
       
       let festivals = appCache.get(cacheKey);
-      if (!festivals) {
+      if (!festivals || req.query.bypass_cache) {
         try {
           // Direct Supabase query for festivals
           console.log(`Querying festivals for destination_id: ${destinationId}`);

@@ -144,7 +144,7 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
           </div>
 
           {/* Description */}
-          <p className="text-sm text-muted-foreground">{restaurant.descriptionKey}</p>
+          <p className="text-sm text-muted-foreground">{restaurant.descriptionKey || restaurant.description_key || 'Restaurant description'}</p>
 
           {/* Price Range */}
           {restaurant.priceRange && (
