@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Star, MapPin, Clock, Phone, ExternalLink, X, Wifi, Car, Globe, Users, Timer, Utensils } from "lucide-react";
+import { Star, MapPin, Clock, Phone, ExternalLink, X, Wifi, Car, Globe, Users, Timer, Utensils, Camera } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
 import SaveButton from "@/components/SaveButton";
@@ -238,40 +238,30 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
             </div>
           )}
 
-          {/* Google Maps Location */}
-          {restaurant.address && (
-            <div className="space-y-3">
-              <h4 className="font-semibold text-gray-700 flex items-center">
-                <MapPin className="w-4 h-4 mr-2" />
-                Location & Navigation
-              </h4>
-              <div className="w-full h-32 bg-gray-100 rounded-lg overflow-hidden">
+          {/* Restaurant Image Gallery */}
+          <div className="space-y-3">
+            <h4 className="font-semibold text-gray-700 flex items-center">
+              <Camera className="w-4 h-4 mr-2" />
+              Restaurant Photos
+            </h4>
+            <div className="w-full h-48 bg-gray-100 rounded-lg overflow-hidden">
+              <AdminImageWrapper 
+                imageId={restaurant.id + 2000} 
+                category="restaurants"
+                className="w-full h-full"
+              >
                 <img
-                  src={`https://maps.googleapis.com/maps/api/staticmap?center=${encodeURIComponent(
-                    restaurant.address
-                  )}&zoom=15&size=400x150&maptype=roadmap&markers=color:red%7C${encodeURIComponent(
-                    restaurant.address
-                  )}&key=AIzaSyBj4lT8y3Vm3ZnNJQnEyz_yvM8xQ7uGQwY`}
-                  alt={`Map showing location of ${restaurant.nameKey || restaurant.name_key || 'restaurant'}`}
+                  src={restaurant.imageUrl || "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"}
+                  alt={`Interior view of ${restaurant.nameKey || restaurant.name_key || 'restaurant'}`}
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
-                    target.src = `https://via.placeholder.com/400x150/e5e7eb/6b7280?text=Restaurant+Location+Map`;
+                    target.src = "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80";
                   }}
                 />
-              </div>
-              <Button
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white"
-                onClick={() => {
-                  const mapsUrl = getGoogleMapsUrl(restaurant);
-                  if (mapsUrl) window.open(mapsUrl, '_blank');
-                }}
-              >
-                <ExternalLink className="w-4 h-4 mr-2" />
-                Get Directions
-              </Button>
+              </AdminImageWrapper>
             </div>
-          )}
+          </div>
 
           {/* Restaurant Details - Only show if any details exist */}
           {(restaurant.ambiance || restaurant.dietaryOptions || restaurant.averageMealDuration) && (
