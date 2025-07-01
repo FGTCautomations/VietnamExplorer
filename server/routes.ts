@@ -650,12 +650,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let destination = appCache.get(cacheKey);
       if (!destination) {
         try {
-          // Direct Supabase query for destination by slug
+          // Direct Supabase query for destination by slug  
+          console.log(`Searching for destination with slug: ${slug}`);
           const { data: destinationData, error } = await supabase
             .from('Destinations')
             .select('*')
             .eq('slug', slug)
             .single();
+          
+          console.log('Supabase query result:', { data: destinationData, error });
           
           if (error) {
             console.error('Supabase destination error:', error);
