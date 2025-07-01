@@ -702,29 +702,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let destination = appCache.get(cacheKey);
       if (!destination) {
         try {
-          console.log(`Searching for destination with slug: ${slug} in cached destinations`);
+          console.log(`🔍 Searching for destination with slug: ${slug} directly in Supabase`);
           
-          // Get destinations from cache (use exact same cache key as list endpoint)
-          const allDestinationsCacheKey = 'destinations';
-          let allDestinations = appCache.get(allDestinationsCacheKey);
+          // Query Supabase directly for this destination
+          const { data: destinationData, error } = await supabase
+            .from('destinations')
+            .select('*')
+            .eq('slug', slug)
+            .single();
           
-          if (allDestinations && Array.isArray(allDestinations)) {
-            console.log(`Found ${allDestinations.length} cached destinations`);
-            // Find destination by slug in cached data
-            destination = allDestinations.find((dest: any) => dest.slug === slug);
-            
-            if (destination) {
-              console.log(`Found destination from cached data: ${destination.name_key || destination.nameKey}`);
-              appCache.set(cacheKey, destination, 5 * 60 * 1000); // Cache for 5 minutes
-            } else {
-              console.log(`Destination with slug '${slug}' not found in ${allDestinations.length} cached destinations`);
-              const slugs = allDestinations.map((d: any) => d.slug).slice(0, 5);
-              console.log(`Available slugs: ${slugs.join(', ')}`);
-            }
+          if (error) {
+            console.log(`❌ Supabase error for destination ${slug}:`, error);
+            return res.status(404).json({ message: "Destination not found" });
+          }
+          
+          if (destinationData) {
+            destination = destinationData;
+            console.log(`✅ Found destination from Supabase: ${destination.name_key}`);
+            appCache.set(cacheKey, destination, 5 * 60 * 1000); // Cache for 5 minutes
           } else {
-            console.log('No cached destinations found - this is unexpected since list endpoint works');
-            // Clear any old cache and let list endpoint handle the loading
-            appCache.clear();
+            console.log(`❌ Destination with slug '${slug}' not found in Supabase`);
+            return res.status(404).json({ message: "Destination not found" });
           }
         } catch (dbError) {
           console.log("Error searching for destination slug:", slug, dbError);
