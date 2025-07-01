@@ -1,15 +1,6 @@
 {
   "3e9131a2-740e-40c7-8730-8e2269ab210c": [
     {
-      "id": 1751344076251,
-      "userId": "3e9131a2-740e-40c7-8730-8e2269ab210c",
-      "createdAt": "2025-07-01T04:27:56.251Z",
-      "itemType": "destination",
-      "itemId": 1003,
-      "itemName": "Hạ Long Bay",
-      "itemImage": "https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//Ha%20long%20bay%20stock.jpg"
-    },
-    {
       "id": 1751280075186,
       "userId": "3e9131a2-740e-40c7-8730-8e2269ab210c",
       "createdAt": "2025-06-30T10:41:15.186Z",
