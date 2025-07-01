@@ -11,12 +11,13 @@ import { useTranslation } from "@/lib/translationSystem";
 
 interface Restaurant {
   id: number;
-  nameKey: string;
-  descriptionKey: string;
+  name_key: string;
+  description_key: string;
+  destination_id: number;
   category: string;
-  priceRange?: string;
+  price_range?: string;
   rating?: string;
-  imageUrl?: string;
+  image_url?: string;
   address?: string;
   phone?: string;
   openingHours?: string;
@@ -83,14 +84,14 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
           </div>
           <div className="flex items-center justify-between">
             <DialogTitle className="text-lg font-bold text-leo-dark pr-8">
-              {restaurant.nameKey || restaurant.name_key || 'Restaurant'}
+              {restaurant.name_key || 'Restaurant'}
             </DialogTitle>
             <div className="flex items-center space-x-2">
               <SaveButton
                 itemType="restaurant"
                 itemId={restaurant.id}
-                itemName={restaurant.nameKey}
-                itemImage={getRestaurantImageUrl(restaurant.id) || restaurant.imageUrl}
+                itemName={restaurant.name_key}
+                itemImage={getRestaurantImageUrl(restaurant.id) || restaurant.image_url}
                 size="sm"
               />
               <Button
@@ -110,16 +111,16 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
 
         <div className="space-y-4">
           {/* Restaurant Image */}
-          {restaurant.imageUrl && (
+          {restaurant.image_url && (
             <div className="w-full h-48 overflow-hidden rounded-lg">
               <AdminImageWrapper
                 imageId={restaurant.id + 500} // Offset to avoid conflicts
-                imageUrl={getRestaurantImageUrl(restaurant.id) || restaurant.imageUrl}
+                imageUrl={getRestaurantImageUrl(restaurant.id) || restaurant.image_url}
                 category="restaurants"
               >
                 <img
-                  src={getRestaurantImageUrl(restaurant.id) || restaurant.imageUrl}
-                  alt={restaurant.nameKey}
+                  src={getRestaurantImageUrl(restaurant.id) || restaurant.image_url}
+                  alt={restaurant.name_key}
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
@@ -144,14 +145,14 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
           </div>
 
           {/* Description */}
-          <p className="text-sm text-muted-foreground">{restaurant.descriptionKey || restaurant.description_key || 'Restaurant description'}</p>
+          <p className="text-sm text-muted-foreground">{restaurant.description_key || 'Restaurant description'}</p>
 
           {/* Price Range */}
-          {restaurant.priceRange && (
+          {restaurant.price_range && (
             <div className="bg-leo-green/10 border border-leo-green/20 rounded-lg p-3">
               <div className="flex items-center">
                 <span className="text-leo-green text-lg mr-2">💰</span>
-                <span className="text-sm font-medium text-leo-green">{restaurant.priceRange}</span>
+                <span className="text-sm font-medium text-leo-green">{restaurant.price_range}</span>
               </div>
             </div>
           )}
@@ -247,13 +248,13 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
             <div className="w-full h-48 bg-gray-100 rounded-lg overflow-hidden">
               <AdminImageWrapper 
                 imageId={restaurant.id + 2000} 
-                imageUrl={restaurant.imageUrl || "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"}
+                imageUrl={restaurant.image_url || "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"}
                 category="restaurants"
                 className="w-full h-full"
               >
                 <img
-                  src={restaurant.imageUrl || "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"}
-                  alt={`Interior view of ${restaurant.nameKey || restaurant.name_key || 'restaurant'}`}
+                  src={restaurant.image_url || "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"}
+                  alt={`Interior view of ${restaurant.name_key || 'restaurant'}`}
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
