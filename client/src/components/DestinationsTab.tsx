@@ -214,7 +214,7 @@ export default function DestinationsTab() {
                         {destination.isFeatured === false ? t('destinations.explore_badge') : t('destinations.featured_badge')}
                       </Badge>
                     </div>
-                    <span className="text-xs text-gray-500">{destination.attractionCount || destination.attraction_count} {t('common.attractions')}</span>
+                    <span className="text-xs text-gray-500">{attractionCounts?.[destination.id] || destination.attractionCount || destination.attraction_count || 0} {t('common.attractions')}</span>
                   </div>
                 </CardContent>
               </Card>
@@ -275,7 +275,7 @@ export default function DestinationsTab() {
                           {t('destinations.featured_badge')}
                         </Badge>
                       </div>
-                      <span className="text-xs text-gray-500">{destination.attractionCount || destination.attraction_count} {t('common.attractions')}</span>
+                      <span className="text-xs text-gray-500">{attractionCounts?.[destination.id] || destination.attractionCount || destination.attraction_count || 0} {t('common.attractions')}</span>
                     </div>
                   </CardContent>
                 </Card>
