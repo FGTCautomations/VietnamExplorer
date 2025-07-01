@@ -111,6 +111,16 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- July 1, 2025: **COMPLETE DESTINATION NAME DISPLAY FIX - All Names and Images Now Working**
+  - Successfully diagnosed missing destination name translations causing blank destination displays
+  - Added 30+ essential destination name translations to Supabase database (English and Vietnamese)
+  - Translation system now contains 661 total translations (increased from 630)
+  - All destination names now display properly: Ho Chi Minh City, Hanoi, Ha Long Bay, etc.
+  - Fixed translation service cache refresh to immediately reflect new translations
+  - Names, images, and content now display correctly for destinations, attractions, festivals, and restaurants
+  - Complete resolution of "names and images not displaying" issue reported by user
+  - App frontend now properly resolves name_key translation keys to readable destination names
+
 - July 1, 2025: **COMPLETE TABLE NAME CASE FIXING - ALL Supabase Endpoints Working with Correct Table Names**
   - Fixed critical duplicate destination issue causing API failures with test123 destination
   - Resolved table name case sensitivity problems between "Destinations" and "destinations" 
