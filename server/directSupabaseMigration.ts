@@ -2,7 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 
 // Supabase client configuration
 const supabaseUrl = 'https://wakwpailldteitdgxina.supabase.co';
-const supabaseServiceKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indha3dwYWlsbGR0ZWl0ZGd4aW5hIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTcxOTU2MDYxNSwiZXhwIjoyMDM1MTM2NjE1fQ.vgfQrG1Q3kDXz-ggxhCZPp0L9nMUC3zC71MnAfqyStI';
+const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indha3dwYWlsbGR0ZWl0ZGd4aW5hIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTcxOTU2MDYxNSwiZXhwIjoyMDM1MTM2NjE1fQ.vgfQrG1Q3kDXz-ggxhCZPp0L9nMUC3zC71MnAfqyStI';
 
 const supabase = createClient(supabaseUrl, supabaseServiceKey, {
   auth: {
