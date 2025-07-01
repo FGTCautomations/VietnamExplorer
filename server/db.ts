@@ -2,13 +2,14 @@ import { Pool } from 'pg';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import * as schema from "@shared/schema";
 
-// Fresh Supabase connection with exact format
-const projectRef = 'wakwpailldteitdgxina';
-const password = 'm9hD^SCJ54$JdPNe';
-const freshConnectionString = `postgresql://postgres:${password}@db.${projectRef}.supabase.co:5432/postgres`;
+// Use the working SUPABASE_DATABASE_URL environment variable
+const freshConnectionString = process.env.SUPABASE_DATABASE_URL;
 
-console.log('🆕 Building completely fresh Supabase connection...');
-console.log(`📍 Project: ${projectRef}`);
+if (!freshConnectionString) {
+  throw new Error('SUPABASE_DATABASE_URL environment variable is required');
+}
+
+console.log('🆕 Using working SUPABASE_DATABASE_URL connection...');
 
 // Create optimized connection pool for Supabase
 export const pool = new Pool({
