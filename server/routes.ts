@@ -773,34 +773,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let restaurants = appCache.get(cacheKey);
       if (!restaurants) {
         try {
-          restaurants = await storage.getRestaurantsByDestination(destinationId);
+          // Direct Supabase query for restaurants
+          const { data: restaurantsData, error } = await supabase
+            .from('restaurants')
+            .select('*')
+            .eq('destination_id', destinationId)
+            .order('rating', { ascending: false });
           
-          // Enhance restaurants with Google Maps images if they have photo references
-          for (let i = 0; i < restaurants.length && i < 10; i++) {
-            const restaurant = restaurants[i];
-            if (restaurant.photos && restaurant.photos.length > 0) {
-              // Use existing Google Photos API URL directly
-              restaurant.imageUrl = restaurant.photos[0];
-            } else if (restaurant.googlePlaceId) {
-              // Try to get Google photo URL if we have place ID
-              try {
-                const details = await googlePlacesService.getPlaceDetails(restaurant.googlePlaceId);
-                if (details && details.photos && details.photos.length > 0) {
-                  restaurant.imageUrl = googlePlacesService.getPhotoUrl(details.photos[0].photo_reference, 800);
+          if (error) {
+            console.error('Supabase restaurants error:', error);
+            restaurants = [];
+          } else {
+            restaurants = restaurantsData || [];
+            console.log(`Loaded ${restaurants?.length || 0} restaurants from Supabase for destination ${destinationId}`);
+            
+            // Enhance restaurants with Google Maps images if they have photo references
+            for (let i = 0; i < restaurants.length && i < 10; i++) {
+              const restaurant = restaurants[i];
+              if (restaurant.photos && restaurant.photos.length > 0) {
+                restaurant.imageUrl = restaurant.photos[0];
+              } else if (restaurant.google_place_id) {
+                try {
+                  const details = await googlePlacesService.getPlaceDetails(restaurant.google_place_id);
+                  if (details && details.photos && details.photos.length > 0) {
+                    restaurant.imageUrl = googlePlacesService.getPhotoUrl(details.photos[0].photo_reference, 800);
+                  }
+                } catch (error) {
+                  console.log(`Failed to get Google photo for restaurant ${restaurant.name_key}:`, error?.message);
                 }
-              } catch (error) {
-                console.log(`Failed to get Google photo for restaurant ${restaurant.name}:`, error.message);
               }
             }
           }
           
-          // Sort by Google rating (descending) and limit to top 10
-          restaurants = (restaurants as any[])
-            .sort((a: any, b: any) => parseFloat(b.rating || '0') - parseFloat(a.rating || '0'))
-            .slice(0, 10);
           appCache.set(cacheKey, restaurants, 3 * 60 * 1000);
         } catch (dbError) {
-          console.log("Database unavailable for restaurants, destination:", destinationId);
+          console.log("Supabase unavailable for restaurants, destination:", destinationId);
           restaurants = [];
         }
       }
@@ -821,13 +828,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let attraction = appCache.get(cacheKey);
       if (!attraction) {
         try {
-          attraction = await storage.getAttractionById(attractionId);
+          // Direct Supabase query for attraction by ID
+          const { data: attractionData, error } = await supabase
+            .from('attractions')
+            .select('*')
+            .eq('id', attractionId)
+            .single();
+          
+          if (error) {
+            console.error('Supabase attraction error:', error);
+            return res.status(404).json({ message: "Attraction not found" });
+          }
+          
+          attraction = attractionData;
           if (attraction) {
             appCache.set(cacheKey, attraction, 5 * 60 * 1000);
+            console.log(`Loaded attraction from Supabase: ${attraction.name_key}`);
           }
         } catch (dbError) {
-          console.log("Database unavailable for attraction ID:", attractionId);
-          // No fallback data - return error as per Supabase-only implementation
+          console.log("Supabase unavailable for attraction ID:", attractionId);
+          return res.status(404).json({ message: "Attraction not found" });
         }
       }
       
@@ -854,7 +874,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const enhancedAttraction = googleData && (googleData as any).googlePlaces ? {
         ...attraction,
         googlePlaces: (googleData as any).googlePlaces,
-        imageUrl: (googleData as any).imageUrl || attraction.imageUrl // Use Google photo as primary image
+        imageUrl: (googleData as any).imageUrl || attraction.image_url // Use Google photo as primary image
       } : attraction;
       
       res.json(enhancedAttraction);
