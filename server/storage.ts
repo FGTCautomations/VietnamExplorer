@@ -204,6 +204,10 @@ export class DatabaseStorage implements IStorage {
       const filtered = fallbackAttractions.filter(attraction => attraction.destinationId === destinationId);
       console.log(`Found ${filtered.length} attractions in fallback data for destination ${destinationId}`);
       console.log(`Total fallback attractions: ${fallbackAttractions.length}`);
+      console.log(`Sample IDs found: ${filtered.slice(0, 5).map(a => a.id).join(', ')}`);
+      if (filtered.length < 15) {
+        console.log(`All attraction IDs for destination ${destinationId}: ${filtered.map(a => a.id).join(', ')}`);
+      }
       return filtered;
     }
   }
