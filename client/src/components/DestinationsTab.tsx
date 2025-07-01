@@ -201,13 +201,13 @@ export default function DestinationsTab() {
                 </div>
                 <CardContent className="p-4">
                   <div className="flex items-center justify-between mb-2">
-                    <h4 className="font-semibold text-darkText">{translateContent('destination.name', destination.nameKey, language) || destination.name || destination.nameKey}</h4>
+                    <h4 className="font-semibold text-darkText">{destination.name || destination.nameKey}</h4>
                     <div className="flex items-center">
                       <Star className="text-yellow-400 w-4 h-4 mr-1" />
                       <span className="text-xs font-medium">{destination.rating}</span>
                     </div>
                   </div>
-                  <p className="text-xs text-gray-600 mb-3">{translateContent('destination.description', destination.descriptionKey, language) || destination.description || destination.descriptionKey}</p>
+                  <p className="text-xs text-gray-600 mb-3">{destination.description || destination.descriptionKey}</p>
                   <div className="flex items-center justify-between">
                     <div className="flex space-x-1">
                       <Badge className="px-2 py-1 text-xs bg-blue-100 text-blue-700">
@@ -262,13 +262,13 @@ export default function DestinationsTab() {
                   </div>
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between mb-2">
-                      <h4 className="font-semibold text-darkText">{destination.nameKey}</h4>
+                      <h4 className="font-semibold text-darkText">{destination.name || destination.nameKey}</h4>
                       <div className="flex items-center">
                         <Star className="text-yellow-400 w-4 h-4 mr-1" />
                         <span className="text-xs font-medium">{destination.rating}</span>
                       </div>
                     </div>
-                    <p className="text-xs text-gray-600 mb-3">{destination.descriptionKey}</p>
+                    <p className="text-xs text-gray-600 mb-3">{destination.description || destination.descriptionKey}</p>
                     <div className="flex items-center justify-between">
                       <div className="flex space-x-1">
                         <Badge className="px-2 py-1 text-xs bg-blue-100 text-blue-700">

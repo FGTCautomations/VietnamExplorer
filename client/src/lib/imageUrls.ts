@@ -46,14 +46,11 @@ export const HARDCODED_IMAGE_URLS: Record<string, string> = {
   'transport-boat': 'https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400',
   'transport-bus': 'https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400',
   
-  // Festival images
-  'festival-405': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//ChatGPT%20Image%2027%20mei%202025,%2016_48_41.png'
-,
-  'destination-7': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//hue%203.jpg'
-,
+  // Festival images (continued)
+  'festival-405': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//ChatGPT%20Image%2027%20mei%202025,%2016_48_41.png',
+  
+  // Additional destination images (avoiding duplicates)
   'destination-9': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//Can%20tho.jpg'
-,
-  'destination-13': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//bien%20hoa.jpg'
 };
 
 // Helper function to get hardcoded image URL by key
