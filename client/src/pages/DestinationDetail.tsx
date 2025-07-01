@@ -502,7 +502,6 @@ export default function DestinationDetail() {
       />
       
       </div> {/* Close px-4 py-4 content div */}
-      </div> {/* Close main container div */}
       
       <TabNavigation 
         activeTab="destinations" 
