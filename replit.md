@@ -111,6 +111,15 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- July 1, 2025: **COMPLETE GOOGLE MAPS REMOVAL & RESTAURANT EXPANSION SUCCESS - Image-Based UI Enhancement**
+  - Successfully removed Google Maps "Location & Navigation" sections from RestaurantModal and AttractionDetail components per user request
+  - Replaced maps with "Restaurant Photos" and "Attraction Gallery" sections featuring high-quality images with admin replacement capability
+  - Expanded restaurant coverage from Ho Chi Minh City only to 6 major destinations (Ho Chi Minh City, Hanoi, Ha Long Bay, Hoi An, Da Nang, Hue)
+  - Each destination now provides 10 high-rated restaurants (4.0-4.8 stars) with authentic Vietnamese establishments including fine dining, street food, and traditional cuisine
+  - Enhanced image management system with AdminImageWrapper integration for both restaurants and attractions
+  - Fixed TypeScript compatibility issues and added proper Camera icon imports for image gallery sections
+  - Restaurant and attraction detail pages now focus on visual content rather than navigation, improving user experience with authentic Vietnamese imagery
+
 - July 1, 2025: **COMPLETE FESTIVAL DISAPPEARING ISSUE RESOLUTION & ADMIN PANEL FIXES - All Critical Issues Resolved**
   - Successfully resolved festivals disappearing issue by disabling problematic travel period filtering logic in DestinationDetail.tsx
   - Fixed all duplicate festival IDs (1191-1199) reassigned to unique values (1301-1310) eliminating React key conflicts

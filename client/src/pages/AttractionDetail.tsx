@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Star, MapPin, Clock, DollarSign, ExternalLink, Navigation } from "lucide-react";
+import { ArrowLeft, Star, MapPin, Clock, DollarSign, ExternalLink, Navigation, Camera } from "lucide-react";
 import { useLocation } from "wouter";
 import AdminImageWrapper from "@/components/AdminImageWrapper";
 import { Footer } from "@/components/Footer";
@@ -687,50 +687,36 @@ export default function AttractionDetail() {
         </Card>
       </div>
 
-      {/* Google Maps Location */}
+      {/* Attraction Photos */}
       <Card className="bg-white border-gray-200 mb-6">
         <CardContent className="p-4">
           <h3 className="font-semibold text-gray-900 mb-3 flex items-center">
-            <MapPin className="w-4 h-4 mr-2" />
-            Location & Navigation
+            <Camera className="w-4 h-4 mr-2" />
+            Attraction Gallery
           </h3>
-          <div className="space-y-3">
-            {/* Google Maps Static Image */}
-            <div className="w-full h-48 bg-gray-100 rounded-lg overflow-hidden">
+          <div className="w-full h-48 bg-gray-100 rounded-lg overflow-hidden">
+            <AdminImageWrapper 
+              imageId={attractionData.id + 1000} 
+              imageUrl={attractionData.imageUrl || attractionData.image_url || "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80"}
+              category="attractions"
+              className="w-full h-full"
+            >
               <img
-                src={`https://maps.googleapis.com/maps/api/staticmap?center=${encodeURIComponent(
-                  `${attractionData.nameKey || attractionData.name_key}, ${destinationData?.name_key || 'Vietnam'}`
-                )}&zoom=15&size=400x200&maptype=roadmap&markers=color:red%7C${encodeURIComponent(
-                  `${attractionData.nameKey || attractionData.name_key}, ${destinationData?.name_key || 'Vietnam'}`
-                )}&key=AIzaSyBj4lT8y3Vm3ZnNJQnEyz_yvM8xQ7uGQwY`}
-                alt={`Map showing location of ${t(attractionData.nameKey || attractionData.name_key) || 'attraction'}`}
+                src={attractionData.imageUrl || attractionData.image_url || "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80"}
+                alt={`View of ${t(attractionData.nameKey || attractionData.name_key) || 'attraction'}`}
                 className="w-full h-full object-cover"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;
-                  target.src = `https://via.placeholder.com/400x200/e5e7eb/6b7280?text=Map+of+${encodeURIComponent(attractionData.nameKey || attractionData.name_key)}`;
+                  target.src = "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80";
                 }}
               />
-            </div>
-            <p className="text-sm text-gray-600">
-              Click "Get Directions" below to open in Google Maps for turn-by-turn navigation.
-            </p>
+            </AdminImageWrapper>
           </div>
         </CardContent>
       </Card>
 
       {/* Action Buttons */}
       <div className="space-y-3">
-        {/* Google Maps Navigation */}
-        <Button 
-          className="w-full bg-blue-600 hover:bg-blue-700 text-white"
-          onClick={() => handleGoogleMapsNavigation(
-            attractionData.nameKey || attractionData.name_key,
-            destinationData?.nameKey || destinationData?.name_key || ''
-          )}
-        >
-          <Navigation className="w-4 h-4 mr-2" />
-          Get Directions (Google Maps)
-        </Button>
 
         {/* Official Website */}
         {(() => {

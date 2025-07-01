@@ -247,6 +247,7 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
             <div className="w-full h-48 bg-gray-100 rounded-lg overflow-hidden">
               <AdminImageWrapper 
                 imageId={restaurant.id + 2000} 
+                imageUrl={restaurant.imageUrl || "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"}
                 category="restaurants"
                 className="w-full h-full"
               >
