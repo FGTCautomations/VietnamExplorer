@@ -3214,5 +3214,79 @@ export const fallbackTransportOptions = [
     estimatedCost: "50,000-200,000 VND",
     createdAt: new Date('2024-01-01'),
     updatedAt: new Date('2024-01-01')
+  },
+
+  // Missing Da Nang attractions for destinationId: 1006
+  {
+    id: 3001,
+    nameKey: "Dragon Bridge",
+    descriptionKey: "Iconic fire-breathing dragon bridge spanning Han River",
+    destinationId: 1006,
+    category: "Bridge",
+    rating: "4.4",
+    imageUrl: "https://images.unsplash.com/photo-1578769419571-8e85d4e52b18?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 3002,
+    nameKey: "Marble Mountains",
+    descriptionKey: "Five marble hills with Buddhist temples, caves, and panoramic views",
+    destinationId: 1006,
+    category: "Mountain",
+    rating: "4.6",
+    imageUrl: "https://images.unsplash.com/photo-1578769419571-8e85d4e52b18?auto=format&fit=crop&w=800&q=80",
+    price: "40,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 3003,
+    nameKey: "My Khe Beach",
+    descriptionKey: "Pristine white sand beach rated among world's most beautiful by Forbes",
+    destinationId: 1006,
+    category: "Beach",
+    rating: "4.5",
+    imageUrl: "https://images.unsplash.com/photo-1578769419571-8e85d4e52b18?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 3004,
+    nameKey: "Ba Na Hills",
+    descriptionKey: "French colonial hill station with Golden Bridge and fantasy theme park",
+    destinationId: 1006,
+    category: "Theme Park",
+    rating: "4.3",
+    imageUrl: "https://images.unsplash.com/photo-1578769419571-8e85d4e52b18?auto=format&fit=crop&w=800&q=80",
+    price: "750,000 VND",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 3005,
+    nameKey: "Lady Buddha Statue",
+    descriptionKey: "67-meter tall statue of Guanyin Buddha overlooking Da Nang Bay",
+    destinationId: 1006,
+    category: "Religious Site",
+    rating: "4.7",
+    imageUrl: "https://images.unsplash.com/photo-1578769419571-8e85d4e52b18?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
+  },
+  {
+    id: 3006,
+    nameKey: "Han Market",
+    descriptionKey: "Iconic circular market building serving Da Nang for over 30 years",
+    destinationId: 1006,
+    category: "Market",
+    rating: "4.2",
+    imageUrl: "https://images.unsplash.com/photo-1578769419571-8e85d4e52b18?auto=format&fit=crop&w=800&q=80",
+    price: "Free",
+    websiteUrl: null,
+    createdAt: new Date('2024-01-01')
   }
 ];
