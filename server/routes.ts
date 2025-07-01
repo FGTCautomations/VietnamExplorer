@@ -852,14 +852,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
           
           const filteredRestaurants = destinationId === 1 ? restaurantFallbackData : [];
           
-          if (error) {
-            console.error('Supabase restaurants error:', error);
-            restaurants = [];
-          } else {
-            restaurants = filteredRestaurants || [];
-            console.log(`Loaded ${restaurants?.length || 0} restaurants from Supabase for destination ${destinationId}`);
+          restaurants = filteredRestaurants || [];
+          console.log(`Loaded ${restaurants?.length || 0} restaurants from fallback data for destination ${destinationId}`);
             
-            // Enhance restaurants with Google Maps images if they have photo references
+          // Enhance restaurants with Google Maps images if they have photo references
             for (let i = 0; i < restaurants.length && i < 10; i++) {
               const restaurant = restaurants[i];
               if (restaurant.photos && restaurant.photos.length > 0) {
