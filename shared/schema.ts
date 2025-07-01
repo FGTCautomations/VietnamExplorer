@@ -55,7 +55,7 @@ export const translations = pgTable("translations", {
   index("idx_translations_language").on(table.language)
 ]);
 
-export const destinations = pgTable("destinations", {
+export const destinations = pgTable("Destinations", {
   id: serial("id").primaryKey(),
   slug: varchar("slug", { length: 100 }).notNull().unique(),
   nameKey: varchar("name_key", { length: 200 }).notNull(),
@@ -67,7 +67,7 @@ export const destinations = pgTable("destinations", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
-export const attractions = pgTable("attractions", {
+export const attractions = pgTable("Attractions", {
   id: serial("id").primaryKey(),
   destinationId: integer("destination_id").references(() => destinations.id),
   nameKey: varchar("name_key", { length: 200 }).notNull(),
@@ -121,7 +121,7 @@ export const pdfFiles = pgTable("pdf_files", {
   uploadDate: timestamp("upload_date").defaultNow(),
 });
 
-export const restaurants = pgTable("restaurants", {
+export const restaurants = pgTable("Restaurants", {
   id: serial("id").primaryKey(),
   destinationId: integer("destination_id").references(() => destinations.id),
   nameKey: varchar("name_key", { length: 200 }).notNull(),
