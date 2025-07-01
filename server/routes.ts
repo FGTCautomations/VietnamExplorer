@@ -28,6 +28,7 @@ import { persistentSavedItemsCache } from "./savedItemsCache";
 import { fallbackDestinations, fallbackRestaurants, fallbackAppImages, fallbackTransportOptions, fallbackAttractions, fallbackFestivals } from "./fallbackData";
 import { googlePlacesService } from "./googlePlacesService";
 import { seedContentData } from "./seedData";
+import { HARDCODED_IMAGE_URLS } from "../client/src/lib/imageUrls";
 import { properSupabaseTranslationService } from "./properSupabaseTranslations";
 import { robustTranslationLoader } from "./robustTranslationLoader";
 import { completeTranslations } from "./completeTranslations";
@@ -819,11 +820,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
           // Enhance festivals with uploaded Supabase images 
           for (let i = 0; i < festivals.length; i++) {
             const festival = festivals[i];
-            // Check if we have uploaded image for this festival in Supabase
+            // Check if we have uploaded image for this festival in hardcoded URLs
             const festivalImageKey = `festival-${festival.id}`;
-            const uploadedImageUrl = getHardcodedImageUrl(festivalImageKey);
-            if (uploadedImageUrl) {
-              festival.imageUrl = uploadedImageUrl;
+            if (HARDCODED_IMAGE_URLS[festivalImageKey]) {
+              festival.imageUrl = HARDCODED_IMAGE_URLS[festivalImageKey];
             } else if (!festival.imageUrl) {
               // Fallback to generic festival images if no specific image
               const fallbackImages = [
