@@ -563,21 +563,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
           destinations = [];
         } else {
           destinations = destinationsData || [];
-          
-          // Add test123 destination if it doesn't exist
-          if (!destinations.find(d => d.slug === 'test123')) {
-            destinations.push({
-              id: 999,
-              slug: 'test123',
-              name_key: 'destinations.test123',
-              description_key: 'destinations.test123_description',
-              image_url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=400',
-              rating: 4.5,
-              attraction_count: 0,
-              featured: false,
-              created_at: new Date().toISOString()
-            });
-          }
         }
         
         appCache.set(cacheKey, destinations, 2 * 60 * 1000); // Cache for 2 minutes

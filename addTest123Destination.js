@@ -1,8 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 
-// Direct configuration for your Supabase project
+// Use your actual service key
 const supabaseUrl = 'https://wakwpailldteitdgxina.supabase.co';
-const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indha3dwYWlsbGR0ZWl0ZGd4aW5hIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTcxOTU1MzY5OSwiZXhwIjoyMDM1MTI5Njk5fQ.Y1J9yEHddNz6mZgY_f1OgBxJIaqNT6lw08AQ19D0DKU';
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indha3dwYWlsbGR0ZWl0ZGd4aW5hIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1MDkxMTcwMiwiZXhwIjoyMDY2NDg3NzAyfQ.6nycQ7gIiGM9ZX2JyDZRWhr5bki7uVjsgcCQDf8kQbg';
 
 if (!supabaseUrl || !supabaseKey) {
   console.error('❌ Missing Supabase configuration');
