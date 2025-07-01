@@ -871,7 +871,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 }
               }
             }
-          }
           
           appCache.set(cacheKey, restaurants, 3 * 60 * 1000);
         } catch (dbError) {
