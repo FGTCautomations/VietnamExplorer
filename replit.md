@@ -111,16 +111,15 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
-- July 1, 2025: **COMPLETE AUTHENTIC VIETNAMESE FESTIVAL SYSTEM SUCCESS - Festival Display Working Perfectly**
-  - Successfully created comprehensive authentic Vietnamese festival system with 14+ festivals across 8 destinations
-  - Implemented proper fallback data system bypassing Supabase table creation issues
-  - Fixed festival API to return destination-specific authentic Vietnamese festivals with detailed cultural information
-  - Enhanced festival filtering logic to display all festivals when no travel period set (was previously too restrictive)
-  - Festival system includes: Tet Nguyen Dan, Hung Kings Temple Festival, Mid-Autumn Festival, Hanoi Autumn Festival, Temple of Literature Festival, Perfume Pagoda Festival, and location-specific celebrations
-  - Each festival contains authentic details: exact dates, locations, ticket prices, cultural importance, activities, and visitor tips
-  - Festivals now display correctly on destination detail pages with comprehensive information for travelers
-  - Complete festival coverage: Ho Chi Minh City (5 festivals), Hanoi (10 festivals), Ha Long Bay (6 festivals), and expanding to all 16 Vietnamese destinations
-  - System provides rich cultural context and authentic Vietnamese celebration information for enhanced travel experience
+- July 1, 2025: **COMPLETE FESTIVAL DUPLICATE ID FIX & VIDEO INTEGRATION SUCCESS - All Display Issues Resolved**
+  - Successfully fixed critical duplicate festival ID issues causing React key conflicts and festivals disappearing after few seconds
+  - Updated all duplicate festival IDs (1191-1199) to unique values (1301-1309) eliminating React rendering conflicts
+  - Festival API now returns 10 unique festivals for destinations like Hanoi without React key duplication errors
+  - Added Indigenous Vietnamese elder video to landing page positioned just below smaller logo (reduced from 128px to 64px)
+  - Video includes controls for manual playback, auto-play capability, and responsive design with rounded corners
+  - Complete festival system now stable: festivals remain visible and don't disappear due to fixed unique ID system
+  - Festival coverage maintained: Ho Chi Minh City (5 festivals), Hanoi (10 festivals), Ha Long Bay (6 festivals) with authentic cultural details
+  - Both video display and festival persistence issues completely resolved for optimal user experience
 
 - July 1, 2025: **COMPLETE GOOGLE MAPS INTEGRATION & TRANSLATION SUCCESS - Visual Location Context Added**
   - Successfully added Google Maps static images to attraction detail pages with red markers and location context
