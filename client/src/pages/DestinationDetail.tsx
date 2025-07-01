@@ -26,6 +26,30 @@ const getMonthName = (month: number): string => {
   return months[month - 1] || '';
 };
 
+// Fallback destination descriptions
+const getDestinationDescription = (slug: string): string => {
+  const descriptions: Record<string, string> = {
+    'ho-chi-minh-city': "Vietnam's largest city and economic hub, formerly known as Saigon",
+    'hanoi': "Vietnam's capital city with rich history and traditional Vietnamese culture",
+    'ha-long-bay': 'UNESCO World Heritage site famous for emerald waters and thousands of limestone karsts',
+    'hoi-an': 'UNESCO World Heritage ancient trading port with well-preserved architecture and lantern-lit streets',
+    'sapa': 'Mountain town famous for terraced rice fields, ethnic minorities, and Fansipan peak',
+    'da-nang': 'Coastal city with beautiful beaches, Dragon Bridge, and gateway to central Vietnam',
+    'hue': 'Former imperial capital with UNESCO World Heritage citadel and royal tombs',
+    'can-tho': 'Mekong Delta hub famous for floating markets and river life',
+    'da-lat': 'Highland city with cool climate, flower gardens, and French colonial architecture',
+    'nha-trang': 'Coastal resort city famous for pristine beaches, diving, and vibrant nightlife',
+    'mui-ne': 'Beach town famous for sand dunes, kitesurfing, and stunning sunrise views',
+    'vung-tau': 'Coastal city near Ho Chi Minh City, popular for weekend getaways and seafood',
+    'bien-hoa': 'Industrial city near Ho Chi Minh City with historical sites and local culture',
+    'ninh-binh': 'Ancient capital known as "Halong Bay on land" with stunning limestone karsts and rivers',
+    'cat-ba': 'Largest island in Halong Bay, famous for national park and pristine beaches',
+    'phu-quoc': 'Tropical island paradise famous for beaches, pepper farms, and fish sauce production'
+  };
+  
+  return descriptions[slug] || '';
+};
+
 export default function DestinationDetail() {
   const [, params] = useRoute("/destinations/:slug");
   const [, setLocation] = useLocation();
@@ -223,7 +247,9 @@ export default function DestinationDetail() {
           </div>
         </div>
         <p className="text-gray-600 mb-4">
-          {translateContent((destination as any)?.description || (destination as any)?.descriptionKey || '', 'descriptions')}
+          {t(`destinations.${(destination as any)?.slug}_description`) !== `destinations.${(destination as any)?.slug}_description` 
+            ? t(`destinations.${(destination as any)?.slug}_description`)
+            : getDestinationDescription((destination as any)?.slug) || (destination as any)?.description || (destination as any)?.descriptionKey || 'Destination description'}
         </p>
         <div className="flex items-center text-sm text-gray-500">
           <MapPin className="w-4 h-4 mr-1" />
