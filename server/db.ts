@@ -2,26 +2,24 @@ import { Pool } from 'pg';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import * as schema from "@shared/schema";
 
-// Use Supabase database for translations and main data, with Neon fallback
+// Use ONLY Supabase database - no fallbacks allowed
 const supabaseUrl = process.env.SUPABASE_DATABASE_URL;
-const neonUrl = process.env.DATABASE_URL;
-const databaseUrl = supabaseUrl || neonUrl;
 
-if (!databaseUrl) {
+if (!supabaseUrl) {
   throw new Error(
-    "Either SUPABASE_DATABASE_URL or DATABASE_URL must be set.",
+    "SUPABASE_DATABASE_URL must be set. No fallback databases allowed.",
   );
 }
 
-console.log('Connecting to database...');
-console.log('Using database:', supabaseUrl ? 'Supabase' : 'Neon (fallback)');
+console.log('Connecting to Supabase database exclusively...');
+console.log('Using database: Supabase ONLY (no fallbacks)');
 
 export const pool = new Pool({ 
-  connectionString: databaseUrl,
+  connectionString: supabaseUrl,
   max: 20,
   min: 1,
   idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 10000,
+  connectionTimeoutMillis: 20000, // Increased timeout for Supabase
   allowExitOnIdle: false,
   keepAlive: true,
   ssl: { rejectUnauthorized: false }

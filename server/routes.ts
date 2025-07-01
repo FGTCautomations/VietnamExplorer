@@ -542,27 +542,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Destinations routes with caching
+  // Destinations routes - Supabase ONLY (no fallbacks)
   app.get('/api/destinations', async (req, res) => {
     try {
       const cacheKey = 'destinations';
       let destinations = appCache.get(cacheKey);
       
       if (!destinations) {
-        try {
-          destinations = await storage.getDestinations();
-          appCache.set(cacheKey, destinations, 2 * 60 * 1000); // Cache for 2 minutes
-        } catch (dbError) {
-          console.log("Database unavailable, using cached data");
-          destinations = fallbackDestinations;
-          appCache.set(cacheKey, destinations, 30 * 1000);
-        }
+        destinations = await storage.getDestinations();
+        appCache.set(cacheKey, destinations, 2 * 60 * 1000); // Cache for 2 minutes
       }
       
       res.json(destinations);
     } catch (error) {
-      console.error("Error fetching destinations:", error);
-      res.json(fallbackDestinations);
+      console.error("Error fetching destinations from Supabase:", error);
+      res.status(500).json({ error: "Failed to fetch destinations from Supabase database" });
     }
   });
 
@@ -572,20 +566,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let destinations = appCache.get(cacheKey);
       
       if (!destinations) {
-        try {
-          destinations = await storage.getFeaturedDestinations();
-          appCache.set(cacheKey, destinations, 2 * 60 * 1000);
-        } catch (dbError) {
-          console.log("Database unavailable, using cached featured destinations");
-          destinations = fallbackDestinations.filter(d => d.isFeatured);
-          appCache.set(cacheKey, destinations, 30 * 1000);
-        }
+        destinations = await storage.getFeaturedDestinations();
+        appCache.set(cacheKey, destinations, 2 * 60 * 1000);
       }
       
       res.json(destinations);
     } catch (error) {
-      console.error("Error fetching featured destinations:", error);
-      res.json(fallbackDestinations.filter(d => d.isFeatured));
+      console.error("Error fetching featured destinations from Supabase:", error);
+      res.status(500).json({ error: "Failed to fetch featured destinations from Supabase database" });
     }
   });
 
@@ -595,36 +583,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let attractionCounts = appCache.get(cacheKey);
       
       if (!attractionCounts) {
-        try {
-          const destinations = await storage.getDestinations();
-          attractionCounts = {};
-          
-          for (const destination of destinations) {
-            const attractions = await storage.getAttractionsByDestination(destination.id);
-            attractionCounts[destination.id] = attractions.length;
-          }
-          
-          appCache.set(cacheKey, attractionCounts, 5 * 60 * 1000); // Cache for 5 minutes
-        } catch (dbError) {
-          console.log("Database unavailable, using fallback attraction counts");
-          attractionCounts = {};
-          for (const destination of fallbackDestinations) {
-            const attractions = fallbackAttractions.filter(a => a.destinationId === destination.id);
-            attractionCounts[destination.id] = attractions.length;
-          }
-          appCache.set(cacheKey, attractionCounts, 30 * 1000);
+        const destinations = await storage.getDestinations();
+        attractionCounts = {};
+        
+        for (const destination of destinations) {
+          const attractions = await storage.getAttractionsByDestination(destination.id);
+          attractionCounts[destination.id] = attractions.length;
         }
+        
+        appCache.set(cacheKey, attractionCounts, 5 * 60 * 1000); // Cache for 5 minutes
       }
       
       res.json(attractionCounts);
     } catch (error) {
-      console.error("Error fetching attraction counts:", error);
-      const fallbackCounts = {};
-      for (const destination of fallbackDestinations) {
-        const attractions = fallbackAttractions.filter(a => a.destinationId === destination.id);
-        fallbackCounts[destination.id] = attractions.length;
-      }
-      res.json(fallbackCounts);
+      console.error("Error fetching attraction counts from Supabase:", error);
+      res.status(500).json({ error: "Failed to fetch attraction counts from Supabase database" });
     }
   });
 
