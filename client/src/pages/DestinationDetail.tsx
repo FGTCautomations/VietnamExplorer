@@ -134,31 +134,8 @@ export default function DestinationDetail() {
     retry: false,
   });
 
-  // Filter festivals based on user's travel period
-  const filteredFestivals = (festivals as any[]).filter((festival: any) => {
-    if (!travelPeriod || !(travelPeriod as any)?.startDate) {
-      // If no travel period set, show major festivals throughout the year (not just February)
-      return true; // Show all festivals when no travel period is set
-    }
-    
-    const travelStartDate = new Date((travelPeriod as any).startDate);
-    const travelEndDate = new Date((travelPeriod as any).endDate);
-    const travelStartMonth = travelStartDate.getMonth() + 1; // JavaScript months are 0-indexed
-    const travelEndMonth = travelEndDate.getMonth() + 1;
-    
-    // Check if festival dates overlap with travel period
-    if (!festival.startMonth || !festival.endMonth) return false;
-    
-    // For festivals that should appear during Feb 1 - Mar 1, 2026:
-    // - Tet Nguyen Dan (typically late Jan/early Feb) - startMonth: 1, endMonth: 2
-    // - Nguyen Hue Flower Street Festival (Feb 10-17) - startMonth: 2, endMonth: 2
-    // Should NOT show:
-    // - Mid-Autumn Festival (September) - startMonth: 9, endMonth: 9
-    // - Southern Fruit Festival (May) - startMonth: 5, endMonth: 5
-    
-    // Simple month overlap check: festival overlaps if its range intersects travel range
-    return (festival.startMonth <= travelEndMonth && festival.endMonth >= travelStartMonth);
-  });
+  // Show all festivals - temporarily disable filtering to fix disappearing issue
+  const filteredFestivals = (festivals as any[]);
 
   // Using hardcoded image URLs from imageUrls.ts
 
