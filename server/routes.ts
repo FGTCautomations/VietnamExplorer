@@ -616,16 +616,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       const cacheKey = `attractions-dest-${destinationId}`;
       
-      let attractions = appCache.get(cacheKey);
+      let attractions: any = appCache.get(cacheKey);
       if (!attractions) {
         try {
           attractions = await storage.getAttractionsByDestination(destinationId);
+          console.log(`Loaded ${attractions?.length || 0} attractions from database for destination ${destinationId}`);
           appCache.set(cacheKey, attractions, 3 * 60 * 1000);
         } catch (dbError) {
           console.log("Database unavailable, using fallback attractions for destination:", destinationId);
           attractions = fallbackAttractions.filter(a => a.destinationId === destinationId);
+          console.log(`Loaded ${attractions?.length || 0} attractions from fallback for destination ${destinationId}`);
           appCache.set(cacheKey, attractions, 30 * 1000);
         }
+      } else {
+        console.log(`Returning cached attractions for destination ${destinationId}: ${attractions?.length || 0} items`);
       }
       
       res.json(attractions);
@@ -1442,6 +1446,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error creating transport option:", error);
       res.status(500).json({ message: "Failed to create transport option" });
+    }
+  });
+
+  // Cache clearing endpoint for debugging
+  app.post('/api/admin/clear-cache', async (req: any, res) => {
+    try {
+      appCache.clear();
+      console.log("Application cache cleared successfully");
+      res.json({ success: true, message: "Cache cleared" });
+    } catch (error) {
+      console.error("Error clearing cache:", error);
+      res.status(500).json({ success: false, message: "Failed to clear cache" });
     }
   });
 
