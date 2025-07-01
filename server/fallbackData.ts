@@ -3968,7 +3968,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 1191,
+    id: 1302,
     nameKey: "Hoi An Silk Festival",
     descriptionKey: "Traditional textile and craft celebration",
     startMonth: 5,
@@ -4016,7 +4016,7 @@ export const fallbackFestivals = [
   
   // Ho Chi Minh City local festivals
   {
-    id: 1193,
+    id: 1303,
     nameKey: "Nguyen Hue Flower Street Festival",
     descriptionKey: "Annual flower street festival during Tet with elaborate floral displays",
     startMonth: 2,
@@ -4039,7 +4039,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 1194,
+    id: 1304,
     nameKey: "Southern Fruit Festival",
     descriptionKey: "Celebration of Mekong Delta fruits and agricultural heritage",
     startMonth: 5,
