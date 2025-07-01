@@ -10,6 +10,7 @@ import { Footer } from "@/components/Footer";
 import SaveButton from "@/components/SaveButton";
 import TabNavigation from "@/components/TabNavigation";
 import horizontalLogo from "@assets/horizontal-rec_1751096550002.png";
+import { translationService } from "@/lib/translationSystem";
 
 export default function AttractionDetail() {
   const [, params] = useRoute("/attraction/:id");
@@ -368,7 +369,7 @@ export default function AttractionDetail() {
       {/* Attraction Information */}
       <div className="mb-6">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-2xl font-bold text-darkText">{attractionData.nameKey || attractionData.name_key}</h2>
+          <h2 className="text-2xl font-bold text-darkText">{translationService.translate(attractionData.nameKey || attractionData.name_key, attractionData.nameKey || attractionData.name_key)}</h2>
           <div className="flex items-center space-x-3">
             <SaveButton
               itemType="attraction"
@@ -389,7 +390,7 @@ export default function AttractionDetail() {
         </Badge>
 
         <p className="text-gray-600 mb-6 leading-relaxed">
-          {attractionData.descriptionKey || attractionData.description_key}
+          {translationService.translate(attractionData.descriptionKey || attractionData.description_key, attractionData.descriptionKey || attractionData.description_key)}
         </p>
 
         {/* Google Places Information */}

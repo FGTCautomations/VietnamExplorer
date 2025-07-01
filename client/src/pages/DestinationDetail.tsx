@@ -13,6 +13,7 @@ import AdminImageWrapper from "@/components/AdminImageWrapper";
 import SaveButton from "@/components/SaveButton";
 import { getDestinationImageUrl } from "@/lib/imageUrls";
 import { Footer } from "@/components/Footer";
+import { translationService } from "@/lib/translationSystem";
 import TabNavigation from "@/components/TabNavigation";
 import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
 import { useTranslation } from "@/lib/translationSystem";
@@ -297,7 +298,7 @@ export default function DestinationDetail() {
               <option value="" disabled>{t('destination.view_all_attractions').replace('{count}', (attractions as any[]).length.toString())}</option>
               {(attractions as any[]).map((attraction: any) => (
                 <option key={attraction.id} value={attraction.id}>
-                  {attraction.nameKey} - {attraction.price || t('common.free')}
+                  {translationService.translate(attraction.nameKey, attraction.nameKey)} - {attraction.price || t('common.free')}
                 </option>
               ))}
             </select>
