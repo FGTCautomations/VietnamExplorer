@@ -1121,7 +1121,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(options);
     } catch (error) {
       console.error("Error fetching transport options:", error);
-      res.json(fallbackTransportOptions);
+      res.status(500).json({ message: "Database unavailable" });
     }
   });
 
@@ -1884,22 +1884,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
       return res.json(updatedImages);
     }
     
-    // Use fallback data for immediate response
-    let fallbackImages = category 
-      ? fallbackAppImages.filter(img => img.category === category) 
-      : [...fallbackAppImages];
+    // Return empty array when database unavailable
+    let images: any[] = [];
     
-    // Apply persistent cache overrides to fallback data
-    fallbackImages = fallbackImages.map((img: any) => {
-      const persistentImage = persistentImageCache.getImage(img.id);
-      return persistentImage ? { ...img, ...persistentImage } : img;
-    });
+    // Apply persistent cache overrides to any cached data
+    const persistentImages = persistentImageCache.getAllImages();
+    if (persistentImages.length > 0) {
+      images = category 
+        ? persistentImages.filter((img: any) => img.category === category)
+        : persistentImages;
+    }
     
-    // Set fallback in cache immediately
-    appCache.set(cacheKey, fallbackImages, 5 * 60 * 1000); // 5 minute cache
+    // Set in cache
+    appCache.set(cacheKey, images, 5 * 60 * 1000); // 5 minute cache
     
-    // Send immediate response with fallback
-    res.json(fallbackImages);
+    // Send response with available images
+    res.json(images);
     
     // Try to update cache with database data in background (non-blocking)
     setTimeout(async () => {
@@ -1945,20 +1945,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       return res.json(updatedImages);
     }
     
-    // Use fallback data for immediate response
-    let fallbackImages = fallbackAppImages.filter(img => img.category === category);
+    // Return available persistent images when database is unavailable  
+    let images: any[] = [];
+    const persistentImages = persistentImageCache.getAllImages();
+    if (persistentImages.length > 0) {
+      images = persistentImages.filter((img: any) => img.category === category);
+    }
     
-    // Apply persistent cache overrides to fallback data
-    fallbackImages = fallbackImages.map((img: any) => {
-      const persistentImage = persistentImageCache.getImage(img.id);
-      return persistentImage ? { ...img, ...persistentImage } : img;
-    });
+    // Set in cache immediately
+    appCache.set(cacheKey, images, 5 * 60 * 1000); // 5 minute cache
     
-    // Set fallback in cache immediately
-    appCache.set(cacheKey, fallbackImages, 5 * 60 * 1000); // 5 minute cache
-    
-    // Send immediate response with fallback
-    res.json(fallbackImages);
+    // Send response with available images
+    res.json(images);
     
     // Try to update cache with database data in background (non-blocking)
     setTimeout(async () => {
