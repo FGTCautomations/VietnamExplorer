@@ -1,14 +1,14 @@
 import { Pool } from 'pg';
 import { createClient } from '@supabase/supabase-js';
 
-// Database connections
-const neonPool = new Pool({
-  connectionString: process.env.DATABASE_URL, // Neon database
+// Database connections - migrating from any DATABASE_URL to Supabase
+const sourcePool = new Pool({
+  connectionString: process.env.DATABASE_URL, // Source database (could be Neon or other)
   ssl: { rejectUnauthorized: false }
 });
 
 const supabasePool = new Pool({
-  connectionString: process.env.SUPABASE_DATABASE_URL, // Supabase database
+  connectionString: process.env.SUPABASE_DATABASE_URL || 'postgresql://postgres:m9hD^SCJ54$JdPNe@db.wakwpailldteitdgxina.supabase.co:5432/postgres',
   ssl: { rejectUnauthorized: false }
 });
 
@@ -49,12 +49,12 @@ interface Translation {
 }
 
 export async function migrateToSupabase() {
-  console.log('🚀 Starting Neon → Supabase migration...');
+  console.log('🚀 Starting source database → Supabase migration...');
   
   try {
     // 1. Migrate Destinations
     console.log('📍 Migrating destinations...');
-    const destinationsResult = await neonPool.query('SELECT * FROM destinations ORDER BY id');
+    const destinationsResult = await sourcePool.query('SELECT * FROM destinations ORDER BY id');
     const destinations: Destination[] = destinationsResult.rows;
     
     for (const dest of destinations) {
@@ -77,7 +77,7 @@ export async function migrateToSupabase() {
 
     // 2. Migrate Attractions
     console.log('🏛️ Migrating attractions...');
-    const attractionsResult = await neonPool.query('SELECT * FROM attractions ORDER BY id');
+    const attractionsResult = await sourcePool.query('SELECT * FROM attractions ORDER BY id');
     const attractions: Attraction[] = attractionsResult.rows;
     
     for (const attraction of attractions) {
@@ -101,7 +101,7 @@ export async function migrateToSupabase() {
 
     // 3. Migrate Translations
     console.log('🗣️ Migrating translations...');
-    const translationsResult = await neonPool.query('SELECT * FROM translations ORDER BY created_at');
+    const translationsResult = await sourcePool.query('SELECT * FROM translations ORDER BY created_at');
     const translations: Translation[] = translationsResult.rows;
     
     for (const translation of translations) {
@@ -122,7 +122,7 @@ export async function migrateToSupabase() {
     console.log('📋 Migrating remaining tables...');
     
     // Transport Options
-    const transportResult = await neonPool.query('SELECT * FROM transport_options ORDER BY id');
+    const transportResult = await sourcePool.query('SELECT * FROM transport_options ORDER BY id');
     for (const transport of transportResult.rows) {
       await supabasePool.query(`
         INSERT INTO transport_options (id, type, name_key, description_key, price_range, route, duration, created_at)
@@ -140,7 +140,7 @@ export async function migrateToSupabase() {
     console.log(`✅ Migrated ${transportResult.rows.length} transport options`);
 
     // App Images
-    const imagesResult = await neonPool.query('SELECT * FROM app_images ORDER BY id');
+    const imagesResult = await sourcePool.query('SELECT * FROM app_images ORDER BY id');
     for (const image of imagesResult.rows) {
       await supabasePool.query(`
         INSERT INTO app_images (id, category, filename, original_name, alt_text, url, is_active, created_at, title, description, usage_context)
@@ -167,7 +167,7 @@ export async function migrateToSupabase() {
     console.error('❌ Migration failed:', error);
     throw error;
   } finally {
-    await neonPool.end();
+    await sourcePool.end();
     await supabasePool.end();
   }
 }
