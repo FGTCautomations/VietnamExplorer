@@ -941,6 +941,54 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 {name: "La Verticale", category: "French", rating: 4.8},
                 {name: "Pho Thin Bo Ho", category: "Vietnamese", rating: 4.1},
                 {name: "Sen Tay Ho", category: "Vietnamese", rating: 4.4}
+              ],
+              1003: [ // Ha Long Bay
+                {name: "Dragon Legend Cruise Restaurant", category: "Seafood", rating: 4.5},
+                {name: "Bien Mo Floating Restaurant", category: "Seafood", rating: 4.3},
+                {name: "Hong Hanh Restaurant", category: "Vietnamese", rating: 4.2},
+                {name: "Au Lac Seafood", category: "Seafood", rating: 4.4},
+                {name: "Le Gecko Restaurant", category: "International", rating: 4.1},
+                {name: "Tuan Chau Seafood Market", category: "Seafood", rating: 4.0},
+                {name: "Paradise Suites Restaurant", category: "Vietnamese", rating: 4.3},
+                {name: "Royal Lotus Cruise Dining", category: "Fine Dining", rating: 4.6},
+                {name: "Ha Long Night Market", category: "Street Food", rating: 3.9},
+                {name: "Cat Ba Island Restaurant", category: "Seafood", rating: 4.2}
+              ],
+              1004: [ // Hoi An
+                {name: "Miss Ly Cafeteria", category: "Vietnamese", rating: 4.6},
+                {name: "Morning Glory Restaurant", category: "Vietnamese", rating: 4.5},
+                {name: "Red Bridge Cooking School", category: "Vietnamese", rating: 4.7},
+                {name: "Vy's Market Restaurant", category: "Vietnamese", rating: 4.4},
+                {name: "Green Bamboo Cooking School", category: "Vietnamese", rating: 4.3},
+                {name: "Sabirama Thuan Tinh Island", category: "Seafood", rating: 4.2},
+                {name: "Streets Restaurant Cafe", category: "International", rating: 4.1},
+                {name: "White Rose Restaurant", category: "Vietnamese", rating: 4.3},
+                {name: "Cargo Club Restaurant", category: "French-Vietnamese", rating: 4.4},
+                {name: "Green Dragon Water Puppet", category: "Vietnamese", rating: 4.0}
+              ],
+              1005: [ // Da Nang
+                {name: "Madame Lan Restaurant", category: "Vietnamese", rating: 4.5},
+                {name: "Waterfront Restaurant", category: "Seafood", rating: 4.4},
+                {name: "Memory Lounge Restaurant", category: "Vietnamese", rating: 4.3},
+                {name: "Bread of Life Da Nang", category: "International", rating: 4.2},
+                {name: "Fatfish Restaurant", category: "Seafood", rating: 4.6},
+                {name: "Con Ga Vang Restaurant", category: "Vietnamese", rating: 4.1},
+                {name: "La Maison 1888", category: "French", rating: 4.8},
+                {name: "Swing Bridge Restaurant", category: "Vietnamese", rating: 4.3},
+                {name: "My Quang Ba Mua", category: "Vietnamese", rating: 4.4},
+                {name: "Local Food Tours Da Nang", category: "Street Food", rating: 4.2}
+              ],
+              1006: [ // Hue
+                {name: "Ancient Hue Restaurant", category: "Vietnamese", rating: 4.5},
+                {name: "Madam Thu Restaurant", category: "Vietnamese", rating: 4.4},
+                {name: "Les Jardins de La Carambole", category: "French-Vietnamese", rating: 4.6},
+                {name: "DMZ Bar Restaurant", category: "Vietnamese", rating: 4.2},
+                {name: "Y Thao Garden Restaurant", category: "Vietnamese", rating: 4.3},
+                {name: "Nook Eatery", category: "Vietnamese", rating: 4.1},
+                {name: "Mandarin Cafe Restaurant", category: "Vietnamese", rating: 4.4},
+                {name: "Stop and Go Cafe", category: "Vietnamese", rating: 4.0},
+                {name: "Royal Park Restaurant", category: "Vietnamese", rating: 4.3},
+                {name: "Thanh Lich Royal Fine Dining", category: "Fine Dining", rating: 4.7}
               ]
             };
 
