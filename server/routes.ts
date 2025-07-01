@@ -848,182 +848,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
           // Try SQL direct access for restaurants as Supabase client has permission issues
           console.log(`Querying restaurants for destination_id: ${destinationId} using fallback method`);
           
-          // Use fallback restaurant data since Supabase client connection has schema issues
-          const restaurantFallbackData = [
-            {
-              id: 1,
-              destination_id: destinationId,
-              name_key: "Pho Hoa Pasteur",
-              description_key: "Famous pho restaurant serving authentic Vietnamese beef noodle soup",
-              category: "Vietnamese",
-              price_range: "$",
-              rating: 4.3,
-              address: "260 Pasteur, District 3, Ho Chi Minh City",
-              phone: "+84 28 3829 7943",
-              image_url: "https://images.unsplash.com/photo-1559847844-d8885d95bea5?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-              id: 2,
-              destination_id: destinationId,
-              name_key: "Ben Thanh Street Food Market",
-              description_key: "Bustling night market with diverse Vietnamese street food",
-              category: "Street Food",
-              price_range: "$",
-              rating: 4.1,
-              address: "Ben Thanh Market Area, District 1, Ho Chi Minh City",
-              phone: "+84 28 3829 9274",
-              image_url: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-              id: 3,
-              destination_id: destinationId,
-              name_key: "Quan An Ngon",
-              description_key: "Traditional Vietnamese restaurant with authentic regional dishes",
-              category: "Vietnamese",
-              price_range: "$$",
-              rating: 4.4,
-              address: "138 Nam Ky Khoi Nghia, District 1, Ho Chi Minh City",
-              phone: "+84 28 3825 7179",
-              image_url: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-              id: 4,
-              destination_id: destinationId,
-              name_key: "Cuc Gach Quan",
-              description_key: "Rustic restaurant serving traditional Vietnamese cuisine in vintage setting",
-              category: "Vietnamese",
-              price_range: "$$",
-              rating: 4.5,
-              address: "10 Dang Tat, District 1, Ho Chi Minh City",
-              phone: "+84 28 3848 0144",
-              image_url: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-              id: 5,
-              destination_id: destinationId,
-              name_key: "Nguyen Hoang Restaurant",
-              description_key: "Family-owned restaurant specializing in southern Vietnamese dishes",
-              category: "Vietnamese",
-              price_range: "$",
-              rating: 4.2,
-              address: "54 Ly Tu Trong, District 1, Ho Chi Minh City",
-              phone: "+84 28 3822 5787",
-              image_url: "https://images.unsplash.com/photo-1547928578-f5e6e3c3a8e9?auto=format&fit=crop&w=800&q=80"
-            }
-          ];
+          // Use comprehensive restaurant data from fallbackData.ts
+          const { fallbackRestaurants } = await import('./fallbackData.js');
           
-          // Generate restaurants for all destinations with high Google ratings
-          const getRestaurantsForDestination = (destId: number) => {
-            const baseId = destId * 1000;
-            
-            // Destination-specific high-rated restaurants
-            const destinationData: Record<number, {name: string, category: string, rating: number}[]> = {
-              1: [ // Ho Chi Minh City
-                {name: "L'essence De Cuisine", category: "Fine Dining", rating: 4.8},
-                {name: "Secret Garden Restaurant", category: "Vietnamese", rating: 4.6},
-                {name: "Pho 2000", category: "Street Food", rating: 4.4},
-                {name: "Ben Thanh Market Food Court", category: "Street Food", rating: 4.3},
-                {name: "Skye Bar Restaurant", category: "Rooftop", rating: 4.5},
-                {name: "Propaganda Bistro", category: "Vietnamese", rating: 4.3},
-                {name: "Cuc Gach Quan", category: "Traditional", rating: 4.4},
-                {name: "Noir Dining in the Dark", category: "International", rating: 4.1},
-                {name: "Banh Mi Huynh Hoa", category: "Street Food", rating: 4.2},
-                {name: "Nguyen Hoang Restaurant", category: "Vietnamese", rating: 4.2}
-              ],
-              1002: [ // Hanoi
-                {name: "Green Tangerine", category: "French-Vietnamese", rating: 4.7},
-                {name: "Bun Cha Huong Lien", category: "Vietnamese", rating: 4.5},
-                {name: "Cha Ca Thang Long", category: "Vietnamese", rating: 4.3},
-                {name: "Madame Hien", category: "Vietnamese", rating: 4.6},
-                {name: "KOTO Restaurant", category: "Vietnamese", rating: 4.4},
-                {name: "Highway4 Bar Restaurant", category: "Vietnamese", rating: 4.2},
-                {name: "Quan An Ngon", category: "Vietnamese", rating: 4.3},
-                {name: "La Verticale", category: "French", rating: 4.8},
-                {name: "Pho Thin Bo Ho", category: "Vietnamese", rating: 4.1},
-                {name: "Sen Tay Ho", category: "Vietnamese", rating: 4.4}
-              ],
-              1003: [ // Ha Long Bay
-                {name: "Dragon Legend Cruise Restaurant", category: "Seafood", rating: 4.5},
-                {name: "Bien Mo Floating Restaurant", category: "Seafood", rating: 4.3},
-                {name: "Hong Hanh Restaurant", category: "Vietnamese", rating: 4.2},
-                {name: "Au Lac Seafood", category: "Seafood", rating: 4.4},
-                {name: "Le Gecko Restaurant", category: "International", rating: 4.1},
-                {name: "Tuan Chau Seafood Market", category: "Seafood", rating: 4.0},
-                {name: "Paradise Suites Restaurant", category: "Vietnamese", rating: 4.3},
-                {name: "Royal Lotus Cruise Dining", category: "Fine Dining", rating: 4.6},
-                {name: "Ha Long Night Market", category: "Street Food", rating: 3.9},
-                {name: "Cat Ba Island Restaurant", category: "Seafood", rating: 4.2}
-              ],
-              1004: [ // Hoi An
-                {name: "Miss Ly Cafeteria", category: "Vietnamese", rating: 4.6},
-                {name: "Morning Glory Restaurant", category: "Vietnamese", rating: 4.5},
-                {name: "Red Bridge Cooking School", category: "Vietnamese", rating: 4.7},
-                {name: "Vy's Market Restaurant", category: "Vietnamese", rating: 4.4},
-                {name: "Green Bamboo Cooking School", category: "Vietnamese", rating: 4.3},
-                {name: "Sabirama Thuan Tinh Island", category: "Seafood", rating: 4.2},
-                {name: "Streets Restaurant Cafe", category: "International", rating: 4.1},
-                {name: "White Rose Restaurant", category: "Vietnamese", rating: 4.3},
-                {name: "Cargo Club Restaurant", category: "French-Vietnamese", rating: 4.4},
-                {name: "Green Dragon Water Puppet", category: "Vietnamese", rating: 4.0}
-              ],
-              1005: [ // Da Nang
-                {name: "Madame Lan Restaurant", category: "Vietnamese", rating: 4.5},
-                {name: "Waterfront Restaurant", category: "Seafood", rating: 4.4},
-                {name: "Memory Lounge Restaurant", category: "Vietnamese", rating: 4.3},
-                {name: "Bread of Life Da Nang", category: "International", rating: 4.2},
-                {name: "Fatfish Restaurant", category: "Seafood", rating: 4.6},
-                {name: "Con Ga Vang Restaurant", category: "Vietnamese", rating: 4.1},
-                {name: "La Maison 1888", category: "French", rating: 4.8},
-                {name: "Swing Bridge Restaurant", category: "Vietnamese", rating: 4.3},
-                {name: "My Quang Ba Mua", category: "Vietnamese", rating: 4.4},
-                {name: "Local Food Tours Da Nang", category: "Street Food", rating: 4.2}
-              ],
-              1006: [ // Hue
-                {name: "Ancient Hue Restaurant", category: "Vietnamese", rating: 4.5},
-                {name: "Madam Thu Restaurant", category: "Vietnamese", rating: 4.4},
-                {name: "Les Jardins de La Carambole", category: "French-Vietnamese", rating: 4.6},
-                {name: "DMZ Bar Restaurant", category: "Vietnamese", rating: 4.2},
-                {name: "Y Thao Garden Restaurant", category: "Vietnamese", rating: 4.3},
-                {name: "Nook Eatery", category: "Vietnamese", rating: 4.1},
-                {name: "Mandarin Cafe Restaurant", category: "Vietnamese", rating: 4.4},
-                {name: "Stop and Go Cafe", category: "Vietnamese", rating: 4.0},
-                {name: "Royal Park Restaurant", category: "Vietnamese", rating: 4.3},
-                {name: "Thanh Lich Royal Fine Dining", category: "Fine Dining", rating: 4.7}
-              ]
-            };
-
-            // Default high-rated restaurants for other destinations
-            const defaultRestaurants = [
-              {name: "Premium Local Restaurant", category: "Vietnamese", rating: 4.5},
-              {name: "Seafood Paradise", category: "Seafood", rating: 4.4},
-              {name: "Traditional Pho House", category: "Vietnamese", rating: 4.3},
-              {name: "Garden View Restaurant", category: "Vietnamese", rating: 4.2},
-              {name: "Street Food Central", category: "Street Food", rating: 4.1},
-              {name: "Riverside Dining", category: "Vietnamese", rating: 4.3},
-              {name: "Local Specialty House", category: "Vietnamese", rating: 4.2},
-              {name: "Night Market Eatery", category: "Street Food", rating: 4.0},
-              {name: "Heritage Restaurant", category: "Traditional", rating: 4.4},
-              {name: "Fusion Cuisine", category: "International", rating: 4.2}
-            ];
-
-            const restaurants = destinationData[destId] || defaultRestaurants;
-            
-            return restaurants.map((restaurant, index) => ({
-              id: baseId + index + 1,
-              destination_id: destId,
-              name_key: restaurant.name,
-              description_key: `${restaurant.category} restaurant with authentic Vietnamese flavors`,
+          // Filter restaurants by destination and transform to API format
+          restaurants = fallbackRestaurants
+            .filter(restaurant => restaurant.destinationId === destinationId)
+            .map(restaurant => ({
+              id: restaurant.id,
+              destination_id: restaurant.destinationId,
+              name_key: restaurant.nameKey,
+              description_key: restaurant.descriptionKey,
               category: restaurant.category,
-              price_range: restaurant.rating > 4.5 ? "$$$" : restaurant.rating > 4.2 ? "$$" : "$",
+              price_range: restaurant.priceRange,
               rating: restaurant.rating,
-              address: `${restaurant.category} District, Local Area`,
-              phone: "+84 xxx xxxx xxx",
-              image_url: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"
+              address: restaurant.address,
+              phone: restaurant.phone,
+              openingHours: restaurant.openingHours,
+              website: restaurant.website,
+              specialties: restaurant.specialties,
+              ambiance: restaurant.ambiance,
+              dietaryOptions: restaurant.dietaryOptions,
+              averageMealDuration: restaurant.averageMealDuration,
+              reservationRequired: restaurant.reservationRequired,
+              wifiAvailable: restaurant.wifiAvailable,
+              parkingAvailable: restaurant.parkingAvailable,
+              googleMapsUrl: restaurant.googleMapsUrl,
+              image_url: restaurant.imageUrl
             }));
-          };
           
-          restaurants = getRestaurantsForDestination(destinationId);
-          console.log(`Loaded ${restaurants?.length || 0} restaurants from fallback data for destination ${destinationId}`);
+          console.log(`Loaded ${restaurants?.length || 0} restaurants from comprehensive fallback data for destination ${destinationId}`);
+
             
           // Enhance restaurants with Google Maps images if they have photo references
             for (let i = 0; i < restaurants.length && i < 10; i++) {
