@@ -10,11 +10,12 @@ import { Footer } from "@/components/Footer";
 import SaveButton from "@/components/SaveButton";
 import TabNavigation from "@/components/TabNavigation";
 import horizontalLogo from "@assets/horizontal-rec_1751096550002.png";
-import { translationService } from "@/lib/translationSystem";
+import { translationService, useTranslation } from "@/lib/translationSystem";
 
 export default function AttractionDetail() {
   const [, params] = useRoute("/attraction/:id");
   const [, setLocation] = useLocation();
+  const { t } = useTranslation();
   const attractionId = params?.id;
 
   // Format opening hours for better readability
@@ -342,7 +343,7 @@ export default function AttractionDetail() {
         <div className="mb-4">
           <h1 className="text-lg font-bold text-foreground">Attraction Details</h1>
           {destinationData && (
-            <p className="text-xs text-muted-foreground">{destinationData.nameKey || destinationData.name_key}</p>
+            <p className="text-xs text-muted-foreground">{t(destinationData.name_key, destinationData.name_key)}</p>
           )}
         </div>
 
@@ -369,7 +370,7 @@ export default function AttractionDetail() {
       {/* Attraction Information */}
       <div className="mb-6">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-2xl font-bold text-darkText">{translationService.translate(attractionData.nameKey || attractionData.name_key, attractionData.nameKey || attractionData.name_key)}</h2>
+          <h2 className="text-2xl font-bold text-darkText">{t(attractionData.nameKey || attractionData.name_key, attractionData.nameKey || attractionData.name_key)}</h2>
           <div className="flex items-center space-x-3">
             <SaveButton
               itemType="attraction"
@@ -390,7 +391,7 @@ export default function AttractionDetail() {
         </Badge>
 
         <p className="text-gray-600 mb-6 leading-relaxed">
-          {translationService.translate(attractionData.descriptionKey || attractionData.description_key, attractionData.descriptionKey || attractionData.description_key)}
+          {t(attractionData.descriptionKey || attractionData.description_key, attractionData.descriptionKey || attractionData.description_key)}
         </p>
 
         {/* Google Places Information */}
