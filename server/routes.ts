@@ -5,6 +5,7 @@ import { storage } from "./storage"; // Back to original storage with fixed conn
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { supabaseAdmin, isAuthenticated as supabaseAuth, requirePaidAccess } from "./supabaseAuth";
 import { directSupabaseTranslationService } from "./directSupabaseTranslations";
+import { fallbackFestivals } from "./fallbackData";
 import { 
   insertItineraryEntrySchema, 
   insertUserPhotoSchema,
@@ -1100,62 +1101,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
           } else {
             festivals = festivalsData || [];
             
-            // If no festivals found in database, use fallback data for Ho Chi Minh City
-            if (festivals.length === 0 && destinationId === 1) {
-              console.log("No festivals found in database for destination 1, using fallback data");
-              festivals = [
-                {
-                  id: 1,
-                  destination_id: destinationId,
-                  name_key: "Tet Festival",
-                  description_key: "Vietnamese Lunar New Year - the most important celebration in Vietnam",
-                  start_month: 1,
-                  end_month: 2,
-                  start_day: 25,
-                  end_day: 5,
-                  location: "Citywide celebrations, District 1 & Chinatown",
-                  ticket_price: "Free",
-                  duration: "10 days",
-                  cultural_importance: "Most significant Vietnamese holiday marking the arrival of spring and new lunar year",
-                  activities: "Lion dances, fireworks, temple visits, family reunions, traditional food",
-                  visitor_tips: "Book accommodation early, join local families for authentic experience",
-                  image_url: "https://images.unsplash.com/photo-1578320414903-8fba0031da0d?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                  id: 2,
-                  destination_id: destinationId,
-                  name_key: "Mid-Autumn Festival",
-                  description_key: "Traditional harvest festival celebrating family unity and children",
-                  start_month: 9,
-                  end_month: 9,
-                  start_day: 15,
-                  end_day: 15,
-                  location: "Nguyen Hue Walking Street, District 1",
-                  ticket_price: "Free",
-                  duration: "3 days",
-                  cultural_importance: "Ancient festival honoring the full moon and celebrating children and family bonds",
-                  activities: "Lantern displays, mooncake sharing, dragon dances, cultural performances",
-                  visitor_tips: "Try traditional mooncakes, bring children to enjoy lantern shows",
-                  image_url: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                  id: 3,
-                  destination_id: destinationId,
-                  name_key: "Saigon Food Festival",
-                  description_key: "Annual culinary celebration showcasing Vietnamese cuisine",
-                  start_month: 4,
-                  end_month: 4,
-                  start_day: 15,
-                  end_day: 20,
-                  location: "Le Van Tam Park, District 1",
-                  ticket_price: "50,000 VND",
-                  duration: "5 days",
-                  cultural_importance: "Promotes Vietnamese culinary heritage and local food culture",
-                  activities: "Cooking demonstrations, food stalls, cultural shows, chef competitions",
-                  visitor_tips: "Come hungry, try diverse regional specialties from across Vietnam",
-                  image_url: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?auto=format&fit=crop&w=800&q=80"
-                }
-              ];
+            // If no festivals found in database, use fallback data
+            if (festivals.length === 0) {
+              console.log(`No festivals found in database for destination ${destinationId}, using fallback data`);
+              festivals = fallbackFestivals.filter(f => 
+                f.destinationId === destinationId || f.destinationId === null
+              ).map(f => ({
+                id: f.id,
+                destination_id: destinationId,
+                name_key: f.nameKey,
+                description_key: f.descriptionKey,
+                start_month: f.startMonth,
+                end_month: f.endMonth,
+                start_day: f.startDay,
+                end_day: f.endDay,
+                location: f.location,
+                ticket_price: f.ticketPrice,
+                duration: f.durationDays + " days",
+                cultural_importance: f.culturalImportance,
+                activities: f.activities,
+                visitor_tips: f.visitorTips,
+                image_url: f.imageUrl
+              }));
             }
             
             // Enhance festivals with uploaded Supabase images 
@@ -1182,60 +1149,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
         } catch (dbError) {
           console.log("Supabase unavailable for festivals, destination:", destinationId);
           // Use fallback festival data when database is unavailable
-          const festivalFallbackData = [
-            {
-              id: 1,
-              destination_id: destinationId,
-              name_key: "Tet Festival",
-              description_key: "Vietnamese Lunar New Year - the most important celebration in Vietnam",
-              start_month: 1,
-              end_month: 2,
-              start_day: 25,
-              end_day: 5,
-              location: "Citywide celebrations, District 1 & Chinatown",
-              ticket_price: "Free",
-              duration: "10 days",
-              cultural_importance: "Most significant Vietnamese holiday marking the arrival of spring and new lunar year",
-              activities: "Lion dances, fireworks, temple visits, family reunions, traditional food",
-              visitor_tips: "Book accommodation early, join local families for authentic experience",
-              image_url: "https://images.unsplash.com/photo-1578320414903-8fba0031da0d?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-              id: 2,
-              destination_id: destinationId,
-              name_key: "Mid-Autumn Festival",
-              description_key: "Traditional harvest festival celebrating family unity and children",
-              start_month: 9,
-              end_month: 9,
-              start_day: 15,
-              end_day: 15,
-              location: "Nguyen Hue Walking Street, District 1",
-              ticket_price: "Free",
-              duration: "3 days",
-              cultural_importance: "Ancient festival honoring the full moon and celebrating children and family bonds",
-              activities: "Lantern displays, mooncake sharing, dragon dances, cultural performances",
-              visitor_tips: "Try traditional mooncakes, bring children to enjoy lantern shows",
-              image_url: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-              id: 3,
-              destination_id: destinationId,
-              name_key: "Saigon Food Festival",
-              description_key: "Annual culinary celebration showcasing Vietnamese cuisine",
-              start_month: 4,
-              end_month: 4,
-              start_day: 15,
-              end_day: 20,
-              location: "Le Van Tam Park, District 1",
-              ticket_price: "50,000 VND",
-              duration: "5 days",
-              cultural_importance: "Promotes Vietnamese culinary heritage and local food culture",
-              activities: "Cooking demonstrations, food stalls, cultural shows, chef competitions",
-              visitor_tips: "Come hungry, try diverse regional specialties from across Vietnam",
-              image_url: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?auto=format&fit=crop&w=800&q=80"
-            }
-          ];
-          festivals = destinationId === 1 ? festivalFallbackData : [];
+          festivals = fallbackFestivals.filter(f => 
+            f.destinationId === destinationId || f.destinationId === null
+          ).map(f => ({
+            id: f.id,
+            destination_id: destinationId,
+            name_key: f.nameKey,
+            description_key: f.descriptionKey,
+            start_month: f.startMonth,
+            end_month: f.endMonth,
+            start_day: f.startDay,
+            end_day: f.endDay,
+            location: f.location,
+            ticket_price: f.ticketPrice,
+            duration: f.durationDays + " days",
+            cultural_importance: f.culturalImportance,
+            activities: f.activities,
+            visitor_tips: f.visitorTips,
+            image_url: f.imageUrl
+          }));
         }
       }
       
