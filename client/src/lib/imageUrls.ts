@@ -22,7 +22,7 @@ export const HARDCODED_IMAGE_URLS: Record<string, string> = {
   'destination-1002': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//hanoi.jpg', // Hanoi (fallback)
   'destination-1003': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//Ha%20long%20bay%20stock.jpg', // Ha Long Bay (fallback)
   'destination-1004': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//Hoi%20An%20Bridge.jpeg', // Hoi An (fallback)
-  'destination-1005': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//indiginous%20lady%20mountains%202%20AI.png', // Da Nang (fallback)
+  'destination-1005': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnamvideos//391996350497062922.mp4', // Da Nang (fallback)
   'destination-1006': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//Da%20Nang.png', // Da Nang (fallback)
   'destination-1007': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//hue%203.jpg', // Hue (fallback)
   

@@ -3991,7 +3991,7 @@ export const fallbackFestivals = [
     createdAt: new Date('2024-01-01')
   },
   {
-    id: 1192,
+    id: 1301,
     nameKey: "Mid-Autumn Children Festival",
     descriptionKey: "Traditional children festival with lanterns and moon cakes",
     startMonth: 9,
