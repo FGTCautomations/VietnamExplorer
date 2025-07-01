@@ -613,7 +613,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!attractionCounts) {
         // Direct Supabase query for attraction counts
         const { data: attractionsData, error } = await supabase
-          .from('Attractions')
+          .from('attractions')
           .select('destination_id');
         
         if (error) {
@@ -653,7 +653,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           // Direct Supabase query for destination by slug  
           console.log(`Searching for destination with slug: ${slug}`);
           const { data: destinationData, error } = await supabase
-            .from('Destinations')
+            .from('destinations')
             .select('*')
             .eq('slug', slug)
             .single();
@@ -727,7 +727,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         try {
           // Direct Supabase query for attractions
           const { data: attractionsData, error } = await supabase
-            .from('Attractions')
+            .from('attractions')
             .select('*')
             .eq('destination_id', destinationId)
             .order('id');
@@ -778,7 +778,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         try {
           // Direct Supabase query for restaurants
           const { data: restaurantsData, error } = await supabase
-            .from('Restaurants')
+            .from('restaurants')
             .select('*')
             .eq('destination_id', destinationId)
             .order('rating', { ascending: false });
