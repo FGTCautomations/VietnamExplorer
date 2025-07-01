@@ -28,12 +28,17 @@ import { persistentLoginCodeCache } from "./loginCodeCache";
 import { persistentSavedItemsCache } from "./savedItemsCache";
 // Fallback data imports removed - using exclusively Supabase database
 import { googlePlacesService } from "./googlePlacesService";
+import { createClient } from '@supabase/supabase-js';
 import { freshSupabaseStorage } from "./freshSupabaseStorage";
 import { seedContentData } from "./seedData";
 import { HARDCODED_IMAGE_URLS } from "../client/src/lib/imageUrls";
 import { properSupabaseTranslationService } from "./properSupabaseTranslations";
 import { robustTranslationLoader } from "./robustTranslationLoader";
-import { supabase } from "./supabaseClient";
+
+// Supabase client configuration
+const supabaseUrl = 'https://wakwpailldteitdgxina.supabase.co';
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indha3dwYWlsbGR0ZWl0ZGd4aW5hIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1MDkxMTcwMiwiZXhwIjoyMDY2NDg3NzAyfQ.6nycQ7gIiGM9ZX2JyDZRWhr5bki7uVjsgcCQDf8kQbg';
+const supabase = createClient(supabaseUrl, supabaseKey);
 // Complete translations fallback removed - using exclusively Supabase database
 
 if (!process.env.STRIPE_SECRET_KEY) {
@@ -548,30 +553,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Destinations routes - Supabase ONLY (no fallbacks)
   app.get('/api/destinations', async (req, res) => {
     try {
-      const cacheKey = 'destinations';
-      let destinations = appCache.get(cacheKey);
+      console.log('🔄 Fetching destinations from Supabase...');
       
-      if (!destinations) {
-        // Direct Supabase query for destinations
-        const { data: destinationsData, error } = await supabase
-          .from('destinations')
-          .select('*')
-          .order('id');
-        
-        if (error) {
-          console.error('Supabase destinations error:', error);
-          res.status(500).json({ error: "Failed to fetch destinations from Supabase database" });
-          return;
-        }
-        
-        destinations = destinationsData || [];
-        console.log('✅ SUCCESS: Loaded', destinations.length, 'destinations from Supabase');
-        appCache.set(cacheKey, destinations, 2 * 60 * 1000); // Cache for 2 minutes
+      // Clear cache to force fresh data
+      appCache.clear();
+      
+      // Direct Supabase query for destinations
+      const { data: destinationsData, error } = await supabase
+        .from('destinations')
+        .select('*')
+        .order('id');
+      
+      if (error) {
+        console.error('❌ Supabase destinations error:', error);
+        res.status(500).json({ error: "Failed to fetch destinations from Supabase database", details: error });
+        return;
       }
       
-      res.json(destinations);
+      console.log('✅ SUCCESS: Loaded', destinationsData?.length || 0, 'destinations from Supabase');
+      
+      if (destinationsData?.length > 0) {
+        console.log('📋 Sample destination:', destinationsData[0]);
+        const test123 = destinationsData.find(d => d.slug === 'test123');
+        if (test123) {
+          console.log('🎯 Found test123:', test123);
+        } else {
+          console.log('⚠️ test123 not found in results');
+        }
+      }
+      
+      res.json(destinationsData || []);
     } catch (error) {
-      console.error("Error fetching destinations from Supabase:", error);
+      console.error("❌ Error fetching destinations from Supabase:", error);
       res.status(500).json({ error: "Failed to fetch destinations from Supabase database" });
     }
   });
