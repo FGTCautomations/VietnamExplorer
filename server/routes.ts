@@ -848,7 +848,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         try {
           // Direct Supabase query for attraction by ID
           const { data: attractionData, error } = await supabase
-            .from('Attractions')
+            .from('attractions')
             .select('*')
             .eq('id', attractionId)
             .single();
