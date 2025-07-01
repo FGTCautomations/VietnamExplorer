@@ -708,17 +708,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
           const { data: destinationData, error } = await supabase
             .from('destinations')
             .select('*')
-            .eq('slug', slug)
-            .single();
+            .eq('slug', slug);
+          
+          // Handle multiple results - prefer the one with a valid ID
+          let selectedDestination = null;
+          if (destinationData && destinationData.length > 0) {
+            selectedDestination = destinationData.find(dest => dest.id !== null) || destinationData[0];
+          }
           
           if (error) {
             console.log(`❌ Supabase error for destination ${slug}:`, error);
             return res.status(404).json({ message: "Destination not found" });
           }
           
-          if (destinationData) {
-            destination = destinationData;
-            console.log(`✅ Found destination from Supabase: ${destination.name_key}`);
+          if (selectedDestination) {
+            destination = selectedDestination;
+            console.log(`✅ Found destination from Supabase: ${destination.name_key} (ID: ${destination.id})`);
             appCache.set(cacheKey, destination, 5 * 60 * 1000); // Cache for 5 minutes
           } else {
             console.log(`❌ Destination with slug '${slug}' not found in Supabase`);
