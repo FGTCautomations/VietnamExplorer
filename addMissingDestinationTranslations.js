@@ -242,10 +242,7 @@ async function addDestinationTranslations() {
       try {
         const { data, error } = await supabase
           .from('translations')
-          .upsert(
-            { key, language, value },
-            { onConflict: 'key,language' }
-          );
+          .insert({ key, lang: language, value });
         
         if (error) {
           console.log(`Error adding ${key} (${language}):`, error.message);
