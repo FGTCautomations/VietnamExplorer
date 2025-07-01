@@ -34,6 +34,7 @@ import {
 import { db } from "./db";
 import { eq, and, desc, like, or, gte, lte, isNull, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
+import { fallbackAttractions, fallbackDestinations, fallbackRestaurants, fallbackFestivals, fallbackTransportOptions, fallbackAppImages } from "./fallbackData";
 
 export interface IStorage {
   // User operations (mandatory for Replit Auth)
@@ -200,8 +201,10 @@ export class DatabaseStorage implements IStorage {
       return await db.select().from(attractions).where(eq(attractions.destinationId, destinationId));
     } catch (error) {
       console.log(`Database unavailable, using fallback attractions for destination: ${destinationId}`);
-      const { fallbackAttractions } = await import('./fallbackData');
-      return fallbackAttractions.filter(attraction => attraction.destinationId === destinationId);
+      const filtered = fallbackAttractions.filter(attraction => attraction.destinationId === destinationId);
+      console.log(`Found ${filtered.length} attractions in fallback data for destination ${destinationId}`);
+      console.log(`Total fallback attractions: ${fallbackAttractions.length}`);
+      return filtered;
     }
   }
 
