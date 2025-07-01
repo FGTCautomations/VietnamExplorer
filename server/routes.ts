@@ -758,14 +758,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
           const { data: destinationData, error } = await supabase
             .from('destinations')
             .select('id')
-            .eq('slug', param)
-            .single();
+            .eq('slug', param);
           
-          if (error || !destinationData) {
+          // Handle multiple results - prefer the one with a valid ID
+          let selectedDestination = null;
+          if (destinationData && destinationData.length > 0) {
+            selectedDestination = destinationData.find(dest => dest.id !== null) || destinationData[0];
+          }
+          
+          if (error || !selectedDestination) {
             console.log("Destination slug not found:", param);
             destinationId = 0;
           } else {
-            destinationId = destinationData.id;
+            destinationId = selectedDestination.id;
+            console.log(`✅ Found destination ID ${destinationId} for slug ${param}`);
           }
         } catch (dbError) {
           console.log("Supabase unavailable for destination slug:", param);
