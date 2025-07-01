@@ -652,11 +652,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         try {
           // Direct Supabase query for destination by slug  
           console.log(`Searching for destination with slug: ${slug}`);
-          const { data: destinationData, error } = await supabase
+          const { data: destinationsData, error } = await supabase
             .from('destinations')
             .select('*')
-            .eq('slug', slug)
-            .single();
+            .eq('slug', slug);
+          
+          const destinationData = destinationsData && destinationsData.length > 0 ? destinationsData[0] : null;
           
           console.log('Supabase query result:', { data: destinationData, error });
           
