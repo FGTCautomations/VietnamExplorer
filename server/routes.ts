@@ -2336,7 +2336,7 @@ export function getRestaurantImageUrl(restaurantId: number): string {
           try {
             // Insert translations directly into current database
             for (const translation of batch) {
-              await storage.createTranslation(translation.key, translation.language, translation.value, translation.category);
+              await storage.createTranslation(translation.key, translation.language, translation.value);
             }
 
             seededCount += batch.length;
