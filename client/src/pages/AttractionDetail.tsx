@@ -70,11 +70,13 @@ export default function AttractionDetail() {
       const googleData = attractionData.googlePlaces;
       return {
         lat: 0, lng: 0, // Will use Google URL instead
-        currentPrice: googleData.priceLevel ? 
-          (googleData.priceLevel === 1 ? '50,000-100,000 VND' :
-           googleData.priceLevel === 2 ? '100,000-200,000 VND' :
-           googleData.priceLevel === 3 ? '200,000-500,000 VND' :
-           googleData.priceLevel === 4 ? '500,000+ VND' : 'Price varies') : "Couldn't find pricing",
+        currentPrice: googleData.ticketPricing?.general_admission || googleData.ticketPricing?.adult_price || 
+          (googleData.priceLevel ? 
+            (googleData.priceLevel === 1 ? '50,000-100,000 VND' :
+             googleData.priceLevel === 2 ? '100,000-200,000 VND' :
+             googleData.priceLevel === 3 ? '200,000-500,000 VND' :
+             googleData.priceLevel === 4 ? '500,000+ VND' : 'Price varies') : 
+          attractionData.price || "Free"),
         openingHours: googleData.openingHours ? (
           Array.isArray(googleData.openingHours) ? 
             (googleData.openingHours.length <= 3 ? 
