@@ -6,14 +6,8 @@ import * as schema from "@shared/schema";
 const projectRef = 'wakwpailldteitdgxina';
 const password = 'm9hD^SCJ54$JdPNe';
 
-// Try multiple connection formats
-const connectionStrings = [
-  `postgresql://postgres.${projectRef}:${password}@aws-0-us-west-1.pooler.supabase.com:6543/postgres`,
-  `postgresql://postgres:${password}@db.${projectRef}.supabase.co:5432/postgres`,
-  `postgresql://postgres:${password}@aws-0-us-west-1.pooler.supabase.com:5432/postgres?user=postgres.${projectRef}&password=${password}`
-];
-
-let freshConnectionString = connectionStrings[0]; // Start with pooler format
+// Use the exact format that matches the working connection
+const freshConnectionString = `postgresql://postgres:${password}@db.${projectRef}.supabase.co:5432/postgres`;
 
 console.log('🆕 Building completely fresh Supabase connection...');
 console.log(`📍 Project: ${projectRef}`);
