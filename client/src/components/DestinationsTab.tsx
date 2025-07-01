@@ -185,7 +185,7 @@ export default function DestinationsTab() {
                   >
                     <div className="absolute inset-0 bg-black bg-opacity-40"></div>
                     <h4 className="relative z-10 font-bold text-white text-center text-lg leading-tight drop-shadow-lg">
-                      {destination.name}
+                      {destination.name || destination.nameKey}
                     </h4>
                   </div>
                 </AdminImageWrapper>
@@ -193,7 +193,7 @@ export default function DestinationsTab() {
                   <SaveButton
                     itemType="destination"
                     itemId={destination.id}
-                    itemName={destination.name}
+                    itemName={destination.name || destination.nameKey}
                     itemImage={getDestinationImageUrl(destination.id) || destination.imageUrl}
                     size="sm"
                   />
