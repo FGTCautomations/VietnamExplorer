@@ -314,6 +314,31 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
             </div>
           )}
 
+          {/* Google Maps Location - Only show if restaurant has address */}
+          {restaurant.address && (
+            <div className="space-y-3">
+              <h4 className="text-sm font-semibold text-leo-dark flex items-center">
+                <MapPin className="w-4 h-4 mr-2" />
+                Location
+              </h4>
+              <div className="w-full h-32 bg-gray-100 rounded-lg overflow-hidden">
+                <img
+                  src={`https://maps.googleapis.com/maps/api/staticmap?center=${encodeURIComponent(
+                    restaurant.address
+                  )}&zoom=16&size=400x150&maptype=roadmap&markers=color:red%7C${encodeURIComponent(
+                    restaurant.address
+                  )}&key=AIzaSyBj4lT8y3Vm3ZnNJQnEyz_yvM8xQ7uGQwY`}
+                  alt={`Map showing location of ${restaurant.nameKey}`}
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.src = `https://via.placeholder.com/400x150/e5e7eb/6b7280?text=Map+of+${encodeURIComponent(restaurant.nameKey)}`;
+                  }}
+                />
+              </div>
+            </div>
+          )}
+
           {/* Action Buttons */}
           <div className="space-y-2">
             {(restaurant.address || restaurant.googleMapsUrl) && (

@@ -191,15 +191,36 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
             </div>
           )}
 
-          {/* Google Maps Link */}
+          {/* Google Maps Location */}
           {festival.location && (
-            <Button
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white"
-              onClick={() => window.open(getGoogleMapsUrl(festival.location!), '_blank')}
-            >
-              <ExternalLink className="w-4 h-4 mr-2" />
-              View on Google Maps
-            </Button>
+            <div className="space-y-3">
+              <h4 className="font-semibold text-darkText flex items-center">
+                <MapPin className="w-4 h-4 mr-2" />
+                Location & Navigation
+              </h4>
+              <div className="w-full h-32 bg-gray-100 rounded-lg overflow-hidden">
+                <img
+                  src={`https://maps.googleapis.com/maps/api/staticmap?center=${encodeURIComponent(
+                    festival.location
+                  )}&zoom=14&size=400x150&maptype=roadmap&markers=color:purple%7C${encodeURIComponent(
+                    festival.location
+                  )}&key=AIzaSyBj4lT8y3Vm3ZnNJQnEyz_yvM8xQ7uGQwY`}
+                  alt={`Map showing location of ${festival.nameKey}`}
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.src = `https://via.placeholder.com/400x150/e5e7eb/6b7280?text=Festival+Location+Map`;
+                  }}
+                />
+              </div>
+              <Button
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                onClick={() => window.open(getGoogleMapsUrl(festival.location!), '_blank')}
+              >
+                <ExternalLink className="w-4 h-4 mr-2" />
+                View on Google Maps
+              </Button>
+            </div>
           )}
         </div>
       </DialogContent>

@@ -655,6 +655,37 @@ export default function AttractionDetail() {
         </Card>
       </div>
 
+      {/* Google Maps Location */}
+      <Card className="bg-white border-gray-200 mb-6">
+        <CardContent className="p-4">
+          <h3 className="font-semibold text-gray-900 mb-3 flex items-center">
+            <MapPin className="w-4 h-4 mr-2" />
+            Location & Navigation
+          </h3>
+          <div className="space-y-3">
+            {/* Google Maps Static Image */}
+            <div className="w-full h-48 bg-gray-100 rounded-lg overflow-hidden">
+              <img
+                src={`https://maps.googleapis.com/maps/api/staticmap?center=${encodeURIComponent(
+                  `${attractionData.nameKey || attractionData.name_key}, ${destinationData?.name_key || 'Vietnam'}`
+                )}&zoom=15&size=400x200&maptype=roadmap&markers=color:red%7C${encodeURIComponent(
+                  `${attractionData.nameKey || attractionData.name_key}, ${destinationData?.name_key || 'Vietnam'}`
+                )}&key=AIzaSyBj4lT8y3Vm3ZnNJQnEyz_yvM8xQ7uGQwY`}
+                alt={`Map showing location of ${attractionData.nameKey || attractionData.name_key}`}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  const target = e.target as HTMLImageElement;
+                  target.src = `https://via.placeholder.com/400x200/e5e7eb/6b7280?text=Map+of+${encodeURIComponent(attractionData.nameKey || attractionData.name_key)}`;
+                }}
+              />
+            </div>
+            <p className="text-sm text-gray-600">
+              Click "Get Directions" below to open in Google Maps for turn-by-turn navigation.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Action Buttons */}
       <div className="space-y-3">
         {/* Google Maps Navigation */}
