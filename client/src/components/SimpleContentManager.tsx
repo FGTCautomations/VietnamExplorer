@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { ArrowLeft, Plus, Edit, Trash2, Users, Utensils, Calendar, MapPin, Eye, Star } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { useTranslation } from '@/lib/translationSystem';
 import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
 
 interface ContentManagerProps {
@@ -211,7 +212,7 @@ export default function SimpleContentManager({ onBack }: ContentManagerProps) {
                       <div className="flex justify-between items-start">
                         <div className="flex-1">
                           <h3 className="font-semibold text-leo-dark">
-                            {restaurant.nameKey || restaurant.name_key}
+                            {t(restaurant.nameKey || restaurant.name_key, restaurant.nameKey || restaurant.name_key)}
                           </h3>
                           <div className="flex items-center gap-2 mt-1">
                             <Badge variant="outline">{restaurant.cuisineType || restaurant.cuisine_type}</Badge>

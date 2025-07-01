@@ -7,27 +7,27 @@ async function testTranslationKeys() {
     
     console.log(`📊 Total translations loaded: ${Object.keys(translations).length}`);
     
-    // Look for attraction-related keys
-    const attractionKeys = Object.keys(translations).filter(key => key.startsWith('attractions.'));
-    console.log(`📊 Attraction keys loaded: ${attractionKeys.length}`);
+    // Look for restaurant-related keys
+    const restaurantKeys = Object.keys(translations).filter(key => key.startsWith('restaurants.'));
+    console.log(`📊 Restaurant keys loaded: ${restaurantKeys.length}`);
     
-    // Show first 10 attraction keys
-    console.log('\n🔑 First 10 attraction keys:');
-    attractionKeys.slice(0, 10).forEach(key => {
+    // Show first 10 restaurant keys
+    console.log('\n🔑 First 10 restaurant keys:');
+    restaurantKeys.slice(0, 10).forEach(key => {
       console.log(`   ${key}: "${translations[key]}"`);
     });
     
-    // Specifically look for War Remnants Museum
-    const warKeys = attractionKeys.filter(key => key.includes('war'));
-    console.log(`\n🎯 War-related keys (${warKeys.length}):`);
-    warKeys.forEach(key => {
+    // Look for specific restaurants
+    const phoBenKeys = restaurantKeys.filter(key => key.includes('pho_ben'));
+    console.log(`\n🍜 Pho Ben related keys (${phoBenKeys.length}):`);
+    phoBenKeys.forEach(key => {
       console.log(`   ${key}: "${translations[key]}"`);
     });
     
-    // Check for ben thanh market
-    const benKeys = attractionKeys.filter(key => key.includes('ben'));
-    console.log(`\n🏪 Ben Thanh related keys (${benKeys.length}):`);
-    benKeys.forEach(key => {
+    // Check for banh mi keys
+    const banhMiKeys = restaurantKeys.filter(key => key.includes('banh_mi'));
+    console.log(`\n🥖 Banh Mi related keys (${banhMiKeys.length}):`);
+    banhMiKeys.forEach(key => {
       console.log(`   ${key}: "${translations[key]}"`);
     });
     

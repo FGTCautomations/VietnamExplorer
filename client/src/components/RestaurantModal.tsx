@@ -83,13 +83,13 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
           </div>
           <div className="flex items-center justify-between">
             <DialogTitle className="text-lg font-bold text-leo-dark pr-8">
-              {restaurant.nameKey}
+              {t(restaurant.nameKey, restaurant.nameKey)}
             </DialogTitle>
             <div className="flex items-center space-x-2">
               <SaveButton
                 itemType="restaurant"
                 itemId={restaurant.id}
-                itemName={restaurant.nameKey}
+                itemName={t(restaurant.nameKey, restaurant.nameKey)}
                 itemImage={getRestaurantImageUrl(restaurant.id) || restaurant.imageUrl}
                 size="sm"
               />
@@ -144,7 +144,7 @@ export default function RestaurantModal({ restaurant, isOpen, onClose }: Restaur
           </div>
 
           {/* Description */}
-          <p className="text-sm text-muted-foreground">{restaurant.descriptionKey}</p>
+          <p className="text-sm text-muted-foreground">{t(restaurant.descriptionKey, restaurant.descriptionKey)}</p>
 
           {/* Price Range */}
           {restaurant.priceRange && (
