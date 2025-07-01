@@ -1,7 +1,7 @@
 // Static fallback data for when database is unavailable
 export const fallbackDestinations = [
   {
-    id: 1001,
+    id: 1,
     nameKey: "Ho Chi Minh City",
     descriptionKey: "Vietnam's largest city and economic hub, formerly known as Saigon",
     slug: "ho-chi-minh-city",
