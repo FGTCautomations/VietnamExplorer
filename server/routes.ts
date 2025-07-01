@@ -783,20 +783,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let restaurants = appCache.get(cacheKey);
       if (!restaurants) {
         try {
-          // Direct Supabase query for restaurants
+          // Direct Supabase query for restaurants filtered by destination
           console.log(`Querying restaurants for destination_id: ${destinationId}`);
           const { data: restaurantsData, error } = await supabase
             .from('restaurants')
             .select('*')
-            .limit(5);
+            .eq('destination_id', destinationId)
+            .limit(10);
           
           console.log('Supabase restaurants result:', { data: restaurantsData, error });
           
-          // Filter by destination after getting data
-          let filteredRestaurants = [];
-          if (restaurantsData && Array.isArray(restaurantsData)) {
-            filteredRestaurants = restaurantsData.filter(r => r.destinationId === destinationId || r.destination_id === destinationId);
-          }
+          const filteredRestaurants = restaurantsData || [];
           
           if (error) {
             console.error('Supabase restaurants error:', error);
