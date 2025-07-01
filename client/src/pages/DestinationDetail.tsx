@@ -164,7 +164,7 @@ export default function DestinationDetail() {
   }
 
   return (
-    <div className="max-w-md mx-auto">
+    <div className="max-w-md mx-auto bg-gray-50 min-h-screen">
       {/* Header with logo and back button */}
       <div className="bg-white px-4 py-3 border-b border-gray-100">
         <div className="flex items-center justify-between">
@@ -246,10 +246,13 @@ export default function DestinationDetail() {
         <div className="mb-6">
           <h3 className="font-bold text-darkText mb-3">🎯 {t('destination.top_attractions')}</h3>
           
-          {/* Top 2 Attractions */}
-          <div className="space-y-3 mb-4">
-            {(attractions as any[]).slice(0, 2).map((attraction: any) => (
-              <Card 
+          {/* Show attractions if available */}
+          {(attractions as any[]).length > 0 ? (
+            <>
+              {/* Top 2 Attractions */}
+              <div className="space-y-3 mb-4">
+                {(attractions as any[]).slice(0, 2).map((attraction: any) => (
+                  <Card 
                 key={attraction.id} 
                 className="bg-white shadow-sm border border-gray-100 cursor-pointer hover:shadow-md transition-all"
                 onClick={() => setLocation(`/attraction/${attraction.id}`)}
@@ -299,6 +302,12 @@ export default function DestinationDetail() {
               ))}
             </select>
           </div>
+            </>
+          ) : (
+            <div className="text-center py-8 text-gray-500">
+              <p>{t('destination.no_attractions_available')}</p>
+            </div>
+          )}
         </div>
       )}
 
@@ -491,7 +500,9 @@ export default function DestinationDetail() {
         isOpen={isRestaurantModalOpen}
         onClose={() => setIsRestaurantModalOpen(false)}
       />
-      </div>
+      
+      </div> {/* Close px-4 py-4 content div */}
+      </div> {/* Close main container div */}
       
       <TabNavigation 
         activeTab="destinations" 
