@@ -1,10 +1,10 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = process.env.SUPABASE_DATABASE_URL?.match(/https:\/\/([^\.]+)\.supabase\.co/)?.[0];
-const supabaseKey = process.env.SUPABASE_DATABASE_URL?.match(/password=([^&]+)/)?.[1];
+const supabaseUrl = 'https://wakwpailldteitdgxina.supabase.co';
+const supabaseKey = process.env.SUPABASE_SERVICE_KEY;
 
-if (!supabaseUrl || !supabaseKey) {
-  console.error('Unable to extract Supabase URL and key from DATABASE_URL');
+if (!supabaseKey) {
+  console.error('SUPABASE_SERVICE_KEY not found');
   process.exit(1);
 }
 
