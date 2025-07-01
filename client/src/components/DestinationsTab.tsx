@@ -8,6 +8,66 @@ import SaveButton from "@/components/SaveButton";
 import { getDestinationImageUrl } from "@/lib/imageUrls";
 import { useTranslation } from "@/lib/translationSystem";
 
+// Fallback destination names
+const getDestinationName = (nameKey: string, t: any): string => {
+  const names: Record<string, string> = {
+    'destinations.ho_chi_minh_city': 'Ho Chi Minh City',
+    'destinations.hanoi': 'Hanoi',
+    'destinations.ha_long_bay': 'Ha Long Bay',
+    'destinations.hoi_an': 'Hoi An',
+    'destinations.sapa': 'Sapa',
+    'destinations.da_nang': 'Da Nang',
+    'destinations.hue': 'Hue',
+    'destinations.can_tho': 'Can Tho',
+    'destinations.da_lat': 'Da Lat',
+    'destinations.nha_trang': 'Nha Trang',
+    'destinations.mui_ne': 'Mui Ne',
+    'destinations.vung_tau': 'Vung Tau',
+    'destinations.bien_hoa': 'Bien Hoa',
+    'destinations.ninh_binh': 'Ninh Binh',
+    'destinations.cat_ba': 'Cat Ba',
+    'destinations.phu_quoc': 'Phu Quoc'
+  };
+  
+  // Try translation service first, then fallback to our mapping
+  const translated = t(nameKey);
+  if (translated !== nameKey) {
+    return translated;
+  }
+  
+  return names[nameKey] || nameKey.replace('destinations.', '').replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+};
+
+// Fallback destination descriptions
+const getDestinationDescription = (descriptionKey: string, t: any): string => {
+  const descriptions: Record<string, string> = {
+    'destinations.ho_chi_minh_city_description': "Vietnam's largest city and economic hub, formerly known as Saigon",
+    'destinations.hanoi_description': "Vietnam's capital city with rich history and traditional Vietnamese culture",
+    'destinations.ha_long_bay_description': 'UNESCO World Heritage site famous for emerald waters and thousands of limestone karsts',
+    'destinations.hoi_an_description': 'UNESCO World Heritage ancient trading port with well-preserved architecture and lantern-lit streets',
+    'destinations.sapa_description': 'Mountain town famous for terraced rice fields, ethnic minorities, and Fansipan peak',
+    'destinations.da_nang_description': 'Coastal city with beautiful beaches, Dragon Bridge, and gateway to central Vietnam',
+    'destinations.hue_description': 'Former imperial capital with UNESCO World Heritage citadel and royal tombs',
+    'destinations.can_tho_description': 'Mekong Delta hub famous for floating markets and river life',
+    'destinations.da_lat_description': 'Highland city with cool climate, flower gardens, and French colonial architecture',
+    'destinations.nha_trang_description': 'Coastal resort city famous for pristine beaches, diving, and vibrant nightlife',
+    'destinations.mui_ne_description': 'Beach town famous for sand dunes, kitesurfing, and stunning sunrise views',
+    'destinations.vung_tau_description': 'Coastal city near Ho Chi Minh City, popular for weekend getaways and seafood',
+    'destinations.bien_hoa_description': 'Industrial city near Ho Chi Minh City with historical sites and local culture',
+    'destinations.ninh_binh_description': 'Ancient capital known as "Halong Bay on land" with stunning limestone karsts and rivers',
+    'destinations.cat_ba_description': 'Largest island in Halong Bay, famous for national park and pristine beaches',
+    'destinations.phu_quoc_description': 'Tropical island paradise famous for beaches, pepper farms, and fish sauce production'
+  };
+  
+  // Try translation service first, then fallback to our mapping
+  const translated = t(descriptionKey);
+  if (translated !== descriptionKey) {
+    return translated;
+  }
+  
+  return descriptions[descriptionKey] || descriptionKey.replace('destinations.', '').replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+};
+
 export default function DestinationsTab() {
   const [, setLocation] = useLocation();
   const { t, language } = useTranslation();
@@ -129,7 +189,7 @@ export default function DestinationsTab() {
                   <SaveButton
                     itemType="destination"
                     itemId={destination.id}
-                    itemName={t(destination.name_key, destination.name_key)}
+                    itemName={getDestinationName(destination.name_key, t)}
                     itemImage={getDestinationImageUrl(destination.id) || destination.imageUrl || destination.image_url}
                     size="sm"
                   />
@@ -137,13 +197,13 @@ export default function DestinationsTab() {
               </div>
               <CardContent className="p-4">
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="font-semibold text-darkText">{t(destination.name_key, destination.name_key)}</h4>
+                  <h4 className="font-semibold text-darkText">{getDestinationName(destination.name_key, t)}</h4>
                   <div className="flex items-center">
                     <Star className="text-yellow-400 w-4 h-4 mr-1" />
                     <span className="text-xs font-medium">{destination.rating}</span>
                   </div>
                 </div>
-                <p className="text-xs text-gray-600 mb-3">{t(destination.description_key, destination.description_key)}</p>
+                <p className="text-xs text-gray-600 mb-3">{getDestinationDescription(destination.description_key, t)}</p>
                 <div className="flex items-center justify-between">
                   <div className="flex space-x-1">
                     <Badge className="px-2 py-1 text-xs bg-blue-100 text-blue-700">
@@ -185,7 +245,7 @@ export default function DestinationsTab() {
                   >
                     <div className="absolute inset-0 bg-black bg-opacity-40"></div>
                     <h4 className="relative z-10 font-bold text-white text-center text-lg leading-tight drop-shadow-lg">
-                      {t(destination.name_key, destination.name_key)}
+                      {getDestinationName(destination.name_key, t)}
                     </h4>
                   </div>
                 </AdminImageWrapper>
@@ -193,7 +253,7 @@ export default function DestinationsTab() {
                   <SaveButton
                     itemType="destination"
                     itemId={destination.id}
-                    itemName={t(destination.name_key, destination.name_key)}
+                    itemName={getDestinationName(destination.name_key, t)}
                     itemImage={getDestinationImageUrl(destination.id) || destination.imageUrl}
                     size="sm"
                   />
