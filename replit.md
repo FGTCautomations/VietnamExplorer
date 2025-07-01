@@ -98,7 +98,7 @@ This is a premium mobile-first Vietnam travel application built with a modern fu
 
 ### Configuration Requirements
 - **SUPABASE_DATABASE_URL**: Primary Supabase PostgreSQL connection string
-- **DATABASE_URL**: Fallback PostgreSQL connection string (for development)
+- **DATABASE_URL**: Source PostgreSQL connection string (for migration to Supabase)
 - **SESSION_SECRET**: Secure session encryption key
 - **STRIPE_SECRET_KEY**: Stripe API key for payments
 - **VITE_STRIPE_PUBLIC_KEY**: Stripe publishable key for frontend
@@ -110,6 +110,16 @@ This is a premium mobile-first Vietnam travel application built with a modern fu
 Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
+
+- July 1, 2025: **Complete Neon Database Migration Infrastructure - Ready for Supabase Migration**
+  - Updated all database migration files to support migrating from any DATABASE_URL to Supabase
+  - Modified server/replitAuth.ts to use SUPABASE_DATABASE_URL for session storage
+  - Updated migration scripts (migrateToSupabase.ts, supabaseSeeder.ts) to support source database migration
+  - Added new migration endpoint /api/admin/migrate-database for easy database migration execution
+  - Updated drizzle configuration references to support Supabase-first approach
+  - All migration infrastructure now ready to transfer data from any source database to Supabase
+  - System prepared for complete database consolidation under single Supabase instance
+  - Migration endpoint allows authenticated users to trigger database migration with full error handling
 
 - July 1, 2025: **Final Fallback System Cleanup - True 100% Supabase-Only Implementation Complete**
   - Successfully completed systematic removal of ALL remaining fallback references throughout routes.ts

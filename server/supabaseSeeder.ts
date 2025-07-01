@@ -6,8 +6,8 @@ const supabaseUrl = 'https://wakwpailldteitdgxina.supabase.co';
 const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indha3dwYWlsbGR0ZWl0ZGd4aW5hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MTk1NjA2MTUsImV4cCI6MjAzNTEzNjYxNX0.w35Km_7POCz6eaWkH2QfKZMnFhbJ5_x7-kq-THGOxlk';
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-// Neon database pool (source)
-const neonPool = new Pool({
+// Source database pool (DATABASE_URL - could be Neon or other)
+const sourcePool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false }
 });
@@ -44,7 +44,7 @@ export async function seedSupabaseWithVietnamData() {
     console.error('❌ Migration failed:', error);
     throw error;
   } finally {
-    await neonPool.end();
+    await sourcePool.end();
     await supabasePool.end();
   }
 }
@@ -113,7 +113,7 @@ async function createSupabaseTables() {
 async function migrateDestinations() {
   console.log('📍 Migrating destinations...');
   
-  const { rows: destinations } = await neonPool.query('SELECT * FROM destinations ORDER BY id');
+  const { rows: destinations } = await sourcePool.query('SELECT * FROM destinations ORDER BY id');
   
   for (const dest of destinations) {
     await supabasePool.query(`
@@ -136,7 +136,7 @@ async function migrateDestinations() {
 async function migrateAttractions() {
   console.log('🏛️ Migrating attractions...');
   
-  const { rows: attractions } = await neonPool.query('SELECT * FROM attractions ORDER BY id');
+  const { rows: attractions } = await sourcePool.query('SELECT * FROM attractions ORDER BY id');
   
   for (const attraction of attractions) {
     await supabasePool.query(`
@@ -160,7 +160,7 @@ async function migrateAttractions() {
 async function migrateTranslations() {
   console.log('🗣️ Migrating translations...');
   
-  const { rows: translations } = await neonPool.query('SELECT * FROM translations ORDER BY created_at');
+  const { rows: translations } = await sourcePool.query('SELECT * FROM translations ORDER BY created_at');
   
   for (const translation of translations) {
     await supabasePool.query(`
@@ -180,7 +180,7 @@ async function migrateTranslations() {
 async function migrateTransportOptions() {
   console.log('🚌 Migrating transport options...');
   
-  const { rows: transport } = await neonPool.query('SELECT * FROM transport_options ORDER BY id');
+  const { rows: transport } = await sourcePool.query('SELECT * FROM transport_options ORDER BY id');
   
   for (const option of transport) {
     await supabasePool.query(`

@@ -2610,6 +2610,32 @@ export function getRestaurantImageUrl(restaurantId: number): string {
     }
   });
 
+  // Database Migration Endpoint
+  app.post('/api/admin/migrate-database', supabaseAuth, async (req: any, res) => {
+    try {
+      console.log('🚀 Starting database migration from DATABASE_URL to Supabase...');
+      
+      // Import the migration function
+      const { migrateToSupabase } = await import('./migrateToSupabase');
+      
+      // Run the migration
+      const result = await migrateToSupabase();
+      
+      res.json({ 
+        success: true, 
+        message: 'Database migration completed successfully',
+        result 
+      });
+    } catch (error: any) {
+      console.error('❌ Migration failed:', error);
+      res.status(500).json({ 
+        success: false, 
+        error: 'Migration failed', 
+        details: error.message 
+      });
+    }
+  });
+
   app.post('/api/itinerary/upload-pdf', supabaseAuth, upload.single('pdf'), async (req: any, res) => {
     try {
       const userId = req.user.id;
