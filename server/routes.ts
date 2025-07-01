@@ -650,7 +650,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let destination = appCache.get(cacheKey);
       if (!destination) {
         try {
-          // Direct Supabase query for destination by slug  
+          // First get all destinations to test connectivity
+          console.log(`Testing Supabase connectivity for destinations table`);
+          const { data: allDestinations, error: testError } = await supabase
+            .from('destinations')
+            .select('*')
+            .limit(1);
+          
+          console.log('Connectivity test:', { hasData: !!allDestinations, error: testError });
+          
+          if (testError) {
+            console.error('Supabase connectivity test failed:', testError);
+            return res.status(404).json({ message: "Database connectivity issue" });
+          }
+          
+          // Now search for specific destination by slug  
           console.log(`Searching for destination with slug: ${slug}`);
           const { data: destinationsData, error } = await supabase
             .from('destinations')
@@ -659,7 +673,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           
           const destinationData = destinationsData && destinationsData.length > 0 ? destinationsData[0] : null;
           
-          console.log('Supabase query result:', { data: destinationData, error });
+          console.log('Supabase query result:', { data: destinationData, error, foundCount: destinationsData?.length });
           
           if (error) {
             console.error('Supabase destination error:', error);
