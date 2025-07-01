@@ -552,7 +552,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let destinations = appCache.get(cacheKey);
       
       if (!destinations) {
-        destinations = await storage.getDestinations();
+        // Direct Supabase query for destinations
+        const { data: destinationsData, error } = await supabase
+          .from('destinations')
+          .select('*')
+          .order('id');
+        
+        if (error) {
+          console.error('Supabase destinations error:', error);
+          destinations = [];
+        } else {
+          destinations = destinationsData || [];
+        }
+        
         appCache.set(cacheKey, destinations, 2 * 60 * 1000); // Cache for 2 minutes
       }
       
@@ -569,7 +581,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let destinations = appCache.get(cacheKey);
       
       if (!destinations) {
-        destinations = await storage.getFeaturedDestinations();
+        // Direct Supabase query for featured destinations
+        const { data: destinationsData, error } = await supabase
+          .from('destinations')
+          .select('*')
+          .eq('featured', true)
+          .order('id');
+        
+        if (error) {
+          console.error('Supabase featured destinations error:', error);
+          destinations = [];
+        } else {
+          destinations = destinationsData || [];
+        }
+        
         appCache.set(cacheKey, destinations, 2 * 60 * 1000);
       }
       
@@ -586,12 +611,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let attractionCounts = appCache.get(cacheKey);
       
       if (!attractionCounts) {
-        const destinations = await storage.getDestinations();
-        attractionCounts = {};
+        // Direct Supabase query for attraction counts
+        const { data: attractionsData, error } = await supabase
+          .from('attractions')
+          .select('destination_id');
         
-        for (const destination of destinations) {
-          const attractions = await storage.getAttractionsByDestination(destination.id);
-          attractionCounts[destination.id] = attractions.length;
+        if (error) {
+          console.error('Supabase attraction counts error:', error);
+          attractionCounts = {};
+        } else {
+          attractionCounts = {};
+          const attractions = attractionsData || [];
+          
+          // Count attractions per destination
+          for (const attraction of attractions) {
+            const destId = attraction.destination_id;
+            if (destId) {
+              attractionCounts[destId] = (attractionCounts[destId] || 0) + 1;
+            }
+          }
         }
         
         appCache.set(cacheKey, attractionCounts, 5 * 60 * 1000); // Cache for 5 minutes
@@ -641,12 +679,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Handle both slug and numeric ID
       if (isNaN(parseInt(param))) {
-        // It's a slug, look up the destination ID
+        // It's a slug, look up the destination ID using Supabase
         try {
-          const destination = await storage.getDestinationBySlug(param);
-          destinationId = destination?.id || 0;
+          const { data: destinationData, error } = await supabase
+            .from('destinations')
+            .select('id')
+            .eq('slug', param)
+            .single();
+          
+          if (error || !destinationData) {
+            console.log("Destination slug not found:", param);
+            destinationId = 0;
+          } else {
+            destinationId = destinationData.id;
+          }
         } catch (dbError) {
-          console.log("Database unavailable for destination slug:", param);
+          console.log("Supabase unavailable for destination slug:", param);
           destinationId = 0;
         }
       } else {
@@ -662,24 +710,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let attractions: any = appCache.get(cacheKey);
       if (!attractions) {
         try {
-          attractions = await storage.getAttractionsByDestination(destinationId);
-          console.log(`Loaded ${attractions?.length || 0} attractions from database for destination ${destinationId}`);
+          // Direct Supabase query for attractions
+          const { data: attractionsData, error } = await supabase
+            .from('attractions')
+            .select('*')
+            .eq('destination_id', destinationId)
+            .order('id');
           
-          // Enhance attractions with Google Maps images
-          for (let i = 0; i < attractions.length && i < 5; i++) {
-            try {
-              const enhanced = await googlePlacesService.enhanceAttractionWithGoogleData(attractions[i]);
-              if (enhanced) {
-                attractions[i] = enhanced;
+          if (error) {
+            console.error('Supabase attractions error:', error);
+            attractions = [];
+          } else {
+            attractions = attractionsData || [];
+            console.log(`Loaded ${attractions?.length || 0} attractions from Supabase for destination ${destinationId}`);
+            
+            // Enhance attractions with Google Maps images
+            for (let i = 0; i < attractions.length && i < 5; i++) {
+              try {
+                const enhanced = await googlePlacesService.enhanceAttractionWithGoogleData(attractions[i]);
+                if (enhanced) {
+                  attractions[i] = enhanced;
+                }
+              } catch (error) {
+                console.log(`Failed to enhance attraction ${attractions[i].name_key} with Google data:`, error.message);
               }
-            } catch (error) {
-              console.log(`Failed to enhance attraction ${attractions[i].name} with Google data:`, error.message);
             }
           }
           
           appCache.set(cacheKey, attractions, 3 * 60 * 1000);
         } catch (dbError) {
-          console.log("Database unavailable for attractions, destination:", destinationId);
+          console.log("Supabase unavailable for attractions, destination:", destinationId);
           attractions = [];
         }
       } else {
