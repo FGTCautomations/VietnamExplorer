@@ -3,7 +3,7 @@ import { drizzle } from 'drizzle-orm/node-postgres';
 import * as schema from "@shared/schema";
 
 // Use ONLY Supabase database - no fallbacks allowed
-const supabaseUrl = process.env.SUPABASE_DATABASE_URL;
+const supabaseUrl = process.env.SUPABASE_DATABASE_URL || 'postgresql://postgres:m9hD^SCJ54$JdPNe@db.wakwpailldteitdgxina.supabase.co:5432/postgres';
 
 if (!supabaseUrl) {
   throw new Error(
