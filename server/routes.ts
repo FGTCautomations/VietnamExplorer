@@ -33,6 +33,7 @@ import { seedContentData } from "./seedData";
 import { HARDCODED_IMAGE_URLS } from "../client/src/lib/imageUrls";
 import { properSupabaseTranslationService } from "./properSupabaseTranslations";
 import { robustTranslationLoader } from "./robustTranslationLoader";
+import { supabase } from "./supabaseClient";
 // Complete translations fallback removed - using exclusively Supabase database
 
 if (!process.env.STRIPE_SECRET_KEY) {
@@ -800,34 +801,53 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let festivals = appCache.get(cacheKey);
       if (!festivals) {
         try {
-          if (startMonth && endMonth) {
-            // Filter festivals by date range if travel period provided
-            festivals = await storage.getFestivalsByDateRange(destinationId, parseInt(startMonth as string), parseInt(endMonth as string));
-          } else {
-            // Return all festivals for destination if no date range specified
-            festivals = await storage.getFestivalsByDestination(destinationId);
+          // Direct Supabase query for festivals
+          let query = supabase
+            .from('festivals')
+            .select('*');
+          
+          if (destinationId) {
+            query = query.eq('destination_id', destinationId);
           }
           
-          // Enhance festivals with uploaded Supabase images 
-          for (let i = 0; i < festivals.length; i++) {
-            const festival = festivals[i];
-            // Check if we have uploaded image for this festival in hardcoded URLs
-            const festivalImageKey = `festival-${festival.id}`;
-            if (HARDCODED_IMAGE_URLS[festivalImageKey]) {
-              festival.imageUrl = HARDCODED_IMAGE_URLS[festivalImageKey];
-            } else if (!festival.imageUrl) {
-              // Fallback to generic festival images if no specific image
-              const fallbackImages = [
-                'https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400',
-                'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400'
-              ];
-              festival.imageUrl = fallbackImages[i % fallbackImages.length];
+          if (startMonth && endMonth) {
+            // Filter festivals by date range if travel period provided
+            const startMonthNum = parseInt(startMonth as string);
+            const endMonthNum = parseInt(endMonth as string);
+            query = query.or(`and(start_month.lte.${endMonthNum},end_month.gte.${startMonthNum})`);
+          }
+          
+          const { data: festivalsData, error } = await query;
+          
+          if (error) {
+            console.error('Supabase festivals error:', error);
+            festivals = [];
+          } else {
+            festivals = festivalsData || [];
+            
+            // Enhance festivals with uploaded Supabase images 
+            for (let i = 0; i < festivals.length; i++) {
+              const festival = festivals[i];
+              // Check if we have uploaded image for this festival in hardcoded URLs
+              const festivalImageKey = `festival-${festival.id}`;
+              if (HARDCODED_IMAGE_URLS[festivalImageKey]) {
+                festival.imageUrl = HARDCODED_IMAGE_URLS[festivalImageKey];
+              } else if (!festival.image_url) {
+                // Fallback to generic festival images if no specific image
+                const fallbackImages = [
+                  'https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400',
+                  'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400'
+                ];
+                festival.imageUrl = fallbackImages[i % fallbackImages.length];
+              } else {
+                festival.imageUrl = festival.image_url;
+              }
             }
           }
           
           appCache.set(cacheKey, festivals, 3 * 60 * 1000);
         } catch (dbError) {
-          console.log("Database unavailable for festivals, destination:", destinationId);
+          console.log("Supabase unavailable for festivals, destination:", destinationId);
           festivals = [];
         }
       }
@@ -843,8 +863,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { destinationId, startMonth, endMonth } = req.params;
       const destId = destinationId === 'null' ? null : parseInt(destinationId);
-      const festivals = await storage.getFestivalsByDateRange(destId, parseInt(startMonth), parseInt(endMonth));
-      res.json(festivals);
+      
+      // Direct Supabase query for festivals by date range
+      let query = supabase
+        .from('festivals')
+        .select('*');
+      
+      if (destId) {
+        query = query.eq('destination_id', destId);
+      }
+      
+      const startMonthNum = parseInt(startMonth);
+      const endMonthNum = parseInt(endMonth);
+      query = query.or(`and(start_month.lte.${endMonthNum},end_month.gte.${startMonthNum})`);
+      
+      const { data: festivals, error } = await query;
+      
+      if (error) {
+        console.error('Supabase festivals by date error:', error);
+        res.json([]);
+      } else {
+        res.json(festivals || []);
+      }
     } catch (error) {
       console.error("Error fetching festivals by date range:", error);
       res.status(500).json({ message: "Failed to fetch festivals" });
