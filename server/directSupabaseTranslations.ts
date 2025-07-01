@@ -99,14 +99,37 @@ class DirectSupabaseTranslationService {
 
   private async loadTranslationsFromDatabase(): Promise<void> {
     try {
-      const { data: translations, error } = await supabase
-        .from('translations')
-        .select('key, lang, value');
-
-      if (error) {
-        console.error('Error loading translations from Supabase:', error);
-        throw error;
+      // Load ALL translations with pagination to avoid Supabase's 1000 row limit
+      let allTranslations = [];
+      let from = 0;
+      const limit = 1000;
+      
+      while (true) {
+        const { data: batch, error } = await supabase
+          .from('translations')
+          .select('key, lang, value')
+          .order('key')
+          .range(from, from + limit - 1);
+          
+        if (error) {
+          console.error('Error loading translations batch from Supabase:', error);
+          throw error;
+        }
+        
+        if (!batch || batch.length === 0) {
+          break; // No more data
+        }
+        
+        allTranslations = allTranslations.concat(batch);
+        
+        if (batch.length < limit) {
+          break; // Last batch
+        }
+        
+        from += limit;
       }
+      
+      const translations = allTranslations;
 
       // Clear existing cache
       this.cache.clear();
