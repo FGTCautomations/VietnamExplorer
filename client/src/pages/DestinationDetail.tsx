@@ -242,7 +242,7 @@ export default function DestinationDetail() {
             ))}
           </div>
         </div>
-      ) : (attractions as any[]).length > 0 && (
+      ) : (
         <div className="mb-6">
           <h3 className="font-bold text-darkText mb-3">🎯 {t('destination.top_attractions')}</h3>
           
