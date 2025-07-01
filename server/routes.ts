@@ -614,11 +614,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
             appCache.set(cacheKey, destination, 5 * 60 * 1000); // Cache for 5 minutes
           }
         } catch (dbError) {
-          console.log("Database unavailable, using fallback destination for slug:", slug);
-          destination = fallbackDestinations.find(d => d.slug === slug);
-          if (destination) {
-            appCache.set(cacheKey, destination, 60 * 1000); // Short cache for fallback
-          }
+          console.log("Database unavailable for destination slug:", slug);
+          // No fallback data - return error as per Supabase-only implementation
         }
       }
       
@@ -629,13 +626,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(destination);
     } catch (error) {
       console.error("Error fetching destination:", error);
-      // Try fallback data as last resort
-      const destination = fallbackDestinations.find(d => d.slug === req.params.slug);
-      if (destination) {
-        res.json(destination);
-      } else {
-        res.status(404).json({ message: "Destination not found" });
-      }
+      // No fallback data - return error as per Supabase-only implementation
+      res.status(500).json({ message: "Database unavailable" });
     }
   });
 
@@ -651,9 +643,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           const destination = await storage.getDestinationBySlug(param);
           destinationId = destination?.id || 0;
         } catch (dbError) {
-          console.log("Database unavailable, using fallback destination for slug:", param);
-          const destination = fallbackDestinations.find(d => d.slug === param);
-          destinationId = destination?.id || 0;
+          console.log("Database unavailable for destination slug:", param);
+          destinationId = 0;
         }
       } else {
         destinationId = parseInt(param);
@@ -685,10 +676,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           
           appCache.set(cacheKey, attractions, 3 * 60 * 1000);
         } catch (dbError) {
-          console.log("Database unavailable, using fallback attractions for destination:", destinationId);
-          attractions = fallbackAttractions.filter(a => a.destinationId === destinationId);
-          console.log(`Loaded ${attractions?.length || 0} attractions from fallback for destination ${destinationId}`);
-          appCache.set(cacheKey, attractions, 30 * 1000);
+          console.log("Database unavailable for attractions, destination:", destinationId);
+          attractions = [];
         }
       } else {
         console.log(`Returning cached attractions for destination ${destinationId}: ${attractions?.length || 0} items`);
@@ -736,23 +725,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
             .slice(0, 10);
           appCache.set(cacheKey, restaurants, 3 * 60 * 1000);
         } catch (dbError) {
-          console.log("Database unavailable, using fallback restaurants for destination:", destinationId);
-          restaurants = fallbackRestaurants
-            .filter(r => r.destinationId === destinationId)
-            .sort((a, b) => parseFloat(b.rating || '0') - parseFloat(a.rating || '0'))
-            .slice(0, 10);
-          appCache.set(cacheKey, restaurants, 30 * 1000);
+          console.log("Database unavailable for restaurants, destination:", destinationId);
+          restaurants = [];
         }
       }
       
       res.json(restaurants);
     } catch (error) {
       console.error("Error fetching restaurants:", error);
-      const fallbackList = fallbackRestaurants
-        .filter(r => r.destinationId === parseInt(req.params.id))
-        .sort((a, b) => parseFloat(b.rating || '0') - parseFloat(a.rating || '0'))
-        .slice(0, 10);
-      res.json(fallbackList);
+      res.status(500).json({ message: "Database unavailable" });
     }
   });
 
@@ -770,9 +751,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
             appCache.set(cacheKey, attraction, 5 * 60 * 1000);
           }
         } catch (dbError) {
-          console.log("Database unavailable, using fallback attraction data for ID:", attractionId);
-          const { fallbackAttractions } = await import('./fallbackData');
-          attraction = fallbackAttractions.find(a => a.id === attractionId);
+          console.log("Database unavailable for attraction ID:", attractionId);
+          // No fallback data - return error as per Supabase-only implementation
         }
       }
       
