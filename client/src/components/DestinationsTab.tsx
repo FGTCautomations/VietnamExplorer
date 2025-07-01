@@ -10,6 +10,8 @@ import { useTranslation } from "@/lib/translationSystem";
 
 // Fallback destination names
 const getDestinationName = (nameKey: string, t: any): string => {
+  if (!nameKey) return 'Unknown Destination';
+  
   const names: Record<string, string> = {
     'destinations.ho_chi_minh_city': 'Ho Chi Minh City',
     'destinations.hanoi': 'Hanoi',
@@ -40,6 +42,7 @@ const getDestinationName = (nameKey: string, t: any): string => {
 
 // Fallback destination descriptions
 const getDestinationDescription = (descriptionKey: string, t: any): string => {
+  if (!descriptionKey) return 'No description available';
   const descriptions: Record<string, string> = {
     'destinations.ho_chi_minh_city_description': "Vietnam's largest city and economic hub, formerly known as Saigon",
     'destinations.hanoi_description': "Vietnam's capital city with rich history and traditional Vietnamese culture",
