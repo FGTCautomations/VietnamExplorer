@@ -25,13 +25,13 @@ import { pool, db } from "./db";
 import { persistentImageCache } from "./persistentCache";
 import { persistentLoginCodeCache } from "./loginCodeCache";
 import { persistentSavedItemsCache } from "./savedItemsCache";
-import { fallbackDestinations, fallbackRestaurants, fallbackAppImages, fallbackTransportOptions, fallbackAttractions, fallbackFestivals } from "./fallbackData";
+// Fallback data imports removed - using exclusively Supabase database
 import { googlePlacesService } from "./googlePlacesService";
 import { seedContentData } from "./seedData";
 import { HARDCODED_IMAGE_URLS } from "../client/src/lib/imageUrls";
 import { properSupabaseTranslationService } from "./properSupabaseTranslations";
 import { robustTranslationLoader } from "./robustTranslationLoader";
-import { completeTranslations } from "./completeTranslations";
+// Complete translations fallback removed - using exclusively Supabase database
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
@@ -1236,16 +1236,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         loadedFromDatabase = false;
       }
       
-      // If Supabase failed, use complete translations dataset as fallback
+      // Exclusively Supabase - no fallbacks allowed
       if (!loadedFromDatabase || Object.keys(translationMap).length === 0) {
-        const translations = completeTranslations[language as keyof typeof completeTranslations];
-        if (translations) {
-          console.log(`Using fallback: Loaded ${Object.keys(translations).length} ${language} translations from complete dataset`);
-          translationMap = translations;
-        } else {
-          console.error(`No translations found for language: ${language}`);
-          return res.status(404).json({ error: 'Language not found' });
-        }
+        console.error(`Failed to load translations for language: ${language} from Supabase database`);
+        return res.status(500).json({ error: `Failed to load ${language} translations from Supabase database` });
       }
       
       res.json(translationMap);
