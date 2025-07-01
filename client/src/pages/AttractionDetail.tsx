@@ -703,7 +703,7 @@ export default function AttractionDetail() {
                 )}&zoom=15&size=400x200&maptype=roadmap&markers=color:red%7C${encodeURIComponent(
                   `${attractionData.nameKey || attractionData.name_key}, ${destinationData?.name_key || 'Vietnam'}`
                 )}&key=AIzaSyBj4lT8y3Vm3ZnNJQnEyz_yvM8xQ7uGQwY`}
-                alt={`Map showing location of ${attractionData.nameKey || attractionData.name_key}`}
+                alt={`Map showing location of ${t(attractionData.nameKey || attractionData.name_key) || 'attraction'}`}
                 className="w-full h-full object-cover"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;

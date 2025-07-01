@@ -205,7 +205,7 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
                   )}&zoom=14&size=400x150&maptype=roadmap&markers=color:purple%7C${encodeURIComponent(
                     festival.location
                   )}&key=AIzaSyBj4lT8y3Vm3ZnNJQnEyz_yvM8xQ7uGQwY`}
-                  alt={`Map showing location of ${festival.nameKey}`}
+                  alt={`Map showing location of ${festival.name || festival.nameKey || 'festival'}`}
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
