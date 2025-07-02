@@ -3067,6 +3067,105 @@ export function getRestaurantImageUrl(restaurantId: number): string {
     }
   });
 
+  // Google Places API Restaurant Search
+  app.post('/api/google-places/restaurants', async (req: any, res) => {
+    try {
+      const { location, latitude, longitude, minRating = 4.3 } = req.body;
+      
+      if (!location && (!latitude || !longitude)) {
+        return res.status(400).json({ 
+          message: 'Either location name or latitude/longitude coordinates are required' 
+        });
+      }
+
+      const apiKey = process.env.GOOGLE_PLACES_API_KEY;
+      if (!apiKey) {
+        console.error('Google Places API key not found');
+        return res.status(500).json({ 
+          message: 'Google Places API key not configured' 
+        });
+      }
+
+      let searchQuery = 'restaurants';
+      let searchLocation = '';
+      
+      if (latitude && longitude) {
+        searchLocation = `${latitude},${longitude}`;
+        searchQuery = `restaurants near ${location || 'location'}`;
+      } else {
+        searchLocation = location;
+        searchQuery = `restaurants in ${location}`;
+      }
+
+      // Search for restaurants using Google Places Text Search API
+      const searchUrl = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${encodeURIComponent(searchQuery)}&type=restaurant&key=${apiKey}`;
+      
+      const searchResponse = await fetch(searchUrl);
+      const searchData = await searchResponse.json();
+
+      if (searchData.status !== 'OK') {
+        console.error('Google Places API error:', searchData);
+        return res.status(500).json({ 
+          message: 'Failed to search restaurants',
+          error: searchData.error_message || searchData.status
+        });
+      }
+
+      // Filter restaurants by rating and get details
+      const highRatedRestaurants = searchData.results
+        .filter((restaurant: any) => restaurant.rating >= minRating)
+        .slice(0, 12); // Limit to top 12 results
+
+      // Get detailed information for each restaurant
+      const detailedRestaurants = [];
+      for (const restaurant of highRatedRestaurants) {
+        try {
+          const detailsUrl = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${restaurant.place_id}&fields=name,rating,user_ratings_total,vicinity,formatted_address,formatted_phone_number,website,opening_hours,photos,types,price_level&key=${apiKey}`;
+          
+          const detailsResponse = await fetch(detailsUrl);
+          const detailsData = await detailsResponse.json();
+
+          if (detailsData.status === 'OK') {
+            detailedRestaurants.push({
+              place_id: restaurant.place_id,
+              name: detailsData.result.name,
+              rating: detailsData.result.rating,
+              user_ratings_total: detailsData.result.user_ratings_total,
+              vicinity: detailsData.result.vicinity || detailsData.result.formatted_address,
+              types: detailsData.result.types || [],
+              opening_hours: detailsData.result.opening_hours,
+              formatted_phone_number: detailsData.result.formatted_phone_number,
+              website: detailsData.result.website,
+              photos: detailsData.result.photos,
+              price_level: detailsData.result.price_level
+            });
+          }
+        } catch (error) {
+          console.error('Error fetching restaurant details:', error);
+          // Continue with other restaurants even if one fails
+        }
+      }
+
+      // Sort by rating (highest first)
+      detailedRestaurants.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+
+      res.json({
+        success: true,
+        restaurants: detailedRestaurants,
+        location: location,
+        totalFound: detailedRestaurants.length,
+        minRating: minRating
+      });
+
+    } catch (error) {
+      console.error('Error searching restaurants:', error);
+      res.status(500).json({ 
+        message: 'Failed to search restaurants',
+        error: error instanceof Error ? error.message : String(error)
+      });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
