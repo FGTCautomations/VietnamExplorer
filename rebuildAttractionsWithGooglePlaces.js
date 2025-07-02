@@ -32,6 +32,33 @@ class GooglePlacesAttractionsBuilder {
   constructor() {
     this.apiKey = googleApiKey;
     this.baseUrl = 'https://maps.googleapis.com/maps/api';
+    this.supabase = supabase;
+  }
+  
+  async getDestinations() {
+    try {
+      const { data, error } = await this.supabase
+        .from('destinations')
+        .select('*')
+        .order('id');
+      
+      if (error) {
+        console.error('Error fetching destinations:', error);
+        return destinations; // Fall back to hardcoded destinations
+      }
+      
+      // Map database destinations to match expected format
+      return data.map(dest => ({
+        id: dest.id,
+        name: dest.name_key ? dest.name_key.replace('destinations.', '').replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) : `Destination ${dest.id}`,
+        lat: destinations.find(d => d.id === dest.id)?.lat || 10.8231,
+        lng: destinations.find(d => d.id === dest.id)?.lng || 106.6297,
+        searchTerms: destinations.find(d => d.id === dest.id)?.searchTerms || [`${dest.name_key} attractions`, `${dest.name_key} tourist spots`, `${dest.name_key} landmarks`]
+      })) || destinations;
+    } catch (error) {
+      console.error('Error fetching destinations:', error.message);
+      return destinations; // Fall back to hardcoded destinations
+    }
   }
 
   async searchAttractions(destination) {
@@ -376,7 +403,7 @@ class GooglePlacesAttractionsBuilder {
     try {
       const { error } = await supabase
         .from('translations')
-        .upsert(translations, { onConflict: 'key,language' });
+        .upsert(translations, { onConflict: 'key,lang' });
       
       if (error) {
         console.error('Error creating translations:', error);
@@ -392,42 +419,69 @@ class GooglePlacesAttractionsBuilder {
   }
 
   async rebuildAllAttractions() {
-    console.log('🚀 Starting complete attractions rebuild with Google Places API...');
+    console.log('🚀 Starting comprehensive attractions rebuild for ALL destinations with Google Places API...');
     
     // Skip clearing for now, just add new attractions with unique IDs
     await this.clearExistingAttractions();
     
-    const allAttractions = [];
+    const destinations = await this.getDestinations();
+    let totalAttractions = 0;
+    let processedDestinations = 0;
     
-    // Process first destination only for testing
-    const testDestination = destinations[0]; // Ho Chi Minh City
-    console.log(`🧪 Testing with ${testDestination.name} first...`);
+    console.log(`📍 Found ${destinations.length} destinations to process\n`);
     
-    const attractions = await this.processDestination(testDestination);
-    allAttractions.push(...attractions);
-    
-    console.log(`\n📊 Test Summary: Found ${allAttractions.length} total attractions for ${testDestination.name}`);
-    
-    // Insert attractions with unique timestamps to avoid conflicts
-    if (allAttractions.length > 0) {
-      // Add unique identifiers to avoid conflicts
-      const uniqueAttractions = allAttractions.map((attraction, index) => ({
-        ...attraction,
-        name_key: `${attraction.name_key}_google_${Date.now()}_${index}`,
-        description_key: `${attraction.description_key}_google_${Date.now()}_${index}`
-      }));
+    // Process ALL destinations
+    for (let i = 0; i < destinations.length; i++) {
+      const destination = destinations[i];
+      console.log(`🏙️ Processing ${destination.name} (${i + 1}/${destinations.length})...`);
       
-      const inserted = await this.insertAttractions(uniqueAttractions);
-      if (inserted) {
-        await this.createTranslationEntries(uniqueAttractions);
-        console.log('🎉 Test attractions rebuild completed successfully!');
-        console.log(`✅ Added ${allAttractions.length} authentic Google Places attractions for ${testDestination.name}`);
+      try {
+        const attractions = await this.processDestination(destination);
+        
+        if (attractions.length > 0) {
+          // Add unique identifiers to avoid conflicts
+          const uniqueAttractions = attractions.map((attraction, index) => ({
+            ...attraction,
+            name_key: `${attraction.name_key}_google_${Date.now()}_${index}`,
+            description_key: `${attraction.description_key}_google_${Date.now()}_${index}`
+          }));
+          
+          const inserted = await this.insertAttractions(uniqueAttractions);
+          if (inserted) {
+            totalAttractions += attractions.length;
+            console.log(`✅ Added ${attractions.length} attractions for ${destination.name}`);
+            
+            await this.createTranslationEntries(uniqueAttractions);
+          } else {
+            console.log(`❌ Failed to insert attractions for ${destination.name}`);
+          }
+        } else {
+          console.log(`⚠️ No attractions found for ${destination.name}`);
+        }
+        
+        processedDestinations++;
+        
+        // Add delay between destinations to respect API limits
+        if (i < destinations.length - 1) {
+          console.log('⏸️ Waiting 3 seconds before next destination...\n');
+          await new Promise(resolve => setTimeout(resolve, 3000));
+        }
+        
+      } catch (error) {
+        console.error(`❌ Error processing ${destination.name}:`, error.message);
+        processedDestinations++;
+        continue;
       }
-    } else {
-      console.log('❌ No attractions to insert');
     }
     
-    return allAttractions;
+    console.log('\n🎉 COMPREHENSIVE ATTRACTIONS REBUILD COMPLETED!');
+    console.log(`📊 Final Summary:`);
+    console.log(`   • Processed: ${processedDestinations}/${destinations.length} destinations`);
+    console.log(`   • Total attractions added: ${totalAttractions}`);
+    console.log(`   • Average per destination: ${Math.round(totalAttractions / processedDestinations)} attractions`);
+    console.log('✅ Complete Google Places attractions database now live!');
+    
+    return totalAttractions;
   }
 }
 
