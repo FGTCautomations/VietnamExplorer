@@ -724,7 +724,8 @@ export default function AttractionDetail() {
             attractionData.nameKey || attractionData.name_key,
             destinationData?.nameKey || destinationData?.name_key || ''
           );
-          const officialWebsite = details?.officialWebsite || attractionData.websiteUrl || attractionData.website_url;
+          // ONLY use Google Places API data or hardcoded verified website data - NEVER use database website_url
+          const officialWebsite = details?.officialWebsite;
           
           if (officialWebsite && officialWebsite !== '#' && officialWebsite !== '') {
             return (

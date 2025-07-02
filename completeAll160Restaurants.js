@@ -144,7 +144,8 @@ async function processDestination(destination) {
         opening_hours: details.opening_hours?.weekday_text?.join(', ') || 'Daily: 10:00 AM - 10:00 PM',
         specialties: `Authentic Vietnamese cuisine, Local specialties`,
         ambiance: 'Authentic Vietnamese atmosphere',
-        amenities: 'Air conditioning, WiFi, Credit cards accepted',
+        // Remove amenities field - not in database schema
+        dietaryOptions: 'Vegetarian options available',
         dietary_options: 'Vegetarian options available',
         website: details.website || null,
         google_maps_url: `https://maps.google.com/?place_id=${restaurant.place_id}`,
