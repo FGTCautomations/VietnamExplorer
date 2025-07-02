@@ -45,26 +45,38 @@ async function updateWebsites() {
     const attractions = await response.json();
     
     console.log(`Found ${attractions.length} attractions in Ho Chi Minh City`);
+    console.log('\nAll attraction websites:');
+    attractions.forEach(attraction => {
+      console.log(`- ${attraction.name_key}: ${attraction.website_url || 'null'}`);
+    });
     
     // Check which ones have fake websites that need updating
     const needsUpdate = attractions.filter(attraction => 
-      attraction.website_url && attraction.website_url.includes('tourrungdua.com')
+      attraction.website_url && (
+        attraction.website_url.includes('tourrungdua.com') ||
+        attraction.website_url.includes('fake') ||
+        attraction.website_url === 'http://example.com' ||
+        attraction.website_url === ''
+      )
     );
     
-    console.log(`Found ${needsUpdate.length} attractions with fake websites:`);
+    console.log(`\nFound ${needsUpdate.length} attractions with problematic websites:`);
     needsUpdate.forEach(attraction => {
       console.log(`- ${attraction.name_key}: ${attraction.website_url}`);
     });
     
-    // Check if any match our correction list
-    const corrections = needsUpdate.filter(attraction => 
+    // Check which attractions from our correction list are in the database
+    const availableCorrections = attractions.filter(attraction => 
       websiteUpdates.some(update => update.name_key === attraction.name_key)
     );
     
-    console.log(`\nFound ${corrections.length} attractions that have corrections available:`);
-    corrections.forEach(attraction => {
+    console.log(`\nFound ${availableCorrections.length} attractions that have verified corrections available:`);
+    availableCorrections.forEach(attraction => {
       const update = websiteUpdates.find(u => u.name_key === attraction.name_key);
-      console.log(`- ${attraction.name_key}: ${attraction.website_url} -> ${update.correct_website || 'null'}`);
+      const currentUrl = attraction.website_url || 'null';
+      const newUrl = update.correct_website || 'null';
+      const needsChange = currentUrl !== newUrl;
+      console.log(`${needsChange ? '⚠️ ' : '✅ '} ${attraction.name_key}: ${currentUrl} -> ${newUrl}`);
     });
     
   } catch (error) {
