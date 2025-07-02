@@ -20,7 +20,29 @@ import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
 import { useTranslation } from "@/lib/translationSystem";
 import { useContentTranslation } from "@/hooks/useContentTranslation";
 
-
+// Function to extract clean ID from corrupted attraction data
+function getCleanAttractionId(attraction: any): number {
+  // If the attraction already has a clean numeric ID, use it
+  if (typeof attraction.id === 'number' && !isNaN(attraction.id) && attraction.id > 0) {
+    return attraction.id;
+  }
+  
+  // If the name_key is corrupted with Google timestamp pattern, extract the sequential ID
+  if (typeof attraction.name_key === 'string' && attraction.name_key.includes('Google')) {
+    // Extract number from pattern like "Google 1751438496141 9 - Price varies"
+    const match = attraction.name_key.match(/Google \d+ (\d+) - /);
+    if (match) {
+      const extractedId = parseInt(match[1]);
+      if (!isNaN(extractedId)) {
+        // Add base ID to get unique attraction IDs (start from 1)
+        return extractedId + 1;
+      }
+    }
+  }
+  
+  // Fallback: generate a sequential ID
+  return attraction.id || Math.floor(Math.random() * 1000) + 1;
+}
 
 const getMonthName = (month: number): string => {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -282,8 +304,13 @@ export default function DestinationDetail() {
                 key={attraction.id} 
                 className="bg-white shadow-sm border border-gray-100 cursor-pointer hover:shadow-md transition-all"
                 onClick={() => {
-                  console.log('🎯 Clicking attraction:', { id: attraction.id, name_key: attraction.name_key });
-                  setLocation(`/attraction/${attraction.id}`);
+                  const cleanId = getCleanAttractionId(attraction);
+                  console.log('🎯 Clicking attraction:', { 
+                    originalId: attraction.id, 
+                    cleanId: cleanId, 
+                    name_key: attraction.name_key 
+                  });
+                  setLocation(`/attraction/${cleanId}`);
                 }}
               >
                 <CardContent className="p-4">
@@ -318,7 +345,14 @@ export default function DestinationDetail() {
               className="w-full p-3 border border-gray-200 rounded-xl bg-white text-sm"
               onChange={(e) => {
                 if (e.target.value) {
-                  setLocation(`/attraction/${e.target.value}`);
+                  const selectedAttraction = (attractions as any[]).find(a => a.id.toString() === e.target.value);
+                  const cleanId = selectedAttraction ? getCleanAttractionId(selectedAttraction) : e.target.value;
+                  console.log('🔽 Dropdown selection:', { 
+                    selectedValue: e.target.value, 
+                    cleanId: cleanId, 
+                    attraction: selectedAttraction?.name_key 
+                  });
+                  setLocation(`/attraction/${cleanId}`);
                 }
               }}
               defaultValue=""

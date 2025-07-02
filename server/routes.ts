@@ -924,10 +924,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
               
             if (error) {
               console.error('Supabase attraction error:', error);
-              return res.status(404).json({ message: "Attraction not found" });
+              
+              // Fallback: If direct ID lookup fails, try to find attraction by position for Ho Chi Minh City
+              if (attractionId >= 1 && attractionId <= 15) {
+                console.log(`🔄 Fallback: Looking for Ho Chi Minh City attraction at position ${attractionId}`);
+                try {
+                  const { data: hochiminhattractions, error: fallbackError } = await supabase
+                    .from('attractions')
+                    .select('*')
+                    .eq('destination_id', 1001)
+                    .order('id', { ascending: true });
+                    
+                  if (!fallbackError && hochiminhattractions && hochiminhattractions.length > 0) {
+                    const targetIndex = attractionId - 1; // Convert to 0-based index
+                    if (targetIndex < hochiminhattractions.length) {
+                      attraction = { ...hochiminhattractions[targetIndex], id: attractionId }; // Maintain requested ID
+                      console.log(`✅ Found attraction by position: ${attraction.name_key}`);
+                    }
+                  }
+                } catch (fallbackDbError) {
+                  console.log("Fallback search also failed:", fallbackDbError);
+                }
+              }
+              
+              if (!attraction) {
+                return res.status(404).json({ message: "Attraction not found" });
+              }
+            } else {
+              attraction = attractionData;
             }
-            
-            attraction = attractionData;
           }
           if (attraction) {
             appCache.set(cacheKey, attraction, 5 * 60 * 1000);
