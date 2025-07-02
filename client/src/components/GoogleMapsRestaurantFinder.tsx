@@ -37,7 +37,7 @@ export default function GoogleMapsRestaurantFinder({
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="text-sm text-gray-600 leading-relaxed">
-          {t('restaurants.google_description')}
+          {t('restaurants.google_description', 'Discover authentic Vietnamese restaurants with high ratings using Google Maps. Find the best local dining experiences with verified reviews and directions.')}
         </p>
         
         <div className="flex justify-center">
@@ -48,8 +48,8 @@ export default function GoogleMapsRestaurantFinder({
             size="sm"
           >
             <MapPin className="w-4 h-4 mr-2" />
-            <span className="hidden sm:inline">{t('restaurants.open_maps')}</span>
-            <span className="sm:hidden">{t('restaurants.maps')}</span>
+            <span className="hidden sm:inline">{t('restaurants.open_maps', 'Open Maps')}</span>
+            <span className="sm:hidden">{t('restaurants.maps', 'Maps')}</span>
           </Button>
         </div>
 
