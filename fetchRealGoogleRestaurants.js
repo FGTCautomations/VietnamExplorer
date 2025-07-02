@@ -8,7 +8,7 @@ const googleApiKey = process.env.GOOGLE_PLACES_API_KEY;
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-// Vietnamese destinations with their coordinates
+// All 16 Vietnamese destinations with their coordinates
 const destinations = [
   { id: 1, name: 'Ho Chi Minh City', lat: 10.8231, lng: 106.6297 },
   { id: 1002, name: 'Hanoi', lat: 21.0285, lng: 105.8542 },
@@ -19,7 +19,13 @@ const destinations = [
   { id: 1007, name: 'Hue', lat: 16.4637, lng: 107.5909 },
   { id: 1008, name: 'Can Tho', lat: 10.0452, lng: 105.7469 },
   { id: 1009, name: 'Da Lat', lat: 11.9404, lng: 108.4583 },
-  { id: 1010, name: 'Nha Trang', lat: 12.2388, lng: 109.1967 }
+  { id: 1010, name: 'Nha Trang', lat: 12.2388, lng: 109.1967 },
+  { id: 1011, name: 'Mui Ne', lat: 10.9333, lng: 108.2833 },
+  { id: 1012, name: 'Vung Tau', lat: 10.3459, lng: 107.0843 },
+  { id: 1013, name: 'Bien Hoa', lat: 10.9449, lng: 106.8173 },
+  { id: 1014, name: 'Ninh Binh', lat: 20.2506, lng: 105.9744 },
+  { id: 1015, name: 'Cat Ba', lat: 20.8048, lng: 107.0438 },
+  { id: 1016, name: 'Phu Quoc', lat: 10.2899, lng: 103.9840 }
 ];
 
 async function searchGoogleRestaurants(destination) {
@@ -71,9 +77,7 @@ async function searchGoogleRestaurants(destination) {
           category: determineCategory(place.types),
           price_range: formatPriceRange(details.price_level),
           rating: place.rating.toString(),
-          image_url: place.photos ? 
-            `https://maps.googleapis.com/maps/api/place/photo?maxwidth=400&photoreference=${place.photos[0].photo_reference}&key=${googleApiKey}` :
-            'https://images.unsplash.com/photo-1414235077428-338989a2e8c0',
+          image_url: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0',
           address: (details.formatted_address || place.vicinity).substring(0, 150),
           phone: (details.formatted_phone_number || 'Contact').substring(0, 30),
           opening_hours: 'Daily service',
