@@ -4,7 +4,7 @@ import { MapPin, Calendar, Bus, Utensils, Camera, Calculator, Users, Heart } fro
 import { useTranslation } from "@/lib/translationSystem";
 import { useLocation } from "wouter";
 
-type TabType = 'destinations' | 'calendar' | 'transport' | 'photos' | 'currency' | 'culture' | 'saved';
+type TabType = 'destinations' | 'calendar' | 'transport' | 'food' | 'photos' | 'currency' | 'culture' | 'saved';
 
 interface TabNavigationProps {
   activeTab: TabType;
@@ -19,7 +19,7 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
     { id: 'destinations' as TabType, label: t('tabs.destinations'), icon: MapPin },
     { id: 'calendar' as TabType, label: t('tabs.calendar'), icon: Calendar },
     { id: 'transport' as TabType, label: t('tabs.transport'), icon: Bus },
-
+    { id: 'food' as TabType, label: t('tabs.food'), icon: Utensils },
     { id: 'culture' as TabType, label: t('tabs.culture'), icon: Users },
     { id: 'photos' as TabType, label: t('tabs.photos'), icon: Camera },
     { id: 'currency' as TabType, label: t('tabs.currency'), icon: Calculator },
