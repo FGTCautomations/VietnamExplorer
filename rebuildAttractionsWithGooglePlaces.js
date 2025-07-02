@@ -403,7 +403,7 @@ class GooglePlacesAttractionsBuilder {
     try {
       const { error } = await supabase
         .from('translations')
-        .upsert(translations, { onConflict: 'key,lang' });
+        .insert(translations);
       
       if (error) {
         console.error('Error creating translations:', error);
@@ -461,10 +461,10 @@ class GooglePlacesAttractionsBuilder {
         
         processedDestinations++;
         
-        // Add delay between destinations to respect API limits
+        // Add smaller delay between destinations to respect API limits
         if (i < destinations.length - 1) {
-          console.log('⏸️ Waiting 3 seconds before next destination...\n');
-          await new Promise(resolve => setTimeout(resolve, 3000));
+          console.log('⏸️ Waiting 1 second before next destination...\n');
+          await new Promise(resolve => setTimeout(resolve, 1000));
         }
         
       } catch (error) {
