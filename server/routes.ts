@@ -993,14 +993,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
           console.log(`Querying festivals for destination_id: ${destinationId}`);
           // First, let's get all festival data to see the structure
           const { data: festivalData, error } = await supabase
-            .from('festival')
+            .from('festivals')
             .select('*')
             .limit(5);
           
           console.log('Festival table structure:', { data: festivalData, error });
           
           let query = supabase
-            .from('festival')
+            .from('festivals')
             .select('*');
           
           if (destinationId && festivalData && festivalData.length > 0) {
