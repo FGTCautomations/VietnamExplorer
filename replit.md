@@ -111,6 +111,13 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- July 2, 2025: **EMERGENCY INFORMATION ADDED TO CULTURAL TAB - Complete Safety Resources**
+  - Added comprehensive emergency contact section with official Vietnam phone numbers: Police (113), Fire (114), Ambulance (115), Tourist Hotline (1800 1129)
+  - Included essential help phrases in Vietnamese with phonetic pronunciation for emergency situations
+  - Added phrases: "Help me!", "I need a doctor!", "Call the police!", "I am lost", "Where is the hospital?", plus basic communication phrases
+  - Emergency section features prominent red styling for easy visibility during urgent situations
+  - Users can now access critical safety information and communicate basic emergency needs in Vietnamese
+
 - July 2, 2025: **REMOVED DATA SOURCE REFERENCE - CLEAN UI IMPLEMENTATION**
   - Successfully removed "Data Source: Google Places API" section from attraction detail pages per user request
   - Cleaned up attraction information card to display only essential details (Category and Rating)

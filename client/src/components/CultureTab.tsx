@@ -463,6 +463,104 @@ export default function CultureTab() {
         </Collapsible>
       </Card>
 
+      {/* Emergency Information */}
+      <Card className="bg-gradient-to-r from-red-50 to-red-100 border-red-300">
+        <Collapsible open={openSections.has('emergency_numbers')} onOpenChange={() => toggleSection('emergency_numbers')}>
+          <CollapsibleTrigger asChild>
+            <Button variant="ghost" className="w-full p-4 h-auto justify-start hover:bg-transparent">
+              <div className="flex items-center justify-between w-full">
+                <div className="flex items-center">
+                  <Shield className="text-red-600 w-5 h-5 mr-2" />
+                  <h3 className="font-bold text-darkText">Emergency Numbers & Help Phrases</h3>
+                </div>
+                {openSections.has('emergency_numbers') ? (
+                  <ChevronDown className="w-4 h-4 text-gray-600" />
+                ) : (
+                  <ChevronRight className="w-4 h-4 text-gray-600" />
+                )}
+              </div>
+            </Button>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <CardContent className="pt-0 pb-4 px-4">
+              <div className="space-y-4">
+                {/* Emergency Numbers */}
+                <div className="bg-red-100 border border-red-300 rounded-lg p-3">
+                  <h4 className="font-bold text-red-800 mb-3 flex items-center">
+                    <AlertTriangle className="w-4 h-4 mr-2" />
+                    Emergency Phone Numbers
+                  </h4>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center bg-white rounded p-2">
+                      <span className="font-semibold text-red-700">🚨 Police:</span>
+                      <span className="font-bold text-lg text-red-800">113</span>
+                    </div>
+                    <div className="flex justify-between items-center bg-white rounded p-2">
+                      <span className="font-semibold text-red-700">🚒 Fire Department:</span>
+                      <span className="font-bold text-lg text-red-800">114</span>
+                    </div>
+                    <div className="flex justify-between items-center bg-white rounded p-2">
+                      <span className="font-semibold text-red-700">🚑 Ambulance:</span>
+                      <span className="font-bold text-lg text-red-800">115</span>
+                    </div>
+                    <div className="flex justify-between items-center bg-white rounded p-2">
+                      <span className="font-semibold text-red-700">🆘 Tourist Hotline:</span>
+                      <span className="font-bold text-lg text-red-800">1800 1129</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Emergency Phrases */}
+                <div className="bg-orange-50 border border-orange-200 rounded-lg p-3">
+                  <h4 className="font-bold text-orange-800 mb-3 flex items-center">
+                    <MessageCircle className="w-4 h-4 mr-2" />
+                    Essential Help Phrases
+                  </h4>
+                  <div className="space-y-3">
+                    <div className="bg-white rounded p-2">
+                      <p className="font-semibold text-red-600">Help me!</p>
+                      <p className="text-sm text-gray-600">Giúp tôi! <span className="italic">(Yoop toy!)</span></p>
+                    </div>
+                    <div className="bg-white rounded p-2">
+                      <p className="font-semibold text-red-600">I need a doctor!</p>
+                      <p className="text-sm text-gray-600">Tôi cần bác sĩ! <span className="italic">(Toy kun bahk see!)</span></p>
+                    </div>
+                    <div className="bg-white rounded p-2">
+                      <p className="font-semibold text-red-600">Call the police!</p>
+                      <p className="text-sm text-gray-600">Gọi cảnh sát! <span className="italic">(Goy kahn saht!)</span></p>
+                    </div>
+                    <div className="bg-white rounded p-2">
+                      <p className="font-semibold text-orange-600">I am lost</p>
+                      <p className="text-sm text-gray-600">Tôi bị lạc <span className="italic">(Toy bee lahk)</span></p>
+                    </div>
+                    <div className="bg-white rounded p-2">
+                      <p className="font-semibold text-orange-600">Where is the hospital?</p>
+                      <p className="text-sm text-gray-600">Bệnh viện ở đâu? <span className="italic">(Ben ven oh dow?)</span></p>
+                    </div>
+                    <div className="bg-white rounded p-2">
+                      <p className="font-semibold text-blue-600">I don't speak Vietnamese</p>
+                      <p className="text-sm text-gray-600">Tôi không nói tiếng Việt <span className="italic">(Toy khong noy tee-eng Vee-et)</span></p>
+                    </div>
+                    <div className="bg-white rounded p-2">
+                      <p className="font-semibold text-blue-600">Do you speak English?</p>
+                      <p className="text-sm text-gray-600">Bạn có nói tiếng Anh không? <span className="italic">(Bahn koh noy tee-eng Ahn khong?)</span></p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Important Note */}
+                <Alert className="border-amber-200 bg-amber-50">
+                  <AlertTriangle className="h-4 w-4 text-amber-600" />
+                  <AlertDescription className="text-amber-800 text-sm">
+                    <strong>Save these numbers in your phone!</strong> In emergencies, try to speak slowly and clearly. Many operators understand basic English.
+                  </AlertDescription>
+                </Alert>
+              </div>
+            </CardContent>
+          </CollapsibleContent>
+        </Collapsible>
+      </Card>
+
       {/* Emergency Cultural Tips */}
       <Card className="bg-gradient-to-r from-red-50 to-orange-50 border-red-200">
         <Collapsible open={openSections.has('emergency')} onOpenChange={() => toggleSection('emergency')}>
