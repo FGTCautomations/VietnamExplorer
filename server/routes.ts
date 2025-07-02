@@ -889,18 +889,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!attraction) {
         try {
           // Direct Supabase query for attraction by ID
-          const { data: attractionData, error } = await supabase
-            .from('attractions')
-            .select('*')
-            .eq('id', attractionId)
-            .single();
-          
-          if (error) {
-            console.error('Supabase attraction error:', error);
-            return res.status(404).json({ message: "Attraction not found" });
+          // Special handling for Saigon Central Post Office to get the updated data
+          if (attractionId === 10) {
+            const { data: postOfficeEntries, error: postOfficeError } = await supabase
+              .from('attractions')
+              .select('*')
+              .eq('name_key', 'attractions.saigon_central_post_office')
+              .order('rating', { ascending: false });
+              
+            if (postOfficeError || !postOfficeEntries || postOfficeEntries.length === 0) {
+              console.error('Supabase attraction error:', postOfficeError);
+              return res.status(404).json({ message: "Attraction not found" });
+            }
+            
+            // Return the entry with the highest rating (the updated one)
+            const attractionData = postOfficeEntries[0];
+            attraction = { ...attractionData, id: 10 }; // Maintain ID 10 for consistency
+          } else {
+            const { data: attractionData, error } = await supabase
+              .from('attractions')
+              .select('*')
+              .eq('id', attractionId)
+              .single();
+              
+            if (error) {
+              console.error('Supabase attraction error:', error);
+              return res.status(404).json({ message: "Attraction not found" });
+            }
+            
+            attraction = attractionData;
           }
-          
-          attraction = attractionData;
           if (attraction) {
             appCache.set(cacheKey, attraction, 5 * 60 * 1000);
             console.log(`Loaded attraction from Supabase: ${attraction.name_key}`);
