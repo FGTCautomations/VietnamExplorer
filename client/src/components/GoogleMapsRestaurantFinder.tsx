@@ -32,7 +32,7 @@ export default function GoogleMapsRestaurantFinder({
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
           <Utensils className="w-5 h-5 text-blue-600 flex-shrink-0" />
-          <span className="truncate">{t('restaurants.find_local')} in {destinationName}</span>
+          <span className="truncate">{t('restaurants.find_local', 'Find Local Restaurants')} in {destinationName}</span>
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
