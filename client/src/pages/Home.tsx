@@ -27,8 +27,6 @@ export default function Home() {
         return <CalendarTab />;
       case 'transport':
         return <TransportTab />;
-      case 'food':
-        return <FoodTab />;
       case 'culture':
         return <CultureTab />;
       case 'photos':
