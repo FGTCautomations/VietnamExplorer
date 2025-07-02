@@ -269,7 +269,7 @@ export default function AttractionDetail() {
       </div>
 
       {/* Navigation */}
-      <TabNavigation activeTab="destinations" onTabChange={() => {}} />
+      <TabNavigation activeTab="destinations" />
     </>
   );
 }

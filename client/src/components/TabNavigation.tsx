@@ -8,7 +8,7 @@ type TabType = 'destinations' | 'calendar' | 'transport' | 'food' | 'photos' | '
 
 interface TabNavigationProps {
   activeTab: TabType;
-  onTabChange: (tab: TabType) => void;
+  onTabChange?: (tab: TabType) => void;
 }
 
 export default function TabNavigation({ activeTab, onTabChange }: TabNavigationProps) {
@@ -30,7 +30,8 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
     if (tabId === 'saved') {
       setLocation('/saved');
     } else {
-      onTabChange(tabId);
+      // Navigate to main page with the selected tab
+      setLocation(`/?tab=${tabId}`);
     }
   };
 

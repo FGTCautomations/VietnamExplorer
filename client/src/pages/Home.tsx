@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useLocation } from "wouter";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import TravelPeriodSelector from "@/components/TravelPeriodSelector";
@@ -18,6 +19,17 @@ type TabType = 'destinations' | 'calendar' | 'transport' | 'food' | 'photos' | '
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<TabType>('destinations');
+  const [location] = useLocation();
+
+  // Handle URL tab parameter
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const tabParam = urlParams.get('tab') as TabType;
+    
+    if (tabParam && ['destinations', 'calendar', 'transport', 'food', 'photos', 'currency', 'culture'].includes(tabParam)) {
+      setActiveTab(tabParam);
+    }
+  }, [location]);
 
   const renderTabContent = () => {
     switch (activeTab) {

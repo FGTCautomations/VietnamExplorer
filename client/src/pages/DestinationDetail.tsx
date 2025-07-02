@@ -446,7 +446,6 @@ export default function DestinationDetail() {
       
       <TabNavigation 
         activeTab="destinations" 
-        onTabChange={() => {}} 
       />
       <Footer />
     </div>
