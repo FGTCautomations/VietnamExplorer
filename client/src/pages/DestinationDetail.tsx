@@ -111,12 +111,7 @@ export default function DestinationDetail() {
     retry: false,
   });
 
-  // Fetch restaurants for this destination
-  const { data: restaurants = [], isLoading: restaurantsLoading } = useQuery({
-    queryKey: ["/api/destinations", (destination as any)?.id, "restaurants"],
-    enabled: !!(destination as any)?.id,
-    retry: false,
-  });
+
 
   // Fetch user travel period
   const { data: travelPeriod } = useQuery({
@@ -166,10 +161,7 @@ export default function DestinationDetail() {
     setIsFestivalModalOpen(true);
   };
 
-  const handleRestaurantClick = (restaurant: any) => {
-    setSelectedRestaurant(restaurant);
-    setIsRestaurantModalOpen(true);
-  };
+
 
   if (destinationLoading) {
     return (
@@ -414,95 +406,7 @@ export default function DestinationDetail() {
         </Collapsible>
       </Card>
 
-      {/* Restaurants Section */}
-      <Card className="mb-6">
-        <Collapsible open={isRestaurantsOpen} onOpenChange={setIsRestaurantsOpen}>
-          <CollapsibleTrigger asChild>
-            <CardHeader className="cursor-pointer hover:bg-gray-50 transition-colors">
-              <CardTitle className="flex items-center justify-between text-lg">
-                <div className="flex items-center">
-                  <Utensils className="w-5 h-5 mr-2 text-orange-600" />
-                  🍜 {t('destination.local_restaurants')}
-                </div>
-                {isRestaurantsOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
-              </CardTitle>
-            </CardHeader>
-          </CollapsibleTrigger>
-          <CollapsibleContent>
-            <CardContent>
-              {restaurantsLoading ? (
-                <div className="space-y-3">
-                  {[1, 2].map(i => (
-                    <div key={i} className="animate-pulse">
-                      <div className="h-20 bg-gray-200 rounded-xl"></div>
-                    </div>
-                  ))}
-                </div>
-              ) : (restaurants as any[]) && (restaurants as any[]).length > 0 ? (
-                <div className="grid gap-4">
-                  {(restaurants as any[]).slice(0, 10).map((restaurant: any) => (
-                    <div 
-                      key={restaurant.id} 
-                      className="border rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer"
-                      onClick={() => {
-                        setSelectedRestaurant(restaurant);
-                        setIsRestaurantModalOpen(true);
-                      }}
-                    >
-                      <div className="flex justify-between items-start mb-2">
-                        <h3 className="font-semibold text-gray-800">{restaurant.nameKey || restaurant.name_key || 'Restaurant'}</h3>
-                        <div className="flex items-center ml-2">
-                          {restaurant.rating && parseFloat(restaurant.rating) > 0 && (
-                            <>
-                              <Star className="w-4 h-4 text-yellow-500 mr-1" />
-                              <span className="text-sm">{restaurant.rating}/5</span>
-                            </>
-                          )}
-                        </div>
-                      </div>
-                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{restaurant.description_key || restaurant.descriptionKey || 'Restaurant description'}</p>
-                      <div className="flex items-center justify-between">
-                        <div className="flex space-x-2">
-                          <Badge variant="outline" className="text-xs">
-                            {restaurant.category}
-                          </Badge>
-                          {restaurant.priceRange && (
-                            <Badge variant="secondary" className="text-xs">
-                              {restaurant.priceRange}
-                            </Badge>
-                          )}
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          {restaurant.address && (
-                            <Button
-                              variant="link" 
-                              size="sm"
-                              className="text-blue-600 hover:text-blue-800 p-0 text-xs"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                const mapsUrl = restaurant.googleMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(restaurant.address)}`;
-                                window.open(mapsUrl, '_blank');
-                              }}
-                            >
-                              <ExternalLink className="w-3 h-3 mr-1" />
-                              {t('common.maps', 'Maps')}
-                            </Button>
-                          )}
-                          <Button variant="link" size="sm" className="text-blue-600 hover:text-blue-800 p-0">
-                            {t('common.view_details')}
-                          </Button>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-gray-500 text-center py-4">{t('destination.no_restaurants', 'No restaurants available for this destination.')}</p>
-              )}
-            </CardContent>
-          </CollapsibleContent>
-        </Collapsible>
-      </Card>
+
 
       {/* Action Buttons */}
       <div className="space-y-3 mt-8">
@@ -528,11 +432,7 @@ export default function DestinationDetail() {
         onClose={() => setIsFestivalModalOpen(false)}
       />
       
-      <RestaurantModal
-        restaurant={selectedRestaurant}
-        isOpen={isRestaurantModalOpen}
-        onClose={() => setIsRestaurantModalOpen(false)}
-      />
+
       
       </div> {/* Close px-4 py-4 content div */}
       

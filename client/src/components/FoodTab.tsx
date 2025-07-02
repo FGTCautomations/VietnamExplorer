@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Star, Utensils, MapPin, ExternalLink } from "lucide-react";
-import RestaurantModal from "./RestaurantModal";
+
 import AdminImageWrapper from "@/components/AdminImageWrapper";
 import SaveButton from "@/components/SaveButton";
 import { useTranslation } from "@/lib/translationSystem";
