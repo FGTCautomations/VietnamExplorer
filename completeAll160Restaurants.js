@@ -132,23 +132,21 @@ async function processDestination(destination) {
       const details = await getPlaceDetails(restaurant.place_id);
       
       const restaurantData = {
-        name_key: generateNameKey(restaurant.name),
-        description_key: `${generateNameKey(restaurant.name)}_description`,
+        name_key: generateNameKey(restaurant.name).substring(0, 150), // Truncate to 150 chars
+        description_key: `${generateNameKey(restaurant.name)}_description`.substring(0, 150),
         destination_id: destination.id,
-        category: determineCategory(restaurant.types),
-        price_range: formatPriceRange(restaurant.price_level),
+        category: determineCategory(restaurant.types).substring(0, 90),
+        price_range: formatPriceRange(restaurant.price_level).substring(0, 45),
         rating: restaurant.rating.toString(),
         image_url: `https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80`,
-        address: restaurant.formatted_address || `${destination.name}, Vietnam`,
-        phone: details.formatted_phone_number || 'Contact for phone',
-        opening_hours: details.opening_hours?.weekday_text?.join(', ') || 'Daily: 10:00 AM - 10:00 PM',
-        specialties: `Authentic Vietnamese cuisine, Local specialties`,
-        ambiance: 'Authentic Vietnamese atmosphere',
-        // Remove amenities field - not in database schema
-        dietaryOptions: 'Vegetarian options available',
-        dietary_options: 'Vegetarian options available',
-        website: details.website || null,
-        google_maps_url: `https://maps.google.com/?place_id=${restaurant.place_id}`,
+        address: (restaurant.formatted_address || `${destination.name}, Vietnam`).substring(0, 280),
+        phone: (details.formatted_phone_number || 'Contact for phone').substring(0, 18),
+        opening_hours: (details.opening_hours?.weekday_text?.join(', ') || 'Daily: 10:00 AM - 10:00 PM').substring(0, 180),
+        specialties: `Authentic Vietnamese cuisine, Local specialties`.substring(0, 200),
+        ambiance: 'Authentic Vietnamese atmosphere'.substring(0, 90),
+        dietary_options: 'Vegetarian options available'.substring(0, 180),
+        website: details.website ? details.website.substring(0, 480) : null,
+        google_maps_url: `https://maps.google.com/?place_id=${restaurant.place_id}`.substring(0, 480),
         created_at: new Date().toISOString()
       };
       

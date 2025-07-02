@@ -8,7 +8,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { ArrowLeft, Star, MapPin, Clock, DollarSign, Calendar, ChevronDown, ChevronUp, ExternalLink, Utensils, PartyPopper } from "lucide-react";
 import { useLocation } from "wouter";
 import FestivalModal from "@/components/FestivalModal";
-import RestaurantModal from "@/components/RestaurantModal";
+
 import AdminImageWrapper from "@/components/AdminImageWrapper";
 import SaveButton from "@/components/SaveButton";
 import { getDestinationImageUrl } from "@/lib/imageUrls";
@@ -92,13 +92,10 @@ export default function DestinationDetail() {
   
   // Modal state
   const [selectedFestival, setSelectedFestival] = useState<any>(null);
-  const [selectedRestaurant, setSelectedRestaurant] = useState<any>(null);
   const [isFestivalModalOpen, setIsFestivalModalOpen] = useState(false);
-  const [isRestaurantModalOpen, setIsRestaurantModalOpen] = useState(false);
   
   // Collapsible state
   const [isFestivalsOpen, setIsFestivalsOpen] = useState(false);
-  const [isRestaurantsOpen, setIsRestaurantsOpen] = useState(false);
 
   // Fetch destination details
   const { data: destination, isLoading: destinationLoading } = useQuery({
