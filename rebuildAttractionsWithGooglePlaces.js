@@ -186,20 +186,35 @@ class GooglePlacesAttractionsBuilder {
     if (place.editorial_summary?.overview) {
       description = place.editorial_summary.overview;
     } else {
-      // Generate description based on type and reviews
-      if (category === 'Museum') {
-        description = `A highly-rated museum in Vietnam showcasing cultural heritage and historical artifacts. `;
-      } else if (category === 'Religious') {
-        description = `A sacred site and place of worship representing Vietnam's rich spiritual traditions. `;
-      } else if (category === 'Nature') {
-        description = `A beautiful natural attraction offering scenic views and outdoor experiences. `;
-      } else if (category === 'Culture') {
-        description = `A cultural landmark showcasing Vietnamese art, history, and traditions. `;
-      } else {
-        description = `A popular tourist destination and must-see attraction in Vietnam. `;
-      }
+      // Generate comprehensive description based on place details
+      const reviews = place.reviews || [];
+      const topReview = reviews.find(r => r.rating >= 4) || reviews[0];
       
-      description += `Highly rated by visitors with ${rating}/5 stars from ${reviewCount.toLocaleString()} reviews.`;
+      if (category === 'Museum') {
+        description = `${place.name} is a premier cultural institution showcasing Vietnam's rich heritage and history. `;
+        if (topReview) {
+          description += `Visitors appreciate ${topReview.text.substring(0, 100)}... `;
+        }
+        description += `The museum offers authentic artifacts, educational exhibits, and insights into Vietnamese culture.`;
+      } else if (category === 'Religious') {
+        description = `${place.name} is a sacred spiritual site representing Vietnam's diverse religious traditions. `;
+        description += `This place of worship offers visitors a chance to experience Vietnamese spiritual culture and architecture.`;
+      } else if (category === 'Nature') {
+        description = `${place.name} provides stunning natural beauty and outdoor experiences in Vietnam. `;
+        description += `Visitors enjoy scenic landscapes, fresh air, and opportunities for photography and relaxation.`;
+      } else if (category === 'Shopping') {
+        description = `${place.name} is a vibrant marketplace offering authentic Vietnamese goods and local culture. `;
+        description += `Visitors can shop for traditional items, taste local foods, and experience Vietnamese commerce.`;
+      } else {
+        description = `${place.name} is a significant landmark and popular destination in Vietnam. `;
+        if (topReview) {
+          description += `${topReview.text.substring(0, 120)}...`;
+        }
+      }
+    }
+    
+    if (rating > 0) {
+      description += ` Rated ${rating}/5 stars by ${reviewCount.toLocaleString()} visitors.`;
     }
     
     return description;
@@ -260,18 +275,8 @@ class GooglePlacesAttractionsBuilder {
         rating: details.rating,
         website_url: details.website || null,
         image_url: photos[0] || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=400',
-        address: details.formatted_address,
-        phone: details.international_phone_number || null,
-        opening_hours: details.opening_hours?.weekday_text?.join(', ') || null,
-        google_place_id: details.place_id,
-        latitude: details.geometry?.location?.lat,
-        longitude: details.geometry?.location?.lng,
-        user_ratings_total: details.user_ratings_total,
-        photos: photos,
-        description: this.generateDescription(details),
-        visitor_info: this.generateVisitorInfo(details),
-        cultural_significance: `Popular attraction in ${destination.name} with high visitor satisfaction`,
-        historical_background: details.editorial_summary?.overview || `Significant landmark contributing to ${destination.name}'s tourism appeal`
+        created_at: new Date().toISOString(),
+        image_id: ''
       };
       
       processedAttractions.push(attractionData);
@@ -354,19 +359,17 @@ class GooglePlacesAttractionsBuilder {
       // Name translation
       translations.push({
         key: attraction.name_key,
-        language: 'en',
+        lang: 'en',
         value: attraction.name_key.replace('attractions.', '').replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString()
+        created_at: new Date().toISOString()
       });
       
       // Description translation
       translations.push({
         key: attraction.description_key,
-        language: 'en',
+        lang: 'en',
         value: attraction.description,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString()
+        created_at: new Date().toISOString()
       });
     }
     
