@@ -52,7 +52,6 @@ export default function Offline() {
 
       <TabNavigation 
         activeTab="destinations" 
-        onTabChange={() => {}} 
       />
       <Footer />
     </div>

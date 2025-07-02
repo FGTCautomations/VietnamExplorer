@@ -209,7 +209,6 @@ export default function Payment() {
       </div>
       <TabNavigation 
         activeTab="destinations" 
-        onTabChange={() => {}} 
       />
       <Footer />
     </div>
