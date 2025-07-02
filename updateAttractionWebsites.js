@@ -1,4 +1,4 @@
-const https = require('https');
+const http = require('http');
 
 // Website corrections based on online research
 const websiteUpdates = [

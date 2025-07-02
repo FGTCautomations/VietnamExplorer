@@ -1686,11 +1686,63 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.put('/api/attractions/:id', supabaseAuth, requireAdmin, async (req: any, res) => {
     try {
       const id = parseInt(req.params.id);
-      // For now, return updated data (storage method needs to be added)
-      res.json({ id, ...req.body });
+      
+      // Update attraction in Supabase
+      const { data, error } = await supabase
+        .from('attractions')
+        .update(req.body)
+        .eq('id', id)
+        .select()
+        .single();
+      
+      if (error) {
+        console.error('Supabase update error:', error);
+        return res.status(500).json({ message: 'Failed to update attraction' });
+      }
+      
+      // Clear relevant caches
+      appCache.clear();
+      
+      res.json(data);
     } catch (error) {
       console.error('Error updating attraction:', error);
       res.status(500).json({ message: 'Failed to update attraction' });
+    }
+  });
+
+  // Specialized endpoint for updating attraction websites
+  app.put('/api/attractions/update-website/:nameKey', supabaseAuth, requireAdmin, async (req: any, res) => {
+    try {
+      const nameKey = decodeURIComponent(req.params.nameKey);
+      const { website_url } = req.body;
+      
+      console.log(`Updating website for ${nameKey} to ${website_url || 'null'}`);
+      
+      // Update attraction website in Supabase
+      const { data, error } = await supabase
+        .from('attractions')
+        .update({ website_url })
+        .eq('name_key', nameKey)
+        .select()
+        .single();
+      
+      if (error) {
+        console.error('Supabase website update error:', error);
+        return res.status(500).json({ message: `Failed to update website for ${nameKey}` });
+      }
+      
+      if (!data) {
+        return res.status(404).json({ message: `Attraction not found: ${nameKey}` });
+      }
+      
+      // Clear relevant caches
+      appCache.clear();
+      
+      console.log(`✅ Successfully updated ${nameKey} website to ${website_url || 'null'}`);
+      res.json({ success: true, nameKey, website_url, updated: data });
+    } catch (error) {
+      console.error('Error updating attraction website:', error);
+      res.status(500).json({ message: 'Failed to update attraction website' });
     }
   });
 
