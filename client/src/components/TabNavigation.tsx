@@ -30,8 +30,12 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
     if (tabId === 'saved') {
       setLocation('/saved');
     } else {
-      // Navigate to main page with the selected tab
       setLocation(`/?tab=${tabId}`);
+    }
+    
+    // Also call the callback if provided (for backwards compatibility)
+    if (onTabChange) {
+      onTabChange(tabId);
     }
   };
 
