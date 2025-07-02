@@ -216,10 +216,7 @@ export default function AttractionDetail() {
                   <span className="text-blue-700">Rating:</span>
                   <span className="text-blue-800 font-medium">{attractionData.rating}/5 stars</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-blue-700">Data Source:</span>
-                  <span className="text-blue-800 font-medium">Google Places API</span>
-                </div>
+
               </div>
             </CardContent>
           </Card>
