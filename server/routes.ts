@@ -845,69 +845,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let restaurants = appCache.get(cacheKey);
       if (!restaurants) {
         try {
-          // Try SQL direct access for restaurants as Supabase client has permission issues
-          console.log(`Querying restaurants for destination_id: ${destinationId} using fallback method`);
+          // Direct Supabase query for restaurants
+          console.log(`Querying restaurants for destination_id: ${destinationId}`);
+          const { data: restaurantData, error } = await supabase
+            .from('restaurants')
+            .select('*')
+            .eq('destination_id', destinationId)
+            .order('id');
           
-          // Use comprehensive restaurant data from fallbackData.ts
-          const { fallbackRestaurants } = await import('./fallbackData.js');
+          console.log('Supabase restaurants result:', { data: restaurantData, error });
           
-          // Filter restaurants by destination and transform to API format
-          restaurants = fallbackRestaurants
-            .filter(restaurant => restaurant.destinationId === destinationId)
-            .map(restaurant => ({
-              id: restaurant.id,
-              destination_id: restaurant.destinationId,
-              name_key: restaurant.nameKey,
-              description_key: restaurant.descriptionKey,
-              category: restaurant.category,
-              price_range: restaurant.priceRange,
-              rating: restaurant.rating,
-              address: restaurant.address,
-              phone: restaurant.phone,
-              openingHours: restaurant.openingHours,
-              website: restaurant.website,
-              specialties: restaurant.specialties,
-              ambiance: restaurant.ambiance,
-              dietaryOptions: restaurant.dietaryOptions,
-              averageMealDuration: restaurant.averageMealDuration,
-              reservationRequired: restaurant.reservationRequired,
-              wifiAvailable: restaurant.wifiAvailable,
-              parkingAvailable: restaurant.parkingAvailable,
-              googleMapsUrl: restaurant.googleMapsUrl,
-              image_url: restaurant.imageUrl
-            }));
-          
-          console.log(`Loaded ${restaurants.length} restaurants from comprehensive fallback data for destination ${destinationId}`);
-
-            
-          // Enhance restaurants with Google Maps images if they have photo references
-            for (let i = 0; i < restaurants.length && i < 10; i++) {
-              const restaurant = restaurants[i];
-              if ((restaurant as any).photos && (restaurant as any).photos.length > 0) {
-                (restaurant as any).imageUrl = (restaurant as any).photos[0];
-              } else if ((restaurant as any).google_place_id) {
-                try {
-                  const details = await googlePlacesService.getPlaceDetails((restaurant as any).google_place_id);
-                  if (details && details.photos && details.photos.length > 0) {
-                    (restaurant as any).imageUrl = googlePlacesService.getPhotoUrl(details.photos[0].photo_reference, 800);
-                  }
-                } catch (error: any) {
-                  console.log(`Failed to get Google photo for restaurant ${(restaurant as any).name_key}:`, error?.message);
-                }
-              }
-            }
+          if (error) {
+            console.error('Supabase restaurants error:', error);
+            restaurants = [];
+          } else {
+            restaurants = restaurantData || [];
+            console.log(`Loaded ${restaurants?.length || 0} restaurants from Supabase for destination ${destinationId}`);
+          }
           
           appCache.set(cacheKey, restaurants, 3 * 60 * 1000);
         } catch (dbError) {
           console.log("Supabase unavailable for restaurants, destination:", destinationId);
           restaurants = [];
         }
+      } else {
+        console.log(`Returning cached restaurants for destination ${destinationId}: ${restaurants?.length || 0} items`);
       }
       
       res.json(restaurants);
     } catch (error) {
       console.error("Error fetching restaurants:", error);
-      res.status(500).json({ message: "Database unavailable" });
+      res.json([]);
     }
   });
 
