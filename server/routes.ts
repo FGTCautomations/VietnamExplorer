@@ -559,10 +559,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Clear cache to force fresh data
       appCache.clear();
       
-      // Direct Supabase query for destinations
+      // Direct Supabase query for destinations, excluding test123
       const { data: destinationsData, error } = await supabase
         .from('destinations')
         .select('*')
+        .neq('slug', 'test123')
         .order('id');
       
       if (error) {
@@ -571,19 +572,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return;
       }
       
-      console.log('✅ SUCCESS: Loaded', destinationsData?.length || 0, 'destinations from Supabase');
+      // Additional filtering for complete test123 removal
+      const filteredDestinations = (destinationsData || []).filter(d => 
+        d.slug !== 'test123' && 
+        !d.name_key?.includes('test123') &&
+        d.id !== 2000
+      );
       
-      if (destinationsData?.length > 0) {
-        console.log('📋 Sample destination:', destinationsData[0]);
-        const test123 = destinationsData.find(d => d.slug === 'test123');
-        if (test123) {
-          console.log('🎯 Found test123:', test123);
-        } else {
-          console.log('⚠️ test123 not found in results');
-        }
+      console.log('✅ SUCCESS: Loaded', filteredDestinations.length, 'destinations from Supabase (test123 filtered out)');
+      
+      if (filteredDestinations.length > 0) {
+        console.log('📋 Sample destination:', filteredDestinations[0]);
       }
       
-      res.json(destinationsData || []);
+      res.json(filteredDestinations);
     } catch (error) {
       console.error("❌ Error fetching destinations from Supabase:", error);
       res.status(500).json({ error: "Failed to fetch destinations from Supabase database" });
