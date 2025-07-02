@@ -1,0 +1,131 @@
+-- CREATE RESTAURANTS TABLE AND INSERT AUTHENTIC DATA
+-- Run this complete script in your Supabase SQL Editor
+
+-- STEP 1: Create the restaurants table with correct schema
+CREATE TABLE IF NOT EXISTS restaurants (
+    id BIGSERIAL PRIMARY KEY,
+    destination_id INTEGER NOT NULL,
+    name_key VARCHAR(200) NOT NULL,
+    description_key VARCHAR(1000),
+    category VARCHAR(100) NOT NULL,
+    price_range VARCHAR(50),
+    rating DECIMAL(3,2) DEFAULT 0,
+    image_url VARCHAR(500),
+    address VARCHAR(300),
+    phone VARCHAR(20),
+    opening_hours VARCHAR(200),
+    specialties TEXT,
+    ambiance VARCHAR(100),
+    dietary_options VARCHAR(200),
+    average_meal_duration INTEGER,
+    reservation_required BOOLEAN DEFAULT false,
+    wifi_available BOOLEAN DEFAULT true,
+    parking_available BOOLEAN DEFAULT false,
+    website VARCHAR(500),
+    google_maps_url VARCHAR(500),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- Create indexes for performance
+CREATE INDEX IF NOT EXISTS idx_restaurants_destination_id ON restaurants(destination_id);
+CREATE INDEX IF NOT EXISTS idx_restaurants_rating ON restaurants(rating);
+
+-- STEP 2: Insert authentic 4.3-5.0⭐ restaurants from Google Places API
+INSERT INTO restaurants (
+  destination_id, 
+  name_key, 
+  description_key, 
+  category, 
+  price_range, 
+  rating, 
+  image_url, 
+  address, 
+  phone, 
+  opening_hours, 
+  specialties, 
+  ambiance, 
+  dietary_options, 
+  website, 
+  google_maps_url
+) VALUES 
+
+-- Ho Chi Minh City Restaurants (Destination ID: 1) - 8 authentic restaurants (4.3-5.0⭐)
+
+-- Perfect 5.0⭐ restaurants
+(1, 'restaurants.am_thuc_nha_toi', 'restaurants.am_thuc_nha_toi_description', 'Street Food', '100,000-250,000 VND', 5.0, 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400', 'RJ7C+RPM, Đường C5, Tây Thạnh, Tân Phú, Hồ Chí Minh, Vietnam', '0967 820 827', NULL, 'Vietnamese street food, Local specialties', 'Casual, Local', 'Various options', NULL, 'https://maps.google.com/?cid=14348021032602163380'),
+
+(1, 'restaurants.thanh_phuong_fnb', 'restaurants.thanh_phuong_fnb_description', 'Street Food', '100,000-250,000 VND', 5.0, 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400', '182 Trần Văn Dư, Phường 13, Tân Bình, Hồ Chí Minh 700000, Vietnam', NULL, NULL, 'Vietnamese street food, Local specialties', 'Casual, Local', 'Various options', NULL, 'https://maps.google.com/?cid=17696145104598088932'),
+
+-- High-rated restaurants (4.3-4.7⭐)
+(1, 'restaurants.giang_ghe_tan_binh', 'restaurants.giang_ghe_tan_binh_description', 'Street Food', '150,000-300,000 VND', 4.7, 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400', '680 Đ. Trường Chinh, Phường 15, Tân Bình, Hồ Chí Minh 700000, Vietnam', '0961 479 686', 'Monday: 7:00 AM – 10:00 PM; Tuesday: 7:00 AM – 10:00 PM; Wednesday: 7:00 AM – 10:00 PM; Thursday: 7:00 AM – 10:00 PM; Friday: 7:00 AM – 10:00 PM; Saturday: 7:00 AM – 10:00 PM; Sunday: 7:00 AM – 10:00 PM', 'Vietnamese street food, Local specialties', 'Casual, Local', 'Various options', 'https://giangghe.com/menu-tieng-viet', 'https://maps.google.com/?cid=8851141502219576311'),
+
+(1, 'restaurants.bustaro_coffee_roastery', 'restaurants.bustaro_coffee_roastery_description', 'Cafe', '100,000-250,000 VND', 4.5, 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400', '87 Nguyễn Phúc Chu, Phường 15, Tân Bình, Hồ Chí Minh, Vietnam', '0968 185 289', 'Monday: 6:00 AM – 9:00 PM; Tuesday: 6:00 AM – 9:00 PM; Wednesday: 6:00 AM – 9:00 PM; Thursday: 6:00 AM – 9:00 PM; Friday: 6:00 AM – 9:00 PM; Saturday: 6:00 AM – 9:00 PM; Sunday: 6:00 AM – 9:00 PM', 'Vietnamese coffee, Light meals', 'Casual, Local', 'Various options', NULL, 'https://maps.google.com/?cid=5809740536316467265'),
+
+(1, 'restaurants.cong_ty_tnhh_tmdv_vinh_gia_khang', 'restaurants.cong_ty_tnhh_tmdv_vinh_gia_khang_description', 'Street Food', '100,000-250,000 VND', 4.5, 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400', '1 Đ. Nguyễn Văn Quá, Đông Hưng Thuận, 12, Hồ Chí Minh, Vietnam', '028 6259 0099', NULL, 'Vietnamese street food, Local specialties', 'Casual, Local', 'Various options', NULL, 'https://maps.google.com/?cid=7445159959997245676'),
+
+(1, 'restaurants.am_thuc_bon_mua', 'restaurants.am_thuc_bon_mua_description', 'Street Food', '100,000-250,000 VND', 4.5, 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400', '304 Phan Huy Ích, Phường 12, Gò Vấp, Hồ Chí Minh, Vietnam', '0764 864 446', 'Monday: 9:00 AM – 5:00 PM; Tuesday: 9:00 AM – 5:00 PM; Wednesday: 9:00 AM – 5:00 PM; Thursday: 9:00 AM – 5:00 PM; Friday: 9:00 AM – 5:00 PM; Saturday: 9:00 AM – 5:00 PM; Sunday: Closed', 'Vietnamese street food, Local specialties', 'Casual, Local', 'Various options', NULL, 'https://maps.google.com/?cid=10206261942186108835'),
+
+(1, 'restaurants.quan_34a_hu_tieu_bo_kho_tham_luong', 'restaurants.quan_34a_hu_tieu_bo_kho_tham_luong_description', 'Street Food', '100,000-250,000 VND', 4.3, 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400', '34A Đ. Phan Văn Hớn, Tân Thới Nhất, Quận 12, Hồ Chí Minh, Vietnam', '0909 452 691', 'Monday: 6:00 – 10:00 AM; Tuesday: 6:00 – 10:00 AM; Wednesday: 6:00 – 10:00 AM; Thursday: 6:00 – 10:00 AM; Friday: 6:00 – 10:00 AM; Saturday: 6:00 – 10:00 AM; Sunday: 6:00 – 10:00 AM', 'Vietnamese street food, Local specialties', 'Casual, Local', 'Various options', NULL, 'https://maps.google.com/?cid=4927438438953075810'),
+
+(1, 'restaurants.dui_cuu_nuong', 'restaurants.dui_cuu_nuong_description', 'Street Food', '150,000-300,000 VND', 4.3, 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400', '395/2 Đ. Tân Sơn, Phường 15, Gò Vấp, Hồ Chí Minh, Vietnam', '0961 633 668', 'Monday: 10:00 AM – 11:30 PM; Tuesday: 10:00 AM – 11:30 PM; Wednesday: 10:00 AM – 11:30 PM; Thursday: 10:00 AM – 11:30 PM; Friday: 10:00 AM – 11:30 PM; Saturday: 10:00 AM – 11:30 PM; Sunday: 10:00 AM – 11:30 PM', 'Vietnamese street food, Local specialties', 'Casual, Local', 'Various options', 'http://duicuunuongnhatthuyphong.com/', 'https://maps.google.com/?cid=6463194661736954086'),
+
+-- Hanoi Restaurants (Destination ID: 1002) - 8 authentic restaurants (4.3-4.7⭐)
+(1002, 'restaurants.hanoi_elegance_emerald_hotel', 'restaurants.hanoi_elegance_emerald_hotel_description', 'Vietnamese', '150,000-300,000 VND', 4.7, 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400', '18 P. Lò Sũ, Lý Thái Tổ, Hoàn Kiếm, Hà Nội, Vietnam', '024 3926 8686', 'Monday: Open 24 hours; Tuesday: Open 24 hours; Wednesday: Open 24 hours; Thursday: Open 24 hours; Friday: Open 24 hours; Saturday: Open 24 hours; Sunday: Open 24 hours', 'Vietnamese cuisine, Local dishes', 'Casual, Local', 'Various options', 'https://hanoielegancehotel.com/', 'https://maps.google.com/?cid=6088756398982364086'),
+
+(1002, 'restaurants.hanoi_tirant_hotel', 'restaurants.hanoi_tirant_hotel_description', 'Vietnamese', '150,000-300,000 VND', 4.6, 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400', '38 P. Gia Ngư, Hàng Bạc, Hoàn Kiếm, Hà Nội, Vietnam', '024 3926 4045', 'Monday: Open 24 hours; Tuesday: Open 24 hours; Wednesday: Open 24 hours; Thursday: Open 24 hours; Friday: Open 24 hours; Saturday: Open 24 hours; Sunday: Open 24 hours', 'Vietnamese cuisine, Local dishes', 'Casual, Local', 'Various options', 'http://hanoitirant.com/', 'https://maps.google.com/?cid=6806633746269648708'),
+
+(1002, 'restaurants.may_de_ville_old_quarter_hanoi_hotel', 'restaurants.may_de_ville_old_quarter_hanoi_hotel_description', 'Vietnamese', '150,000-300,000 VND', 4.6, 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400', '43 P. Gia Ngư, Hàng Bạc, Hoàn Kiếm, Hà Nội 100000, Vietnam', '024 3926 1688', 'Monday: Open 24 hours; Tuesday: Open 24 hours; Wednesday: Open 24 hours; Thursday: Open 24 hours; Friday: Open 24 hours; Saturday: Open 24 hours; Sunday: Open 24 hours', 'Vietnamese cuisine, Local dishes', 'Casual, Local', 'Various options', 'https://www.maydeville.com/', 'https://maps.google.com/?cid=15399468096424456346'),
+
+(1002, 'restaurants.shining_central_hotel_spa', 'restaurants.shining_central_hotel_spa_description', 'Vietnamese', '150,000-300,000 VND', 4.6, 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400', '20 P. Lò Sũ, Lý Thái Tổ, Hoàn Kiếm, Hà Nội, Vietnam', '024 3928 8989', 'Monday: Open 24 hours; Tuesday: Open 24 hours; Wednesday: Open 24 hours; Thursday: Open 24 hours; Friday: Open 24 hours; Saturday: Open 24 hours; Sunday: Open 24 hours', 'Vietnamese cuisine, Local dishes', 'Casual, Local', 'Various options', 'https://www.shiningcentralhotel.com/', 'https://maps.google.com/?cid=8097031001949733951'),
+
+(1002, 'restaurants.kfc_vinh_minh_quan', 'restaurants.kfc_vinh_minh_quan_description', 'Street Food', '100,000-250,000 VND', 4.5, 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400', '87 P. Nguyễn Thái Học, Văn Miếu – Quốc Tử Giám, Đống Đa, Hà Nội 100000, Vietnam', '1900 1166', 'Monday: 7:00 AM – 10:30 PM; Tuesday: 7:00 AM – 10:30 PM; Wednesday: 7:00 AM – 10:30 PM; Thursday: 7:00 AM – 10:30 PM; Friday: 7:00 AM – 10:30 PM; Saturday: 7:00 AM – 10:30 PM; Sunday: 7:00 AM – 10:30 PM', 'Vietnamese cuisine, Local dishes', 'Casual, Local', 'Various options', 'https://kfcvietnam.com.vn/', 'https://maps.google.com/?cid=13959671593988850728'),
+
+(1002, 'restaurants.hotel_du_parc_hanoi', 'restaurants.hotel_du_parc_hanoi_description', 'Vietnamese', '150,000-300,000 VND', 4.4, 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400', '84 P. Trần Nhân Tông, Nguyễn Du, Hai Bà Trưng, Hà Nội 100000, Vietnam', '024 3934 2424', 'Monday: Open 24 hours; Tuesday: Open 24 hours; Wednesday: Open 24 hours; Thursday: Open 24 hours; Friday: Open 24 hours; Saturday: Open 24 hours; Sunday: Open 24 hours', 'Vietnamese cuisine, Local dishes', 'Casual, Local', 'Various options', 'https://www.hotelduparchanoi.com/', 'https://maps.google.com/?cid=10003827139062424639'),
+
+(1002, 'restaurants.la_table_hanoia_press_club', 'restaurants.la_table_hanoia_press_club_description', 'Vietnamese', '300,000-500,000 VND', 4.4, 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400', '12 P. Lý Đạo Thành, Tràng Tiền, Hoàn Kiếm, Hà Nội, Vietnam', '024 3934 0888', 'Monday: 11:30 AM – 2:00 PM, 6:30 – 10:00 PM; Tuesday: 11:30 AM – 2:00 PM, 6:30 – 10:00 PM; Wednesday: 11:30 AM – 2:00 PM, 6:30 – 10:00 PM; Thursday: 11:30 AM – 2:00 PM, 6:30 – 10:00 PM; Friday: 11:30 AM – 2:00 PM, 6:30 – 10:00 PM; Saturday: 11:30 AM – 2:00 PM, 6:30 – 10:00 PM; Sunday: 11:30 AM – 2:00 PM, 6:30 – 10:00 PM', 'Modern Vietnamese cuisine', 'Upscale, Elegant', 'Various options', 'https://hanoipressclub.org/', 'https://maps.google.com/?cid=3636414842442997566'),
+
+(1002, 'restaurants.quan_bia_tuoi', 'restaurants.quan_bia_tuoi_description', 'Bar & Restaurant', '50,000-150,000 VND', 4.3, 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400', '60 P. Lý Thường Kiệt, Trần Hưng Đạo, Hoàn Kiếm, Hà Nội, Vietnam', '024 3926 2739', 'Monday: 4:00 PM – 1:00 AM; Tuesday: 4:00 PM – 1:00 AM; Wednesday: 4:00 PM – 1:00 AM; Thursday: 4:00 PM – 1:00 AM; Friday: 4:00 PM – 1:00 AM; Saturday: 4:00 PM – 1:00 AM; Sunday: 4:00 PM – 1:00 AM', 'Vietnamese cuisine, Local dishes', 'Casual, Local', 'Various options', NULL, 'https://maps.google.com/?cid=16468395488264030522');
+
+-- STEP 3: Verification queries
+-- Check restaurant database by destination (4.3-5.0⭐ compliance)
+SELECT 
+    destination_id,
+    COUNT(*) as restaurant_count,
+    ROUND(AVG(rating::numeric), 1) as avg_rating,
+    MIN(rating::numeric) as min_rating,
+    MAX(rating::numeric) as max_rating,
+    CASE 
+        WHEN MIN(rating::numeric) >= 4.3 AND MAX(rating::numeric) <= 5.0 THEN '✅ COMPLIANT'
+        ELSE '❌ VIOLATION'
+    END as rating_compliance
+FROM restaurants 
+WHERE destination_id IN (1, 1002)
+GROUP BY destination_id 
+ORDER BY destination_id;
+
+-- Summary statistics
+SELECT 
+    'Total Restaurants' as metric,
+    COUNT(*)::text as value
+FROM restaurants
+UNION ALL
+SELECT 
+    'Average Rating' as metric,
+    ROUND(AVG(rating::numeric), 2)::text as value
+FROM restaurants
+UNION ALL
+SELECT 
+    'Rating Range' as metric,
+    MIN(rating::numeric)::text || ' - ' || MAX(rating::numeric)::text as value
+FROM restaurants;
+
+-- Sample of inserted data
+SELECT 
+    name_key,
+    category,
+    rating,
+    LEFT(address, 50) || '...' as address_preview,
+    phone
+FROM restaurants
+ORDER BY destination_id, rating::numeric DESC
+LIMIT 8;
