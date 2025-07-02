@@ -15,6 +15,7 @@ import { getDestinationImageUrl } from "@/lib/imageUrls";
 import { Footer } from "@/components/Footer";
 import { translationService } from "@/lib/translationSystem";
 import TabNavigation from "@/components/TabNavigation";
+import GoogleMapsRestaurantFinder from "@/components/GoogleMapsRestaurantFinder";
 import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
 import { useTranslation } from "@/lib/translationSystem";
 import { useContentTranslation } from "@/hooks/useContentTranslation";
@@ -335,6 +336,13 @@ export default function DestinationDetail() {
           )}
         </div>
       )}
+
+      {/* Google Maps Restaurant Finder */}
+      <GoogleMapsRestaurantFinder 
+        destinationName={translateContent((destination as any)?.name || (destination as any)?.nameKey || '', 'destinations')}
+        latitude={(destination as any)?.latitude}
+        longitude={(destination as any)?.longitude}
+      />
 
       {/* Festivals Section */}
       <Card className="mb-6">
