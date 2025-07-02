@@ -281,7 +281,10 @@ export default function DestinationDetail() {
                   <Card 
                 key={attraction.id} 
                 className="bg-white shadow-sm border border-gray-100 cursor-pointer hover:shadow-md transition-all"
-                onClick={() => setLocation(`/attraction/${attraction.id}`)}
+                onClick={() => {
+                  console.log('🎯 Clicking attraction:', { id: attraction.id, name_key: attraction.name_key });
+                  setLocation(`/attraction/${attraction.id}`);
+                }}
               >
                 <CardContent className="p-4">
                   <div className="flex justify-between items-start mb-2">

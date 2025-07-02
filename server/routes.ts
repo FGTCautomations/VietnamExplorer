@@ -883,7 +883,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/attractions/:id', async (req, res) => {
     try {
+      console.log(`🔍 Attraction API called with ID: "${req.params.id}"`);
       const attractionId = parseInt(req.params.id);
+      console.log(`🔢 Parsed attraction ID: ${attractionId} (isNaN: ${isNaN(attractionId)})`);
+      
+      if (isNaN(attractionId)) {
+        console.error(`❌ Invalid attraction ID: "${req.params.id}"`);
+        return res.status(400).json({ message: "Invalid attraction ID" });
+      }
+      
       const cacheKey = `attraction-${attractionId}`;
       const googleCacheKey = `attraction-google-${attractionId}`;
       
