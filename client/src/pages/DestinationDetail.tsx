@@ -299,9 +299,12 @@ export default function DestinationDetail() {
             <>
               {/* Top 2 Attractions */}
               <div className="space-y-3 mb-4">
-                {(attractions as any[]).slice(0, 2).map((attraction: any) => (
+                {(attractions as any[])
+                  .filter((attraction: any) => attraction.id !== null && attraction.id !== undefined)
+                  .slice(0, 2)
+                  .map((attraction: any, index: number) => (
                   <Card 
-                key={attraction.id} 
+                key={attraction.id || `attraction-card-${index}`} 
                 className="bg-white shadow-sm border border-gray-100 cursor-pointer hover:shadow-md transition-all"
                 onClick={() => {
                   const cleanId = getCleanAttractionId(attraction);
@@ -345,7 +348,7 @@ export default function DestinationDetail() {
               className="w-full p-3 border border-gray-200 rounded-xl bg-white text-sm"
               onChange={(e) => {
                 if (e.target.value) {
-                  const selectedAttraction = (attractions as any[]).find(a => a.id.toString() === e.target.value);
+                  const selectedAttraction = (attractions as any[]).find(a => a.id && a.id.toString() === e.target.value);
                   const cleanId = selectedAttraction ? getCleanAttractionId(selectedAttraction) : e.target.value;
                   console.log('🔽 Dropdown selection:', { 
                     selectedValue: e.target.value, 
@@ -358,8 +361,10 @@ export default function DestinationDetail() {
               defaultValue=""
             >
               <option value="" disabled>{t('destination.view_all_attractions').replace('{count}', (attractions as any[]).length.toString())}</option>
-              {(attractions as any[]).map((attraction: any) => (
-                <option key={attraction.id} value={attraction.id}>
+              {(attractions as any[])
+                .filter((attraction: any) => attraction.id !== null && attraction.id !== undefined)
+                .map((attraction: any, index: number) => (
+                <option key={attraction.id || `attraction-${index}`} value={attraction.id}>
                   {getAttractionName(attraction.nameKey || attraction.name_key || 'Attraction', t)} - {attraction.price || t('common.free')}
                 </option>
               ))}
