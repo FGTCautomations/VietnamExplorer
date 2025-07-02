@@ -1,4 +1,4 @@
-const { createClient } = require('@supabase/supabase-js');
+import { createClient } from '@supabase/supabase-js';
 
 // Use environment variables for Supabase connection
 const supabaseUrl = process.env.SUPABASE_DATABASE_URL?.split('@')[1]?.split('/')[0] 
