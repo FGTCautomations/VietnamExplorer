@@ -26,8 +26,11 @@ export default function Home() {
     const urlParams = new URLSearchParams(window.location.search);
     const tabParam = urlParams.get('tab') as TabType;
     
-    if (tabParam && ['destinations', 'calendar', 'transport', 'food', 'photos', 'currency', 'culture'].includes(tabParam)) {
+    if (tabParam && ['destinations', 'calendar', 'transport', 'food', 'photos', 'currency', 'culture', 'saved'].includes(tabParam)) {
       setActiveTab(tabParam);
+    } else {
+      // Default to destinations if no valid tab parameter
+      setActiveTab('destinations');
     }
   }, [location]);
 
