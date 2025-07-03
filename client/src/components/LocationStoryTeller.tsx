@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { MapPin, Play, Pause, Square, Volume2, Clock, BookOpen } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { supabase } from '@/lib/supabaseClient';
 
 interface StoryData {
   title: string;
@@ -63,12 +64,20 @@ export default function LocationStoryTeller() {
     setError(null);
 
     try {
+      // Get current auth session
+      const { data: { session } } = await supabase.auth.getSession();
+      
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+
+      if (session?.access_token) {
+        headers['Authorization'] = `Bearer ${session.access_token}`;
+      }
+
       const response = await fetch('/api/location-stories', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('supabase-auth-token')}`,
-        },
+        headers,
         body: JSON.stringify({ 
           location: location.trim(),
           maxDuration: 180 // 3 minutes maximum
