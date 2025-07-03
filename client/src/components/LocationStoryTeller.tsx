@@ -24,11 +24,11 @@ interface VoiceOption {
 }
 
 const VOICE_OPTIONS: VoiceOption[] = [
-  { id: 'en-US-male-1', name: 'David (American)', gender: 'male', accent: 'American English' },
-  { id: 'en-US-female-1', name: 'Sarah (American)', gender: 'female', accent: 'American English' },
-  { id: 'en-GB-male-1', name: 'James (British)', gender: 'male', accent: 'British English' },
-  { id: 'en-GB-female-1', name: 'Emma (British)', gender: 'female', accent: 'British English' },
-  { id: 'en-AU-female-1', name: 'Sophie (Australian)', gender: 'female', accent: 'Australian English' },
+  { id: 'pNInz6obpgDQGcFmaJgB', name: 'Adam (Male)', gender: 'male', accent: 'American English' },
+  { id: 'ErXwobaYiN019PkySvjV', name: 'Antoni (Male)', gender: 'male', accent: 'American English' },
+  { id: 'VR6AewLTigWG4xSOukaG', name: 'Arnold (Male)', gender: 'male', accent: 'American English' },
+  { id: 'EXAVITQu4vr4xnSDxMaL', name: 'Bella (Female)', gender: 'female', accent: 'American English' },
+  { id: 'MF3mGyEYCl7XYWbV9V6O', name: 'Elli (Female)', gender: 'female', accent: 'American English' },
 ];
 
 export default function LocationStoryTeller() {
@@ -39,15 +39,19 @@ export default function LocationStoryTeller() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentPosition, setCurrentPosition] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [isGeneratingAudio, setIsGeneratingAudio] = useState(false);
   
   const { toast } = useToast();
-  const speechSynthesis = useRef<SpeechSynthesis | null>(null);
-  const currentUtterance = useRef<SpeechSynthesisUtterance | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioUrl = useRef<string | null>(null);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      speechSynthesis.current = window.speechSynthesis;
-    }
+    // Cleanup audio URL when component unmounts
+    return () => {
+      if (audioUrl.current) {
+        URL.revokeObjectURL(audioUrl.current);
+      }
+    };
   }, []);
 
   const fetchLocationStory = async () => {
@@ -65,6 +69,10 @@ export default function LocationStoryTeller() {
 
     try {
       // Get current auth session
+      if (!supabase) {
+        throw new Error('Authentication not available');
+      }
+      
       const { data: { session } } = await supabase.auth.getSession();
       
       const headers: Record<string, string> = {
@@ -108,63 +116,130 @@ export default function LocationStoryTeller() {
     }
   };
 
-  const playStory = () => {
-    if (!storyData || !speechSynthesis.current) return;
+  const generateAudio = async () => {
+    if (!storyData) return;
+
+    setIsGeneratingAudio(true);
+    
+    try {
+      if (!supabase) {
+        throw new Error('Authentication not available');
+      }
+      
+      const { data: { session } } = await supabase.auth.getSession();
+      
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+
+      if (session?.access_token) {
+        headers['Authorization'] = `Bearer ${session.access_token}`;
+      }
+
+      const response = await fetch('/api/elevenlabs/synthesize', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          text: storyData.content,
+          voice_id: selectedVoice
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to generate audio');
+      }
+
+      const audioBlob = await response.blob();
+      
+      // Clean up previous URL
+      if (audioUrl.current) {
+        URL.revokeObjectURL(audioUrl.current);
+      }
+      
+      audioUrl.current = URL.createObjectURL(audioBlob);
+      
+      // Create audio element
+      if (audioRef.current) {
+        audioRef.current.src = audioUrl.current;
+      } else {
+        audioRef.current = new Audio(audioUrl.current);
+        
+        audioRef.current.onended = () => {
+          setIsPlaying(false);
+          setCurrentPosition(0);
+        };
+
+        audioRef.current.onerror = () => {
+          setIsPlaying(false);
+          toast({
+            title: "Playback Error",
+            description: "Unable to play the audio. Please try again.",
+            variant: "destructive",
+          });
+        };
+
+        audioRef.current.ontimeupdate = () => {
+          if (audioRef.current) {
+            setCurrentPosition(audioRef.current.currentTime);
+          }
+        };
+      }
+
+      toast({
+        title: "Audio Ready",
+        description: "High-quality AI voice generated successfully!",
+      });
+
+    } catch (error) {
+      console.error('Error generating audio:', error);
+      toast({
+        title: "Audio Generation Failed",
+        description: "Unable to generate AI voice. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsGeneratingAudio(false);
+    }
+  };
+
+  const playStory = async () => {
+    if (!storyData) return;
 
     if (isPlaying) {
       pauseStory();
       return;
     }
 
-    const utterance = new SpeechSynthesisUtterance(storyData.content);
-    
-    // Set voice based on selection
-    const voices = speechSynthesis.current.getVoices();
-    const selectedVoiceObj = voices.find(voice => 
-      voice.name.toLowerCase().includes(selectedVoice.split('-')[2]) ||
-      voice.lang.includes(selectedVoice.split('-')[0] + '-' + selectedVoice.split('-')[1])
-    );
-    
-    if (selectedVoiceObj) {
-      utterance.voice = selectedVoiceObj;
+    // Generate audio if not already generated
+    if (!audioRef.current || !audioUrl.current) {
+      await generateAudio();
+      if (!audioRef.current) return;
     }
 
-    utterance.rate = 0.9; // Slightly slower for better comprehension
-    utterance.pitch = 1.0;
-    utterance.volume = 1.0;
-
-    utterance.onstart = () => {
+    try {
+      await audioRef.current.play();
       setIsPlaying(true);
-    };
-
-    utterance.onend = () => {
-      setIsPlaying(false);
-      setCurrentPosition(0);
-    };
-
-    utterance.onerror = () => {
-      setIsPlaying(false);
+    } catch (error) {
+      console.error('Error playing audio:', error);
       toast({
         title: "Playback Error",
-        description: "Could not play audio. Please try again.",
+        description: "Unable to play the audio. Please try again.",
         variant: "destructive",
       });
-    };
-
-    currentUtterance.current = utterance;
-    speechSynthesis.current.speak(utterance);
+    }
   };
 
   const pauseStory = () => {
-    if (speechSynthesis.current) {
-      speechSynthesis.current.pause();
+    if (audioRef.current) {
+      audioRef.current.pause();
       setIsPlaying(false);
     }
   };
 
   const stopStory = () => {
-    if (speechSynthesis.current) {
-      speechSynthesis.current.cancel();
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
       setIsPlaying(false);
       setCurrentPosition(0);
     }
@@ -292,12 +367,28 @@ export default function LocationStoryTeller() {
           </CardHeader>
           <CardContent>
             {/* Audio Controls */}
-            <div className="flex items-center gap-3 mb-6 p-4 bg-gray-50 rounded-lg">
+            <div className="flex items-center gap-3 mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+              <div className="flex items-center gap-2">
+                <Volume2 className="w-5 h-5 text-blue-600" />
+                <span className="text-sm font-medium text-blue-800">ElevenLabs AI Voice</span>
+              </div>
+              
+              <Button
+                onClick={generateAudio}
+                disabled={isGeneratingAudio}
+                variant="outline"
+                size="sm"
+                className="flex items-center gap-2"
+              >
+                {isGeneratingAudio ? 'Generating...' : 'Generate Audio'}
+              </Button>
+              
               <Button
                 onClick={playStory}
                 variant={isPlaying ? "secondary" : "default"}
                 size="sm"
                 className="flex items-center gap-2"
+                disabled={!audioUrl.current && !isGeneratingAudio}
               >
                 {isPlaying ? (
                   <>
