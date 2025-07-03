@@ -42,7 +42,7 @@ export default function CalendarTab() {
 
   // Add manual entry mutation
   const addEntryMutation = useMutation({
-    mutationFn: (entry: typeof newEntry) => apiRequest('/api/itinerary', 'POST', entry),
+    mutationFn: (entry: typeof newEntry) => apiRequest('POST', '/api/itinerary', entry),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/itinerary'] });
       setNewEntry({ title: '', description: '', date: '', time: '', location: '' });
@@ -63,7 +63,7 @@ export default function CalendarTab() {
 
   // Delete manual entry mutation
   const deleteEntryMutation = useMutation({
-    mutationFn: (id: number) => apiRequest(`/api/itinerary/${id}`, 'DELETE'),
+    mutationFn: (id: number) => apiRequest('DELETE', `/api/itinerary/${id}`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/itinerary'] });
       toast({
