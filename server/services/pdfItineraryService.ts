@@ -39,6 +39,23 @@ export class PdfItineraryService {
       const stats = fs.statSync(filePath);
       console.log(`PDF file size: ${stats.size} bytes`);
       
+      // Try dynamic import of pdf-parse to avoid startup issues
+      const buffer = fs.readFileSync(filePath);
+      
+      try {
+        const { default: pdfParse } = await import('pdf-parse');
+        const data = await pdfParse(buffer);
+        const extractedText = data.text.trim();
+        
+        if (extractedText && extractedText.length > 10) {
+          console.log(`Successfully extracted ${extractedText.length} characters using pdf-parse`);
+          return extractedText;
+        }
+      } catch (parseError) {
+        console.log('pdf-parse failed, trying command line tool...');
+      }
+      
+      // Fallback to command line tool
       const execAsync = promisify(exec);
       
       try {
@@ -49,54 +66,11 @@ export class PdfItineraryService {
           return stdout.trim();
         }
       } catch (cmdError) {
-        console.log('pdftotext not available, trying buffer extraction...');
+        console.log('pdftotext not available, extraction failed');
       }
       
-      // Fallback: Try to extract readable text from PDF buffer
-      const buffer = fs.readFileSync(filePath);
-      
-      // Convert buffer to string and extract readable text
-      const bufferString = buffer.toString('binary');
-      
-      // Look for text streams in PDF using basic regex
-      const textRegex = new RegExp('BT\\s*.*?ET', 'g');
-      const textMatches = bufferString.match(textRegex);
-      
-      let extractedText = '';
-      if (textMatches) {
-        for (const match of textMatches) {
-          // Extract text from PDF text objects
-          const cleanText = match
-            .replace(/BT|ET/g, '')
-            .replace(/\/\w+\s+\d+(\.\d+)?\s+Tf/g, '')
-            .replace(/\d+(\.\d+)?\s+\d+(\.\d+)?\s+Td/g, '')
-            .replace(/\[|\]|\(|\)/g, '')
-            .trim();
-          
-          if (cleanText.length > 0) {
-            extractedText += cleanText + ' ';
-          }
-        }
-      }
-      
-      // If still no text, try simple ASCII extraction
-      if (!extractedText || extractedText.length < 10) {
-        const asciiMatches = bufferString.match(/[\x20-\x7E]{4,}/g);
-        if (asciiMatches) {
-          extractedText = asciiMatches
-            .filter(text => text.length > 3 && /[a-zA-Z]/.test(text))
-            .join(' ')
-            .trim();
-        }
-      }
-      
-      // Final check - if no meaningful text extracted
-      if (!extractedText || extractedText.length < 10) {
-        throw new Error('Could not extract readable text from PDF. The file may be image-based, encrypted, or corrupted.');
-      }
-      
-      console.log(`Successfully extracted ${extractedText.length} characters from PDF buffer`);
-      return extractedText;
+      // If all methods fail
+      throw new Error('Could not extract readable text from PDF. The file may be image-based, encrypted, or corrupted.');
       
     } catch (error: any) {
       console.error('Error extracting text from PDF:', error);
