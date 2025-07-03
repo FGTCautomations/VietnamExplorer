@@ -1587,14 +1587,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // PUT route for updating reminder details
-  app.put('/api/reminders/:id', supabaseAuth, requirePaidAccess, async (req: any, res) => {
+  // Regular user route for updating their own reminders
+  app.put('/api/user/reminders/:id', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
       const userId = req.user.id;
       const reminderId = parseInt(req.params.id);
       const updateData = req.body;
       
-      console.log(`Admin updating reminder ${reminderId} for user ${userId}`, updateData);
+      console.log(`User ${userId} updating their reminder ${reminderId}`, updateData);
+      
+      // Verify the reminder belongs to this user before updating
+      const allReminders = itineraryCache.getAllReminders();
+      const reminder = allReminders.find(r => r.id === reminderId && r.userId === userId);
+      
+      if (!reminder) {
+        return res.status(404).json({ message: "Reminder not found or access denied" });
+      }
       
       // Update reminder in cache
       const success = itineraryCache.updateReminder(reminderId, updateData);
@@ -1766,6 +1774,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: "Authorization error" });
     }
   };
+
+  // PUT route for updating reminder details (admin can edit any user's reminders)
+  app.put('/api/reminders/:id', supabaseAuth, requireAdmin, async (req: any, res) => {
+    try {
+      const adminId = req.user.id;
+      const reminderId = parseInt(req.params.id);
+      const updateData = req.body;
+      
+      console.log(`Admin ${adminId} updating reminder ${reminderId}`, updateData);
+      
+      // Update reminder in cache (admin can edit any user's reminders)
+      const success = itineraryCache.updateReminder(reminderId, updateData);
+      
+      if (success) {
+        res.json({ success: true, message: "Reminder updated successfully by admin" });
+      } else {
+        res.status(404).json({ message: "Reminder not found" });
+      }
+    } catch (error) {
+      console.error("Error updating reminder:", error);
+      res.status(500).json({ message: "Failed to update reminder" });
+    }
+  });
 
   // Admin - Destinations Management
   app.post('/api/admin/destinations', isAuthenticated, requireAdmin, async (req: any, res) => {
