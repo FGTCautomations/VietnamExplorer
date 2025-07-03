@@ -1,206 +1,6 @@
 [
   {
     "userId": "79e0e816-06a6-47fe-8777-d0e148b54c15",
-    "filename": "uploads/pdfs/3384d53be1868bfe9252cd05d1de540b",
-    "originalName": "Day.pdf",
-    "extractedText": "\n        Vietnam Travel Itinerary\n        \n        Day 1 - March 15, 2025\n        09:00 - Arrive at Ho Chi Minh City Airport\n        11:00 - Check in at hotel\n        14:00 - Visit War Remnants Museum\n        16:00 - Explore Ben Thanh Market\n        19:00 - Dinner at Pho 2000 Restaurant\n        \n        Day 2 - March 16, 2025\n        08:00 - Breakfast at hotel\n        09:30 - Visit Independence Palace\n        12:00 - Lunch at Quan An Ngon\n        14:00 - Tour Cu Chi Tunnels\n        18:00 - Return to city center\n        20:00 - Dinner at street food market\n        \n        Day 3 - March 17, 2025\n        07:00 - Flight to Hanoi\n        10:00 - Arrive in Hanoi\n        12:00 - Lunch at Cha Ca La Vong\n        14:30 - Visit Temple of Literature\n        16:00 - Walk around Hoan Kiem Lake\n        19:00 - Dinner in Old Quarter\n      ",
-    "status": "completed",
-    "id": 1751506288042.6394,
-    "createdAt": "2025-07-03T01:31:28.042Z",
-    "updatedAt": "2025-07-03T01:31:40.541Z",
-    "parsedData": {
-      "tripTitle": "Vietnam Travel Itinerary",
-      "startDate": "2025-03-15",
-      "endDate": "2025-03-17",
-      "destination": "Vietnam",
-      "items": [
-        {
-          "date": "2025-03-15",
-          "time": "09:00",
-          "title": "Arrive at Ho Chi Minh City Airport",
-          "description": "Arrival at Tan Son Nhat International Airport",
-          "type": "transport",
-          "location": "Ho Chi Minh City"
-        },
-        {
-          "date": "2025-03-15",
-          "time": "11:00",
-          "title": "Check in at hotel",
-          "description": "Accommodation check-in",
-          "type": "destination",
-          "location": "Ho Chi Minh City"
-        },
-        {
-          "date": "2025-03-15",
-          "time": "14:00",
-          "title": "Visit War Remnants Museum",
-          "description": "Explore historical exhibits",
-          "type": "attraction",
-          "location": "Ho Chi Minh City"
-        },
-        {
-          "date": "2025-03-15",
-          "time": "16:00",
-          "title": "Explore Ben Thanh Market",
-          "description": "Visit the famous market for shopping and sightseeing",
-          "type": "attraction",
-          "location": "Ho Chi Minh City"
-        },
-        {
-          "date": "2025-03-15",
-          "time": "19:00",
-          "title": "Dinner at Pho 2000 Restaurant",
-          "description": "Enjoy local Vietnamese noodle soup",
-          "type": "restaurant",
-          "location": "Ho Chi Minh City"
-        },
-        {
-          "date": "2025-03-16",
-          "time": "08:00",
-          "title": "Breakfast at hotel",
-          "description": "Buffet breakfast at hotel",
-          "type": "restaurant",
-          "location": "Ho Chi Minh City"
-        },
-        {
-          "date": "2025-03-16",
-          "time": "09:30",
-          "title": "Visit Independence Palace",
-          "description": "Tour the historic building",
-          "type": "attraction",
-          "location": "Ho Chi Minh City"
-        },
-        {
-          "date": "2025-03-16",
-          "time": "12:00",
-          "title": "Lunch at Quan An Ngon",
-          "description": "Dine on authentic Vietnamese dishes",
-          "type": "restaurant",
-          "location": "Ho Chi Minh City"
-        },
-        {
-          "date": "2025-03-16",
-          "time": "14:00",
-          "title": "Tour Cu Chi Tunnels",
-          "description": "Explore the historic tunnels used during the Vietnam War",
-          "type": "attraction",
-          "location": "Ho Chi Minh City"
-        },
-        {
-          "date": "2025-03-16",
-          "time": "18:00",
-          "title": "Return to city center",
-          "description": "Transportation back to Ho Chi Minh City center",
-          "type": "transport",
-          "location": "Ho Chi Minh City"
-        },
-        {
-          "date": "2025-03-16",
-          "time": "20:00",
-          "title": "Dinner at street food market",
-          "description": "Sample various street foods",
-          "type": "restaurant",
-          "location": "Ho Chi Minh City"
-        },
-        {
-          "date": "2025-03-17",
-          "time": "07:00",
-          "title": "Flight to Hanoi",
-          "description": "Travel from Ho Chi Minh City to Hanoi",
-          "type": "transport",
-          "location": "Hanoi"
-        },
-        {
-          "date": "2025-03-17",
-          "time": "10:00",
-          "title": "Arrive in Hanoi",
-          "description": "Arrival at Noi Bai International Airport",
-          "type": "transport",
-          "location": "Hanoi"
-        },
-        {
-          "date": "2025-03-17",
-          "time": "12:00",
-          "title": "Lunch at Cha Ca La Vong",
-          "description": "Enjoy famous local grilled fish dish",
-          "type": "restaurant",
-          "location": "Hanoi"
-        },
-        {
-          "date": "2025-03-17",
-          "time": "14:30",
-          "title": "Visit Temple of Literature",
-          "description": "Cultural visit to Vietnam's first national university",
-          "type": "attraction",
-          "location": "Hanoi"
-        },
-        {
-          "date": "2025-03-17",
-          "time": "16:00",
-          "title": "Walk around Hoan Kiem Lake",
-          "description": "Leisure walk at the scenic lake",
-          "type": "activity",
-          "location": "Hanoi"
-        },
-        {
-          "date": "2025-03-17",
-          "time": "19:00",
-          "title": "Dinner in Old Quarter",
-          "description": "Explore and dine in the bustling Old Quarter",
-          "type": "restaurant",
-          "location": "Hanoi"
-        }
-      ]
-    },
-    "tripTitle": "Vietnam Travel Itinerary",
-    "startDate": "2025-03-15",
-    "endDate": "2025-03-17",
-    "destination": "Vietnam"
-  },
-  {
-    "userId": "79e0e816-06a6-47fe-8777-d0e148b54c15",
-    "filename": "uploads/pdfs/4fe07d7b82c943c222489550b3461168",
-    "originalName": "Day.pdf",
-    "extractedText": "%PDF-1.6 39 0 obj <</Linearized 1/L 43651/O 41/E 38292/N 1/T 43346/H [ 476 164]>> endobj 51 0 obj <</DecodeParms<</Columns 4/Predictor 12>>/Filter/FlateDecode/ID[<B844361E09235B4680D7738C0B2E043E><6F0D53223A776B4B9933C4359EEA74B2>]/Index[39 23]/Info 38 0 R/Length 73/Prev 43347/Root 40 0 R/Size 62/Type/XRef/W[1 2 1]>>stream ``b`* AbU@B endstream endobj startxref %%EOF 61 0 obj <</C 82/Filter/FlateDecode/I 104/Length 79/S 38>>stream b``Jc endstream endobj 40 0 obj <</Lang( )/MarkInfo<</Marked true>>/Metadata 2 0 R/PageLayout/OneColumn/Pages 37 0 R/StructTreeRoot 6 0 R/Type/Catalog>> endobj 41 0 obj <</Contents 43 0 R/CropBox[0.0 0.0 595.32 841.92]/MediaBox[0.0 0.0 595.32 841.92]/Parent 37 0 R/Resources<</Font<</C2_0 56 0 R/TT0 58 0 R/TT1 60 0 R>>>>/Rotate 0/StructParents 0/Tabs/S/Type/Page>> endobj 42 0 obj <</Filter/FlateDecode/First 63/Length 813/N 9/Type/ObjStm>>stream rUu}{ C-DV1) do1kO uuuT  W`> [~WR> T>hc rdGcD NCT( Y_5K i:f5 endstream endobj 43 0 obj <</Filter/FlateDecode/Length 2124>>stream =CB$ V9>- (;BB tv1I0 9mI8 E;j/ v, R uDox }jAD *+wg5 =yl~T L'#rM `iSy `6_A_ |g:+ endstream endobj 44 0 obj <</Filter/FlateDecode/Length 53>>stream endstream endobj 45 0 obj <</Filter/FlateDecode/Length 8859/Length1 18837>>stream ?iWa! EDyZ =h-_ O4P\\ Y?cZ ^;{fa~ wdIUU M9>9 sT(M d@0@ hESS mpE3QEOT% =hc/ 58*B 5 ;#*/Gz 0%+G  _vZXR= ))N6 ZyT| 2+\"Q )XGMO n|*[~ sZ+, H(z!A L3KJ? ***wkR Qi5$5 F%y. Ur_<U Sq#v' BM*!^EI E8N# 3V9L EgX\\D\"g xselt #@$w  2q0 s)Go |76%q #UOf P'uD oQt- ^[i{ 2RTQRv !=9u8 t[Qkc &G'U <<q:lR e=JV zRyO |WKo63gi: #+MM+#7 BIrMf  K>HO kun%l }aAiu F(fpe wndJJ :fLj \\QA> HD}\" 6 ^h Pd9ml `|Cyz >v9`|B >IJOw) A{q; e:uU cL O d&E[ } Fy  ?I? E4,pv .l?. 8M=q X;%v |s{s \"9tI !Yftk!# WRX6? r<_Y $BOHwK @I,% VIX6 G!(5*M 2>Sf *M*@ ^W)_ 2<WAz QS~7 LkPl D]Ck 4AW\"~= ~5YM i}8A b@'. F2!& ErRu jI<u J=}M n8a>q -b~K ]~ux #gc>< }Z9S 0<'k 5{R\\ endstream endobj 46 0 obj <</Filter/FlateDecode/Length 378>>stream >M?4 S$AG endstream endobj 47 0 obj <</Filter/FlateDecode/Length 10384/Length1 20502>>stream f`@E E-.q `Q%@} '2r3s #K74 Qz?{sg Gl~V N#xh a 8a1Y|, V?kkk{kGk I|DE ITR-= ;/HL D'M\" C{h;} _jY/E nO[9 T5De P<@,y /FS  #&RgL %c5M a3ec; !uP} M%tP+ SE\\I iA<H? ]VeM |X>* nPO@ 6:2T B'zt C^vp DNMT bK!@j \\OM: o\\vYx %a(I %Ur/ fsbS 76JXG# v`2S Sv!#aU !~R( Qw0Y) kahZ[c| QnIcN BnH@ 8VW[u <>)>$F.z 3Q,p4 0d[pQ L53JE (-oJR efY- 09f@u iy::$ #,bP&o ~U@v j52>2 b(#/&p\\ .<y2 7W7, k(+/i Q4BC 1H@b +LE)h L-O[67 a;R# 4TI5 HdgRA 1%R? W}pTW RZ(V w7lBZqd D8P[tv8 y~ p n [} ?Rg  1_GA 6=$m j[qM \"vOSB ^K3{c q]N! oPjh A,6+7@ ]@4]Hp m@9n 3OnA& c<=y *>r-> k8C% 9v6cg# Xj5%] Xj:fv mFm: yI&be xU5l dN2\\ erEe $nFR \\4e9 4Mi:%@0+ t|cz hKX9 / B;uVC `P^B7 B\\obx1T$ b9z+ V8,+o mX\\p  T|lt/z mT_U Rr#5 endstream endobj 48 0 obj <</Filter/FlateDecode/Length 297>>stream =@j+ 0V/7/ zwAQg endstream endobj 49 0 obj <</Filter/FlateDecode/Length 13208/Length1 24467>>stream  %cF i9)% 4+HMNH $W<#39#c 2ZAkh DXb-S-[,; I7M\"C  SKS >9m] ]*:V rN]Wy 4|HS i1vP `'-D>- MCt> 8Fk1 \"2L+ nh-* %AI) y%7X )zBT  GdM ahp` \"+WS) *%/Lk (;aZ m(qv 6`,Sp o\\}u >$2r i,3PU HYKk#J bwj6'65 $.ar +ZfM ,e=[qC7 `Q=i F=MN cO.bNZ \"1`l eogdo v!#aU Gs8D {;mZ K6wS {`Q$ qA<  R|yu V1R= f#>\"1t e1nU fE&d GU$4y82 vC;u3x .Fx7R Ka>4z \\eTM L0Z|n RI)6 OyQy KLj= O;<OX 0B~9B rx3w f0|X| RZh|n p~X} $RVL opSv B T~; G #f \\7=e J\"Qy ,pc0 m/(.(,@ f)x( ;hqM p^!A zoo=> *,fH ed5b f[^e`` Eo*Cw qDy: ,j1} fkgdnHF 4RM\"e R)eL HM^Rp &)1I ;NmX 3Ih\\U \\A# w <km\"K >dI= \\Wm. -OO/ Eq=w AqqA .aMfs xE$I aQ\"~ `0TB !g>s z#|w W{<Wl s};| A{E'I k+(_ ox<?u; u#pw #)M6j. ,e3-V )3a0 d}\"H s[Gm QT(' J.tU f^E& ,x*\" K#fv0T |s\\UI 'fNMqy $$Y%$4 et$<y P4)] TCjn[ dX^Xo[ HhhBl (;pM !f/c 4QWb~] &Dl&W M3Unq :JI$ -Bos \"xr1 Gpk\" Gpux V<-. }ly} endstream endobj 50 0 obj <</Filter/FlateDecode/Length 483>>stream \"o?> tJld @U.gN Zy:x8x:x8x:x8x:x8x XC}! endstream endobj 1 0 obj <</Filter/FlateDecode/First 222/Length 575/N 31/Type/ObjStm>>stream A9dQ 9W2! rPFlU j83x 7b5~ uwu;c z>i\\N Z~9: endstream endobj 2 0 obj <</Length 3884/Subtype/XML/Type/Metadata>>stream <?xpacket begin=\" \" id=\"W5M0MpCehiHzreSzNTczkc9d\"?> <x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"Adobe XMP Core 9.1-c001 79.675d0f7, 2023/06/11-19:21:16        \">    <rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">       <rdf:Description rdf:about=\"\"             xmlns:xmp=\"http://ns.adobe.com/xap/1.0/\"             xmlns:xmpMM=\"http://ns.adobe.com/xap/1.0/mm/\"             xmlns:dc=\"http://purl.org/dc/elements/1.1/\"             xmlns:pdf=\"http://ns.adobe.com/pdf/1.3/\"             xmlns:pdfx=\"http://ns.adobe.com/pdfx/1.3/\">          <xmp:ModifyDate>2025-06-28T13:50:17+07:00</xmp:ModifyDate>          <xmp:CreateDate>2025-06-28T13:50:15+07:00</xmp:CreateDate>          <xmp:MetadataDate>2025-06-28T13:50:17+07:00</xmp:MetadataDate>          <xmp:CreatorTool>Acrobat PDFMaker 25 for Word</xmp:CreatorTool>          <xmpMM:DocumentID>uuid:a933355e-630b-4bfe-a295-c3f8c6bc1ec8</xmpMM:DocumentID>          <xmpMM:InstanceID>uuid:b99aef0b-4d93-4af4-bede-e756f92a8caa</xmpMM:InstanceID>          <xmpMM:subject>             <rdf:Seq>                <rdf:li>1</rdf:li>             </rdf:Seq>          </xmpMM:subject>          <dc:format>application/pdf</dc:format>          <dc:title>             <rdf:Alt>                <rdf:li xml:lang=\"x-default\"/>             </rdf:Alt>          </dc:title>          <dc:description>             <rdf:Alt>                <rdf:li xml:lang=\"x-default\"/>             </rdf:Alt>          </dc:description>          <dc:creator>             <rdf:Seq>                <rdf:li>Dirk de Vlaam</rdf:li>             </rdf:Seq>          </dc:creator>          <pdf:Producer>Adobe PDF Library 25.1.51</pdf:Producer>          <pdf:Keywords/>          <pdfx:SourceModified/>          <pdfx:Company/>          <pdfx:Comments/>       </rdf:Description>    </rdf:RDF> </x:xmpmeta> <?xpacket end=\"w\"?> endstream endobj 3 0 obj <</Filter/FlateDecode/First 5/Length 50/N 1/Type/ObjStm>>stream 26W0P endstream endobj 4 0 obj <</Filter/FlateDecode/First 5/Length 188/N 1/Type/ObjStm>>stream  Ge*B endstream endobj 5 0 obj <</DecodeParms<</Columns 4/Predictor 12>>/Filter/FlateDecode/ID[<B844361E09235B4680D7738C0B2E043E><6F0D53223A776B4B9933C4359EEA74B2>]/Info 38 0 R/Length 50/Root 40 0 R/Size 39/Type/XRef/W[1 2 1]>>stream endstream endobj startxref %%EOF",
-    "status": "completed",
-    "id": 1751506631754.6038,
-    "createdAt": "2025-07-03T01:37:11.754Z",
-    "updatedAt": "2025-07-03T01:37:12.858Z",
-    "parsedData": {
-      "tripTitle": "Dirk de Vlaam's Trip",
-      "startDate": "2025-06-28",
-      "endDate": "2025-06-28",
-      "destination": "Unknown",
-      "items": []
-    },
-    "tripTitle": "Dirk de Vlaam's Trip",
-    "startDate": "2025-06-28",
-    "endDate": "2025-06-28",
-    "destination": "Unknown"
-  },
-  {
-    "userId": "79e0e816-06a6-47fe-8777-d0e148b54c15",
-    "filename": "uploads/pdfs/64f500fd46ac48acdab427167a76dbf1",
-    "originalName": "Day.pdf",
-    "extractedText": "%PDF-1.6 39 0 obj <</Linearized 1/L 43651/O 41/E 38292/N 1/T 43346/H [ 476 164]>> endobj 51 0 obj <</DecodeParms<</Columns 4/Predictor 12>>/Filter/FlateDecode/ID[<B844361E09235B4680D7738C0B2E043E><6F0D53223A776B4B9933C4359EEA74B2>]/Index[39 23]/Info 38 0 R/Length 73/Prev 43347/Root 40 0 R/Size 62/Type/XRef/W[1 2 1]>>stream ``b`* AbU@B endstream endobj startxref %%EOF 61 0 obj <</C 82/Filter/FlateDecode/I 104/Length 79/S 38>>stream b``Jc endstream endobj 40 0 obj <</Lang( )/MarkInfo<</Marked true>>/Metadata 2 0 R/PageLayout/OneColumn/Pages 37 0 R/StructTreeRoot 6 0 R/Type/Catalog>> endobj 41 0 obj <</Contents 43 0 R/CropBox[0.0 0.0 595.32 841.92]/MediaBox[0.0 0.0 595.32 841.92]/Parent 37 0 R/Resources<</Font<</C2_0 56 0 R/TT0 58 0 R/TT1 60 0 R>>>>/Rotate 0/StructParents 0/Tabs/S/Type/Page>> endobj 42 0 obj <</Filter/FlateDecode/First 63/Length 813/N 9/Type/ObjStm>>stream rUu}{ C-DV1) do1kO uuuT  W`> [~WR> T>hc rdGcD NCT( Y_5K i:f5 endstream endobj 43 0 obj <</Filter/FlateDecode/Length 2124>>stream =CB$ V9>- (;BB tv1I0 9mI8 E;j/ v, R uDox }jAD *+wg5 =yl~T L'#rM `iSy `6_A_ |g:+ endstream endobj 44 0 obj <</Filter/FlateDecode/Length 53>>stream endstream endobj 45 0 obj <</Filter/FlateDecode/Length 8859/Length1 18837>>stream ?iWa! EDyZ =h-_ O4P\\ Y?cZ ^;{fa~ wdIUU M9>9 sT(M d@0@ hESS mpE3QEOT% =hc/ 58*B 5 ;#*/Gz 0%+G  _vZXR= ))N6 ZyT| 2+\"Q )XGMO n|*[~ sZ+, H(z!A L3KJ? ***wkR Qi5$5 F%y. Ur_<U Sq#v' BM*!^EI E8N# 3V9L EgX\\D\"g xselt #@$w  2q0 s)Go |76%q #UOf P'uD oQt- ^[i{ 2RTQRv !=9u8 t[Qkc &G'U <<q:lR e=JV zRyO |WKo63gi: #+MM+#7 BIrMf  K>HO kun%l }aAiu F(fpe wndJJ :fLj \\QA> HD}\" 6 ^h Pd9ml `|Cyz >v9`|B >IJOw) A{q; e:uU cL O d&E[ } Fy  ?I? E4,pv .l?. 8M=q X;%v |s{s \"9tI !Yftk!# WRX6? r<_Y $BOHwK @I,% VIX6 G!(5*M 2>Sf *M*@ ^W)_ 2<WAz QS~7 LkPl D]Ck 4AW\"~= ~5YM i}8A b@'. F2!& ErRu jI<u J=}M n8a>q -b~K ]~ux #gc>< }Z9S 0<'k 5{R\\ endstream endobj 46 0 obj <</Filter/FlateDecode/Length 378>>stream >M?4 S$AG endstream endobj 47 0 obj <</Filter/FlateDecode/Length 10384/Length1 20502>>stream f`@E E-.q `Q%@} '2r3s #K74 Qz?{sg Gl~V N#xh a 8a1Y|, V?kkk{kGk I|DE ITR-= ;/HL D'M\" C{h;} _jY/E nO[9 T5De P<@,y /FS  #&RgL %c5M a3ec; !uP} M%tP+ SE\\I iA<H? ]VeM |X>* nPO@ 6:2T B'zt C^vp DNMT bK!@j \\OM: o\\vYx %a(I %Ur/ fsbS 76JXG# v`2S Sv!#aU !~R( Qw0Y) kahZ[c| QnIcN BnH@ 8VW[u <>)>$F.z 3Q,p4 0d[pQ L53JE (-oJR efY- 09f@u iy::$ #,bP&o ~U@v j52>2 b(#/&p\\ .<y2 7W7, k(+/i Q4BC 1H@b +LE)h L-O[67 a;R# 4TI5 HdgRA 1%R? W}pTW RZ(V w7lBZqd D8P[tv8 y~ p n [} ?Rg  1_GA 6=$m j[qM \"vOSB ^K3{c q]N! oPjh A,6+7@ ]@4]Hp m@9n 3OnA& c<=y *>r-> k8C% 9v6cg# Xj5%] Xj:fv mFm: yI&be xU5l dN2\\ erEe $nFR \\4e9 4Mi:%@0+ t|cz hKX9 / B;uVC `P^B7 B\\obx1T$ b9z+ V8,+o mX\\p  T|lt/z mT_U Rr#5 endstream endobj 48 0 obj <</Filter/FlateDecode/Length 297>>stream =@j+ 0V/7/ zwAQg endstream endobj 49 0 obj <</Filter/FlateDecode/Length 13208/Length1 24467>>stream  %cF i9)% 4+HMNH $W<#39#c 2ZAkh DXb-S-[,; I7M\"C  SKS >9m] ]*:V rN]Wy 4|HS i1vP `'-D>- MCt> 8Fk1 \"2L+ nh-* %AI) y%7X )zBT  GdM ahp` \"+WS) *%/Lk (;aZ m(qv 6`,Sp o\\}u >$2r i,3PU HYKk#J bwj6'65 $.ar +ZfM ,e=[qC7 `Q=i F=MN cO.bNZ \"1`l eogdo v!#aU Gs8D {;mZ K6wS {`Q$ qA<  R|yu V1R= f#>\"1t e1nU fE&d GU$4y82 vC;u3x .Fx7R Ka>4z \\eTM L0Z|n RI)6 OyQy KLj= O;<OX 0B~9B rx3w f0|X| RZh|n p~X} $RVL opSv B T~; G #f \\7=e J\"Qy ,pc0 m/(.(,@ f)x( ;hqM p^!A zoo=> *,fH ed5b f[^e`` Eo*Cw qDy: ,j1} fkgdnHF 4RM\"e R)eL HM^Rp &)1I ;NmX 3Ih\\U \\A# w <km\"K >dI= \\Wm. -OO/ Eq=w AqqA .aMfs xE$I aQ\"~ `0TB !g>s z#|w W{<Wl s};| A{E'I k+(_ ox<?u; u#pw #)M6j. ,e3-V )3a0 d}\"H s[Gm QT(' J.tU f^E& ,x*\" K#fv0T |s\\UI 'fNMqy $$Y%$4 et$<y P4)] TCjn[ dX^Xo[ HhhBl (;pM !f/c 4QWb~] &Dl&W M3Unq :JI$ -Bos \"xr1 Gpk\" Gpux V<-. }ly} endstream endobj 50 0 obj <</Filter/FlateDecode/Length 483>>stream \"o?> tJld @U.gN Zy:x8x:x8x:x8x:x8x XC}! endstream endobj 1 0 obj <</Filter/FlateDecode/First 222/Length 575/N 31/Type/ObjStm>>stream A9dQ 9W2! rPFlU j83x 7b5~ uwu;c z>i\\N Z~9: endstream endobj 2 0 obj <</Length 3884/Subtype/XML/Type/Metadata>>stream <?xpacket begin=\" \" id=\"W5M0MpCehiHzreSzNTczkc9d\"?> <x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"Adobe XMP Core 9.1-c001 79.675d0f7, 2023/06/11-19:21:16        \">    <rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">       <rdf:Description rdf:about=\"\"             xmlns:xmp=\"http://ns.adobe.com/xap/1.0/\"             xmlns:xmpMM=\"http://ns.adobe.com/xap/1.0/mm/\"             xmlns:dc=\"http://purl.org/dc/elements/1.1/\"             xmlns:pdf=\"http://ns.adobe.com/pdf/1.3/\"             xmlns:pdfx=\"http://ns.adobe.com/pdfx/1.3/\">          <xmp:ModifyDate>2025-06-28T13:50:17+07:00</xmp:ModifyDate>          <xmp:CreateDate>2025-06-28T13:50:15+07:00</xmp:CreateDate>          <xmp:MetadataDate>2025-06-28T13:50:17+07:00</xmp:MetadataDate>          <xmp:CreatorTool>Acrobat PDFMaker 25 for Word</xmp:CreatorTool>          <xmpMM:DocumentID>uuid:a933355e-630b-4bfe-a295-c3f8c6bc1ec8</xmpMM:DocumentID>          <xmpMM:InstanceID>uuid:b99aef0b-4d93-4af4-bede-e756f92a8caa</xmpMM:InstanceID>          <xmpMM:subject>             <rdf:Seq>                <rdf:li>1</rdf:li>             </rdf:Seq>          </xmpMM:subject>          <dc:format>application/pdf</dc:format>          <dc:title>             <rdf:Alt>                <rdf:li xml:lang=\"x-default\"/>             </rdf:Alt>          </dc:title>          <dc:description>             <rdf:Alt>                <rdf:li xml:lang=\"x-default\"/>             </rdf:Alt>          </dc:description>          <dc:creator>             <rdf:Seq>                <rdf:li>Dirk de Vlaam</rdf:li>             </rdf:Seq>          </dc:creator>          <pdf:Producer>Adobe PDF Library 25.1.51</pdf:Producer>          <pdf:Keywords/>          <pdfx:SourceModified/>          <pdfx:Company/>          <pdfx:Comments/>       </rdf:Description>    </rdf:RDF> </x:xmpmeta> <?xpacket end=\"w\"?> endstream endobj 3 0 obj <</Filter/FlateDecode/First 5/Length 50/N 1/Type/ObjStm>>stream 26W0P endstream endobj 4 0 obj <</Filter/FlateDecode/First 5/Length 188/N 1/Type/ObjStm>>stream  Ge*B endstream endobj 5 0 obj <</DecodeParms<</Columns 4/Predictor 12>>/Filter/FlateDecode/ID[<B844361E09235B4680D7738C0B2E043E><6F0D53223A776B4B9933C4359EEA74B2>]/Info 38 0 R/Length 50/Root 40 0 R/Size 39/Type/XRef/W[1 2 1]>>stream endstream endobj startxref %%EOF",
-    "status": "completed",
-    "id": 1751506723941.5352,
-    "createdAt": "2025-07-03T01:38:43.941Z",
-    "updatedAt": "2025-07-03T01:38:44.963Z",
-    "parsedData": {
-      "tripTitle": "Trip to Unknown Destination",
-      "startDate": "2025-06-28",
-      "endDate": "2025-06-28",
-      "destination": "Unknown",
-      "items": []
-    },
-    "tripTitle": "Trip to Unknown Destination",
-    "startDate": "2025-06-28",
-    "endDate": "2025-06-28",
-    "destination": "Unknown"
-  },
-  {
-    "userId": "79e0e816-06a6-47fe-8777-d0e148b54c15",
     "filename": "uploads/pdfs/120cd61d30f50d9ca16f74744c36a35e",
     "originalName": "Day.pdf",
     "extractedText": "Day 1\nDay 1\nPick-up from hotel (Old Quarter) by private car/van with guide and 9 more activities\nplanned for this day.\nToday's Activities:\n8:00 AM\nPick-up from hotel (Old Quarter) by private car/van with guide\n8:30 AM\nVisit Ho Chi Minh Mausoleum Complex including Ho Chi Minh Mausoleum (closed on\nMonday and Friday and from Sept to Dec for maintenance), Ho Chi Minh Museum,\nPresidential Palace (outside), Ho Chi Minh’s Stilt House, One Pillar Pagoda\n10:00 AM\nVisit Tran Quoc Pagoda, the oldest Buddhist temple in Hanoi located on West Lake\n10:45 AM\nVisit Temple of Literature, Vietnam’s ﬁrst university dedicated to Confucius\n12:00 PM\nLunch at local Vietnamese restaurant (set menu)\n1:30 PM\nVisit Vietnam Museum of Ethnology or Hoa Lo Prison Museum to discover Vietnam’s 54\nethnic groups with indoor exhibits and open-air garden with traditional stilt houses\n3:00 PM\nOld Quarter Walking Tour and 1-hour Cyclo Ride through Hanoi’s 36 streets\nTry traditional Vietnamese egg coffee at a hidden coffee shop or at Train Street\n4:30 PM\nWatch Water Puppet Show at Thang Long Theatre\n5:30 PM\nDrop-off at hotel",
@@ -269,6 +69,100 @@
           "description": "Old Quarter Walking Tour and 1-hour Cyclo Ride through Hanoi’s 36 streets. Try traditional Vietnamese egg coffee at a hidden coffee shop or at Train Street",
           "type": "activity",
           "location": "Old Quarter"
+        },
+        {
+          "date": "2023-10-01",
+          "time": "16:30",
+          "title": "Watch Water Puppet Show",
+          "description": "Watch Water Puppet Show at Thang Long Theatre",
+          "type": "attraction",
+          "location": "Thang Long Theatre"
+        },
+        {
+          "date": "2023-10-01",
+          "time": "17:30",
+          "title": "Drop-off at hotel",
+          "description": "Drop-off at hotel",
+          "type": "transport",
+          "location": "Hotel"
+        }
+      ]
+    },
+    "tripTitle": "Hanoi Exploration",
+    "startDate": "2023-10-01",
+    "endDate": "2023-10-01",
+    "destination": "Hanoi"
+  },
+  {
+    "userId": "3e9131a2-740e-40c7-8730-8e2269ab210c",
+    "filename": "uploads/pdfs/e6378b9600ba396e33c7e9d2e4b999d7",
+    "originalName": "Day.pdf",
+    "extractedText": "Day 1\nDay 1\nPick-up from hotel (Old Quarter) by private car/van with guide and 9 more activities\nplanned for this day.\nToday's Activities:\n8:00 AM\nPick-up from hotel (Old Quarter) by private car/van with guide\n8:30 AM\nVisit Ho Chi Minh Mausoleum Complex including Ho Chi Minh Mausoleum (closed on\nMonday and Friday and from Sept to Dec for maintenance), Ho Chi Minh Museum,\nPresidential Palace (outside), Ho Chi Minh’s Stilt House, One Pillar Pagoda\n10:00 AM\nVisit Tran Quoc Pagoda, the oldest Buddhist temple in Hanoi located on West Lake\n10:45 AM\nVisit Temple of Literature, Vietnam’s ﬁrst university dedicated to Confucius\n12:00 PM\nLunch at local Vietnamese restaurant (set menu)\n1:30 PM\nVisit Vietnam Museum of Ethnology or Hoa Lo Prison Museum to discover Vietnam’s 54\nethnic groups with indoor exhibits and open-air garden with traditional stilt houses\n3:00 PM\nOld Quarter Walking Tour and 1-hour Cyclo Ride through Hanoi’s 36 streets\nTry traditional Vietnamese egg coffee at a hidden coffee shop or at Train Street\n4:30 PM\nWatch Water Puppet Show at Thang Long Theatre\n5:30 PM\nDrop-off at hotel",
+    "status": "completed",
+    "id": 1751511390254.708,
+    "createdAt": "2025-07-03T02:56:30.254Z",
+    "updatedAt": "2025-07-03T02:56:35.377Z",
+    "parsedData": {
+      "tripTitle": "Hanoi Exploration",
+      "startDate": "2023-10-01",
+      "endDate": "2023-10-01",
+      "destination": "Hanoi",
+      "items": [
+        {
+          "date": "2023-10-01",
+          "time": "08:00",
+          "title": "Pick-up from hotel",
+          "description": "Pick-up from hotel (Old Quarter) by private car/van with guide",
+          "type": "transport",
+          "location": "Old Quarter"
+        },
+        {
+          "date": "2023-10-01",
+          "time": "08:30",
+          "title": "Visit Ho Chi Minh Mausoleum Complex",
+          "description": "Visit Ho Chi Minh Mausoleum Complex including Ho Chi Minh Mausoleum (closed on Monday and Friday and from Sept to Dec for maintenance), Ho Chi Minh Museum, Presidential Palace (outside), Ho Chi Minh’s Stilt House, One Pillar Pagoda",
+          "type": "attraction",
+          "location": "Ho Chi Minh Mausoleum Complex"
+        },
+        {
+          "date": "2023-10-01",
+          "time": "10:00",
+          "title": "Visit Tran Quoc Pagoda",
+          "description": "Visit Tran Quoc Pagoda, the oldest Buddhist temple in Hanoi located on West Lake",
+          "type": "attraction",
+          "location": "West Lake"
+        },
+        {
+          "date": "2023-10-01",
+          "time": "10:45",
+          "title": "Visit Temple of Literature",
+          "description": "Visit Temple of Literature, Vietnam’s first university dedicated to Confucius",
+          "type": "attraction",
+          "location": "Temple of Literature"
+        },
+        {
+          "date": "2023-10-01",
+          "time": "12:00",
+          "title": "Lunch at local Vietnamese restaurant",
+          "description": "Lunch at local Vietnamese restaurant (set menu)",
+          "type": "restaurant",
+          "location": "Local Vietnamese restaurant"
+        },
+        {
+          "date": "2023-10-01",
+          "time": "13:30",
+          "title": "Visit Vietnam Museum of Ethnology or Hoa Lo Prison Museum",
+          "description": "Visit Vietnam Museum of Ethnology or Hoa Lo Prison Museum to discover Vietnam’s 54 ethnic groups with indoor exhibits and open-air garden with traditional stilt houses",
+          "type": "attraction",
+          "location": "Vietnam Museum of Ethnology or Hoa Lo Prison Museum"
+        },
+        {
+          "date": "2023-10-01",
+          "time": "15:00",
+          "title": "Old Quarter Walking Tour and Cyclo Ride",
+          "description": "Old Quarter Walking Tour and 1-hour Cyclo Ride through Hanoi’s 36 streets. Try traditional Vietnamese egg coffee at a hidden coffee shop or at Train Street",
+          "type": "activity",
+          "location": "Old Quarter and Train Street"
         },
         {
           "date": "2023-10-01",

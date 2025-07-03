@@ -8,7 +8,8 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/useAuth';
-import { ArrowLeft, Plus, Edit, Trash2, Save, X, Users, Utensils, Calendar, MapPin, Star } from 'lucide-react';
+import { ArrowLeft, Plus, Edit, Trash2, Save, X, Users, Utensils, Calendar, MapPin, Star, FileText } from 'lucide-react';
+import AdminItineraryManager from './AdminItineraryManager';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { supabase } from '@/lib/supabaseClient';
 import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
@@ -21,7 +22,7 @@ export default function TabBasedContentManager({ onBack }: Props) {
   const { user } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [activeTab, setActiveTab] = useState<'restaurants' | 'attractions' | 'festivals' | 'users'>('restaurants');
+  const [activeTab, setActiveTab] = useState<'restaurants' | 'attractions' | 'festivals' | 'users' | 'itineraries'>('restaurants');
   const [selectedDestination, setSelectedDestination] = useState<string>('all');
   const [editingItem, setEditingItem] = useState<any>(null);
   const [newItem, setNewItem] = useState<any>({});
@@ -583,7 +584,7 @@ export default function TabBasedContentManager({ onBack }: Props) {
 
         {/* Tabs */}
         <Tabs defaultValue="restaurants" className="w-full">
-          <TabsList className="grid w-full grid-cols-4">
+          <TabsList className="grid w-full grid-cols-5">
             <TabsTrigger value="restaurants" className="flex items-center gap-2">
               <Utensils className="w-4 h-4" />
               Restaurants
@@ -599,6 +600,10 @@ export default function TabBasedContentManager({ onBack }: Props) {
             <TabsTrigger value="users" className="flex items-center gap-2">
               <Users className="w-4 h-4" />
               Users
+            </TabsTrigger>
+            <TabsTrigger value="itineraries" className="flex items-center gap-2">
+              <FileText className="w-4 h-4" />
+              Itineraries
             </TabsTrigger>
           </TabsList>
 
@@ -714,6 +719,11 @@ export default function TabBasedContentManager({ onBack }: Props) {
                 {users.map((user: any) => renderItemCard(user, 'user'))}
               </div>
             )}
+          </TabsContent>
+
+          {/* Itineraries Tab */}
+          <TabsContent value="itineraries">
+            <AdminItineraryManager />
           </TabsContent>
         </Tabs>
       </div>

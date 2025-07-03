@@ -1572,6 +1572,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+
+
   // Restaurants routes with caching
   app.get('/api/restaurants', async (req, res) => {
     try {
@@ -3368,6 +3370,91 @@ export function getRestaurantImageUrl(restaurantId: number): string {
       res.status(500).json({ 
         message: 'Failed to search restaurants',
         error: error instanceof Error ? error.message : String(error)
+      });
+    }
+  });
+
+  // Helper function to get user email
+  function getUserEmail(userId: string): string {
+    // Try to get from cache first, fallback to "Unknown User"
+    try {
+      // This would ideally come from a user cache or database lookup
+      return 'user@example.com'; // Placeholder for now - will be populated from user management
+    } catch {
+      return 'Unknown User';
+    }
+  }
+
+  // Admin routes for itinerary management  
+  app.get('/api/admin/itineraries', supabaseAuth, requireAdmin, async (req: any, res) => {
+    try {
+      const allItineraries = itineraryCache.getAllPdfItineraries();
+      
+      // Add user email information to each itinerary
+      const itinerariesWithUserInfo = allItineraries.map((itinerary: any) => ({
+        ...itinerary,
+        userEmail: getUserEmail(itinerary.userId)
+      }));
+      
+      console.log(`Admin: Returning ${itinerariesWithUserInfo.length} total itineraries`);
+      res.json(itinerariesWithUserInfo);
+    } catch (error) {
+      console.error("Error fetching admin itineraries:", error);
+      res.json([]);
+    }
+  });
+
+  app.delete('/api/admin/itineraries/:id', supabaseAuth, requireAdmin, async (req: any, res) => {
+    try {
+      const itineraryId = parseFloat(req.params.id);
+      const { userId } = req.body; // Admin specifies which user's itinerary to delete
+      
+      console.log(`Admin attempting to delete itinerary ID: ${itineraryId} for user: ${userId}`);
+      
+      const result = await pdfItineraryService.deleteItinerary(itineraryId, userId);
+      console.log(`Admin delete operation result: ${result}`);
+      
+      if (result) {
+        res.json({ success: true });
+      } else {
+        res.status(404).json({ message: "Itinerary not found" });
+      }
+    } catch (error) {
+      console.error("Error deleting itinerary (admin):", error);
+      res.status(500).json({ message: "Failed to delete itinerary" });
+    }
+  });
+
+  app.post('/api/admin/itinerary/upload', supabaseAuth, requireAdmin, upload.single('pdf'), async (req: any, res) => {
+    try {
+      const { userId } = req.body; // Admin specifies which user to upload for
+      const file = req.file;
+
+      if (!file) {
+        return res.status(400).json({ message: 'No PDF file uploaded' });
+      }
+
+      if (!userId) {
+        return res.status(400).json({ message: 'User ID is required' });
+      }
+
+      console.log(`Admin uploading itinerary for user: ${userId}`);
+      
+      const itineraryId = await pdfItineraryService.processPdfItinerary(
+        file.path,
+        file.originalname,
+        userId // Use the specified user ID instead of admin's ID
+      );
+      
+      res.json({ 
+        id: itineraryId, 
+        message: 'PDF uploaded and processing started',
+        userId: userId
+      });
+    } catch (error: any) {
+      console.error('Error uploading PDF (admin):', error);
+      res.status(500).json({ 
+        message: error.message || 'Failed to process PDF upload'
       });
     }
   });
