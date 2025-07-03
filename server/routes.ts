@@ -1591,7 +1591,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.put('/api/user/reminders/:id', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
       const userId = req.user.id;
-      const reminderId = parseInt(req.params.id);
+      const reminderId = parseFloat(req.params.id);
       const updateData = req.body;
       
       console.log(`User ${userId} updating their reminder ${reminderId}`, updateData);
@@ -1780,17 +1780,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const adminId = req.user.id;
       const adminEmail = req.user.email;
-      const reminderId = parseInt(req.params.id);
+      const reminderId = parseFloat(req.params.id);
       const updateData = req.body;
       
       console.log(`✅ ADMIN EDIT: ${adminEmail} (${adminId}) updating reminder ${reminderId}`, updateData);
+      console.log(`🔍 Looking for reminder with ID: ${reminderId} (type: ${typeof reminderId})`);
       
       // Get the reminder before update to see which user it belongs to
       const allReminders = itineraryCache.getAllReminders();
+      console.log(`📋 Total reminders in cache: ${allReminders.length}`);
+      console.log(`📋 Available reminder IDs: ${allReminders.slice(0, 5).map(r => r.id).join(', ')}...`);
+      
       const reminder = allReminders.find(r => r.id === reminderId);
       if (reminder) {
-        console.log(`📝 Editing reminder for user: ${reminder.userId}, itinerary: ${reminder.itineraryId}`);
+        console.log(`📝 ✅ FOUND! Editing reminder for user: ${reminder.userId}, itinerary: ${reminder.itineraryId}`);
         console.log(`📝 Original reminder: ${reminder.title} at ${reminder.scheduledTime}`);
+      } else {
+        console.log(`❌ REMINDER NOT FOUND! Searched for ID: ${reminderId}`);
+        console.log(`❌ Available IDs: ${allReminders.map(r => `${r.id} (${typeof r.id})`).slice(0, 10).join(', ')}`);
       }
       
       // Update reminder in cache (admin can edit any user's reminders)
