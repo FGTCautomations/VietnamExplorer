@@ -115,7 +115,7 @@ export default function ItineraryManager() {
   // Mark reminder complete mutation
   const completeReminderMutation = useMutation({
     mutationFn: (reminderId: number) => 
-      apiRequest(`/api/reminders/${reminderId}/complete`, 'PATCH'),
+      apiRequest('PATCH', `/api/reminders/${reminderId}/complete`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/reminders'] });
       queryClient.invalidateQueries({ queryKey: ['/api/reminders/today'] });
@@ -125,7 +125,7 @@ export default function ItineraryManager() {
   // Delete itinerary mutation
   const deleteItineraryMutation = useMutation({
     mutationFn: async (itineraryId: number) => {
-      return apiRequest(`/api/itinerary/pdf/${itineraryId}`, 'DELETE');
+      return apiRequest('DELETE', `/api/itinerary/pdf/${itineraryId}`);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/itinerary/pdf'] });
