@@ -27,6 +27,7 @@ import { pool, db } from "./db";
 import { persistentImageCache } from "./persistentCache";
 import { persistentLoginCodeCache } from "./loginCodeCache";
 import { persistentSavedItemsCache } from "./savedItemsCache";
+import { itineraryCache } from "./cache/itineraryCache";
 // Fallback data imports removed - using exclusively Supabase database
 import { googlePlacesService } from "./googlePlacesService";
 import { createClient } from '@supabase/supabase-js';
@@ -1284,37 +1285,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Itinerary routes with timeout handling
+  // Itinerary routes using cache system
   app.get('/api/itinerary', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
       const userId = req.user.id;
-      
-      // First try to get from cache
-      const cacheKey = `itinerary_${userId}`;
-      const cachedEntries = appCache.get(cacheKey);
-      
-      if (cachedEntries) {
-        res.json(cachedEntries);
-        return;
-      }
-      
-      const timeoutPromise = new Promise((_, reject) => 
-        setTimeout(() => reject(new Error('Database timeout')), 5000)
-      );
-      
-      try {
-        const entries = await Promise.race([
-          storage.getUserItinerary(userId),
-          timeoutPromise
-        ]);
-        
-        // Cache the entries
-        appCache.set(cacheKey, entries || [], 5 * 60 * 1000); // 5 minutes
-        res.json(entries || []);
-      } catch (dbError) {
-        console.log("Database unavailable for itinerary, using empty fallback");
-        res.json([]);
-      }
+      const entries = itineraryCache.getEntries(userId);
+      console.log(`Returning ${entries.length} cached itinerary entries for user ${userId}`);
+      res.json(entries);
     } catch (error) {
       console.error("Error fetching itinerary:", error);
       res.json([]);
@@ -1324,52 +1301,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/itinerary', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
       const userId = req.user.id;
-      const validatedData = insertItineraryEntrySchema.parse({
-        ...req.body,
+      const { title, description, date, time, location } = req.body;
+
+      if (!title || !date) {
+        return res.status(400).json({ message: 'Title and date are required' });
+      }
+
+      const newEntry = itineraryCache.addEntry({
         userId,
+        title,
+        description: description || '',
+        date,
+        time: time || '',
+        location: location || ''
       });
 
-      const timeoutPromise = new Promise((_, reject) => 
-        setTimeout(() => reject(new Error('Database timeout')), 5000)
-      );
-      
-      try {
-        const entry = await Promise.race([
-          storage.createItineraryEntry(validatedData),
-          timeoutPromise
-        ]);
-        
-        // Update cache with new entry
-        const cacheKey = `itinerary_${userId}`;
-        const cachedEntries = (appCache.get(cacheKey) as any[]) || [];
-        cachedEntries.push(entry);
-        appCache.set(cacheKey, cachedEntries, 5 * 60 * 1000);
-        
-        res.json(entry);
-      } catch (dbError) {
-        console.log("Database unavailable for itinerary creation, using fallback");
-        const fallbackEntry = {
-          id: Date.now(),
-          userId: userId,
-          title: validatedData.title,
-          description: validatedData.description || '',
-          date: validatedData.date,
-          time: validatedData.time || '',
-          location: validatedData.location || '',
-          createdAt: new Date().toISOString()
-        };
-        
-        // Update cache with fallback entry
-        const cacheKey = `itinerary_${userId}`;
-        const cachedEntries = (appCache.get(cacheKey) as any[]) || [];
-        cachedEntries.push(fallbackEntry);
-        appCache.set(cacheKey, cachedEntries, 5 * 60 * 1000);
-        
-        res.json(fallbackEntry);
-      }
+      console.log(`Created new itinerary entry: ${title} for user ${userId}`);
+      res.json(newEntry);
     } catch (error) {
-      console.error("Error creating itinerary entry:", error);
-      res.status(500).json({ message: "Failed to create itinerary entry" });
+      console.error('Error creating itinerary entry:', error);
+      res.status(500).json({ message: 'Failed to create itinerary entry' });
     }
   });
 
@@ -1377,30 +1328,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.id;
       const entryId = parseInt(req.params.id);
-      
-      const timeoutPromise = new Promise((_, reject) => 
-        setTimeout(() => reject(new Error('Database timeout')), 5000)
-      );
-      
-      try {
-        await Promise.race([
-          storage.deleteItineraryEntry(userId, entryId),
-          timeoutPromise
-        ]);
-      } catch (dbError) {
-        console.log("Database unavailable for deletion, updating cache only");
+
+      if (!entryId) {
+        return res.status(400).json({ message: 'Entry ID is required' });
       }
-      
-      // Update cache to remove the entry
-      const cacheKey = `itinerary_${userId}`;
-      const cachedEntries = (appCache.get(cacheKey) as any[]) || [];
-      const filteredEntries = cachedEntries.filter((entry: any) => entry.id !== entryId);
-      appCache.set(cacheKey, filteredEntries, 5 * 60 * 1000);
-      
-      res.json({ success: true });
+
+      const success = itineraryCache.deleteEntry(entryId, userId);
+      if (success) {
+        console.log(`Deleted itinerary entry ${entryId} for user ${userId}`);
+        res.json({ success: true });
+      } else {
+        res.status(404).json({ message: 'Entry not found' });
+      }
     } catch (error) {
-      console.error("Error deleting itinerary entry:", error);
-      res.json({ success: true });
+      console.error('Error deleting itinerary entry:', error);
+      res.status(500).json({ message: 'Failed to delete itinerary entry' });
     }
   });
 
@@ -1535,51 +1477,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/itinerary/pdf', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
       const userId = req.user.id;
-      
-      try {
-        const itineraries = await pdfItineraryService.getUserItineraries(userId);
-        res.json(itineraries);
-      } catch (dbError) {
-        console.log("Database unavailable for PDF itineraries, using empty fallback");
-        res.json([]);
-      }
+      const itineraries = itineraryCache.getPdfItineraries(userId);
+      console.log(`Returning ${itineraries.length} cached PDF itineraries for user ${userId}`);
+      res.json(itineraries);
     } catch (error) {
       console.error("Error fetching itineraries:", error);
-      res.status(500).json({ message: "Failed to fetch itineraries" });
+      res.json([]);
     }
   });
 
   app.get('/api/reminders', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
       const userId = req.user.id;
-      
-      try {
-        const reminders = await pdfItineraryService.getUserReminders(userId);
-        res.json(reminders);
-      } catch (dbError) {
-        console.log("Database unavailable for reminders, using empty fallback");
-        res.json([]);
-      }
+      const reminders = itineraryCache.getReminders(userId);
+      console.log(`Returning ${reminders.length} cached reminders for user ${userId}`);
+      res.json(reminders);
     } catch (error) {
       console.error("Error fetching reminders:", error);
-      res.status(500).json({ message: "Failed to fetch reminders" });
+      res.json([]);
     }
   });
 
   app.get('/api/reminders/today', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
       const userId = req.user.id;
-      
-      try {
-        const todayReminders = await pdfItineraryService.getTodayReminders(userId);
-        res.json(todayReminders);
-      } catch (dbError) {
-        console.log("Database unavailable for today's reminders, using empty fallback");
-        res.json([]);
-      }
+      const todayReminders = itineraryCache.getTodaysReminders(userId);
+      console.log(`Returning ${todayReminders.length} today's reminders for user ${userId}`);
+      res.json(todayReminders);
     } catch (error) {
       console.error("Error fetching today's reminders:", error);
-      res.status(500).json({ message: "Failed to fetch reminders" });
+      res.json([]);
     }
   });
 
