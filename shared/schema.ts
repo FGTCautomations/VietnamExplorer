@@ -193,6 +193,40 @@ export const appImages = pgTable("app_images", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// PDF Itinerary tables
+export const pdfItineraries = pgTable("pdf_itineraries", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  filename: varchar("filename", { length: 255 }).notNull(),
+  originalName: varchar("original_name", { length: 255 }).notNull(),
+  extractedText: text("extracted_text"),
+  parsedData: jsonb("parsed_data"), // Structured itinerary data from OpenAI
+  tripTitle: varchar("trip_title", { length: 200 }),
+  startDate: date("start_date"),
+  endDate: date("end_date"),
+  destination: varchar("destination", { length: 200 }),
+  status: varchar("status", { length: 50 }).default("processing"), // processing, completed, failed
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const itineraryReminders = pgTable("itinerary_reminders", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  itineraryId: integer("itinerary_id").references(() => pdfItineraries.id).notNull(),
+  reminderDate: date("reminder_date").notNull(),
+  reminderTime: varchar("reminder_time", { length: 8 }), // HH:MM:SS format
+  title: varchar("title", { length: 200 }).notNull(),
+  description: text("description"),
+  type: varchar("type", { length: 50 }).notNull(), // "attraction", "restaurant", "destination", "activity", "transport"
+  relatedId: integer("related_id"), // ID of related attraction/restaurant/destination
+  relatedType: varchar("related_type", { length: 50 }), // "attraction", "restaurant", "destination"
+  location: varchar("location", { length: 300 }),
+  isCompleted: boolean("is_completed").default(false),
+  isDailyReminder: boolean("is_daily_reminder").default(false), // true for morning overview reminders
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
 
@@ -242,6 +276,17 @@ export const insertAppImageSchema = createInsertSchema(appImages).omit({
   createdAt: true,
 });
 
+export const insertPdfItinerarySchema = createInsertSchema(pdfItineraries).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertItineraryReminderSchema = createInsertSchema(itineraryReminders).omit({
+  id: true,
+  createdAt: true,
+});
+
 export type Destination = typeof destinations.$inferSelect;
 export type Attraction = typeof attractions.$inferSelect;
 export type UserPhoto = typeof userPhotos.$inferSelect;
@@ -252,6 +297,8 @@ export type TransportOption = typeof transportOptions.$inferSelect;
 export type AppImage = typeof appImages.$inferSelect;
 export type Translation = typeof translations.$inferSelect;
 export type UserTravelPeriod = typeof userTravelPeriods.$inferSelect;
+export type PdfItinerary = typeof pdfItineraries.$inferSelect;
+export type ItineraryReminder = typeof itineraryReminders.$inferSelect;
 
 export type InsertDestination = z.infer<typeof insertDestinationSchema>;
 export type InsertAttraction = z.infer<typeof insertAttractionSchema>;
@@ -260,6 +307,8 @@ export type InsertItineraryEntry = z.infer<typeof insertItineraryEntrySchema>;
 export type InsertRestaurant = z.infer<typeof insertRestaurantSchema>;
 export type InsertTransportOption = z.infer<typeof insertTransportOptionSchema>;
 export type InsertAppImage = z.infer<typeof insertAppImageSchema>;
+export type InsertPdfItinerary = z.infer<typeof insertPdfItinerarySchema>;
+export type InsertItineraryReminder = z.infer<typeof insertItineraryReminderSchema>;
 
 export const insertFestivalSchema = createInsertSchema(festivals).omit({
   id: true,

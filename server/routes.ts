@@ -35,6 +35,7 @@ import { seedContentData } from "./seedData";
 import { HARDCODED_IMAGE_URLS } from "../client/src/lib/imageUrls";
 import { properSupabaseTranslationService } from "./properSupabaseTranslations";
 import { robustTranslationLoader } from "./robustTranslationLoader";
+import { pdfItineraryService } from "./services/pdfItineraryService";
 
 // Supabase client configuration
 const supabaseUrl = 'https://wakwpailldteitdgxina.supabase.co';
@@ -1416,6 +1417,107 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error deleting photo:", error);
       res.status(500).json({ message: "Failed to delete photo" });
+    }
+  });
+
+  // PDF Itinerary routes
+  const pdfUpload = multer({
+    dest: 'uploads/pdfs/',
+    fileFilter: (req, file, cb) => {
+      if (file.mimetype === 'application/pdf') {
+        cb(null, true);
+      } else {
+        cb(new Error('Only PDF files are allowed'), false);
+      }
+    },
+    limits: {
+      fileSize: 10 * 1024 * 1024 // 10MB limit
+    }
+  });
+
+  app.post('/api/itinerary/upload', supabaseAuth, requirePaidAccess, pdfUpload.single('pdf'), async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+
+      if (!req.file) {
+        return res.status(400).json({ message: "No PDF file uploaded" });
+      }
+
+      const itineraryId = await pdfItineraryService.processPdfItinerary(
+        req.file.path,
+        req.file.originalname,
+        userId
+      );
+
+      res.json({ 
+        id: itineraryId,
+        message: "PDF uploaded successfully. Processing in background.",
+        status: "processing"
+      });
+    } catch (error) {
+      console.error("Error uploading PDF:", error);
+      res.status(500).json({ message: "Failed to process PDF" });
+    }
+  });
+
+  app.get('/api/itinerary/pdf', supabaseAuth, requirePaidAccess, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const itineraries = await pdfItineraryService.getUserItineraries(userId);
+      res.json(itineraries);
+    } catch (error) {
+      console.error("Error fetching itineraries:", error);
+      res.status(500).json({ message: "Failed to fetch itineraries" });
+    }
+  });
+
+  app.get('/api/reminders', supabaseAuth, requirePaidAccess, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const { date } = req.query;
+      
+      const reminders = await pdfItineraryService.getUserReminders(userId, date as string);
+      res.json(reminders);
+    } catch (error) {
+      console.error("Error fetching reminders:", error);
+      res.status(500).json({ message: "Failed to fetch reminders" });
+    }
+  });
+
+  app.get('/api/reminders/today', supabaseAuth, requirePaidAccess, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const reminders = await pdfItineraryService.getTodayReminders(userId);
+      res.json(reminders);
+    } catch (error) {
+      console.error("Error fetching today's reminders:", error);
+      res.status(500).json({ message: "Failed to fetch reminders" });
+    }
+  });
+
+  app.patch('/api/reminders/:id/complete', supabaseAuth, requirePaidAccess, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const reminderId = parseInt(req.params.id);
+      
+      await pdfItineraryService.markReminderComplete(reminderId, userId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error marking reminder complete:", error);
+      res.status(500).json({ message: "Failed to update reminder" });
+    }
+  });
+
+  app.delete('/api/itinerary/pdf/:id', supabaseAuth, requirePaidAccess, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const itineraryId = parseInt(req.params.id);
+      
+      await pdfItineraryService.deleteItinerary(itineraryId, userId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting itinerary:", error);
+      res.status(500).json({ message: "Failed to delete itinerary" });
     }
   });
 
