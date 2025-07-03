@@ -6,10 +6,10 @@ import { Footer } from '@/components/Footer';
 import Header from '@/components/Header';
 
 export default function Support() {
-  // Admin's contact information - UPDATE THESE WITH YOUR REAL CONTACT DETAILS
-  const adminPhoneNumber = "+31612345678"; // Replace with your actual phone number
+  // Admin's contact information
+  const adminPhoneNumber = "+84865843276"; // WhatsApp contact number
   const adminWeChatId = "your_wechat_id"; // Replace with your actual WeChat ID
-  const adminZaloNumber = "+31612345678"; // Replace with your actual phone number for Zalo
+  const adminZaloNumber = "+84865843276"; // Zalo contact number
 
   const handleWhatsAppContact = () => {
     const message = encodeURIComponent("Hello, I need support with the Leo Loves Travel app.");
