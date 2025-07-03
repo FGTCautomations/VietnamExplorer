@@ -111,6 +111,14 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- July 3, 2025: **IMPROVED MULTILINGUAL VOICE ACCENT SYSTEM - Native-Sounding ElevenLabs Voices**
+  - Fixed American accent issue in non-English languages by upgrading to ElevenLabs multilingual model (eleven_multilingual_v2)
+  - Enhanced voice settings with language-specific parameters for better accent preservation and naturalness
+  - Updated voice configurations with neutral accent options for Vietnamese, Chinese, Spanish, and French
+  - Added language parameter to ElevenLabs API requests for improved pronunciation in target languages
+  - Voice settings now automatically adjust stability and similarity boost based on selected language
+  - System provides more authentic-sounding narration in all supported languages with reduced American accent bleed-through
+
 - July 3, 2025: **DIRECT MESSAGING SUPPORT SYSTEM - WhatsApp, WeChat & Zalo Integration**
   - Replaced complex chat system with simple direct messaging app links per user request
   - Created new Support page with direct links to WhatsApp, WeChat, and Zalo messaging apps

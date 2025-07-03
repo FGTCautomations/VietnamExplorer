@@ -28,25 +28,25 @@ interface VoiceOption {
 const VOICE_OPTIONS: Record<string, VoiceOption[]> = {
   'en': [
     { id: 'pNInz6obpgDQGcFmaJgB', name: 'Adam (Male)', gender: 'male', accent: 'American English' },
-    { id: 'ErXwobaYiN019PkySvjV', name: 'Antoni (Male)', gender: 'male', accent: 'American English' },
+    { id: 'ErXwobaYiN019PkySvjV', name: 'Antoni (Male)', gender: 'male', accent: 'British English' },
     { id: 'EXAVITQu4vr4xnSDxMaL', name: 'Bella (Female)', gender: 'female', accent: 'American English' },
     { id: 'MF3mGyEYCl7XYWbV9V6O', name: 'Elli (Female)', gender: 'female', accent: 'American English' },
   ],
   'vi': [
-    { id: 'pNInz6obpgDQGcFmaJgB', name: 'Adam (Nam)', gender: 'male', accent: 'Tiếng Anh Mỹ' },
-    { id: 'EXAVITQu4vr4xnSDxMaL', name: 'Bella (Nữ)', gender: 'female', accent: 'Tiếng Anh Mỹ' },
+    { id: 'ErXwobaYiN019PkySvjV', name: 'Antoni (Nam - Giọng Trung Tính)', gender: 'male', accent: 'Giọng Trung Tính' },
+    { id: 'MF3mGyEYCl7XYWbV9V6O', name: 'Elli (Nữ - Giọng Trung Tính)', gender: 'female', accent: 'Giọng Trung Tính' },
   ],
   'zh': [
-    { id: 'pNInz6obpgDQGcFmaJgB', name: 'Adam (男性)', gender: 'male', accent: '美式英语' },
-    { id: 'EXAVITQu4vr4xnSDxMaL', name: 'Bella (女性)', gender: 'female', accent: '美式英语' },
+    { id: 'ErXwobaYiN019PkySvjV', name: 'Antoni (男性 - 中性口音)', gender: 'male', accent: '中性口音' },
+    { id: 'MF3mGyEYCl7XYWbV9V6O', name: 'Elli (女性 - 中性口音)', gender: 'female', accent: '中性口音' },
   ],
   'es': [
-    { id: 'pNInz6obpgDQGcFmaJgB', name: 'Adam (Masculino)', gender: 'male', accent: 'Inglés Americano' },
-    { id: 'EXAVITQu4vr4xnSDxMaL', name: 'Bella (Femenino)', gender: 'female', accent: 'Inglés Americano' },
+    { id: 'ErXwobaYiN019PkySvjV', name: 'Antoni (Masculino - Acento Neutro)', gender: 'male', accent: 'Acento Neutro' },
+    { id: 'MF3mGyEYCl7XYWbV9V6O', name: 'Elli (Femenino - Acento Neutro)', gender: 'female', accent: 'Acento Neutro' },
   ],
   'fr': [
-    { id: 'pNInz6obpgDQGcFmaJgB', name: 'Adam (Homme)', gender: 'male', accent: 'Anglais Américain' },
-    { id: 'EXAVITQu4vr4xnSDxMaL', name: 'Bella (Femme)', gender: 'female', accent: 'Anglais Américain' },
+    { id: 'ErXwobaYiN019PkySvjV', name: 'Antoni (Homme - Accent Neutre)', gender: 'male', accent: 'Accent Neutre' },
+    { id: 'MF3mGyEYCl7XYWbV9V6O', name: 'Elli (Femme - Accent Neutre)', gender: 'female', accent: 'Accent Neutre' },
   ]
 };
 
@@ -170,7 +170,8 @@ export default function LocationStoryTeller() {
         headers,
         body: JSON.stringify({
           text: storyData.content,
-          voice_id: selectedVoice
+          voice_id: selectedVoice,
+          language: language
         }),
       });
 

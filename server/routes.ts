@@ -1820,7 +1820,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // ElevenLabs Text-to-Speech API
   app.post('/api/elevenlabs/synthesize', supabaseAuth, async (req: any, res) => {
     try {
-      const { text, voice_id = 'pNInz6obpgDQGcFmaJgB' } = req.body; // Default to Adam voice
+      const { text, voice_id = 'pNInz6obpgDQGcFmaJgB', language = 'en' } = req.body; // Default to Adam voice
 
       if (!text || typeof text !== 'string') {
         return res.status(400).json({ error: 'Text is required' });
@@ -1833,6 +1833,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
+      // Use multilingual model for better accent handling
+      const model_id = 'eleven_multilingual_v2';
+      
+      // Adjust voice settings based on language for more natural pronunciation
+      const voice_settings = {
+        stability: language === 'en' ? 0.5 : 0.7,  // More stability for non-English
+        similarity_boost: language === 'en' ? 0.5 : 0.8,  // Higher boost for accent preservation
+        style: language === 'en' ? 0.0 : 0.2,  // Slight style adjustment for non-English
+        use_speaker_boost: true
+      };
+
       const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice_id}`, {
         method: 'POST',
         headers: {
@@ -1842,13 +1853,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         },
         body: JSON.stringify({
           text,
-          model_id: 'eleven_monolingual_v1',
-          voice_settings: {
-            stability: 0.5,
-            similarity_boost: 0.5,
-            style: 0.0,
-            use_speaker_boost: true
-          }
+          model_id,
+          voice_settings
         }),
       });
 
