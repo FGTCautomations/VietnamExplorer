@@ -59,14 +59,36 @@ export class PdfItineraryService {
       const execAsync = promisify(exec);
       
       try {
-        // Try using pdftotext command if available
+        // Try using pdftotext command if available (should work now that poppler_utils is installed)
         const { stdout } = await execAsync(`pdftotext "${filePath}" -`);
-        if (stdout && stdout.trim().length > 0) {
+        if (stdout && stdout.trim().length > 10) {
           console.log(`Successfully extracted ${stdout.length} characters using pdftotext`);
           return stdout.trim();
         }
       } catch (cmdError) {
-        console.log('pdftotext not available, extraction failed');
+        console.log('pdftotext command failed:', cmdError);
+      }
+
+      // Try alternative command line approach with layout preservation
+      try {
+        const { stdout } = await execAsync(`pdftotext -layout "${filePath}" -`);
+        if (stdout && stdout.trim().length > 10) {
+          console.log(`Successfully extracted ${stdout.length} characters using pdftotext with layout`);
+          return stdout.trim();
+        }
+      } catch (cmdError) {
+        console.log('pdftotext with layout failed');
+      }
+
+      // Try raw text extraction preserving formatting
+      try {
+        const { stdout } = await execAsync(`pdftotext -raw "${filePath}" -`);
+        if (stdout && stdout.trim().length > 10) {
+          console.log(`Successfully extracted ${stdout.length} characters using pdftotext raw`);
+          return stdout.trim();
+        }
+      } catch (cmdError) {
+        console.log('pdftotext raw failed');
       }
       
       // If all methods fail
