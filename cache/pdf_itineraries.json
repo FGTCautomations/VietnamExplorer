@@ -198,5 +198,99 @@
     "startDate": "2025-06-28",
     "endDate": "2025-06-28",
     "destination": "Unknown"
+  },
+  {
+    "userId": "79e0e816-06a6-47fe-8777-d0e148b54c15",
+    "filename": "uploads/pdfs/120cd61d30f50d9ca16f74744c36a35e",
+    "originalName": "Day.pdf",
+    "extractedText": "Day 1\nDay 1\nPick-up from hotel (Old Quarter) by private car/van with guide and 9 more activities\nplanned for this day.\nToday's Activities:\n8:00 AM\nPick-up from hotel (Old Quarter) by private car/van with guide\n8:30 AM\nVisit Ho Chi Minh Mausoleum Complex including Ho Chi Minh Mausoleum (closed on\nMonday and Friday and from Sept to Dec for maintenance), Ho Chi Minh Museum,\nPresidential Palace (outside), Ho Chi Minh’s Stilt House, One Pillar Pagoda\n10:00 AM\nVisit Tran Quoc Pagoda, the oldest Buddhist temple in Hanoi located on West Lake\n10:45 AM\nVisit Temple of Literature, Vietnam’s ﬁrst university dedicated to Confucius\n12:00 PM\nLunch at local Vietnamese restaurant (set menu)\n1:30 PM\nVisit Vietnam Museum of Ethnology or Hoa Lo Prison Museum to discover Vietnam’s 54\nethnic groups with indoor exhibits and open-air garden with traditional stilt houses\n3:00 PM\nOld Quarter Walking Tour and 1-hour Cyclo Ride through Hanoi’s 36 streets\nTry traditional Vietnamese egg coffee at a hidden coffee shop or at Train Street\n4:30 PM\nWatch Water Puppet Show at Thang Long Theatre\n5:30 PM\nDrop-off at hotel",
+    "status": "completed",
+    "id": 1751507334722.6863,
+    "createdAt": "2025-07-03T01:48:54.722Z",
+    "updatedAt": "2025-07-03T01:49:01.885Z",
+    "parsedData": {
+      "tripTitle": "Hanoi Exploration",
+      "startDate": "2023-10-01",
+      "endDate": "2023-10-01",
+      "destination": "Hanoi",
+      "items": [
+        {
+          "date": "2023-10-01",
+          "time": "08:00",
+          "title": "Pick-up from hotel",
+          "description": "Pick-up from hotel (Old Quarter) by private car/van with guide",
+          "type": "transport",
+          "location": "Old Quarter"
+        },
+        {
+          "date": "2023-10-01",
+          "time": "08:30",
+          "title": "Visit Ho Chi Minh Mausoleum Complex",
+          "description": "Visit Ho Chi Minh Mausoleum Complex including Ho Chi Minh Mausoleum (closed on Monday and Friday and from Sept to Dec for maintenance), Ho Chi Minh Museum, Presidential Palace (outside), Ho Chi Minh’s Stilt House, One Pillar Pagoda",
+          "type": "attraction",
+          "location": "Ho Chi Minh Mausoleum Complex"
+        },
+        {
+          "date": "2023-10-01",
+          "time": "10:00",
+          "title": "Visit Tran Quoc Pagoda",
+          "description": "Visit Tran Quoc Pagoda, the oldest Buddhist temple in Hanoi located on West Lake",
+          "type": "attraction",
+          "location": "Tran Quoc Pagoda"
+        },
+        {
+          "date": "2023-10-01",
+          "time": "10:45",
+          "title": "Visit Temple of Literature",
+          "description": "Visit Temple of Literature, Vietnam’s ﬁrst university dedicated to Confucius",
+          "type": "attraction",
+          "location": "Temple of Literature"
+        },
+        {
+          "date": "2023-10-01",
+          "time": "12:00",
+          "title": "Lunch at local Vietnamese restaurant",
+          "description": "Lunch at local Vietnamese restaurant (set menu)",
+          "type": "restaurant",
+          "location": "Local Vietnamese restaurant"
+        },
+        {
+          "date": "2023-10-01",
+          "time": "13:30",
+          "title": "Visit Vietnam Museum of Ethnology or Hoa Lo Prison Museum",
+          "description": "Visit Vietnam Museum of Ethnology or Hoa Lo Prison Museum to discover Vietnam’s 54 ethnic groups with indoor exhibits and open-air garden with traditional stilt houses",
+          "type": "attraction",
+          "location": "Vietnam Museum of Ethnology or Hoa Lo Prison Museum"
+        },
+        {
+          "date": "2023-10-01",
+          "time": "15:00",
+          "title": "Old Quarter Walking Tour and Cyclo Ride",
+          "description": "Old Quarter Walking Tour and 1-hour Cyclo Ride through Hanoi’s 36 streets. Try traditional Vietnamese egg coffee at a hidden coffee shop or at Train Street",
+          "type": "activity",
+          "location": "Old Quarter"
+        },
+        {
+          "date": "2023-10-01",
+          "time": "16:30",
+          "title": "Watch Water Puppet Show",
+          "description": "Watch Water Puppet Show at Thang Long Theatre",
+          "type": "attraction",
+          "location": "Thang Long Theatre"
+        },
+        {
+          "date": "2023-10-01",
+          "time": "17:30",
+          "title": "Drop-off at hotel",
+          "description": "Drop-off at hotel",
+          "type": "transport",
+          "location": "Hotel"
+        }
+      ]
+    },
+    "tripTitle": "Hanoi Exploration",
+    "startDate": "2023-10-01",
+    "endDate": "2023-10-01",
+    "destination": "Hanoi"
   }
 ]

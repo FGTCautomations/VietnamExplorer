@@ -128,8 +128,12 @@ export default function ItineraryManager() {
       return apiRequest('DELETE', `/api/itinerary/pdf/${itineraryId}`);
     },
     onSuccess: () => {
+      // Force refetch of all related data
       queryClient.invalidateQueries({ queryKey: ['/api/itinerary/pdf'] });
       queryClient.invalidateQueries({ queryKey: ['/api/reminders'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/reminders/today'] });
+      // Also clear cache to force fresh fetch
+      queryClient.refetchQueries({ queryKey: ['/api/itinerary/pdf'] });
     }
   });
 
@@ -375,8 +379,15 @@ export default function ItineraryManager() {
                           size="sm"
                           variant="outline"
                           onClick={() => {
-                            // Navigate to calendar view for this itinerary
+                            // Set the date and scroll to schedule view
                             setSelectedDate(itinerary.startDate || new Date().toISOString().split('T')[0]);
+                            // Scroll to schedule section
+                            setTimeout(() => {
+                              const scheduleElement = document.getElementById('schedule-view');
+                              if (scheduleElement) {
+                                scheduleElement.scrollIntoView({ behavior: 'smooth' });
+                              }
+                            }, 100);
                           }}
                         >
                           <Eye className="w-4 h-4 mr-1" />
@@ -401,7 +412,7 @@ export default function ItineraryManager() {
       </Card>
 
       {/* Date Selector and Reminders */}
-      <Card>
+      <Card id="schedule-view">
         <CardHeader>
           <CardTitle className="flex items-center">
             <Calendar className="w-5 h-5 mr-2" />
