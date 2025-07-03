@@ -1779,21 +1779,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.put('/api/reminders/:id', supabaseAuth, requireAdmin, async (req: any, res) => {
     try {
       const adminId = req.user.id;
+      const adminEmail = req.user.email;
       const reminderId = parseInt(req.params.id);
       const updateData = req.body;
       
-      console.log(`Admin ${adminId} updating reminder ${reminderId}`, updateData);
+      console.log(`✅ ADMIN EDIT: ${adminEmail} (${adminId}) updating reminder ${reminderId}`, updateData);
+      
+      // Get the reminder before update to see which user it belongs to
+      const allReminders = itineraryCache.getAllReminders();
+      const reminder = allReminders.find(r => r.id === reminderId);
+      if (reminder) {
+        console.log(`📝 Editing reminder for user: ${reminder.userId}, itinerary: ${reminder.itineraryId}`);
+        console.log(`📝 Original reminder: ${reminder.title} at ${reminder.scheduledTime}`);
+      }
       
       // Update reminder in cache (admin can edit any user's reminders)
       const success = itineraryCache.updateReminder(reminderId, updateData);
       
       if (success) {
+        console.log(`✅ SUCCESS: Admin successfully updated reminder ${reminderId}`);
         res.json({ success: true, message: "Reminder updated successfully by admin" });
       } else {
+        console.log(`❌ FAILED: Reminder ${reminderId} not found in cache`);
         res.status(404).json({ message: "Reminder not found" });
       }
     } catch (error) {
-      console.error("Error updating reminder:", error);
+      console.error("❌ ERROR updating reminder:", error);
       res.status(500).json({ message: "Failed to update reminder" });
     }
   });
