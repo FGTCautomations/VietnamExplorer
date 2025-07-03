@@ -1,5 +1,8 @@
 import OpenAI from "openai";
 import { itineraryCache } from "../cache/itineraryCache";
+import * as fs from 'fs';
+import { exec } from 'child_process';
+import { promisify } from 'util';
 
 // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
@@ -22,40 +25,93 @@ interface ParsedItinerary {
 }
 
 export class PdfItineraryService {
+  
+  private async extractTextFromPdf(filePath: string): Promise<string> {
+    try {
+      console.log(`Extracting text from PDF: ${filePath}`);
+      
+      // Check if file exists
+      if (!fs.existsSync(filePath)) {
+        throw new Error(`PDF file not found: ${filePath}`);
+      }
+      
+      // Get file stats
+      const stats = fs.statSync(filePath);
+      console.log(`PDF file size: ${stats.size} bytes`);
+      
+      const execAsync = promisify(exec);
+      
+      try {
+        // Try using pdftotext command if available
+        const { stdout } = await execAsync(`pdftotext "${filePath}" -`);
+        if (stdout && stdout.trim().length > 0) {
+          console.log(`Successfully extracted ${stdout.length} characters using pdftotext`);
+          return stdout.trim();
+        }
+      } catch (cmdError) {
+        console.log('pdftotext not available, trying buffer extraction...');
+      }
+      
+      // Fallback: Try to extract readable text from PDF buffer
+      const buffer = fs.readFileSync(filePath);
+      
+      // Convert buffer to string and extract readable text
+      const bufferString = buffer.toString('binary');
+      
+      // Look for text streams in PDF using basic regex
+      const textRegex = new RegExp('BT\\s*.*?ET', 'g');
+      const textMatches = bufferString.match(textRegex);
+      
+      let extractedText = '';
+      if (textMatches) {
+        for (const match of textMatches) {
+          // Extract text from PDF text objects
+          const cleanText = match
+            .replace(/BT|ET/g, '')
+            .replace(/\/\w+\s+\d+(\.\d+)?\s+Tf/g, '')
+            .replace(/\d+(\.\d+)?\s+\d+(\.\d+)?\s+Td/g, '')
+            .replace(/\[|\]|\(|\)/g, '')
+            .trim();
+          
+          if (cleanText.length > 0) {
+            extractedText += cleanText + ' ';
+          }
+        }
+      }
+      
+      // If still no text, try simple ASCII extraction
+      if (!extractedText || extractedText.length < 10) {
+        const asciiMatches = bufferString.match(/[\x20-\x7E]{4,}/g);
+        if (asciiMatches) {
+          extractedText = asciiMatches
+            .filter(text => text.length > 3 && /[a-zA-Z]/.test(text))
+            .join(' ')
+            .trim();
+        }
+      }
+      
+      // Final check - if no meaningful text extracted
+      if (!extractedText || extractedText.length < 10) {
+        throw new Error('Could not extract readable text from PDF. The file may be image-based, encrypted, or corrupted.');
+      }
+      
+      console.log(`Successfully extracted ${extractedText.length} characters from PDF buffer`);
+      return extractedText;
+      
+    } catch (error: any) {
+      console.error('Error extracting text from PDF:', error);
+      throw new Error(`Failed to extract text from PDF: ${error.message}`);
+    }
+  }
+
   async processPdfItinerary(filePath: string, originalName: string, userId: string): Promise<number> {
     try {
       console.log(`Processing PDF: ${originalName} for user: ${userId}`);
       
-      // For now, create a sample itinerary to demonstrate the AI processing
-      // In production, this would extract actual PDF text
-      const extractedText = `
-        Vietnam Travel Itinerary
-        
-        Day 1 - March 15, 2025
-        09:00 - Arrive at Ho Chi Minh City Airport
-        11:00 - Check in at hotel
-        14:00 - Visit War Remnants Museum
-        16:00 - Explore Ben Thanh Market
-        19:00 - Dinner at Pho 2000 Restaurant
-        
-        Day 2 - March 16, 2025
-        08:00 - Breakfast at hotel
-        09:30 - Visit Independence Palace
-        12:00 - Lunch at Quan An Ngon
-        14:00 - Tour Cu Chi Tunnels
-        18:00 - Return to city center
-        20:00 - Dinner at street food market
-        
-        Day 3 - March 17, 2025
-        07:00 - Flight to Hanoi
-        10:00 - Arrive in Hanoi
-        12:00 - Lunch at Cha Ca La Vong
-        14:30 - Visit Temple of Literature
-        16:00 - Walk around Hoan Kiem Lake
-        19:00 - Dinner in Old Quarter
-      `;
+      // Extract actual text from the uploaded PDF
+      const extractedText = await this.extractTextFromPdf(filePath);
       
-      console.log(`Extracted ${extractedText.length} characters from PDF`);
+      console.log(`Extracted ${extractedText.length} characters from actual PDF file`);
 
       // Create PDF itinerary in cache
       const newItinerary = itineraryCache.addPdfItinerary({
@@ -82,34 +138,39 @@ export class PdfItineraryService {
       console.log(`Processing itinerary ${itineraryId} with OpenAI...`);
 
       const prompt = `
-        You are a travel itinerary parser. Parse the following itinerary text and return a structured JSON response.
+        You are a travel itinerary parser processing REAL PDF content uploaded by a user. 
+        This is NOT sample data - this is actual extracted text from their uploaded PDF document.
         
-        Extract the following information:
-        - Trip title
-        - Start date (YYYY-MM-DD format)
-        - End date (YYYY-MM-DD format)
-        - Main destination
-        - List of itinerary items with date, time, title, description, type, and location
+        Parse the following REAL itinerary text extracted from the user's PDF and return a structured JSON response.
+        
+        Extract the following information from the ACTUAL document content:
+        - Trip title (if mentioned, otherwise create from destination)
+        - Start date (YYYY-MM-DD format, infer from the content)
+        - End date (YYYY-MM-DD format, infer from the content) 
+        - Main destination (extract from the actual content)
+        - List of ALL itinerary items found in the document with date, time, title, description, type, and location
         
         Types should be one of: attraction, restaurant, destination, activity, transport
         
-        Itinerary text:
+        ACTUAL EXTRACTED PDF CONTENT:
         ${extractedText}
+        
+        Important: Base your response ONLY on the actual content above. Do not make up activities or destinations not mentioned in the PDF.
         
         Return JSON in this exact format:
         {
-          "tripTitle": "Vietnam Adventure",
-          "startDate": "2025-03-15",
-          "endDate": "2025-03-17",
-          "destination": "Vietnam",
+          "tripTitle": "[Extract from document or create based on destination]",
+          "startDate": "[YYYY-MM-DD from document]",
+          "endDate": "[YYYY-MM-DD from document]", 
+          "destination": "[Main destination from document]",
           "items": [
             {
-              "date": "2025-03-15",
-              "time": "14:00",
-              "title": "Visit War Remnants Museum",
-              "description": "Explore historical exhibits",
-              "type": "attraction",
-              "location": "Ho Chi Minh City"
+              "date": "[YYYY-MM-DD from document]",
+              "time": "[HH:MM from document if available]",
+              "title": "[Actual activity from document]",
+              "description": "[Details from document]",
+              "type": "[attraction|restaurant|destination|activity|transport]",
+              "location": "[Location from document]"
             }
           ]
         }

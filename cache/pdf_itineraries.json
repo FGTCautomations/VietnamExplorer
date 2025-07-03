@@ -1,0 +1,160 @@
+[
+  {
+    "userId": "79e0e816-06a6-47fe-8777-d0e148b54c15",
+    "filename": "uploads/pdfs/3384d53be1868bfe9252cd05d1de540b",
+    "originalName": "Day.pdf",
+    "extractedText": "\n        Vietnam Travel Itinerary\n        \n        Day 1 - March 15, 2025\n        09:00 - Arrive at Ho Chi Minh City Airport\n        11:00 - Check in at hotel\n        14:00 - Visit War Remnants Museum\n        16:00 - Explore Ben Thanh Market\n        19:00 - Dinner at Pho 2000 Restaurant\n        \n        Day 2 - March 16, 2025\n        08:00 - Breakfast at hotel\n        09:30 - Visit Independence Palace\n        12:00 - Lunch at Quan An Ngon\n        14:00 - Tour Cu Chi Tunnels\n        18:00 - Return to city center\n        20:00 - Dinner at street food market\n        \n        Day 3 - March 17, 2025\n        07:00 - Flight to Hanoi\n        10:00 - Arrive in Hanoi\n        12:00 - Lunch at Cha Ca La Vong\n        14:30 - Visit Temple of Literature\n        16:00 - Walk around Hoan Kiem Lake\n        19:00 - Dinner in Old Quarter\n      ",
+    "status": "completed",
+    "id": 1751506288042.6394,
+    "createdAt": "2025-07-03T01:31:28.042Z",
+    "updatedAt": "2025-07-03T01:31:40.541Z",
+    "parsedData": {
+      "tripTitle": "Vietnam Travel Itinerary",
+      "startDate": "2025-03-15",
+      "endDate": "2025-03-17",
+      "destination": "Vietnam",
+      "items": [
+        {
+          "date": "2025-03-15",
+          "time": "09:00",
+          "title": "Arrive at Ho Chi Minh City Airport",
+          "description": "Arrival at Tan Son Nhat International Airport",
+          "type": "transport",
+          "location": "Ho Chi Minh City"
+        },
+        {
+          "date": "2025-03-15",
+          "time": "11:00",
+          "title": "Check in at hotel",
+          "description": "Accommodation check-in",
+          "type": "destination",
+          "location": "Ho Chi Minh City"
+        },
+        {
+          "date": "2025-03-15",
+          "time": "14:00",
+          "title": "Visit War Remnants Museum",
+          "description": "Explore historical exhibits",
+          "type": "attraction",
+          "location": "Ho Chi Minh City"
+        },
+        {
+          "date": "2025-03-15",
+          "time": "16:00",
+          "title": "Explore Ben Thanh Market",
+          "description": "Visit the famous market for shopping and sightseeing",
+          "type": "attraction",
+          "location": "Ho Chi Minh City"
+        },
+        {
+          "date": "2025-03-15",
+          "time": "19:00",
+          "title": "Dinner at Pho 2000 Restaurant",
+          "description": "Enjoy local Vietnamese noodle soup",
+          "type": "restaurant",
+          "location": "Ho Chi Minh City"
+        },
+        {
+          "date": "2025-03-16",
+          "time": "08:00",
+          "title": "Breakfast at hotel",
+          "description": "Buffet breakfast at hotel",
+          "type": "restaurant",
+          "location": "Ho Chi Minh City"
+        },
+        {
+          "date": "2025-03-16",
+          "time": "09:30",
+          "title": "Visit Independence Palace",
+          "description": "Tour the historic building",
+          "type": "attraction",
+          "location": "Ho Chi Minh City"
+        },
+        {
+          "date": "2025-03-16",
+          "time": "12:00",
+          "title": "Lunch at Quan An Ngon",
+          "description": "Dine on authentic Vietnamese dishes",
+          "type": "restaurant",
+          "location": "Ho Chi Minh City"
+        },
+        {
+          "date": "2025-03-16",
+          "time": "14:00",
+          "title": "Tour Cu Chi Tunnels",
+          "description": "Explore the historic tunnels used during the Vietnam War",
+          "type": "attraction",
+          "location": "Ho Chi Minh City"
+        },
+        {
+          "date": "2025-03-16",
+          "time": "18:00",
+          "title": "Return to city center",
+          "description": "Transportation back to Ho Chi Minh City center",
+          "type": "transport",
+          "location": "Ho Chi Minh City"
+        },
+        {
+          "date": "2025-03-16",
+          "time": "20:00",
+          "title": "Dinner at street food market",
+          "description": "Sample various street foods",
+          "type": "restaurant",
+          "location": "Ho Chi Minh City"
+        },
+        {
+          "date": "2025-03-17",
+          "time": "07:00",
+          "title": "Flight to Hanoi",
+          "description": "Travel from Ho Chi Minh City to Hanoi",
+          "type": "transport",
+          "location": "Hanoi"
+        },
+        {
+          "date": "2025-03-17",
+          "time": "10:00",
+          "title": "Arrive in Hanoi",
+          "description": "Arrival at Noi Bai International Airport",
+          "type": "transport",
+          "location": "Hanoi"
+        },
+        {
+          "date": "2025-03-17",
+          "time": "12:00",
+          "title": "Lunch at Cha Ca La Vong",
+          "description": "Enjoy famous local grilled fish dish",
+          "type": "restaurant",
+          "location": "Hanoi"
+        },
+        {
+          "date": "2025-03-17",
+          "time": "14:30",
+          "title": "Visit Temple of Literature",
+          "description": "Cultural visit to Vietnam's first national university",
+          "type": "attraction",
+          "location": "Hanoi"
+        },
+        {
+          "date": "2025-03-17",
+          "time": "16:00",
+          "title": "Walk around Hoan Kiem Lake",
+          "description": "Leisure walk at the scenic lake",
+          "type": "activity",
+          "location": "Hanoi"
+        },
+        {
+          "date": "2025-03-17",
+          "time": "19:00",
+          "title": "Dinner in Old Quarter",
+          "description": "Explore and dine in the bustling Old Quarter",
+          "type": "restaurant",
+          "location": "Hanoi"
+        }
+      ]
+    },
+    "tripTitle": "Vietnam Travel Itinerary",
+    "startDate": "2025-03-15",
+    "endDate": "2025-03-17",
+    "destination": "Vietnam"
+  }
+]
