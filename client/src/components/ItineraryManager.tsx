@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -62,11 +62,16 @@ export default function ItineraryManager() {
     staleTime: 2 * 60 * 1000
   });
 
-  // Fetch reminders for selected date
-  const { data: reminders = [], isLoading: loadingReminders } = useQuery<ItineraryReminder[]>({
-    queryKey: [`/api/reminders?date=${selectedDate}`],
+  // Fetch all reminders and filter by selected date
+  const { data: allReminders = [], isLoading: loadingReminders } = useQuery<ItineraryReminder[]>({
+    queryKey: ['/api/reminders'],
     staleTime: 2 * 60 * 1000
   });
+
+  // Filter reminders for the selected date
+  const reminders = useMemo(() => {
+    return allReminders.filter(reminder => reminder.reminderDate === selectedDate);
+  }, [allReminders, selectedDate]);
 
   // Fetch today's reminders
   const { data: todayReminders = [] } = useQuery<ItineraryReminder[]>({
@@ -125,15 +130,21 @@ export default function ItineraryManager() {
   // Delete itinerary mutation
   const deleteItineraryMutation = useMutation({
     mutationFn: async (itineraryId: number) => {
-      return apiRequest('DELETE', `/api/itinerary/pdf/${itineraryId}`);
+      const response = await apiRequest('DELETE', `/api/itinerary/pdf/${itineraryId}`);
+      return response.json();
     },
     onSuccess: () => {
-      // Force refetch of all related data
+      // Force complete cache refresh
       queryClient.invalidateQueries({ queryKey: ['/api/itinerary/pdf'] });
       queryClient.invalidateQueries({ queryKey: ['/api/reminders'] });
       queryClient.invalidateQueries({ queryKey: ['/api/reminders/today'] });
-      // Also clear cache to force fresh fetch
-      queryClient.refetchQueries({ queryKey: ['/api/itinerary/pdf'] });
+      // Remove from cache immediately
+      queryClient.removeQueries({ queryKey: ['/api/itinerary/pdf'] });
+      queryClient.removeQueries({ queryKey: ['/api/reminders'] });
+      // Force immediate refetch
+      setTimeout(() => {
+        queryClient.refetchQueries({ queryKey: ['/api/itinerary/pdf'] });
+      }, 100);
     }
   });
 

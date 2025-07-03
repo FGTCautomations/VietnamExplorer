@@ -1489,7 +1489,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/reminders', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
       const userId = req.user.id;
-      const reminders = itineraryCache.getReminders(userId);
+      const cachedReminders = itineraryCache.getReminders(userId);
+      // Transform cache format to frontend format
+      const reminders = cachedReminders.map(reminder => ({
+        id: reminder.id,
+        reminderDate: reminder.scheduledDate,
+        reminderTime: reminder.scheduledTime,
+        title: reminder.title,
+        description: reminder.description || '',
+        type: 'itinerary',
+        relatedId: reminder.attractionId || reminder.restaurantId,
+        relatedType: reminder.attractionId ? 'attraction' : (reminder.restaurantId ? 'restaurant' : 'general'),
+        location: reminder.location,
+        isCompleted: reminder.isCompleted,
+        isDailyReminder: reminder.isDailyReminder
+      }));
       console.log(`Returning ${reminders.length} cached reminders for user ${userId}`);
       res.json(reminders);
     } catch (error) {
@@ -1501,7 +1515,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/reminders/today', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
       const userId = req.user.id;
-      const todayReminders = itineraryCache.getTodaysReminders(userId);
+      const cachedTodayReminders = itineraryCache.getTodaysReminders(userId);
+      // Transform cache format to frontend format
+      const todayReminders = cachedTodayReminders.map(reminder => ({
+        id: reminder.id,
+        reminderDate: reminder.scheduledDate,
+        reminderTime: reminder.scheduledTime,
+        title: reminder.title,
+        description: reminder.description || '',
+        type: 'itinerary',
+        relatedId: reminder.attractionId || reminder.restaurantId,
+        relatedType: reminder.attractionId ? 'attraction' : (reminder.restaurantId ? 'restaurant' : 'general'),
+        location: reminder.location,
+        isCompleted: reminder.isCompleted,
+        isDailyReminder: reminder.isDailyReminder
+      }));
       console.log(`Returning ${todayReminders.length} today's reminders for user ${userId}`);
       res.json(todayReminders);
     } catch (error) {
