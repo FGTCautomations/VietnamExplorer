@@ -1289,16 +1289,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.id;
       
+      // First try to get from cache
+      const cacheKey = `itinerary_${userId}`;
+      const cachedEntries = appCache.get(cacheKey);
+      
+      if (cachedEntries) {
+        res.json(cachedEntries);
+        return;
+      }
+      
       const timeoutPromise = new Promise((_, reject) => 
         setTimeout(() => reject(new Error('Database timeout')), 5000)
       );
       
-      const entries = await Promise.race([
-        storage.getUserItinerary(userId),
-        timeoutPromise
-      ]);
-      
-      res.json(entries || []);
+      try {
+        const entries = await Promise.race([
+          storage.getUserItinerary(userId),
+          timeoutPromise
+        ]);
+        
+        // Cache the entries
+        appCache.set(cacheKey, entries || [], 5 * 60 * 1000); // 5 minutes
+        res.json(entries || []);
+      } catch (dbError) {
+        console.log("Database unavailable for itinerary, using empty fallback");
+        res.json([]);
+      }
     } catch (error) {
       console.error("Error fetching itinerary:", error);
       res.json([]);
@@ -1317,35 +1333,69 @@ export async function registerRoutes(app: Express): Promise<Server> {
         setTimeout(() => reject(new Error('Database timeout')), 5000)
       );
       
-      const entry = await Promise.race([
-        storage.createItineraryEntry(validatedData),
-        timeoutPromise
-      ]);
-      
-      res.json(entry);
+      try {
+        const entry = await Promise.race([
+          storage.createItineraryEntry(validatedData),
+          timeoutPromise
+        ]);
+        
+        // Update cache with new entry
+        const cacheKey = `itinerary_${userId}`;
+        const cachedEntries = (appCache.get(cacheKey) as any[]) || [];
+        cachedEntries.push(entry);
+        appCache.set(cacheKey, cachedEntries, 5 * 60 * 1000);
+        
+        res.json(entry);
+      } catch (dbError) {
+        console.log("Database unavailable for itinerary creation, using fallback");
+        const fallbackEntry = {
+          id: Date.now(),
+          userId: userId,
+          title: validatedData.title,
+          description: validatedData.description || '',
+          date: validatedData.date,
+          time: validatedData.time || '',
+          location: validatedData.location || '',
+          createdAt: new Date().toISOString()
+        };
+        
+        // Update cache with fallback entry
+        const cacheKey = `itinerary_${userId}`;
+        const cachedEntries = (appCache.get(cacheKey) as any[]) || [];
+        cachedEntries.push(fallbackEntry);
+        appCache.set(cacheKey, cachedEntries, 5 * 60 * 1000);
+        
+        res.json(fallbackEntry);
+      }
     } catch (error) {
       console.error("Error creating itinerary entry:", error);
-      res.json({
-        id: Date.now(),
-        userId: req.user.id,
-        ...req.body,
-        createdAt: new Date().toISOString()
-      });
+      res.status(500).json({ message: "Failed to create itinerary entry" });
     }
   });
 
   app.delete('/api/itinerary/:id', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
       const userId = req.user.id;
+      const entryId = parseInt(req.params.id);
       
       const timeoutPromise = new Promise((_, reject) => 
         setTimeout(() => reject(new Error('Database timeout')), 5000)
       );
       
-      await Promise.race([
-        storage.deleteItineraryEntry(userId, parseInt(req.params.id)),
-        timeoutPromise
-      ]);
+      try {
+        await Promise.race([
+          storage.deleteItineraryEntry(userId, entryId),
+          timeoutPromise
+        ]);
+      } catch (dbError) {
+        console.log("Database unavailable for deletion, updating cache only");
+      }
+      
+      // Update cache to remove the entry
+      const cacheKey = `itinerary_${userId}`;
+      const cachedEntries = (appCache.get(cacheKey) as any[]) || [];
+      const filteredEntries = cachedEntries.filter((entry: any) => entry.id !== entryId);
+      appCache.set(cacheKey, filteredEntries, 5 * 60 * 1000);
       
       res.json({ success: true });
     } catch (error) {
