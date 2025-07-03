@@ -8,8 +8,9 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/useAuth';
-import { ArrowLeft, Plus, Edit, Trash2, Save, X, Users, Utensils, Calendar, MapPin, Star, FileText } from 'lucide-react';
+import { ArrowLeft, Plus, Edit, Trash2, Save, X, Users, Utensils, Calendar, MapPin, Star, FileText, MessageCircle } from 'lucide-react';
 import AdminItineraryManager from './AdminItineraryManager';
+import ChatInterface from './ChatInterface';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { supabase } from '@/lib/supabaseClient';
 import horizontalLogo from "@assets/horizontal_1_1751096550001.png";
@@ -22,7 +23,7 @@ export default function TabBasedContentManager({ onBack }: Props) {
   const { user } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [activeTab, setActiveTab] = useState<'restaurants' | 'attractions' | 'festivals' | 'users' | 'itineraries'>('restaurants');
+  const [activeTab, setActiveTab] = useState<'restaurants' | 'attractions' | 'festivals' | 'users' | 'itineraries' | 'chat'>('restaurants');
   const [selectedDestination, setSelectedDestination] = useState<string>('all');
   const [editingItem, setEditingItem] = useState<any>(null);
   const [newItem, setNewItem] = useState<any>({});
@@ -584,7 +585,7 @@ export default function TabBasedContentManager({ onBack }: Props) {
 
         {/* Tabs */}
         <Tabs defaultValue="restaurants" className="w-full">
-          <TabsList className="grid w-full grid-cols-5">
+          <TabsList className="grid w-full grid-cols-6">
             <TabsTrigger value="restaurants" className="flex items-center gap-2">
               <Utensils className="w-4 h-4" />
               Restaurants
@@ -604,6 +605,10 @@ export default function TabBasedContentManager({ onBack }: Props) {
             <TabsTrigger value="itineraries" className="flex items-center gap-2">
               <FileText className="w-4 h-4" />
               Itineraries
+            </TabsTrigger>
+            <TabsTrigger value="chat" className="flex items-center gap-2">
+              <MessageCircle className="w-4 h-4" />
+              Chat Support
             </TabsTrigger>
           </TabsList>
 
@@ -724,6 +729,10 @@ export default function TabBasedContentManager({ onBack }: Props) {
           {/* Itineraries Tab */}
           <TabsContent value="itineraries">
             <AdminItineraryManager />
+          </TabsContent>
+
+          <TabsContent value="chat">
+            <ChatInterface isAdmin={true} currentUserId={user?.id || ''} />
           </TabsContent>
         </Tabs>
       </div>

@@ -3623,6 +3623,202 @@ export function getRestaurantImageUrl(restaurantId: number): string {
     }
   });
 
+  // ===============================
+  // CHAT API ROUTES
+  // ===============================
+  
+  // Import chat service
+  const { chatService } = await import('./services/chatService.js');
+
+  // Get conversations for current user (both admin and regular users)
+  app.get('/api/chat/conversations', supabaseAuth, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const isAdmin = req.user.isAdmin;
+
+      let conversations;
+      if (isAdmin) {
+        conversations = await chatService.getAdminConversations(userId);
+      } else {
+        conversations = await chatService.getUserConversations(userId);
+      }
+
+      res.json(conversations);
+    } catch (error) {
+      console.error("Error fetching conversations:", error);
+      res.status(500).json({ message: "Error fetching conversations" });
+    }
+  });
+
+  // Get messages for a specific conversation
+  app.get('/api/chat/conversations/:conversationId/messages', supabaseAuth, async (req: any, res) => {
+    try {
+      const conversationId = parseInt(req.params.conversationId);
+      const limit = parseInt(req.query.limit as string) || 50;
+      const offset = parseInt(req.query.offset as string) || 0;
+
+      const messages = await chatService.getConversationMessages(conversationId, limit, offset);
+      res.json(messages);
+    } catch (error) {
+      console.error("Error fetching messages:", error);
+      res.status(500).json({ message: "Error fetching messages" });
+    }
+  });
+
+  // Send a message in a conversation
+  app.post('/api/chat/conversations/:conversationId/messages', supabaseAuth, async (req: any, res) => {
+    try {
+      const conversationId = parseInt(req.params.conversationId);
+      const userId = req.user.id;
+      const isAdmin = req.user.isAdmin;
+      const { message, messageType = 'text', attachmentUrl, attachmentType, platform } = req.body;
+
+      if (!message && !attachmentUrl) {
+        return res.status(400).json({ message: "Message or attachment required" });
+      }
+
+      const newMessage = await chatService.sendMessage(
+        conversationId,
+        userId,
+        message || '',
+        platform || 'whatsapp',
+        isAdmin,
+        messageType,
+        attachmentUrl,
+        attachmentType
+      );
+
+      res.json(newMessage);
+    } catch (error) {
+      console.error("Error sending message:", error);
+      res.status(500).json({ message: "Error sending message" });
+    }
+  });
+
+  // Create or get conversation between admin and user
+  app.post('/api/chat/conversations', supabaseAuth, async (req: any, res) => {
+    try {
+      const requesterId = req.user.id;
+      const isAdmin = req.user.isAdmin;
+      const { userId, adminId, platform = 'whatsapp', userPlatformId, adminPlatformId } = req.body;
+
+      // Determine the actual user and admin IDs based on who's making the request
+      let finalUserId = userId;
+      let finalAdminId = adminId;
+
+      if (isAdmin) {
+        // Admin is creating conversation with a user
+        finalAdminId = requesterId;
+        if (!userId) {
+          return res.status(400).json({ message: "User ID required when admin creates conversation" });
+        }
+      } else {
+        // Regular user is creating conversation with an admin
+        finalUserId = requesterId;
+        if (!adminId) {
+          // If no specific admin provided, get the first available admin
+          const admins = await chatService.getActiveAdmins();
+          if (admins.length === 0) {
+            return res.status(400).json({ message: "No admins available for chat" });
+          }
+          finalAdminId = admins[0].id;
+        }
+      }
+
+      const conversation = await chatService.createOrGetConversation(
+        finalUserId,
+        finalAdminId,
+        platform,
+        userPlatformId,
+        adminPlatformId
+      );
+
+      res.json(conversation);
+    } catch (error) {
+      console.error("Error creating conversation:", error);
+      res.status(500).json({ message: "Error creating conversation" });
+    }
+  });
+
+  // Mark messages as read
+  app.patch('/api/chat/conversations/:conversationId/read', supabaseAuth, async (req: any, res) => {
+    try {
+      const conversationId = parseInt(req.params.conversationId);
+      const userId = req.user.id;
+
+      await chatService.markMessagesAsRead(conversationId, userId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error marking messages as read:", error);
+      res.status(500).json({ message: "Error marking messages as read" });
+    }
+  });
+
+  // Update user chat preferences
+  app.put('/api/chat/preferences', supabaseAuth, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const preferences = req.body;
+
+      const updatedPreferences = await chatService.updateUserChatPreferences(userId, preferences);
+      res.json(updatedPreferences);
+    } catch (error) {
+      console.error("Error updating chat preferences:", error);
+      res.status(500).json({ message: "Error updating preferences" });
+    }
+  });
+
+  // Get user chat preferences
+  app.get('/api/chat/preferences', supabaseAuth, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const preferences = await chatService.getUserChatPreferences(userId);
+      res.json(preferences || { 
+        preferredPlatform: 'whatsapp',
+        notificationsEnabled: true,
+        availabilityStatus: 'available'
+      });
+    } catch (error) {
+      console.error("Error fetching chat preferences:", error);
+      res.status(500).json({ message: "Error fetching preferences" });
+    }
+  });
+
+  // Get available admins for chat
+  app.get('/api/chat/admins', supabaseAuth, async (req: any, res) => {
+    try {
+      const admins = await chatService.getActiveAdmins();
+      res.json(admins);
+    } catch (error) {
+      console.error("Error fetching admins:", error);
+      res.status(500).json({ message: "Error fetching admins" });
+    }
+  });
+
+  // Close conversation (admin only)
+  app.patch('/api/chat/conversations/:conversationId/close', supabaseAuth, requireAdmin, async (req: any, res) => {
+    try {
+      const conversationId = parseInt(req.params.conversationId);
+      await chatService.closeConversation(conversationId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error closing conversation:", error);
+      res.status(500).json({ message: "Error closing conversation" });
+    }
+  });
+
+  // Reopen conversation (admin only)
+  app.patch('/api/chat/conversations/:conversationId/reopen', supabaseAuth, requireAdmin, async (req: any, res) => {
+    try {
+      const conversationId = parseInt(req.params.conversationId);
+      await chatService.reopenConversation(conversationId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error reopening conversation:", error);
+      res.status(500).json({ message: "Error reopening conversation" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

@@ -10,6 +10,7 @@ import Signup from "@/pages/Signup";
 import Home from "@/pages/Home";
 import Payment from "@/pages/Payment";
 import Admin from "@/pages/Admin";
+import Chat from "@/pages/Chat";
 import DestinationDetail from "@/pages/DestinationDetail";
 import AttractionDetail from "@/pages/AttractionDetail";
 import Saved from "@/pages/Saved";
@@ -47,6 +48,7 @@ function Router() {
           <Route path="/attraction/:id" component={AttractionDetail} />
           <Route path="/saved" component={Saved} />
           <Route path="/offline" component={Offline} />
+          <Route path="/chat" component={Chat} />
           {user?.isAdmin && <Route path="/admin" component={Admin} />}
         </>
       )}

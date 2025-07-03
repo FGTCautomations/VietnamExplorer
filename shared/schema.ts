@@ -227,6 +227,53 @@ export const itineraryReminders = pgTable("itinerary_reminders", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Chat conversations between admin and users
+export const chatConversations = pgTable("chat_conversations", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  adminId: varchar("admin_id").references(() => users.id).notNull(),
+  platform: varchar("platform", { length: 20 }).notNull(), // "whatsapp", "wechat"
+  userPlatformId: varchar("user_platform_id", { length: 100 }), // WhatsApp phone number or WeChat ID
+  adminPlatformId: varchar("admin_platform_id", { length: 100 }), // Admin WhatsApp number or WeChat ID
+  title: varchar("title", { length: 200 }).default("Travel Support Chat"),
+  status: varchar("status", { length: 20 }).default("active"), // active, closed, archived
+  lastMessageAt: timestamp("last_message_at").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Individual chat messages
+export const chatMessages = pgTable("chat_messages", {
+  id: serial("id").primaryKey(),
+  conversationId: integer("conversation_id").references(() => chatConversations.id).notNull(),
+  senderId: varchar("sender_id").references(() => users.id).notNull(),
+  message: text("message").notNull(),
+  messageType: varchar("message_type", { length: 20 }).default("text"), // text, image, file, location
+  platform: varchar("platform", { length: 20 }).notNull(), // "whatsapp", "wechat"
+  platformMessageId: varchar("platform_message_id", { length: 100 }), // External platform message ID
+  isFromAdmin: boolean("is_from_admin").default(false),
+  isRead: boolean("is_read").default(false),
+  readAt: timestamp("read_at"),
+  attachmentUrl: varchar("attachment_url", { length: 500 }), // For images/files
+  attachmentType: varchar("attachment_type", { length: 50 }), // image, pdf, document
+  metadata: jsonb("metadata"), // Platform-specific data
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// User platform preferences and contact information
+export const userChatPreferences = pgTable("user_chat_preferences", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  whatsappNumber: varchar("whatsapp_number", { length: 20 }),
+  wechatId: varchar("wechat_id", { length: 100 }),
+  preferredPlatform: varchar("preferred_platform", { length: 20 }).default("whatsapp"), // whatsapp, wechat
+  notificationsEnabled: boolean("notifications_enabled").default(true),
+  availabilityStatus: varchar("availability_status", { length: 20 }).default("available"), // available, busy, offline
+  timezone: varchar("timezone", { length: 50 }).default("UTC"),
+  lastActiveAt: timestamp("last_active_at").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
 
@@ -287,6 +334,24 @@ export const insertItineraryReminderSchema = createInsertSchema(itineraryReminde
   createdAt: true,
 });
 
+export const insertChatConversationSchema = createInsertSchema(chatConversations).omit({
+  id: true,
+  createdAt: true,
+  lastMessageAt: true,
+});
+
+export const insertChatMessageSchema = createInsertSchema(chatMessages).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertUserChatPreferencesSchema = createInsertSchema(userChatPreferences).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  lastActiveAt: true,
+});
+
 export type Destination = typeof destinations.$inferSelect;
 export type Attraction = typeof attractions.$inferSelect;
 export type UserPhoto = typeof userPhotos.$inferSelect;
@@ -299,6 +364,9 @@ export type Translation = typeof translations.$inferSelect;
 export type UserTravelPeriod = typeof userTravelPeriods.$inferSelect;
 export type PdfItinerary = typeof pdfItineraries.$inferSelect;
 export type ItineraryReminder = typeof itineraryReminders.$inferSelect;
+export type ChatConversation = typeof chatConversations.$inferSelect;
+export type ChatMessage = typeof chatMessages.$inferSelect;
+export type UserChatPreferences = typeof userChatPreferences.$inferSelect;
 
 export type InsertDestination = z.infer<typeof insertDestinationSchema>;
 export type InsertAttraction = z.infer<typeof insertAttractionSchema>;

@@ -1,22 +1,13 @@
 {
   "3e9131a2-740e-40c7-8730-8e2269ab210c": [
     {
-      "id": 1751280075186,
+      "id": 1751516295232,
       "userId": "3e9131a2-740e-40c7-8730-8e2269ab210c",
-      "createdAt": "2025-06-30T10:41:15.186Z",
-      "itemType": "attraction",
-      "itemId": 1,
-      "itemName": "War Remnants Museum",
-      "itemImage": "https://images.unsplash.com/photo-1588756492515-b8e5c31e82cf?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "id": 1751279336455,
-      "userId": "3e9131a2-740e-40c7-8730-8e2269ab210c",
-      "createdAt": "2025-06-30T10:28:56.455Z",
+      "createdAt": "2025-07-03T04:18:15.232Z",
       "itemType": "destination",
-      "itemId": 1,
-      "itemName": "Ho Chi Minh City",
-      "itemImage": "https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//hcm%203.jpg"
+      "itemId": 1003,
+      "itemName": "Ha Long Bay",
+      "itemImage": "https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//Ha%20long%20bay%20stock.jpg"
     }
   ]
 }
