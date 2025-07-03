@@ -1493,16 +1493,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "No PDF file uploaded" });
       }
 
-      // Clean up uploaded file
-      if (fs.existsSync(req.file.path)) {
-        fs.unlinkSync(req.file.path);
-      }
+      console.log(`Processing PDF upload for user: ${userId}, file: ${req.file.originalname}`);
 
-      res.json({ 
-        id: 1,
-        message: "PDF upload feature is being finalized. Please check back soon!",
-        status: "processing"
-      });
+      try {
+        // Process the PDF with OpenAI
+        const itineraryId = await pdfItineraryService.processPdfItinerary(
+          req.file.path,
+          req.file.originalname,
+          userId
+        );
+
+        // Clean up uploaded file after processing
+        if (fs.existsSync(req.file.path)) {
+          fs.unlinkSync(req.file.path);
+        }
+
+        res.json({ 
+          id: itineraryId,
+          message: "PDF processed successfully! Check the AI Processing tab for results.",
+          status: "completed"
+        });
+      } catch (processingError) {
+        console.error("Error in PDF processing:", processingError);
+        
+        // Clean up uploaded file on error
+        if (fs.existsSync(req.file.path)) {
+          fs.unlinkSync(req.file.path);
+        }
+
+        res.status(500).json({ 
+          message: "Failed to process PDF with AI. Please try again or contact support.",
+          error: processingError.message 
+        });
+      }
     } catch (error) {
       console.error("Error uploading PDF:", error);
       res.status(500).json({ message: "Failed to process PDF" });
@@ -1511,8 +1534,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/itinerary/pdf', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
-      // Return empty array until database integration is complete
-      res.json([]);
+      const userId = req.user.id;
+      
+      try {
+        const itineraries = await pdfItineraryService.getUserItineraries(userId);
+        res.json(itineraries);
+      } catch (dbError) {
+        console.log("Database unavailable for PDF itineraries, using empty fallback");
+        res.json([]);
+      }
     } catch (error) {
       console.error("Error fetching itineraries:", error);
       res.status(500).json({ message: "Failed to fetch itineraries" });
@@ -1521,8 +1551,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/reminders', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
-      // Return empty array until database integration is complete
-      res.json([]);
+      const userId = req.user.id;
+      
+      try {
+        const reminders = await pdfItineraryService.getUserReminders(userId);
+        res.json(reminders);
+      } catch (dbError) {
+        console.log("Database unavailable for reminders, using empty fallback");
+        res.json([]);
+      }
     } catch (error) {
       console.error("Error fetching reminders:", error);
       res.status(500).json({ message: "Failed to fetch reminders" });
@@ -1531,8 +1568,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/reminders/today', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
-      // Return empty array until database integration is complete
-      res.json([]);
+      const userId = req.user.id;
+      
+      try {
+        const todayReminders = await pdfItineraryService.getTodayReminders(userId);
+        res.json(todayReminders);
+      } catch (dbError) {
+        console.log("Database unavailable for today's reminders, using empty fallback");
+        res.json([]);
+      }
     } catch (error) {
       console.error("Error fetching today's reminders:", error);
       res.status(500).json({ message: "Failed to fetch reminders" });

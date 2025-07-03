@@ -29,8 +29,15 @@ interface ParsedItinerary {
 export class PdfItineraryService {
   async processPdfItinerary(filePath: string, originalName: string, userId: string): Promise<number> {
     try {
-      // For now, create a placeholder entry - PDF parsing will be implemented after server is stable
-      const extractedText = "PDF processing temporarily disabled for testing";
+      console.log(`Processing PDF: ${originalName} for user: ${userId}`);
+      
+      // Extract text from PDF
+      const pdfBuffer = fs.readFileSync(filePath);
+      const pdfParse = await import('pdf-parse');
+      const pdfData = await pdfParse.default(pdfBuffer);
+      const extractedText = pdfData.text;
+      
+      console.log(`Extracted ${extractedText.length} characters from PDF`);
 
       // Create initial database entry
       const [itinerary] = await db.insert(pdfItineraries).values({
@@ -41,8 +48,8 @@ export class PdfItineraryService {
         status: "processing"
       }).returning();
 
-      // Process with OpenAI in background
-      this.processWithOpenAI(itinerary.id, extractedText, userId).catch(console.error);
+      // Process with OpenAI immediately
+      await this.processWithOpenAI(itinerary.id, extractedText, userId);
 
       return itinerary.id;
     } catch (error) {
