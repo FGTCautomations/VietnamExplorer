@@ -150,12 +150,19 @@ export default function AdminItineraryManager() {
   // Update reminder mutation
   const updateReminderMutation = useMutation({
     mutationFn: async ({ reminderId, updateData }: { reminderId: number; updateData: Partial<ItineraryReminder> }) => {
-      const session = await supabase.auth.getSession();
+      const authHeaders: Record<string, string> = {};
+      if (supabase) {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session?.access_token) {
+          authHeaders['Authorization'] = `Bearer ${session.access_token}`;
+        }
+      }
+      
       const response = await fetch(`/api/reminders/${reminderId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${session.data.session?.access_token}`
+          ...authHeaders
         },
         body: JSON.stringify(updateData)
       });

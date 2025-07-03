@@ -1538,6 +1538,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get reminders for specific itinerary (admin can access any itinerary)
+  app.get('/api/reminders/:itineraryId', supabaseAuth, requirePaidAccess, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const itineraryId = parseFloat(req.params.itineraryId);
+      
+      console.log(`Admin fetching reminders for itinerary ${itineraryId}, requested by user ${userId}`);
+      
+      // Use admin method to get reminders for any itinerary
+      const itineraryReminders = itineraryCache.getRemindersByItineraryId(itineraryId);
+      
+      // Transform cache format to frontend format
+      const reminders = itineraryReminders.map(reminder => ({
+        id: reminder.id,
+        itineraryId: reminder.itineraryId,
+        userId: reminder.userId,
+        title: reminder.title,
+        description: reminder.description || '',
+        scheduledDate: reminder.scheduledDate,
+        scheduledTime: reminder.scheduledTime || '',
+        location: reminder.location || '',
+        isDailyReminder: reminder.isDailyReminder,
+        isCompleted: reminder.isCompleted,
+        attractionId: reminder.attractionId,
+        restaurantId: reminder.restaurantId,
+        createdAt: reminder.createdAt
+      }));
+      
+      console.log(`Returning ${reminders.length} reminders for itinerary ${itineraryId}`);
+      res.json(reminders);
+    } catch (error) {
+      console.error("Error fetching itinerary reminders:", error);
+      res.json([]);
+    }
+  });
+
   app.patch('/api/reminders/:id/complete', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
       const userId = req.user.id;

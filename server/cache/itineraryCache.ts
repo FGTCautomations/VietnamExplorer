@@ -216,6 +216,16 @@ class ItineraryCache {
     }
     return false;
   }
+
+  // Admin method to get reminders for any user
+  getAllReminders(): CachedReminder[] {
+    return this.reminders;
+  }
+
+  // Admin method to get reminders for specific itinerary (any user)
+  getRemindersByItineraryId(itineraryId: number): CachedReminder[] {
+    return this.reminders.filter(reminder => reminder.itineraryId === itineraryId);
+  }
 }
 
 export const itineraryCache = new ItineraryCache();
