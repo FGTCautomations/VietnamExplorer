@@ -22,7 +22,9 @@ import {
   Eye,
   Plus,
   Filter,
-  UserCheck
+  UserCheck,
+  Edit2,
+  Check
 } from 'lucide-react';
 import { supabase } from '@/lib/supabaseClient';
 
@@ -73,6 +75,8 @@ export default function AdminItineraryManager() {
   const [uploadFile, setUploadFile] = useState<File | null>(null);
   const [selectedItineraryId, setSelectedItineraryId] = useState<number | null>(null);
   const [editingReminder, setEditingReminder] = useState<number | null>(null);
+  const [editingItineraryName, setEditingItineraryName] = useState<number | null>(null);
+  const [editingNameValue, setEditingNameValue] = useState('');
   const [editForm, setEditForm] = useState({
     title: '',
     description: '',
@@ -180,6 +184,67 @@ export default function AdminItineraryManager() {
     }
   });
 
+  // Update itinerary name mutation
+  const updateItineraryNameMutation = useMutation({
+    mutationFn: async ({ itineraryId, filename }: { itineraryId: number; filename: string }) => {
+      const authHeaders: Record<string, string> = {};
+      if (supabase) {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session?.access_token) {
+          authHeaders['Authorization'] = `Bearer ${session.access_token}`;
+        }
+      }
+      
+      const response = await fetch(`/api/admin/itineraries/${itineraryId}/name`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          ...authHeaders
+        },
+        body: JSON.stringify({ filename })
+      });
+      
+      if (!response.ok) {
+        throw new Error('Failed to update itinerary name');
+      }
+      
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/itineraries'] });
+    }
+  });
+
+  // Delete reminder mutation
+  const deleteReminderMutation = useMutation({
+    mutationFn: async (reminderId: number) => {
+      const authHeaders: Record<string, string> = {};
+      if (supabase) {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session?.access_token) {
+          authHeaders['Authorization'] = `Bearer ${session.access_token}`;
+        }
+      }
+      
+      const response = await fetch(`/api/admin/reminders/${reminderId}`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          ...authHeaders
+        }
+      });
+      
+      if (!response.ok) {
+        throw new Error('Failed to delete reminder');
+      }
+      
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/reminders', selectedItineraryId] });
+    }
+  });
+
   // Upload itinerary for specific user
   const uploadMutation = useMutation({
     mutationFn: async ({ file, userId }: { file: File; userId: string }) => {
@@ -278,6 +343,33 @@ export default function AdminItineraryManager() {
 
   const handleViewItineraryDetails = (itinerary: PdfItinerary) => {
     setSelectedItineraryId(itinerary.id);
+  };
+
+  const startEditingItineraryName = (itinerary: PdfItinerary) => {
+    setEditingItineraryName(itinerary.id);
+    setEditingNameValue(itinerary.filename);
+  };
+
+  const cancelNameEditing = () => {
+    setEditingItineraryName(null);
+    setEditingNameValue('');
+  };
+
+  const saveNameChanges = () => {
+    if (editingItineraryName) {
+      updateItineraryNameMutation.mutate({
+        itineraryId: editingItineraryName,
+        filename: editingNameValue
+      });
+      setEditingItineraryName(null);
+      setEditingNameValue('');
+    }
+  };
+
+  const handleDeleteReminder = (reminderId: number) => {
+    if (confirm('Are you sure you want to delete this section? This action cannot be undone.')) {
+      deleteReminderMutation.mutate(reminderId);
+    }
   };
 
   return (
@@ -460,6 +552,47 @@ export default function AdminItineraryManager() {
                           {getUserEmail(itinerary.userId)}
                         </div>
                         <div className="flex items-center">
+                          <FileText className="w-3 h-3 mr-1" />
+                          {editingItineraryName === itinerary.id ? (
+                            <div className="flex items-center space-x-2">
+                              <Input
+                                value={editingNameValue}
+                                onChange={(e) => setEditingNameValue(e.target.value)}
+                                className="text-sm h-6 px-2"
+                                placeholder="Enter filename"
+                              />
+                              <Button 
+                                size="sm" 
+                                variant="ghost"
+                                onClick={saveNameChanges}
+                                className="h-6 px-1"
+                              >
+                                <Check className="w-3 h-3" />
+                              </Button>
+                              <Button 
+                                size="sm" 
+                                variant="ghost"
+                                onClick={cancelNameEditing}
+                                className="h-6 px-1"
+                              >
+                                <X className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          ) : (
+                            <div className="flex items-center space-x-1">
+                              <span>File: {itinerary.filename}</span>
+                              <Button 
+                                size="sm" 
+                                variant="ghost"
+                                onClick={() => startEditingItineraryName(itinerary)}
+                                className="h-5 px-1"
+                              >
+                                <Edit2 className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          )}
+                        </div>
+                        <div className="flex items-center">
                           <Calendar className="w-3 h-3 mr-1" />
                           Uploaded: {new Date(itinerary.createdAt).toLocaleDateString()}
                         </div>
@@ -613,14 +746,25 @@ export default function AdminItineraryManager() {
                       <div>
                         <div className="flex items-center justify-between mb-2">
                           <h4 className="font-medium">{reminder.title}</h4>
-                          <Button 
-                            size="sm" 
-                            variant="outline"
-                            onClick={() => startEditingReminder(reminder)}
-                          >
-                            <Edit3 className="w-4 h-4 mr-1" />
-                            Edit
-                          </Button>
+                          <div className="flex space-x-2">
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              onClick={() => startEditingReminder(reminder)}
+                            >
+                              <Edit3 className="w-4 h-4 mr-1" />
+                              Edit
+                            </Button>
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              onClick={() => handleDeleteReminder(reminder.id)}
+                              className="text-red-600 hover:text-red-700"
+                            >
+                              <Trash2 className="w-4 h-4 mr-1" />
+                              Delete
+                            </Button>
+                          </div>
                         </div>
                         <div className="text-sm text-gray-600 space-y-1">
                           <div className="flex items-center">

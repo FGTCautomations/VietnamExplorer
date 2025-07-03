@@ -1816,6 +1816,62 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // PUT route for updating itinerary name (admin only)
+  app.put('/api/admin/itineraries/:id/name', supabaseAuth, requireAdmin, async (req: any, res) => {
+    try {
+      const adminId = req.user.id;
+      const adminEmail = req.user.email;
+      const itineraryId = parseFloat(req.params.id);
+      const { filename } = req.body;
+      
+      console.log(`✅ ADMIN RENAME: ${adminEmail} renaming itinerary ${itineraryId} to "${filename}"`);
+      
+      const success = itineraryCache.updateItineraryName(itineraryId, filename);
+      
+      if (success) {
+        console.log(`✅ SUCCESS: Itinerary ${itineraryId} renamed to "${filename}"`);
+        res.json({ success: true, message: "Itinerary name updated successfully" });
+      } else {
+        console.log(`❌ FAILED: Itinerary ${itineraryId} not found`);
+        res.status(404).json({ message: "Itinerary not found" });
+      }
+    } catch (error) {
+      console.error("❌ ERROR updating itinerary name:", error);
+      res.status(500).json({ message: "Failed to update itinerary name" });
+    }
+  });
+
+  // DELETE route for deleting reminder/section (admin only)
+  app.delete('/api/admin/reminders/:id', supabaseAuth, requireAdmin, async (req: any, res) => {
+    try {
+      const adminId = req.user.id;
+      const adminEmail = req.user.email;
+      const reminderId = parseFloat(req.params.id);
+      
+      console.log(`✅ ADMIN DELETE: ${adminEmail} deleting reminder ${reminderId}`);
+      
+      // Get reminder details before deletion for logging
+      const allReminders = itineraryCache.getAllReminders();
+      const reminder = allReminders.find(r => r.id === reminderId);
+      if (reminder) {
+        console.log(`🗑️ Deleting: "${reminder.title}" from itinerary ${reminder.itineraryId} (user: ${reminder.userId})`);
+      }
+      
+      const success = itineraryCache.deleteReminder(reminderId);
+      
+      if (success) {
+        console.log(`✅ SUCCESS: Reminder ${reminderId} deleted successfully`);
+        res.json({ success: true, message: "Reminder deleted successfully" });
+      } else {
+        console.log(`❌ FAILED: Reminder ${reminderId} not found`);
+        res.status(404).json({ message: "Reminder not found" });
+      }
+    } catch (error) {
+      console.error("❌ ERROR deleting reminder:", error);
+      res.status(500).json({ message: "Failed to delete reminder" });
+    }
+  });
+
   // Admin - Destinations Management
   app.post('/api/admin/destinations', isAuthenticated, requireAdmin, async (req: any, res) => {
     try {

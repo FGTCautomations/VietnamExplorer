@@ -226,6 +226,28 @@ class ItineraryCache {
   getRemindersByItineraryId(itineraryId: number): CachedReminder[] {
     return this.reminders.filter(reminder => reminder.itineraryId === itineraryId);
   }
+
+  // Admin method to update itinerary name
+  updateItineraryName(itineraryId: number, newName: string): boolean {
+    const index = this.pdfItineraries.findIndex((itinerary: CachedPdfItinerary) => itinerary.id === itineraryId);
+    if (index >= 0) {
+      this.pdfItineraries[index].filename = newName;
+      this.saveToDisk();
+      return true;
+    }
+    return false;
+  }
+
+  // Admin method to delete a reminder (section)
+  deleteReminder(reminderId: number): boolean {
+    const index = this.reminders.findIndex(reminder => reminder.id === reminderId);
+    if (index >= 0) {
+      this.reminders.splice(index, 1);
+      this.saveToDisk();
+      return true;
+    }
+    return false;
+  }
 }
 
 export const itineraryCache = new ItineraryCache();
