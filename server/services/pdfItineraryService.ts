@@ -112,6 +112,7 @@ export class PdfItineraryService {
       const extractedText = await this.extractTextFromPdf(filePath);
       
       console.log(`Extracted ${extractedText.length} characters from actual PDF file`);
+      console.log(`First 500 characters of extracted text:`, extractedText.substring(0, 500));
 
       // Create PDF itinerary in cache
       const newItinerary = itineraryCache.addPdfItinerary({
@@ -136,6 +137,7 @@ export class PdfItineraryService {
   private async processWithOpenAI(itineraryId: number, extractedText: string, userId: string): Promise<void> {
     try {
       console.log(`Processing itinerary ${itineraryId} with OpenAI...`);
+      console.log(`Sending ${extractedText.length} characters to OpenAI for processing`);
 
       const prompt = `
         You are a travel itinerary parser processing REAL PDF content uploaded by a user. 
@@ -191,8 +193,12 @@ export class PdfItineraryService {
         response_format: { type: "json_object" }
       });
 
-      const parsedData: ParsedItinerary = JSON.parse(response.choices[0].message.content || "{}");
+      const responseContent = response.choices[0].message.content || "{}";
+      console.log(`OpenAI raw response:`, responseContent);
+      
+      const parsedData: ParsedItinerary = JSON.parse(responseContent);
       console.log(`OpenAI parsed itinerary with ${parsedData.items?.length || 0} items`);
+      console.log(`Parsed data:`, JSON.stringify(parsedData, null, 2));
 
       // Update itinerary with parsed data using cache
       itineraryCache.updatePdfItinerary(itineraryId, {
