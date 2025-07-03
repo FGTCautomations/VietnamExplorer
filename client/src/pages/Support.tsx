@@ -12,7 +12,7 @@ export default function Support() {
   const adminZaloNumber = "+84865843276"; // Zalo contact number
 
   const handleWhatsAppContact = () => {
-    const message = encodeURIComponent("Hello, I need support with the Leo Loves Travel app.");
+    const message = encodeURIComponent("Hello, I need support with our travels.");
     window.open(`https://wa.me/${adminPhoneNumber.replace(/[^0-9]/g, '')}?text=${message}`, '_blank');
   };
 
