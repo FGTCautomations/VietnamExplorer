@@ -1881,14 +1881,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Location Stories API - Get authentic stories about locations
   app.post('/api/location-stories', supabaseAuth, async (req: any, res) => {
     try {
-      const { location, maxDuration = 180 } = req.body;
+      const { location, language = 'en', maxDuration = 180 } = req.body;
 
       if (!location || typeof location !== 'string') {
         return res.status(400).json({ error: 'Location is required' });
       }
 
+      // Language mapping for OpenAI prompts
+      const languagePrompts: Record<string, string> = {
+        'en': 'English',
+        'vi': 'Vietnamese',
+        'zh': 'Chinese (Simplified)',
+        'es': 'Spanish',
+        'fr': 'French'
+      };
+
+      const targetLanguage = languagePrompts[language] || 'English';
+
       // Use OpenAI to find authentic stories about the location
-      const prompt = `You are a knowledgeable historian and cultural expert. Provide an authentic, factual story about "${location}". This MUST be based on real historical records, documented legends, or verifiable cultural information - never create fictional content.
+      const prompt = `You are a knowledgeable historian and cultural expert. Provide an authentic, factual story about "${location}" in ${targetLanguage}. This MUST be based on real historical records, documented legends, or verifiable cultural information - never create fictional content.
 
 Choose ONE of these categories that best fits the most interesting authentic information available:
 - "legend": Documented traditional stories, myths, or folklore with historical basis
@@ -1900,12 +1911,13 @@ Requirements:
 2. Keep story between 150-400 words (roughly 1-3 minutes when spoken)
 3. Write in an engaging, narrative style suitable for voice narration
 4. Include specific dates, names, or historical details when available
-5. If no authentic information exists, respond with an error
+5. Write the ENTIRE response in ${targetLanguage}
+6. If no authentic information exists, respond with an error
 
-Respond in JSON format:
+Respond in JSON format with ALL text in ${targetLanguage}:
 {
-  "title": "Engaging title for the story",
-  "content": "The complete story content in narrative form",
+  "title": "Engaging title for the story in ${targetLanguage}",
+  "content": "The complete story content in narrative form in ${targetLanguage}",
   "category": "legend|history|facts",
   "duration": estimated_seconds_to_read,
   "sources": ["source1", "source2"] (if available)

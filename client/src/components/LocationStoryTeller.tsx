@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { MapPin, Play, Pause, Square, Volume2, Clock, BookOpen } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/lib/supabaseClient';
+import { useTranslation } from '@/lib/translationSystem';
 
 interface StoryData {
   title: string;
@@ -23,17 +24,35 @@ interface VoiceOption {
   accent: string;
 }
 
-const VOICE_OPTIONS: VoiceOption[] = [
-  { id: 'pNInz6obpgDQGcFmaJgB', name: 'Adam (Male)', gender: 'male', accent: 'American English' },
-  { id: 'ErXwobaYiN019PkySvjV', name: 'Antoni (Male)', gender: 'male', accent: 'American English' },
-  { id: 'VR6AewLTigWG4xSOukaG', name: 'Arnold (Male)', gender: 'male', accent: 'American English' },
-  { id: 'EXAVITQu4vr4xnSDxMaL', name: 'Bella (Female)', gender: 'female', accent: 'American English' },
-  { id: 'MF3mGyEYCl7XYWbV9V6O', name: 'Elli (Female)', gender: 'female', accent: 'American English' },
-];
+// Language-specific voice options
+const VOICE_OPTIONS: Record<string, VoiceOption[]> = {
+  'en': [
+    { id: 'pNInz6obpgDQGcFmaJgB', name: 'Adam (Male)', gender: 'male', accent: 'American English' },
+    { id: 'ErXwobaYiN019PkySvjV', name: 'Antoni (Male)', gender: 'male', accent: 'American English' },
+    { id: 'EXAVITQu4vr4xnSDxMaL', name: 'Bella (Female)', gender: 'female', accent: 'American English' },
+    { id: 'MF3mGyEYCl7XYWbV9V6O', name: 'Elli (Female)', gender: 'female', accent: 'American English' },
+  ],
+  'vi': [
+    { id: 'pNInz6obpgDQGcFmaJgB', name: 'Adam (Nam)', gender: 'male', accent: 'Tiếng Anh Mỹ' },
+    { id: 'EXAVITQu4vr4xnSDxMaL', name: 'Bella (Nữ)', gender: 'female', accent: 'Tiếng Anh Mỹ' },
+  ],
+  'zh': [
+    { id: 'pNInz6obpgDQGcFmaJgB', name: 'Adam (男性)', gender: 'male', accent: '美式英语' },
+    { id: 'EXAVITQu4vr4xnSDxMaL', name: 'Bella (女性)', gender: 'female', accent: '美式英语' },
+  ],
+  'es': [
+    { id: 'pNInz6obpgDQGcFmaJgB', name: 'Adam (Masculino)', gender: 'male', accent: 'Inglés Americano' },
+    { id: 'EXAVITQu4vr4xnSDxMaL', name: 'Bella (Femenino)', gender: 'female', accent: 'Inglés Americano' },
+  ],
+  'fr': [
+    { id: 'pNInz6obpgDQGcFmaJgB', name: 'Adam (Homme)', gender: 'male', accent: 'Anglais Américain' },
+    { id: 'EXAVITQu4vr4xnSDxMaL', name: 'Bella (Femme)', gender: 'female', accent: 'Anglais Américain' },
+  ]
+};
 
 export default function LocationStoryTeller() {
   const [location, setLocation] = useState('');
-  const [selectedVoice, setSelectedVoice] = useState(VOICE_OPTIONS[0].id);
+  const [selectedVoice, setSelectedVoice] = useState('');
   const [storyData, setStoryData] = useState<StoryData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -42,8 +61,17 @@ export default function LocationStoryTeller() {
   const [isGeneratingAudio, setIsGeneratingAudio] = useState(false);
   
   const { toast } = useToast();
+  const { language, t } = useTranslation();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioUrl = useRef<string | null>(null);
+
+  // Initialize voice when language changes
+  useEffect(() => {
+    const currentVoices = VOICE_OPTIONS[language] || VOICE_OPTIONS['en'];
+    if (currentVoices && currentVoices.length > 0) {
+      setSelectedVoice(currentVoices[0].id);
+    }
+  }, [language]);
 
   useEffect(() => {
     // Cleanup audio URL when component unmounts
@@ -88,6 +116,7 @@ export default function LocationStoryTeller() {
         headers,
         body: JSON.stringify({ 
           location: location.trim(),
+          language: language,
           maxDuration: 180 // 3 minutes maximum
         }),
       });
@@ -284,6 +313,14 @@ export default function LocationStoryTeller() {
             Discover authentic legends, history, and fascinating facts about any location.
             Enter a place name to hear its real stories narrated in your preferred voice.
           </p>
+          <div className="flex items-center gap-2 mt-3">
+            <Badge variant="outline" className="text-xs">
+              Language: {language.toUpperCase()}
+            </Badge>
+            <Badge variant="outline" className="text-xs">
+              AI Voice: ElevenLabs
+            </Badge>
+          </div>
         </CardHeader>
       </Card>
 
@@ -313,7 +350,7 @@ export default function LocationStoryTeller() {
                   <SelectValue placeholder="Select voice" />
                 </SelectTrigger>
                 <SelectContent>
-                  {VOICE_OPTIONS.map((voice) => (
+                  {(VOICE_OPTIONS[language] || VOICE_OPTIONS['en']).map((voice) => (
                     <SelectItem key={voice.id} value={voice.id}>
                       {voice.name}
                     </SelectItem>
@@ -413,7 +450,7 @@ export default function LocationStoryTeller() {
                 Stop
               </Button>
               <div className="text-sm text-gray-600">
-                Voice: {VOICE_OPTIONS.find(v => v.id === selectedVoice)?.name}
+                Voice: {(VOICE_OPTIONS[language] || VOICE_OPTIONS['en']).find(v => v.id === selectedVoice)?.name}
               </div>
             </div>
 
