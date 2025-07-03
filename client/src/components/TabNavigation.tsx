@@ -1,10 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { MapPin, Calendar, Bus, Utensils, Camera, Calculator, Users, Heart } from "lucide-react";
+import { MapPin, Calendar, Bus, Utensils, Camera, Calculator, Users, Heart, MessageCircle } from "lucide-react";
 import { useTranslation } from "@/lib/translationSystem";
 import { useLocation } from "wouter";
 
-type TabType = 'destinations' | 'calendar' | 'transport' | 'food' | 'photos' | 'currency' | 'culture' | 'saved';
+type TabType = 'destinations' | 'calendar' | 'transport' | 'food' | 'photos' | 'currency' | 'culture' | 'saved' | 'chat';
 
 interface TabNavigationProps {
   activeTab: TabType;
@@ -24,11 +24,14 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
     { id: 'photos' as TabType, label: t('tabs.photos'), icon: Camera },
     { id: 'currency' as TabType, label: t('tabs.currency'), icon: Calculator },
     { id: 'saved' as TabType, label: t('nav.saved', 'Saved'), icon: Heart },
+    { id: 'chat' as TabType, label: 'Support', icon: MessageCircle },
   ];
 
   const handleTabClick = (tabId: TabType) => {
     if (tabId === 'saved') {
       setLocation('/saved');
+    } else if (tabId === 'chat') {
+      setLocation('/chat');
     } else {
       setLocation(`/?tab=${tabId}`);
     }
