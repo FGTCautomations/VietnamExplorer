@@ -149,14 +149,26 @@ class ItineraryCache {
   }
 
   deletePdfItinerary(itineraryId: number, userId: string): boolean {
+    console.log(`Cache: Looking for itinerary ID ${itineraryId} for user ${userId}`);
+    console.log(`Cache: Current itineraries:`, this.pdfItineraries.map(i => ({ id: i.id, userId: i.userId })));
+    
     const index = this.pdfItineraries.findIndex(itinerary => itinerary.id === itineraryId && itinerary.userId === userId);
+    console.log(`Cache: Found index: ${index}`);
+    
     if (index >= 0) {
-      this.pdfItineraries.splice(index, 1);
+      const deleted = this.pdfItineraries.splice(index, 1);
+      console.log(`Cache: Deleted itinerary:`, deleted[0]);
+      
       // Also delete associated reminders
+      const beforeReminders = this.reminders.length;
       this.reminders = this.reminders.filter(reminder => !(reminder.itineraryId === itineraryId && reminder.userId === userId));
+      console.log(`Cache: Deleted ${beforeReminders - this.reminders.length} reminders`);
+      
       this.saveToDisk();
+      console.log(`Cache: After deletion, ${this.pdfItineraries.length} itineraries remain`);
       return true;
     }
+    console.log(`Cache: No matching itinerary found for deletion`);
     return false;
   }
 

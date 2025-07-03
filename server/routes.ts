@@ -1554,10 +1554,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.delete('/api/itinerary/pdf/:id', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
       const userId = req.user.id;
-      const itineraryId = parseInt(req.params.id);
+      const itineraryId = parseFloat(req.params.id); // Use parseFloat to handle decimal IDs
       
-      await pdfItineraryService.deleteItinerary(itineraryId, userId);
-      res.json({ success: true });
+      console.log(`Attempting to delete itinerary ID: ${itineraryId} for user: ${userId}`);
+      
+      const result = await pdfItineraryService.deleteItinerary(itineraryId, userId);
+      console.log(`Delete operation result: ${result}`);
+      
+      if (result) {
+        res.json({ success: true });
+      } else {
+        res.status(404).json({ message: "Itinerary not found or not authorized" });
+      }
     } catch (error) {
       console.error("Error deleting itinerary:", error);
       res.status(500).json({ message: "Failed to delete itinerary" });
