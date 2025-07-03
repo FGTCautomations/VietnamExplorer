@@ -13,9 +13,12 @@ import {
   Users, 
   Search,
   Download,
+  Edit3,
+  X,
+  Save,
+  Clock,
   Calendar,
   MapPin,
-  Clock,
   Eye,
   Plus,
   Filter,
@@ -46,12 +49,37 @@ interface User {
   createdAt: string;
 }
 
+interface ItineraryReminder {
+  id: number;
+  itineraryId: number;
+  userId: string;
+  title: string;
+  description: string;
+  scheduledDate: string;
+  scheduledTime: string;
+  location: string;
+  isDailyReminder: boolean;
+  isCompleted: boolean;
+  attractionId?: number;
+  restaurantId?: number;
+  createdAt: string;
+}
+
 export default function AdminItineraryManager() {
   const [selectedUserId, setSelectedUserId] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [uploadUserId, setUploadUserId] = useState<string>('');
   const [uploadFile, setUploadFile] = useState<File | null>(null);
+  const [selectedItineraryId, setSelectedItineraryId] = useState<number | null>(null);
+  const [editingReminder, setEditingReminder] = useState<number | null>(null);
+  const [editForm, setEditForm] = useState({
+    title: '',
+    description: '',
+    scheduledDate: '',
+    scheduledTime: '',
+    location: ''
+  });
   const queryClient = useQueryClient();
 
   // Fetch all users for selection
@@ -64,6 +92,13 @@ export default function AdminItineraryManager() {
   const { data: allItineraries = [], isLoading: loadingItineraries } = useQuery<PdfItinerary[]>({
     queryKey: ['/api/admin/itineraries'],
     staleTime: 2 * 60 * 1000
+  });
+
+  // Fetch reminders for selected itinerary
+  const { data: reminders = [] } = useQuery<ItineraryReminder[]>({
+    queryKey: ['/api/reminders', selectedItineraryId],
+    enabled: !!selectedItineraryId,
+    staleTime: 1 * 60 * 1000
   });
 
   // Filter itineraries based on selection
@@ -109,6 +144,32 @@ export default function AdminItineraryManager() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/admin/itineraries'] });
+    }
+  });
+
+  // Update reminder mutation
+  const updateReminderMutation = useMutation({
+    mutationFn: async ({ reminderId, updateData }: { reminderId: number; updateData: Partial<ItineraryReminder> }) => {
+      const session = await supabase.auth.getSession();
+      const response = await fetch(`/api/reminders/${reminderId}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${session.data.session?.access_token}`
+        },
+        body: JSON.stringify(updateData)
+      });
+      
+      if (!response.ok) {
+        throw new Error('Failed to update reminder');
+      }
+      
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/reminders', selectedItineraryId] });
+      setEditingReminder(null);
+      setEditForm({ title: '', description: '', scheduledDate: '', scheduledTime: '', location: '' });
     }
   });
 
@@ -181,6 +242,36 @@ export default function AdminItineraryManager() {
   const selectedUserEmail = selectedUserId !== 'all' 
     ? getUserEmail(selectedUserId) 
     : 'All Users';
+
+  // Helper functions for editing reminders
+  const startEditingReminder = (reminder: ItineraryReminder) => {
+    setEditingReminder(reminder.id);
+    setEditForm({
+      title: reminder.title,
+      description: reminder.description,
+      scheduledDate: reminder.scheduledDate,
+      scheduledTime: reminder.scheduledTime,
+      location: reminder.location
+    });
+  };
+
+  const cancelEditing = () => {
+    setEditingReminder(null);
+    setEditForm({ title: '', description: '', scheduledDate: '', scheduledTime: '', location: '' });
+  };
+
+  const saveReminderChanges = () => {
+    if (editingReminder) {
+      updateReminderMutation.mutate({
+        reminderId: editingReminder,
+        updateData: editForm
+      });
+    }
+  };
+
+  const handleViewItineraryDetails = (itinerary: PdfItinerary) => {
+    setSelectedItineraryId(itinerary.id);
+  };
 
   return (
     <div className="space-y-6">
@@ -383,9 +474,13 @@ export default function AdminItineraryManager() {
                   <div className="flex items-center justify-between">
                     <div className="flex space-x-2">
                       {itinerary.status === 'completed' && (
-                        <Button size="sm" variant="outline">
+                        <Button 
+                          size="sm" 
+                          variant="outline"
+                          onClick={() => handleViewItineraryDetails(itinerary)}
+                        >
                           <Eye className="w-4 h-4 mr-1" />
-                          View Details
+                          View & Edit Entries
                         </Button>
                       )}
                       <Button size="sm" variant="outline">
@@ -412,6 +507,144 @@ export default function AdminItineraryManager() {
           )}
         </CardContent>
       </Card>
+
+      {/* Itinerary Entries Edit Section */}
+      {selectedItineraryId && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center justify-between">
+              <div className="flex items-center">
+                <Edit3 className="w-5 h-5 mr-2" />
+                Edit Itinerary Entries
+              </div>
+              <Button 
+                size="sm" 
+                variant="outline" 
+                onClick={() => setSelectedItineraryId(null)}
+              >
+                <X className="w-4 h-4" />
+                Close
+              </Button>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {reminders.length === 0 ? (
+              <div className="text-center py-8 text-gray-500">
+                <Calendar className="w-12 h-12 mx-auto mb-2 text-gray-300" />
+                <p>No itinerary entries found for this trip.</p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {reminders.map((reminder: ItineraryReminder) => (
+                  <div key={reminder.id} className="border rounded-lg p-4">
+                    {editingReminder === reminder.id ? (
+                      // Edit form
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div>
+                            <label className="text-sm font-medium mb-1 block">Title</label>
+                            <Input
+                              value={editForm.title}
+                              onChange={(e) => setEditForm(prev => ({ ...prev, title: e.target.value }))}
+                              placeholder="Activity title"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-sm font-medium mb-1 block">Location</label>
+                            <Input
+                              value={editForm.location}
+                              onChange={(e) => setEditForm(prev => ({ ...prev, location: e.target.value }))}
+                              placeholder="Location"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-sm font-medium mb-1 block">Date</label>
+                            <Input
+                              type="date"
+                              value={editForm.scheduledDate}
+                              onChange={(e) => setEditForm(prev => ({ ...prev, scheduledDate: e.target.value }))}
+                            />
+                          </div>
+                          <div>
+                            <label className="text-sm font-medium mb-1 block">Time</label>
+                            <Input
+                              type="time"
+                              value={editForm.scheduledTime}
+                              onChange={(e) => setEditForm(prev => ({ ...prev, scheduledTime: e.target.value }))}
+                            />
+                          </div>
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium mb-1 block">Description</label>
+                          <Input
+                            value={editForm.description}
+                            onChange={(e) => setEditForm(prev => ({ ...prev, description: e.target.value }))}
+                            placeholder="Activity description"
+                          />
+                        </div>
+                        <div className="flex space-x-2">
+                          <Button 
+                            size="sm" 
+                            onClick={saveReminderChanges}
+                            disabled={updateReminderMutation.isPending}
+                          >
+                            {updateReminderMutation.isPending ? (
+                              <Clock className="w-4 h-4 mr-1 animate-spin" />
+                            ) : (
+                              <Save className="w-4 h-4 mr-1" />
+                            )}
+                            Save Changes
+                          </Button>
+                          <Button size="sm" variant="outline" onClick={cancelEditing}>
+                            <X className="w-4 h-4 mr-1" />
+                            Cancel
+                          </Button>
+                        </div>
+                      </div>
+                    ) : (
+                      // Display view
+                      <div>
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="font-medium">{reminder.title}</h4>
+                          <Button 
+                            size="sm" 
+                            variant="outline"
+                            onClick={() => startEditingReminder(reminder)}
+                          >
+                            <Edit3 className="w-4 h-4 mr-1" />
+                            Edit
+                          </Button>
+                        </div>
+                        <div className="text-sm text-gray-600 space-y-1">
+                          <div className="flex items-center">
+                            <Calendar className="w-3 h-3 mr-1" />
+                            {reminder.scheduledDate} at {reminder.scheduledTime}
+                          </div>
+                          <div className="flex items-center">
+                            <MapPin className="w-3 h-3 mr-1" />
+                            {reminder.location}
+                          </div>
+                          {reminder.description && (
+                            <p className="mt-2">{reminder.description}</p>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+            
+            {updateReminderMutation.isError && (
+              <Alert className="mt-4">
+                <AlertDescription>
+                  {updateReminderMutation.error?.message || 'Failed to update entry'}
+                </AlertDescription>
+              </Alert>
+            )}
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }

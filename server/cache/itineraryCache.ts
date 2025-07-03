@@ -201,6 +201,21 @@ class ItineraryCache {
     }
     return false;
   }
+
+  updateReminder(reminderId: number, updateData: Partial<CachedReminder>): boolean {
+    const index = this.reminders.findIndex(reminder => reminder.id === reminderId);
+    if (index >= 0) {
+      // Update the reminder with new data
+      this.reminders[index] = { 
+        ...this.reminders[index], 
+        ...updateData,
+        id: reminderId // Ensure ID doesn't change
+      };
+      this.saveToDisk();
+      return true;
+    }
+    return false;
+  }
 }
 
 export const itineraryCache = new ItineraryCache();

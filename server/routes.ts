@@ -1551,6 +1551,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // PUT route for updating reminder details
+  app.put('/api/reminders/:id', supabaseAuth, requirePaidAccess, async (req: any, res) => {
+    try {
+      const userId = req.user.id;
+      const reminderId = parseInt(req.params.id);
+      const updateData = req.body;
+      
+      console.log(`Admin updating reminder ${reminderId} for user ${userId}`, updateData);
+      
+      // Update reminder in cache
+      const success = itineraryCache.updateReminder(reminderId, updateData);
+      
+      if (success) {
+        res.json({ success: true, message: "Reminder updated successfully" });
+      } else {
+        res.status(404).json({ message: "Reminder not found" });
+      }
+    } catch (error) {
+      console.error("Error updating reminder:", error);
+      res.status(500).json({ message: "Failed to update reminder" });
+    }
+  });
+
   app.delete('/api/itinerary/pdf/:id', supabaseAuth, requirePaidAccess, async (req: any, res) => {
     try {
       const userId = req.user.id;
