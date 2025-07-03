@@ -20,6 +20,7 @@ import {
 import { useTranslation } from '@/lib/translationSystem';
 import { useLocation } from 'wouter';
 import { apiRequest } from '@/lib/queryClient';
+import { supabase } from '@/lib/supabaseClient';
 
 interface PdfItinerary {
   id: number;
@@ -79,8 +80,22 @@ export default function ItineraryManager() {
       const formData = new FormData();
       formData.append('pdf', file);
       
+      // Get auth headers
+      const authHeaders: Record<string, string> = {};
+      if (supabase) {
+        try {
+          const { data: { session } } = await supabase.auth.getSession();
+          if (session?.access_token) {
+            authHeaders['Authorization'] = `Bearer ${session.access_token}`;
+          }
+        } catch (error) {
+          console.error('Error getting auth headers:', error);
+        }
+      }
+      
       const response = await fetch('/api/itinerary/upload', {
         method: 'POST',
+        headers: authHeaders,
         body: formData,
         credentials: 'include',
       });
