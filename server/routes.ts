@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import Stripe from "stripe";
+import OpenAI from "openai";
 import { storage } from "./storage"; // Back to original storage with fixed connection
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { supabaseAdmin, isAuthenticated as supabaseAuth, requirePaidAccess } from "./supabaseAuth";
@@ -1813,6 +1814,98 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("❌ ERROR updating reminder:", error);
       res.status(500).json({ message: "Failed to update reminder" });
+    }
+  });
+
+  // Location Stories API - Get authentic stories about locations
+  app.post('/api/location-stories', supabaseAuth, async (req: any, res) => {
+    try {
+      const { location, maxDuration = 180 } = req.body;
+
+      if (!location || typeof location !== 'string') {
+        return res.status(400).json({ error: 'Location is required' });
+      }
+
+      // Use OpenAI to find authentic stories about the location
+      const prompt = `You are a knowledgeable historian and cultural expert. Provide an authentic, factual story about "${location}". This MUST be based on real historical records, documented legends, or verifiable cultural information - never create fictional content.
+
+Choose ONE of these categories that best fits the most interesting authentic information available:
+- "legend": Documented traditional stories, myths, or folklore with historical basis
+- "history": Verified historical events, people, or significance
+- "facts": Interesting verified facts, architectural details, or cultural significance
+
+Requirements:
+1. Content must be factual and verifiable (include sources if possible)
+2. Keep story between 150-400 words (roughly 1-3 minutes when spoken)
+3. Write in an engaging, narrative style suitable for voice narration
+4. Include specific dates, names, or historical details when available
+5. If no authentic information exists, respond with an error
+
+Respond in JSON format:
+{
+  "title": "Engaging title for the story",
+  "content": "The complete story content in narrative form",
+  "category": "legend|history|facts",
+  "duration": estimated_seconds_to_read,
+  "sources": ["source1", "source2"] (if available)
+}
+
+If you cannot find authentic, verifiable information about this location, respond with:
+{"error": "No verified historical or cultural information found for this location"}`;
+
+      const apiKey = process.env.OPENAI_API_KEY;
+      if (!apiKey) {
+        return res.status(500).json({ 
+          error: 'OpenAI API key not configured. Please contact administrator.' 
+        });
+      }
+
+      const openai = new OpenAI({ apiKey });
+      
+      const response = await openai.chat.completions.create({
+        model: "gpt-4o", // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
+        messages: [
+          {
+            role: "system",
+            content: "You are an expert historian and cultural researcher. Only provide factual, verifiable information about locations. Never create fictional stories or unverified content."
+          },
+          {
+            role: "user",
+            content: prompt
+          }
+        ],
+        response_format: { type: "json_object" },
+        max_tokens: 1000,
+        temperature: 0.3 // Lower temperature for more factual responses
+      });
+
+      const result = JSON.parse(response.choices[0].message.content);
+
+      if (result.error) {
+        return res.status(404).json({ 
+          error: `Could not find verified information about "${location}". Please try a more specific location name or a well-known landmark.` 
+        });
+      }
+
+      // Validate the response structure
+      if (!result.title || !result.content || !result.category) {
+        throw new Error('Invalid response format from OpenAI');
+      }
+
+      // Ensure duration is within limits
+      if (result.duration > maxDuration) {
+        return res.status(400).json({ 
+          error: 'Story content exceeds maximum duration. Please try a more specific location.' 
+        });
+      }
+
+      res.json(result);
+
+    } catch (error) {
+      console.error('Error fetching location story:', error);
+      res.status(500).json({ 
+        error: 'Failed to fetch story for this location. Please try again with a different location.' 
+      });
     }
   });
 
