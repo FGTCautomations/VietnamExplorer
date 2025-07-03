@@ -134,29 +134,11 @@ export default function Support() {
             </CardHeader>
             <CardContent>
               <div className="space-y-2 text-blue-800">
-                <p><strong>Monday - Friday:</strong> 9:00 AM - 6:00 PM (CET)</p>
-                <p><strong>Saturday:</strong> 10:00 AM - 4:00 PM (CET)</p>
-                <p><strong>Sunday:</strong> Closed</p>
+                <p><strong>Available:</strong> 8:00 AM - 9:00 PM every day</p>
                 <p className="text-sm mt-4 text-blue-600">
-                  We typically respond within 2-4 hours during business hours. 
-                  For urgent travel emergencies, please call local emergency services.
+                  from 8 am to 9 pm every day.
                 </p>
               </div>
-            </CardContent>
-          </Card>
-
-          {/* Quick Tips */}
-          <Card className="mt-6">
-            <CardHeader>
-              <CardTitle>Before You Contact Us</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-2 text-gray-600">
-                <li>• Have your email address ready (the one you used to sign up)</li>
-                <li>• Include details about your travel dates and destination</li>
-                <li>• Describe your specific question or issue clearly</li>
-                <li>• Screenshots can help us understand technical issues</li>
-              </ul>
             </CardContent>
           </Card>
         </div>

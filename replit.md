@@ -111,6 +111,16 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- July 3, 2025: **DIRECT MESSAGING SUPPORT SYSTEM - WhatsApp, WeChat & Zalo Integration**
+  - Replaced complex chat system with simple direct messaging app links per user request
+  - Created new Support page with direct links to WhatsApp, WeChat, and Zalo messaging apps
+  - Links connect directly to admin phone number opening respective apps on user's device
+  - Updated navigation from "chat" to "support" tab with proper routing
+  - Added support hours: 8 AM - 9 PM every day with simplified contact instructions
+  - Completely removed database-dependent chat functionality and preferences system
+  - System now provides instant access to messaging apps without database dependencies
+  - Enhanced user experience with three prominent messaging platform buttons for immediate contact
+
 - July 3, 2025: **COMPREHENSIVE ADMIN ITINERARY MANAGEMENT SYSTEM - Complete User Management & Editing**
   - Created comprehensive AdminItineraryManager component with full CRUD operations for all users' itineraries
   - Added admin panel with advanced filtering: search by filename/title/destination/email, filter by user and status
