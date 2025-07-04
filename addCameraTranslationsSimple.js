@@ -59,6 +59,46 @@ const translations = [
   { key: 'camera.cancel', language: 'fr', value: 'Annuler' },
   { key: 'camera.analyzing', language: 'fr', value: 'Analyse en cours...' },
   { key: 'camera.analyze_image', language: 'fr', value: 'Analyser l\'image' },
+
+  // Historical context translation keys (English)
+  { key: 'camera.creator', language: 'en', value: 'Creator' },
+  { key: 'camera.creation_date', language: 'en', value: 'Creation Date' },
+  { key: 'camera.location', language: 'en', value: 'Location' },
+  { key: 'camera.historical_significance', language: 'en', value: 'Historical Significance' },
+  { key: 'camera.cultural_context', language: 'en', value: 'Cultural Context' },
+  { key: 'camera.additional_facts', language: 'en', value: 'Additional Facts' },
+
+  // Historical context translation keys (Vietnamese)
+  { key: 'camera.creator', language: 'vi', value: 'Người tạo' },
+  { key: 'camera.creation_date', language: 'vi', value: 'Ngày tạo' },
+  { key: 'camera.location', language: 'vi', value: 'Vị trí' },
+  { key: 'camera.historical_significance', language: 'vi', value: 'Ý nghĩa lịch sử' },
+  { key: 'camera.cultural_context', language: 'vi', value: 'Bối cảnh văn hóa' },
+  { key: 'camera.additional_facts', language: 'vi', value: 'Thông tin bổ sung' },
+
+  // Historical context translation keys (Chinese)
+  { key: 'camera.creator', language: 'zh', value: '创作者' },
+  { key: 'camera.creation_date', language: 'zh', value: '创作日期' },
+  { key: 'camera.location', language: 'zh', value: '位置' },
+  { key: 'camera.historical_significance', language: 'zh', value: '历史意义' },
+  { key: 'camera.cultural_context', language: 'zh', value: '文化背景' },
+  { key: 'camera.additional_facts', language: 'zh', value: '其他事实' },
+
+  // Historical context translation keys (Spanish)
+  { key: 'camera.creator', language: 'es', value: 'Creador' },
+  { key: 'camera.creation_date', language: 'es', value: 'Fecha de creación' },
+  { key: 'camera.location', language: 'es', value: 'Ubicación' },
+  { key: 'camera.historical_significance', language: 'es', value: 'Significado histórico' },
+  { key: 'camera.cultural_context', language: 'es', value: 'Contexto cultural' },
+  { key: 'camera.additional_facts', language: 'es', value: 'Datos adicionales' },
+
+  // Historical context translation keys (French)
+  { key: 'camera.creator', language: 'fr', value: 'Créateur' },
+  { key: 'camera.creation_date', language: 'fr', value: 'Date de création' },
+  { key: 'camera.location', language: 'fr', value: 'Lieu' },
+  { key: 'camera.historical_significance', language: 'fr', value: 'Signification historique' },
+  { key: 'camera.cultural_context', language: 'fr', value: 'Contexte culturel' },
+  { key: 'camera.additional_facts', language: 'fr', value: 'Faits supplémentaires' },
 ];
 
 async function addTranslations() {
