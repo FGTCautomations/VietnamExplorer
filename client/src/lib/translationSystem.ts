@@ -70,6 +70,43 @@ export const translations = {
     fr: 'Sauvegardé'
   },
 
+  // Travel Period - Critical for fast loading
+  'travel.your_travel_period': {
+    en: 'Your Travel Period',
+    vi: 'Thời Gian Du Lịch Của Bạn',
+    zh: '您的旅行时间',
+    es: 'Tu Período de Viaje',
+    fr: 'Votre Période de Voyage'
+  },
+  'travel.start_date': {
+    en: 'Start Date',
+    vi: 'Ngày Bắt Đầu',
+    zh: '开始日期',
+    es: 'Fecha de Inicio',
+    fr: 'Date de Début'
+  },
+  'travel.end_date': {
+    en: 'End Date',
+    vi: 'Ngày Kết Thúc',
+    zh: '结束日期',
+    es: 'Fecha de Fin',
+    fr: 'Date de Fin'
+  },
+  'travel.period_updated': {
+    en: 'Travel Period Updated',
+    vi: 'Cập Nhật Thời Gian Du Lịch',
+    zh: '旅行时间已更新',
+    es: 'Período de Viaje Actualizado',
+    fr: 'Période de Voyage Mise à Jour'
+  },
+  'travel.dates_saved': {
+    en: 'Your travel dates have been saved',
+    vi: 'Ngày du lịch của bạn đã được lưu',
+    zh: '您的旅行日期已保存',
+    es: 'Tus fechas de viaje han sido guardadas',
+    fr: 'Vos dates de voyage ont été sauvegardées'
+  },
+
   // Destinations tab
   'destinations.search_placeholder': {
     en: 'Search destinations...',
