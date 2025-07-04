@@ -28,6 +28,13 @@ export const CameraRecognition: React.FC = () => {
 
   const startCamera = useCallback(async () => {
     try {
+      // Check if getUserMedia is supported
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert('Camera not supported on this device. Please try uploading an image instead.');
+        return;
+      }
+
+      // Request camera permission
       const stream = await navigator.mediaDevices.getUserMedia({ 
         video: { 
           facingMode: 'environment', // Use back camera on mobile
@@ -36,14 +43,29 @@ export const CameraRecognition: React.FC = () => {
         } 
       });
       
-      if (videoRef.current) {
+      if (videoRef.current && stream) {
         videoRef.current.srcObject = stream;
         streamRef.current = stream;
         setIsCameraOpen(true);
+        
+        // Ensure video plays
+        videoRef.current.play().catch(playError => {
+          console.error('Video play error:', playError);
+        });
       }
     } catch (error) {
       console.error('Error accessing camera:', error);
-      alert('Unable to access camera. Please try uploading an image instead.');
+      
+      // Provide specific error messages
+      if (error.name === 'NotAllowedError') {
+        alert('Camera permission denied. Please allow camera access in your browser settings and try again.');
+      } else if (error.name === 'NotFoundError') {
+        alert('No camera found on this device. Please try uploading an image instead.');
+      } else if (error.name === 'NotReadableError') {
+        alert('Camera is already in use by another application. Please close other camera apps and try again.');
+      } else {
+        alert('Unable to access camera. Please try uploading an image instead.');
+      }
     }
   }, []);
 
@@ -273,7 +295,7 @@ export const CameraRecognition: React.FC = () => {
                     <div className="flex items-center gap-2 mb-2">
                       <User className="w-5 h-5 text-blue-600" />
                       <span className="font-semibold text-gray-800">
-                        Creator
+                        {t('camera.creator') || 'Creator'}
                       </span>
                     </div>
                     <p className="text-gray-700">{result.creator}</p>
@@ -285,7 +307,7 @@ export const CameraRecognition: React.FC = () => {
                     <div className="flex items-center gap-2 mb-2">
                       <Clock className="w-5 h-5 text-green-600" />
                       <span className="font-semibold text-gray-800">
-                        {t('camera.creation_date')}
+                        {t('camera.creation_date') || 'Creation Date'}
                       </span>
                     </div>
                     <p className="text-gray-700">{result.creationDate}</p>
@@ -297,7 +319,7 @@ export const CameraRecognition: React.FC = () => {
                     <div className="flex items-center gap-2 mb-2">
                       <MapPin className="w-5 h-5 text-red-600" />
                       <span className="font-semibold text-gray-800">
-                        {t('camera.location')}
+                        {t('camera.location') || 'Location'}
                       </span>
                     </div>
                     <p className="text-gray-700">{result.location}</p>
@@ -307,7 +329,7 @@ export const CameraRecognition: React.FC = () => {
                 {result.historicalSignificance && (
                   <div className="bg-white rounded-lg p-4">
                     <h4 className="font-semibold text-gray-800 mb-2">
-                      {t('camera.historical_significance')}
+                      {t('camera.historical_significance') || 'Historical Significance'}
                     </h4>
                     <p className="text-gray-700 leading-relaxed">
                       {result.historicalSignificance}
@@ -318,7 +340,7 @@ export const CameraRecognition: React.FC = () => {
                 {result.culturalContext && (
                   <div className="bg-white rounded-lg p-4">
                     <h4 className="font-semibold text-gray-800 mb-2">
-                      {t('camera.cultural_context')}
+                      {t('camera.cultural_context') || 'Cultural Context'}
                     </h4>
                     <p className="text-gray-700 leading-relaxed">
                       {result.culturalContext}
@@ -329,7 +351,7 @@ export const CameraRecognition: React.FC = () => {
                 {result.additionalFacts && result.additionalFacts.length > 0 && (
                   <div className="bg-white rounded-lg p-4">
                     <h4 className="font-semibold text-gray-800 mb-3">
-                      {t('camera.additional_facts')}
+                      {t('camera.additional_facts') || 'Additional Facts'}
                     </h4>
                     <ul className="space-y-2">
                       {result.additionalFacts.map((fact, index) => (
