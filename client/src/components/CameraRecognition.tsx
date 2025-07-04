@@ -116,14 +116,16 @@ export const CameraRecognition: React.FC = () => {
       });
 
       if (!response.ok) {
-        throw new Error('Failed to analyze image');
+        const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
+        throw new Error(errorData.error || 'Failed to analyze image');
       }
 
       const analysisResult = await response.json();
       setResult(analysisResult);
     } catch (error) {
       console.error('Error analyzing image:', error);
-      alert('Failed to analyze image. Please try again.');
+      const errorMessage = error instanceof Error ? error.message : 'Failed to analyze image. Please try again.';
+      alert(errorMessage);
     } finally {
       setIsLoading(false);
     }

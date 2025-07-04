@@ -1968,14 +1968,40 @@ Be precise and factual. If you're unsure about something, indicate that in your 
       }
 
       const result = await response.json();
-      const analysisData = JSON.parse(result.choices[0].message.content);
+      
+      // Check if we got a valid response
+      if (!result.choices || !result.choices[0] || !result.choices[0].message || !result.choices[0].message.content) {
+        console.error('Invalid OpenAI response structure:', result);
+        return res.status(500).json({ 
+          error: 'Invalid response from OpenAI API' 
+        });
+      }
+
+      let analysisData;
+      try {
+        analysisData = JSON.parse(result.choices[0].message.content);
+      } catch (parseError) {
+        console.error('Failed to parse OpenAI response:', result.choices[0].message.content);
+        return res.status(500).json({ 
+          error: 'Failed to parse analysis result' 
+        });
+      }
+
+      // Validate required fields
+      if (!analysisData.objectName || !analysisData.description) {
+        console.error('Missing required fields in analysis:', analysisData);
+        return res.status(500).json({ 
+          error: 'Incomplete analysis result' 
+        });
+      }
 
       res.json(analysisData);
 
     } catch (error) {
       console.error('Error analyzing image:', error);
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
       res.status(500).json({ 
-        error: 'Failed to analyze image' 
+        error: `Failed to analyze image: ${errorMessage}` 
       });
     }
   });

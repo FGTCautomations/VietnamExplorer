@@ -123,6 +123,8 @@ Preferred communication style: Simple, everyday language.
   - Added fallback static text for immediate functionality while translation keys are being resolved
   - Complete mobile-first design with responsive interface and touch-friendly controls
   - System analyzes images and provides educational content about historical and cultural objects
+  - **FIXED IMAGE UPLOAD ISSUES**: Increased Express body size limit to 50MB for image processing
+  - Enhanced error handling with detailed feedback for better user experience and debugging
 
 - July 3, 2025: **IMPROVED MULTILINGUAL VOICE ACCENT SYSTEM - Native-Sounding ElevenLabs Voices**
   - Fixed American accent issue in non-English languages by upgrading to ElevenLabs multilingual model (eleven_multilingual_v2)
