@@ -58,13 +58,13 @@ export const CameraRecognition: React.FC = () => {
       
       // Provide specific error messages
       if (error.name === 'NotAllowedError') {
-        alert('Camera permission denied. Please allow camera access in your browser settings and try again.');
+        alert(t('camera.permission_denied') || 'Camera permission denied. Please allow camera access in your browser settings and try again.');
       } else if (error.name === 'NotFoundError') {
-        alert('No camera found on this device. Please try uploading an image instead.');
+        alert(t('camera.permission_failed') || 'No camera found on this device. Please try uploading an image instead.');
       } else if (error.name === 'NotReadableError') {
-        alert('Camera is already in use by another application. Please close other camera apps and try again.');
+        alert(t('camera.permission_failed') || 'Camera is already in use by another application. Please close other camera apps and try again.');
       } else {
-        alert('Unable to access camera. Please try uploading an image instead.');
+        alert(t('camera.permission_failed') || 'Unable to access camera. Please try uploading an image instead.');
       }
     }
   }, []);
@@ -242,7 +242,7 @@ export const CameraRecognition: React.FC = () => {
             <div className="relative">
               <img
                 src={capturedImage}
-                alt="Captured"
+                alt={t('Captured') || 'Captured'}
                 className="w-full h-64 md:h-80 object-cover rounded-lg"
               />
               <button
