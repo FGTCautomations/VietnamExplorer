@@ -3,6 +3,7 @@ import { CameraRecognition } from '../components/CameraRecognition';
 import TabNavigation from '../components/TabNavigation';
 import { Footer } from '../components/Footer';
 import { useTranslation } from '../lib/translationSystem';
+import logoHorizontal from '@assets/horizontal_1_1751096550001.png';
 
 export const Camera: React.FC = () => {
   const { t } = useTranslation();
@@ -15,16 +16,16 @@ export const Camera: React.FC = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <img 
-                src="/attached_assets/horizontal_1_1751096550001.png" 
+                src={logoHorizontal} 
                 alt="Leo Loves Travel" 
                 className="h-10"
               />
               <div>
                 <h1 className="text-xl font-bold text-gray-900">
-                  Camera Recognition
+                  {t('camera.object_recognition') || 'Camera Recognition'}
                 </h1>
                 <p className="text-sm text-gray-600">
-                  Discover the history behind what you see
+                  {t('camera.page_description') || 'Discover the history behind what you see'}
                 </p>
               </div>
             </div>

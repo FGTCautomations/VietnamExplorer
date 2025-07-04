@@ -146,6 +146,13 @@ export const CameraRecognition: React.FC = () => {
         zh: '无法访问相机。请尝试上传图片。',
         es: 'No se puede acceder a la cámara. Por favor intenta subir una imagen en su lugar.',
         fr: 'Impossible d\'accéder à la caméra. Veuillez essayer de télécharger une image à la place.'
+      },
+      'camera.page_description': {
+        en: 'Discover the history behind what you see',
+        vi: 'Khám phá lịch sử đằng sau những gì bạn nhìn thấy',
+        zh: '发现您所看到的历史背景',
+        es: 'Descubre la historia detrás de lo que ves',
+        fr: 'Découvrez l\'histoire derrière ce que vous voyez'
       }
     };
     
