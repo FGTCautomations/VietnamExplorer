@@ -225,6 +225,36 @@ export const translations = {
     fr: 'Site du patrimoine mondial de l\'UNESCO célèbre pour ses eaux émeraude et îles calcaires'
   },
 
+  // Restaurant finder - Critical for fast loading
+  'restaurants.find_local': {
+    en: 'Find Local Restaurants',
+    vi: 'Tìm Nhà Hàng Địa Phương',
+    zh: '寻找当地餐厅',
+    es: 'Encontrar Restaurantes Locales',
+    fr: 'Trouver des Restaurants Locaux'
+  },
+  'restaurants.google_description': {
+    en: 'Discover authentic Vietnamese restaurants with high ratings using Google Maps. Find the best local dining experiences with verified reviews and directions.',
+    vi: 'Khám phá các nhà hàng Việt Nam chính thống với xếp hạng cao bằng Google Maps. Tìm những trải nghiệm ẩm thực địa phương tốt nhất với đánh giá đã xác minh và chỉ đường.',
+    zh: '使用谷歌地图发现高评分的正宗越南餐厅。寻找最佳本地用餐体验，包含经过验证的评价和导航。',
+    es: 'Descubre auténticos restaurantes vietnamitas con altas calificaciones usando Google Maps. Encuentra las mejores experiencias gastronómicas locales con reseñas verificadas y direcciones.',
+    fr: 'Découvrez d\'authentiques restaurants vietnamiens bien notés grâce à Google Maps. Trouvez les meilleures expériences culinaires locales avec des avis vérifiés et des itinéraires.'
+  },
+  'restaurants.open_maps': {
+    en: 'Open Maps',
+    vi: 'Mở Bản Đồ',
+    zh: '打开地图',
+    es: 'Abrir Mapas',
+    fr: 'Ouvrir les Cartes'
+  },
+  'restaurants.maps': {
+    en: 'Maps',
+    vi: 'Bản Đồ',
+    zh: '地图',
+    es: 'Mapas',
+    fr: 'Cartes'
+  },
+
   // Destinations tab
   'destinations.search_placeholder': {
     en: 'Search destinations...',

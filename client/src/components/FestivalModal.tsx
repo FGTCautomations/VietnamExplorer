@@ -69,7 +69,7 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
         <DialogHeader>
           <div className="flex items-center justify-between">
             <DialogTitle className="text-lg font-bold text-darkText pr-8">
-              {festival.nameKey}
+              {t(festival.nameKey || festival.name_key || 'Festival', festival.nameKey || festival.name_key || 'Festival')}
             </DialogTitle>
             <div className="flex items-center space-x-2">
               <SaveButton
@@ -105,7 +105,7 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
               >
                 <img
                   src={getFestivalImageUrl(festival.id) || festival.imageUrl}
-                  alt={festival.nameKey}
+                  alt={t(festival.nameKey || festival.name_key || 'Festival', festival.nameKey || festival.name_key || 'Festival')}
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
@@ -122,7 +122,7 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
           </Badge>
 
           {/* Description */}
-          <p className="text-sm text-gray-600 leading-relaxed">{festival.descriptionKey}</p>
+          <p className="text-sm text-gray-600 leading-relaxed">{t(festival.descriptionKey || festival.description_key || 'Festival description', festival.descriptionKey || festival.description_key || 'Festival description')}</p>
           
           {/* What is this festival for */}
           {festival.significance && (
@@ -206,7 +206,7 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
               >
                 <img
                   src={getFestivalImageUrl(festival.id) || festival.imageUrl || "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80"}
-                  alt={`View of ${festival.nameKey || 'festival'} celebration`}
+                  alt={`View of ${t(festival.nameKey || festival.name_key || 'festival', festival.nameKey || festival.name_key || 'festival')} celebration`}
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;

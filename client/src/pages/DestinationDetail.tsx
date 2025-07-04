@@ -270,7 +270,7 @@ export default function DestinationDetail() {
         <p className="text-gray-600 mb-4">
           {t(`destinations.${(destination as any)?.slug}_description`) !== `destinations.${(destination as any)?.slug}_description` 
             ? t(`destinations.${(destination as any)?.slug}_description`)
-            : getDestinationDescription((destination as any)?.slug) || (destination as any)?.description || (destination as any)?.descriptionKey || 'Destination description'}
+            : t(`destinations.${(destination as any)?.slug}_description`, getDestinationDescription((destination as any)?.slug) || (destination as any)?.description || (destination as any)?.descriptionKey || 'Destination description')}
         </p>
         <div className="flex items-center text-sm text-gray-500">
           <MapPin className="w-4 h-4 mr-1" />
@@ -430,12 +430,12 @@ export default function DestinationDetail() {
                         />
                       </div>
                       <div className="flex justify-between items-start mb-2 pr-8">
-                        <h3 className="font-semibold text-gray-800">{festival.name_key || festival.nameKey || 'Festival'}</h3>
+                        <h3 className="font-semibold text-gray-800">{t(festival.name_key || festival.nameKey || 'Festival', festival.name_key || festival.nameKey || 'Festival')}</h3>
                         <Badge variant="secondary" className="ml-2">
                           {festival.category}
                         </Badge>
                       </div>
-                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{festival.description_key || festival.descriptionKey || 'Festival description'}</p>
+                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{t(festival.description_key || festival.descriptionKey || 'Festival description', festival.description_key || festival.descriptionKey || 'Festival description')}</p>
                       <div className="flex items-center justify-between">
                         <div className="flex items-center text-sm text-gray-500">
                           <Calendar className="w-4 h-4 mr-1" />
