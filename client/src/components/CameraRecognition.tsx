@@ -16,7 +16,160 @@ interface RecognitionResult {
 }
 
 export const CameraRecognition: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
+  
+  // Enhanced translation helper with camera-specific fallbacks
+  const ct = (key: string, fallback: string) => {
+    const cameraTranslations: Record<string, Record<string, string>> = {
+      'camera.object_recognition': {
+        en: 'Object Recognition',
+        vi: 'Nhận Diện Đối Tượng',
+        zh: '物体识别',
+        es: 'Reconocimiento de Objetos',
+        fr: 'Reconnaissance d\'Objets'
+      },
+      'camera.description': {
+        en: 'Description',
+        vi: 'Mô Tả',
+        zh: '描述',
+        es: 'Descripción',
+        fr: 'Description'
+      },
+      'camera.take_photo': {
+        en: 'Take Photo',
+        vi: 'Chụp Ảnh',
+        zh: '拍照',
+        es: 'Tomar Foto',
+        fr: 'Prendre une Photo'
+      },
+      'camera.use_device_camera': {
+        en: 'Use device camera',
+        vi: 'Sử dụng camera thiết bị',
+        zh: '使用设备相机',
+        es: 'Usar cámara del dispositivo',
+        fr: 'Utiliser la caméra de l\'appareil'
+      },
+      'camera.upload_photo': {
+        en: 'Upload Photo',
+        vi: 'Tải Ảnh Lên',
+        zh: '上传照片',
+        es: 'Subir Foto',
+        fr: 'Télécharger Photo'
+      },
+      'camera.choose_from_gallery': {
+        en: 'Choose from gallery',
+        vi: 'Chọn từ thư viện',
+        zh: '从图库选择',
+        es: 'Elegir de galería',
+        fr: 'Choisir dans la galerie'
+      },
+      'camera.capture': {
+        en: 'Capture',
+        vi: 'Chụp',
+        zh: '捕获',
+        es: 'Capturar',
+        fr: 'Capturer'
+      },
+      'camera.cancel': {
+        en: 'Cancel',
+        vi: 'Hủy',
+        zh: '取消',
+        es: 'Cancelar',
+        fr: 'Annuler'
+      },
+      'camera.analyze_image': {
+        en: 'Analyze Image',
+        vi: 'Phân Tích Hình Ảnh',
+        zh: '分析图像',
+        es: 'Analizar Imagen',
+        fr: 'Analyser l\'Image'
+      },
+      'camera.analyzing': {
+        en: 'Analyzing...',
+        vi: 'Đang phân tích...',
+        zh: '正在分析...',
+        es: 'Analizando...',
+        fr: 'Analyse en cours...'
+      },
+      'camera.creator': {
+        en: 'Creator',
+        vi: 'Tác Giả',
+        zh: '创作者',
+        es: 'Creador',
+        fr: 'Créateur'
+      },
+      'camera.creation_date': {
+        en: 'Creation Date',
+        vi: 'Ngày Tạo',
+        zh: '创建日期',
+        es: 'Fecha de Creación',
+        fr: 'Date de Création'
+      },
+      'camera.location': {
+        en: 'Location',
+        vi: 'Vị Trí',
+        zh: '位置',
+        es: 'Ubicación',
+        fr: 'Emplacement'
+      },
+      'camera.historical_significance': {
+        en: 'Historical Significance',
+        vi: 'Ý Nghĩa Lịch Sử',
+        zh: '历史意义',
+        es: 'Significado Histórico',
+        fr: 'Signification Historique'
+      },
+      'camera.cultural_context': {
+        en: 'Cultural Context',
+        vi: 'Bối Cảnh Văn Hóa',
+        zh: '文化背景',
+        es: 'Contexto Cultural',
+        fr: 'Contexte Culturel'
+      },
+      'camera.additional_facts': {
+        en: 'Additional Facts',
+        vi: 'Thông Tin Thêm',
+        zh: '其他信息',
+        es: 'Información Adicional',
+        fr: 'Informations Supplémentaires'
+      },
+      'camera.permission_denied': {
+        en: 'Camera permission denied. Please allow camera access in your browser settings and try again.',
+        vi: 'Quyền truy cập camera bị từ chối. Vui lòng cho phép truy cập camera trong cài đặt trình duyệt và thử lại.',
+        zh: '相机权限被拒绝。请在浏览器设置中允许相机访问并重试。',
+        es: 'Permiso de cámara denegado. Por favor permite el acceso a la cámara en la configuración del navegador e inténtalo de nuevo.',
+        fr: 'Permission de caméra refusée. Veuillez autoriser l\'accès à la caméra dans les paramètres du navigateur et réessayer.'
+      },
+      'camera.permission_failed': {
+        en: 'Unable to access camera. Please try uploading an image instead.',
+        vi: 'Không thể truy cập camera. Vui lòng thử tải lên hình ảnh thay thế.',
+        zh: '无法访问相机。请尝试上传图片。',
+        es: 'No se puede acceder a la cámara. Por favor intenta subir una imagen en su lugar.',
+        fr: 'Impossible d\'accéder à la caméra. Veuillez essayer de télécharger une image à la place.'
+      }
+    };
+    
+    // First try the regular translation system
+    const translation = t(key);
+    if (translation && translation !== key) {
+      return translation;
+    }
+    
+    // Then try camera-specific translations
+    const cameraTranslation = cameraTranslations[key]?.[language];
+    if (cameraTranslation) {
+      return cameraTranslation;
+    }
+    
+    // Fall back to English if current language not available
+    const englishTranslation = cameraTranslations[key]?.['en'];
+    if (englishTranslation) {
+      return englishTranslation;
+    }
+    
+    // Finally, use the provided fallback
+    return fallback;
+  };
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<RecognitionResult | null>(null);
   const [capturedImage, setCapturedImage] = useState<string | null>(null);
@@ -58,13 +211,13 @@ export const CameraRecognition: React.FC = () => {
       
       // Provide specific error messages
       if (error.name === 'NotAllowedError') {
-        alert(t('camera.permission_denied') || 'Camera permission denied. Please allow camera access in your browser settings and try again.');
+        alert(ct('camera.permission_denied', 'Camera permission denied. Please allow camera access in your browser settings and try again.'));
       } else if (error.name === 'NotFoundError') {
-        alert(t('camera.permission_failed') || 'No camera found on this device. Please try uploading an image instead.');
+        alert(ct('camera.permission_failed', 'No camera found on this device. Please try uploading an image instead.'));
       } else if (error.name === 'NotReadableError') {
-        alert(t('camera.permission_failed') || 'Camera is already in use by another application. Please close other camera apps and try again.');
+        alert(ct('camera.permission_failed', 'Camera is already in use by another application. Please close other camera apps and try again.'));
       } else {
-        alert(t('camera.permission_failed') || 'Unable to access camera. Please try uploading an image instead.');
+        alert(ct('camera.permission_failed', 'Unable to access camera. Please try uploading an image instead.'));
       }
     }
   }, []);
@@ -166,10 +319,10 @@ export const CameraRecognition: React.FC = () => {
         <div className="bg-blue-600 text-white p-4">
           <h2 className="text-xl font-bold flex items-center gap-2">
             <Camera className="w-6 h-6" />
-            {t('camera.object_recognition') || 'Object Recognition'}
+            {ct('camera.object_recognition', 'Object Recognition')}
           </h2>
           <p className="text-blue-100 text-sm mt-1">
-            {t('camera.description') || 'Take a photo to discover details about famous artworks, buildings, and sculptures'}
+            {ct('camera.description', 'Take a photo to discover details about famous artworks, buildings, and sculptures')}
           </p>
         </div>
 
@@ -183,20 +336,20 @@ export const CameraRecognition: React.FC = () => {
               >
                 <Camera className="w-12 h-12 text-blue-500 mb-3" />
                 <span className="text-lg font-medium text-gray-700">
-                  {t('camera.take_photo') || 'Take Photo'}
+                  {ct('camera.take_photo', 'Take Photo')}
                 </span>
                 <span className="text-sm text-gray-500 mt-1">
-                  {t('camera.use_device_camera') || 'Use device camera'}
+                  {ct('camera.use_device_camera', 'Use device camera')}
                 </span>
               </button>
 
               <label className="flex flex-col items-center justify-center p-8 border-2 border-dashed border-green-300 rounded-lg hover:border-green-500 hover:bg-green-50 transition-colors cursor-pointer">
                 <Upload className="w-12 h-12 text-green-500 mb-3" />
                 <span className="text-lg font-medium text-gray-700">
-                  {t('camera.upload_photo') || 'Upload Photo'}
+                  {ct('camera.upload_photo', 'Upload Photo')}
                 </span>
                 <span className="text-sm text-gray-500 mt-1">
-                  {t('camera.choose_from_gallery') || 'Choose from gallery'}
+                  {ct('camera.choose_from_gallery', 'Choose from gallery')}
                 </span>
                 <input
                   ref={fileInputRef}
@@ -224,13 +377,13 @@ export const CameraRecognition: React.FC = () => {
                 onClick={capturePhoto}
                 className="bg-white text-blue-600 px-6 py-3 rounded-full font-medium shadow-lg hover:bg-gray-50 transition-colors"
               >
-{t('camera.capture') || 'Capture'}
+                {ct('camera.capture', 'Capture')}
               </button>
               <button
                 onClick={stopCamera}
                 className="bg-red-500 text-white px-6 py-3 rounded-full font-medium shadow-lg hover:bg-red-600 transition-colors"
               >
-{t('camera.cancel') || 'Cancel'}
+                {ct('camera.cancel', 'Cancel')}
               </button>
             </div>
           </div>
@@ -262,12 +415,12 @@ export const CameraRecognition: React.FC = () => {
                 {isLoading ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-{t('camera.analyzing') || 'Analyzing...'}
+                    {ct('camera.analyzing', 'Analyzing...')}
                   </>
                 ) : (
                   <>
                     <Info className="w-4 h-4" />
-{t('camera.analyze_image') || 'Analyze Image'}
+                    {ct('camera.analyze_image', 'Analyze Image')}
                   </>
                 )}
               </button>
@@ -295,7 +448,7 @@ export const CameraRecognition: React.FC = () => {
                     <div className="flex items-center gap-2 mb-2">
                       <User className="w-5 h-5 text-blue-600" />
                       <span className="font-semibold text-gray-800">
-                        {t('camera.creator') || 'Creator'}
+                        {ct('camera.creator', 'Creator')}
                       </span>
                     </div>
                     <p className="text-gray-700">{result.creator}</p>
@@ -307,7 +460,7 @@ export const CameraRecognition: React.FC = () => {
                     <div className="flex items-center gap-2 mb-2">
                       <Clock className="w-5 h-5 text-green-600" />
                       <span className="font-semibold text-gray-800">
-                        {t('camera.creation_date') || 'Creation Date'}
+                        {ct('camera.creation_date', 'Creation Date')}
                       </span>
                     </div>
                     <p className="text-gray-700">{result.creationDate}</p>
@@ -319,7 +472,7 @@ export const CameraRecognition: React.FC = () => {
                     <div className="flex items-center gap-2 mb-2">
                       <MapPin className="w-5 h-5 text-red-600" />
                       <span className="font-semibold text-gray-800">
-                        {t('camera.location') || 'Location'}
+                        {ct('camera.location', 'Location')}
                       </span>
                     </div>
                     <p className="text-gray-700">{result.location}</p>
@@ -329,7 +482,7 @@ export const CameraRecognition: React.FC = () => {
                 {result.historicalSignificance && (
                   <div className="bg-white rounded-lg p-4">
                     <h4 className="font-semibold text-gray-800 mb-2">
-                      {t('camera.historical_significance') || 'Historical Significance'}
+                      {ct('camera.historical_significance', 'Historical Significance')}
                     </h4>
                     <p className="text-gray-700 leading-relaxed">
                       {result.historicalSignificance}
@@ -340,7 +493,7 @@ export const CameraRecognition: React.FC = () => {
                 {result.culturalContext && (
                   <div className="bg-white rounded-lg p-4">
                     <h4 className="font-semibold text-gray-800 mb-2">
-                      {t('camera.cultural_context') || 'Cultural Context'}
+                      {ct('camera.cultural_context', 'Cultural Context')}
                     </h4>
                     <p className="text-gray-700 leading-relaxed">
                       {result.culturalContext}
@@ -351,7 +504,7 @@ export const CameraRecognition: React.FC = () => {
                 {result.additionalFacts && result.additionalFacts.length > 0 && (
                   <div className="bg-white rounded-lg p-4">
                     <h4 className="font-semibold text-gray-800 mb-3">
-                      {t('camera.additional_facts') || 'Additional Facts'}
+                      {ct('camera.additional_facts', 'Additional Facts')}
                     </h4>
                     <ul className="space-y-2">
                       {result.additionalFacts.map((fact, index) => (
