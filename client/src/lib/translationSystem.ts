@@ -231,6 +231,83 @@ export const translations = {
     es: 'Puerto comercial antiguo Patrimonio de la UNESCO con arquitectura bien conservada y calles iluminadas con faroles',
     fr: 'Port commercial ancien du patrimoine UNESCO avec une architecture bien préservée et des rues éclairées aux lanternes'
   },
+  'destinations.da_nang_description': {
+    en: 'Coastal city with beautiful beaches, Dragon Bridge, and gateway to central Vietnam',
+    vi: 'Thành phố ven biển với những bãi biển đẹp, Cầu Rồng và cửa ngõ đến miền Trung Việt Nam',
+    zh: '拥有美丽海滩、龙桥的沿海城市，是越南中部的门户',
+    es: 'Ciudad costera con hermosas playas, Puente del Dragón y puerta de entrada al centro de Vietnam',
+    fr: 'Ville côtière avec de belles plages, le pont du Dragon et porte d\'entrée du centre du Vietnam'
+  },
+  'destinations.hue_description': {
+    en: 'Former imperial capital with UNESCO World Heritage citadel and royal tombs',
+    vi: 'Cố đô với kinh thành di sản thế giới UNESCO và các lăng tẩm hoàng gia',
+    zh: '前帝都，拥有联合国教科文组织世界遗产城堡和皇家陵墓',
+    es: 'Antigua capital imperial con ciudadela Patrimonio de la UNESCO y tumbas reales',
+    fr: 'Ancienne capitale impériale avec citadelle patrimoine UNESCO et tombeaux royaux'
+  },
+  'destinations.can_tho_description': {
+    en: 'Mekong Delta hub famous for floating markets and river life',
+    vi: 'Trung tâm đồng bằng sông Cửu Long nổi tiếng với chợ nổi và đời sống sông nước',
+    zh: '湄公河三角洲中心，以水上市场和河流生活闻名',
+    es: 'Centro del Delta del Mekong famoso por mercados flotantes y vida fluvial',
+    fr: 'Centre du delta du Mékong célèbre pour ses marchés flottants et la vie fluviale'
+  },
+  'destinations.da_lat_description': {
+    en: 'Highland city with cool climate, flower gardens, and French colonial architecture',
+    vi: 'Thành phố cao nguyên với khí hậu mát mẻ, vườn hoa và kiến trúc thuộc địa Pháp',
+    zh: '高原城市，气候凉爽，有花园和法国殖民建筑',
+    es: 'Ciudad montañosa con clima fresco, jardines de flores y arquitectura colonial francesa',
+    fr: 'Ville des hauts plateaux au climat frais, jardins fleuris et architecture coloniale française'
+  },
+  'destinations.nha_trang_description': {
+    en: 'Coastal resort city famous for pristine beaches, diving, and vibrant nightlife',
+    vi: 'Thành phố nghỉ dưỡng ven biển nổi tiếng với bãi biển nguyên sơ, lặn biển và đời sống về đêm sôi động',
+    zh: '沿海度假城市，以原始海滩、潜水和充满活力的夜生活闻名',
+    es: 'Ciudad balneario costera famosa por playas prístinas, buceo y vida nocturna vibrante',
+    fr: 'Ville balnéaire côtière célèbre pour ses plages vierges, la plongée et la vie nocturne animée'
+  },
+  'destinations.mui_ne_description': {
+    en: 'Beach town famous for sand dunes, kitesurfing, and stunning sunrise views',
+    vi: 'Thị trấn biển nổi tiếng với đồi cát, lướt ván diều và cảnh bình minh tuyệt đẹp',
+    zh: '以沙丘、风筝冲浪和美丽日出景色闻名的海滨小镇',
+    es: 'Pueblo costero famoso por dunas de arena, kitesurf y vistas impresionantes del amanecer',
+    fr: 'Ville balnéaire célèbre pour ses dunes de sable, le kitesurf et les magnifiques levers de soleil'
+  },
+  'destinations.vung_tau_description': {
+    en: 'Coastal city near Ho Chi Minh City, popular for weekend getaways and seafood',
+    vi: 'Thành phố ven biển gần TP. Hồ Chí Minh, nổi tiếng cho các chuyến nghỉ cuối tuần và hải sản',
+    zh: '靠近胡志明市的沿海城市，是周末度假和海鲜美食的热门去处',
+    es: 'Ciudad costera cerca de Ciudad Ho Chi Minh, popular para escapadas de fin de semana y mariscos',
+    fr: 'Ville côtière près de Ho Chi Minh Ville, populaire pour les escapades de week-end et les fruits de mer'
+  },
+  'destinations.bien_hoa_description': {
+    en: 'Industrial city near Ho Chi Minh City with historical sites and local culture',
+    vi: 'Thành phố công nghiệp gần TP. Hồ Chí Minh với các di tích lịch sử và văn hóa địa phương',
+    zh: '靠近胡志明市的工业城市，拥有历史遗迹和当地文化',
+    es: 'Ciudad industrial cerca de Ciudad Ho Chi Minh con sitios históricos y cultura local',
+    fr: 'Ville industrielle près de Ho Chi Minh Ville avec des sites historiques et la culture locale'
+  },
+  'destinations.ninh_binh_description': {
+    en: 'Ancient capital known as "Halong Bay on land" with stunning limestone karsts and rivers',
+    vi: 'Cố đô được gọi là "Vịnh Hạ Long trên cạn" với những núi đá vôi và sông ngòi tuyệt đẹp',
+    zh: '被称为"陆地下龙湾"的古都，拥有令人惊叹的石灰岩喀斯特地貌和河流',
+    es: 'Antigua capital conocida como "Bahía de Halong en tierra" con impresionantes karsts calizos y ríos',
+    fr: 'Ancienne capitale connue sous le nom de "Baie d\'Halong terrestre" avec d\'époustouflants karsts calcaires et rivières'
+  },
+  'destinations.cat_ba_description': {
+    en: 'Largest island in Halong Bay, famous for national park and pristine beaches',
+    vi: 'Đảo lớn nhất ở Vịnh Hạ Long, nổi tiếng với vườn quốc gia và bãi biển nguyên sơ',
+    zh: '下龙湾最大的岛屿，以国家公园和原始海滩闻名',
+    es: 'Isla más grande en la Bahía de Halong, famosa por el parque nacional y playas prístinas',
+    fr: 'Plus grande île de la baie d\'Halong, célèbre pour le parc national et les plages vierges'
+  },
+  'destinations.phu_quoc_description': {
+    en: 'Tropical island paradise famous for beaches, pepper farms, and fish sauce production',
+    vi: 'Thiên đường đảo nhiệt đới nổi tiếng với bãi biển, vườn tiêu và sản xuất nước mắm',
+    zh: '热带岛屿天堂，以海滩、胡椒农场和鱼露生产闻名',
+    es: 'Paraíso de isla tropical famoso por playas, granjas de pimienta y producción de salsa de pescado',
+    fr: 'Paradis d\'île tropicale célèbre pour ses plages, fermes de poivre et production de sauce de poisson'
+  },
   'destinations.sapa_description': {
     en: 'Mountain town famous for terraced rice fields, ethnic minorities, and Fansipan peak',
     vi: 'Thị trấn miền núi nổi tiếng với ruộng bậc thang, các dân tộc thiểu số và đỉnh Fansipan',

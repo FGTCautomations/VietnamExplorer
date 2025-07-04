@@ -15,23 +15,22 @@ const getMonthName = (month: number): string => {
 
 interface Festival {
   id: number;
-  nameKey: string;
-  descriptionKey: string;
-  startMonth: number;
-  endMonth: number;
-  startDay?: number;
-  endDay?: number;
-  isLunar: boolean;
-  lunarDate?: string;
-  category: string;
-  imageUrl?: string;
+  name_key: string;
+  description_key: string;
+  start_month: number;
+  end_month: number;
+  start_day?: number;
+  end_day?: number;
+  is_lunar?: boolean;
+  lunar_date?: string;
+  category?: string;
+  image_url?: string;
   significance?: string;
   location?: string;
-  durationDays?: number;
-  ticketPrice?: string;
-  visitorTips?: string;
-  bestTimeToVisit?: string;
-  culturalImportance?: string;
+  duration?: string;
+  ticket_price?: string;
+  visitor_tips?: string;
+  cultural_importance?: string;
   activities?: string;
 }
 
@@ -69,14 +68,14 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
         <DialogHeader>
           <div className="flex items-center justify-between">
             <DialogTitle className="text-lg font-bold text-darkText pr-8">
-              {t(festival.nameKey || 'Festival', festival.nameKey || 'Festival')}
+              {t(festival.name_key || 'Festival', festival.name_key || 'Festival')}
             </DialogTitle>
             <div className="flex items-center space-x-2">
               <SaveButton
                 itemType="festival"
                 itemId={festival.id}
-                itemName={festival.nameKey}
-                itemImage={getFestivalImageUrl(festival.id) || festival.imageUrl}
+                itemName={festival.name_key}
+                itemImage={getFestivalImageUrl(festival.id) || festival.image_url}
                 size="sm"
               />
               <Button
@@ -90,22 +89,22 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
             </div>
           </div>
           <DialogDescription className="sr-only">
-            Detailed information about {festival.nameKey} including dates, location, cultural significance, and visitor information.
+            Detailed information about {festival.name_key} including dates, location, cultural significance, and visitor information.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4">
           {/* Festival Image */}
-          {festival.imageUrl && (
+          {festival.image_url && (
             <div className="w-full h-48 overflow-hidden rounded-lg">
               <AdminImageWrapper
                 imageId={festival.id + 400} // Offset to avoid conflicts
-                imageUrl={getFestivalImageUrl(festival.id) || festival.imageUrl}
+                imageUrl={getFestivalImageUrl(festival.id) || festival.image_url}
                 category="festivals"
               >
                 <img
-                  src={getFestivalImageUrl(festival.id) || festival.imageUrl}
-                  alt={t(festival.nameKey || 'Festival', festival.nameKey || 'Festival')}
+                  src={getFestivalImageUrl(festival.id) || festival.image_url}
+                  alt={t(festival.name_key || 'Festival', festival.name_key || 'Festival')}
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
@@ -122,7 +121,7 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
           </Badge>
 
           {/* Description */}
-          <p className="text-sm text-gray-600 leading-relaxed">{t(festival.descriptionKey || 'Festival description', festival.descriptionKey || 'Festival description')}</p>
+          <p className="text-sm text-gray-600 leading-relaxed">{t(festival.description_key || 'Festival description', festival.description_key || 'Festival description')}</p>
           
           {/* What is this festival for */}
           {festival.significance && (
@@ -136,13 +135,13 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
           <div className="space-y-3">
             <div className="flex items-center text-sm text-gray-600">
               <Calendar className="w-4 h-4 mr-2" />
-              {festival.isLunar ? 
-                festival.lunarDate : 
-                festival.startDay && festival.endDay ? 
-                  `${festival.startDay}-${festival.endDay} ${getMonthName(festival.startMonth)} ${new Date().getFullYear()}` :
-                  `Month ${festival.startMonth}${festival.endMonth !== festival.startMonth ? `-${festival.endMonth}` : ''}`
+              {festival.is_lunar ? 
+                festival.lunar_date : 
+                festival.start_day && festival.end_day ? 
+                  `${festival.start_day}-${festival.end_day} ${getMonthName(festival.start_month)} ${new Date().getFullYear()}` :
+                  `Month ${festival.start_month}${festival.end_month !== festival.start_month ? `-${festival.end_month}` : ''}`
               }
-              {festival.durationDays && ` • ${festival.durationDays} days`}
+              {festival.duration && ` • ${festival.duration}`}
             </div>
 
             {festival.location && (
@@ -152,26 +151,21 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
               </div>
             )}
 
-            {festival.ticketPrice && (
+            {festival.ticket_price && (
               <div className="flex items-center text-sm text-vietnamRed font-medium">
                 <span className="mr-2">💰</span>
-                {festival.ticketPrice}
+                {festival.ticket_price}
               </div>
             )}
 
-            {festival.bestTimeToVisit && (
-              <div className="flex items-center text-sm text-gray-600">
-                <Clock className="w-4 h-4 mr-2" />
-                {festival.bestTimeToVisit}
-              </div>
-            )}
+
           </div>
 
           {/* Cultural Importance */}
-          {festival.culturalImportance && (
+          {festival.cultural_importance && (
             <div>
               <h4 className="font-semibold text-darkText mb-2">Cultural Significance</h4>
-              <p className="text-sm text-gray-600">{festival.culturalImportance}</p>
+              <p className="text-sm text-gray-600">{festival.cultural_importance}</p>
             </div>
           )}
 
@@ -184,10 +178,10 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
           )}
 
           {/* Visitor Tips */}
-          {festival.visitorTips && (
+          {festival.visitor_tips && (
             <div>
               <h4 className="font-semibold text-darkText mb-2">💡 Visitor Tips</h4>
-              <p className="text-sm text-gray-600">{festival.visitorTips}</p>
+              <p className="text-sm text-gray-600">{festival.visitor_tips}</p>
             </div>
           )}
 
@@ -200,13 +194,13 @@ export default function FestivalModal({ festival, isOpen, onClose }: FestivalMod
             <div className="w-full h-32 bg-gray-100 rounded-lg overflow-hidden">
               <AdminImageWrapper 
                 imageId={festival.id + 400} 
-                imageUrl={getFestivalImageUrl(festival.id) || festival.imageUrl || "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80"}
+                imageUrl={getFestivalImageUrl(festival.id) || festival.image_url || "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80"}
                 category="festivals"
                 className="w-full h-full"
               >
                 <img
-                  src={getFestivalImageUrl(festival.id) || festival.imageUrl || "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80"}
-                  alt={`View of ${t(festival.nameKey || 'festival', festival.nameKey || 'festival')} celebration`}
+                  src={getFestivalImageUrl(festival.id) || festival.image_url || "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80"}
+                  alt={`View of ${t(festival.name_key || 'festival', festival.name_key || 'festival')} celebration`}
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;

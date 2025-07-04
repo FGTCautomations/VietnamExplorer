@@ -119,6 +119,8 @@ Preferred communication style: Simple, everyday language.
   - Added Sapa destination description: "Mountain town famous for terraced rice fields, ethnic minorities, and Fansipan peak"
   - **FIXED HOI AN DESCRIPTION ISSUE**: Added missing Hoi An destination description to local translation system for Chinese language support
   - **ADDED FESTIVAL TRANSLATION KEYS**: Added comprehensive festival translation keys including Lantern Festival, Tet Festival, Hue Festival, Mid-Autumn Festival with full descriptions across all 5 languages
+  - **FIXED FESTIVAL MODAL PROPERTY NAMING**: Corrected interface mismatch between camelCase and snake_case properties (nameKey vs name_key, descriptionKey vs description_key)
+  - **ADDED ALL DESTINATION DESCRIPTIONS**: Added complete set of destination description translation keys for all 16 Vietnamese destinations across 5 languages
   - Fixed destination description logic to use local translation fallbacks for instant loading
   - Removed duplicate translation keys causing build warnings and compilation errors
   - Festival cards and modals now properly display translated content across all 5 languages
