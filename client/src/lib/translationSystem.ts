@@ -70,6 +70,22 @@ export const translations = {
     fr: 'Sauvegardé'
   },
 
+  // Camera specific translations - Critical for fast loading
+  'camera.object_recognition': {
+    en: 'Object Recognition',
+    vi: 'Nhận Diện Đối Tượng',
+    zh: '物体识别',
+    es: 'Reconocimiento de Objetos',
+    fr: 'Reconnaissance d\'Objets'
+  },
+  'camera.page_description': {
+    en: 'Discover the history behind what you see',
+    vi: 'Khám phá lịch sử đằng sau những gì bạn nhìn thấy',
+    zh: '发现您所看到的历史背景',
+    es: 'Descubre la historia detrás de lo que ves',
+    fr: 'Découvrez l\'histoire derrière ce que vous voyez'
+  },
+
   // Travel Period - Critical for fast loading
   'travel.your_travel_period': {
     en: 'Your Travel Period',
@@ -105,6 +121,108 @@ export const translations = {
     zh: '您的旅行日期已保存',
     es: 'Tus fechas de viaje han sido guardadas',
     fr: 'Vos dates de voyage ont été sauvegardées'
+  },
+
+  // Destination names - Critical for fast loading
+  'destinations.ho_chi_minh_city': {
+    en: 'Ho Chi Minh City',
+    vi: 'Thành phố Hồ Chí Minh',
+    zh: '胡志明市',
+    es: 'Ciudad Ho Chi Minh',
+    fr: 'Hô Chi Minh-Ville'
+  },
+  'destinations.hanoi': {
+    en: 'Hanoi',
+    vi: 'Hà Nội',
+    zh: '河内',
+    es: 'Hanoi',
+    fr: 'Hanoï'
+  },
+  'destinations.ha_long_bay': {
+    en: 'Ha Long Bay',
+    vi: 'Vịnh Hạ Long',
+    zh: '下龙湾',
+    es: 'Bahía de Ha Long',
+    fr: 'Baie d\'Ha Long'
+  },
+  'destinations.hoi_an': {
+    en: 'Hoi An',
+    vi: 'Hội An',
+    zh: '会安',
+    es: 'Hoi An',
+    fr: 'Hoi An'
+  },
+  'destinations.sapa': {
+    en: 'Sapa',
+    vi: 'Sa Pa',
+    zh: '萨帕',
+    es: 'Sapa',
+    fr: 'Sapa'
+  },
+  'destinations.da_nang': {
+    en: 'Da Nang',
+    vi: 'Đà Nẵng',
+    zh: '岘港',
+    es: 'Da Nang',
+    fr: 'Da Nang'
+  },
+  'destinations.hue': {
+    en: 'Hue',
+    vi: 'Huế',
+    zh: '顺化',
+    es: 'Hue',
+    fr: 'Hué'
+  },
+  'destinations.can_tho': {
+    en: 'Can Tho',
+    vi: 'Cần Thơ',
+    zh: '芹苴',
+    es: 'Can Tho',
+    fr: 'Can Tho'
+  },
+  'destinations.da_lat': {
+    en: 'Da Lat',
+    vi: 'Đà Lạt',
+    zh: '大叻',
+    es: 'Da Lat',
+    fr: 'Da Lat'
+  },
+  'destinations.nha_trang': {
+    en: 'Nha Trang',
+    vi: 'Nha Trang',
+    zh: '芽庄',
+    es: 'Nha Trang',
+    fr: 'Nha Trang'
+  },
+  'destinations.phu_quoc': {
+    en: 'Phu Quoc',
+    vi: 'Phú Quốc',
+    zh: '富国',
+    es: 'Phu Quoc',
+    fr: 'Phu Quoc'
+  },
+
+  // Destination descriptions - Critical for fast loading
+  'destinations.ho_chi_minh_city_description': {
+    en: 'Vietnam\'s largest city and economic hub, formerly known as Saigon',
+    vi: 'Thành phố lớn nhất và trung tâm kinh tế của Việt Nam, trước đây được gọi là Sài Gòn',
+    zh: '越南最大的城市和经济中心，前称西贡',
+    es: 'La ciudad más grande y centro económico de Vietnam, antes conocida como Saigón',
+    fr: 'La plus grande ville et centre économique du Vietnam, anciennement appelée Saïgon'
+  },
+  'destinations.hanoi_description': {
+    en: 'Vietnam\'s capital city with rich history and traditional Vietnamese culture',
+    vi: 'Thủ đô của Việt Nam với lịch sử phong phú và văn hóa truyền thống',
+    zh: '越南首都，拥有丰富的历史和传统越南文化',
+    es: 'La capital de Vietnam con rica historia y cultura tradicional vietnamita',
+    fr: 'La capitale du Vietnam avec une riche histoire et culture traditionnelle vietnamienne'
+  },
+  'destinations.ha_long_bay_description': {
+    en: 'UNESCO World Heritage site famous for emerald waters and limestone islands',
+    vi: 'Di sản thế giới UNESCO nổi tiếng với nước biển xanh ngọc và các đảo đá vôi',
+    zh: '联合国教科文组织世界遗产，以翡翠色海水和石灰岩岛屿闻名',
+    es: 'Patrimonio Mundial de la UNESCO famoso por aguas esmeralda e islas de piedra caliza',
+    fr: 'Site du patrimoine mondial de l\'UNESCO célèbre pour ses eaux émeraude et îles calcaires'
   },
 
   // Destinations tab
