@@ -224,6 +224,129 @@ export const translations = {
     es: 'Patrimonio Mundial de la UNESCO famoso por aguas esmeralda e islas de piedra caliza',
     fr: 'Site du patrimoine mondial de l\'UNESCO célèbre pour ses eaux émeraude et îles calcaires'
   },
+  'destinations.sapa_description': {
+    en: 'Mountain town famous for terraced rice fields, ethnic minorities, and Fansipan peak',
+    vi: 'Thị trấn miền núi nổi tiếng với ruộng bậc thang, các dân tộc thiểu số và đỉnh Fansipan',
+    zh: '以梯田、少数民族和番西邦峰闻名的山城',
+    es: 'Pueblo montañoso famoso por campos de arroz en terrazas, minorías étnicas y el pico Fansipan',
+    fr: 'Ville de montagne célèbre pour ses rizières en terrasses, minorités ethniques et le pic Fansipan'
+  },
+
+  // Transportation translations - Critical for fast loading
+  'transport.options': {
+    en: 'Transportation Options',
+    vi: 'Các Lựa Chọn Giao Thông',
+    zh: '交通选择',
+    es: 'Opciones de Transporte',
+    fr: 'Options de Transport'
+  },
+  'transport.grab_taxi': {
+    en: 'Grab / Taxi',
+    vi: 'Grab / Taxi',
+    zh: 'Grab / 出租车',
+    es: 'Grab / Taxi',
+    fr: 'Grab / Taxi'
+  },
+  'transport.convenient_reliable': {
+    en: 'Convenient & reliable',
+    vi: 'Tiện lợi & đáng tin cậy',
+    zh: '方便可靠',
+    es: 'Conveniente y confiable',
+    fr: 'Pratique et fiable'
+  },
+  'transport.per_km': {
+    en: 'per km',
+    vi: 'mỗi km',
+    zh: '每公里',
+    es: 'por km',
+    fr: 'par km'
+  },
+  'transport.motorbike_rental': {
+    en: 'Motorbike Rental',
+    vi: 'Thuê Xe Máy',
+    zh: '摩托车租赁',
+    es: 'Alquiler de Motocicleta',
+    fr: 'Location de Moto'
+  },
+  'transport.freedom_explore': {
+    en: 'Freedom to explore',
+    vi: 'Tự do khám phá',
+    zh: '自由探索',
+    es: 'Libertad para explorar',
+    fr: 'Liberté d\'explorer'
+  },
+  'transport.per_day': {
+    en: 'per day',
+    vi: 'mỗi ngày',
+    zh: '每天',
+    es: 'por día',
+    fr: 'par jour'
+  },
+  'transport.public_bus': {
+    en: 'Public Bus',
+    vi: 'Xe Buýt Công Cộng',
+    zh: '公共汽车',
+    es: 'Autobús Público',
+    fr: 'Bus Public'
+  },
+  'transport.budget_friendly': {
+    en: 'Budget-friendly',
+    vi: 'Tiết kiệm chi phí',
+    zh: '经济实惠',
+    es: 'Económico',
+    fr: 'Économique'
+  },
+  'transport.per_trip': {
+    en: 'per trip',
+    vi: 'mỗi chuyến',
+    zh: '每次行程',
+    es: 'por viaje',
+    fr: 'par trajet'
+  },
+
+  // Currency and other common translations
+  'currency.refresh_rates': {
+    en: 'Refresh Rates',
+    vi: 'Làm Mới Tỷ Giá',
+    zh: '刷新汇率',
+    es: 'Actualizar Tipos',
+    fr: 'Actualiser les Taux'
+  },
+  'currency.quick_convert': {
+    en: 'Quick Convert (VND)',
+    vi: 'Chuyển Đổi Nhanh (VND)',
+    zh: '快速转换 (VND)',
+    es: 'Conversión Rápida (VND)',
+    fr: 'Conversion Rapide (VND)'
+  },
+  'saved.items': {
+    en: 'Saved Items',
+    vi: 'Mục Đã Lưu',
+    zh: '收藏项目',
+    es: 'Elementos Guardados',
+    fr: 'Éléments Sauvegardés'
+  },
+  'saved.no_items': {
+    en: 'No saved items yet',
+    vi: 'Chưa có mục nào được lưu',
+    zh: '尚无收藏项目',
+    es: 'Aún no hay elementos guardados',
+    fr: 'Aucun élément sauvegardé pour le moment'
+  },
+  'saved.start_exploring': {
+    en: 'Start exploring and save your favorite destinations, attractions, festivals, and restaurants!',
+    vi: 'Bắt đầu khám phá và lưu những điểm đến, điểm tham quan, lễ hội và nhà hàng yêu thích!',
+    zh: '开始探索并收藏您喜欢的目的地、景点、节日和餐厅！',
+    es: '¡Comienza a explorar y guarda tus destinos, atracciones, festivales y restaurantes favoritos!',
+    fr: 'Commencez à explorer et sauvegardez vos destinations, attractions, festivals et restaurants préférés !'
+  },
+  'saved.explore_vietnam': {
+    en: 'Explore Vietnam',
+    vi: 'Khám Phá Việt Nam',
+    zh: '探索越南',
+    es: 'Explorar Vietnam',
+    fr: 'Explorer le Vietnam'
+  },
 
   // Restaurant finder - Critical for fast loading
   'restaurants.find_local': {
@@ -472,13 +595,7 @@ export const translations = {
     es: '• Soporta idioma inglés para turistas',
     fr: '• Supporte l\'anglais pour les touristes'
   },
-  'transport.options': {
-    en: 'Transportation Options',
-    vi: 'Các Phương Tiện Giao Thông',
-    zh: '交通选择',
-    es: 'Opciones de Transporte',
-    fr: 'Options de Transport'
-  },
+
   'transport.popular_routes': {
     en: 'Popular Routes',
     vi: 'Tuyến Đường Phổ Biến',
@@ -565,20 +682,7 @@ export const translations = {
     es: 'Ingrese cantidad',
     fr: 'Entrez le montant'
   },
-  'currency.refresh_rates': {
-    en: 'Refresh Rates',
-    vi: 'Làm Mới Tỷ Giá',
-    zh: '刷新汇率',
-    es: 'Actualizar Tasas',
-    fr: 'Actualiser les Taux'
-  },
-  'currency.quick_convert': {
-    en: 'Quick Convert (VND):',
-    vi: 'Chuyển Đổi Nhanh (VND):',
-    zh: '快速转换 (VND):',
-    es: 'Conversión Rápida (VND):',
-    fr: 'Conversion Rapide (VND):'
-  },
+
 
   // Photos tab
   'photos.my_vietnam_photos': {
