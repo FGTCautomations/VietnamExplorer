@@ -224,6 +224,13 @@ export const translations = {
     es: 'Patrimonio Mundial de la UNESCO famoso por aguas esmeralda e islas de piedra caliza',
     fr: 'Site du patrimoine mondial de l\'UNESCO célèbre pour ses eaux émeraude et îles calcaires'
   },
+  'destinations.hoi_an_description': {
+    en: 'UNESCO World Heritage ancient trading port with well-preserved architecture and lantern-lit streets',
+    vi: 'Di sản thế giới UNESCO - cảng thương mại cổ với kiến trúc được bảo tồn tốt và những con phố thắp đèn lồng',
+    zh: '联合国教科文组织世界遗产古代贸易港，拥有保存完好的建筑和灯笼照明的街道',
+    es: 'Puerto comercial antiguo Patrimonio de la UNESCO con arquitectura bien conservada y calles iluminadas con faroles',
+    fr: 'Port commercial ancien du patrimoine UNESCO avec une architecture bien préservée et des rues éclairées aux lanternes'
+  },
   'destinations.sapa_description': {
     en: 'Mountain town famous for terraced rice fields, ethnic minorities, and Fansipan peak',
     vi: 'Thị trấn miền núi nổi tiếng với ruộng bậc thang, các dân tộc thiểu số và đỉnh Fansipan',
@@ -1106,6 +1113,64 @@ export const translations = {
     zh: '探索越南',
     es: 'Explorar Vietnam',
     fr: 'Explorer le Vietnam'
+  },
+
+  // Festival translation keys for instant loading
+  'festivals.lantern_festival': {
+    en: 'Lantern Festival',
+    vi: 'Lễ Hội Đèn Lồng',
+    zh: '灯笼节',
+    es: 'Festival de Linternas',
+    fr: 'Festival des Lanternes'
+  },
+  'festivals.lantern_festival_description': {
+    en: 'Traditional festival celebrating the first full moon of the year with colorful lanterns',
+    vi: 'Lễ hội truyền thống chào mừng trăng tròn đầu tiên trong năm với những chiếc đèn lồng đầy màu sắc',
+    zh: '庆祝新年第一个满月的传统节日，装饰着五彩缤纷的灯笼',
+    es: 'Festival tradicional que celebra la primera luna llena del año con linternas coloridas',
+    fr: 'Festival traditionnel célébrant la première pleine lune de l\'année avec des lanternes colorées'
+  },
+  'festivals.tet_festival': {
+    en: 'Tet Festival',
+    vi: 'Tết Nguyên Đán',
+    zh: '春节',
+    es: 'Festival Tet',
+    fr: 'Festival du Têt'
+  },
+  'festivals.tet_festival_description': {
+    en: 'Vietnamese New Year celebration, the most important festival in Vietnamese culture',
+    vi: 'Lễ kỷ niệm Tết Nguyên Đán, lễ hội quan trọng nhất trong văn hóa Việt Nam',
+    zh: '越南新年庆典，越南文化中最重要的节日',
+    es: 'Celebración del Año Nuevo vietnamita, el festival más importante de la cultura vietnamita',
+    fr: 'Célébration du Nouvel An vietnamien, le festival le plus important de la culture vietnamienne'
+  },
+  'festivals.hue_festival': {
+    en: 'Hue Festival',
+    vi: 'Festival Huế',
+    zh: '顺化节',
+    es: 'Festival de Hue',
+    fr: 'Festival de Hué'
+  },
+  'festivals.hue_festival_description': {
+    en: 'Biennial cultural festival showcasing the royal heritage and traditional arts of Hue',
+    vi: 'Lễ hội văn hóa hai năm một lần trưng bày di sản hoàng gia và nghệ thuật truyền thống của Huế',
+    zh: '两年一度的文化节，展示顺化的皇家遗产和传统艺术',
+    es: 'Festival cultural bienal que muestra el patrimonio real y las artes tradicionales de Hue',
+    fr: 'Festival culturel biennal présentant l\'héritage royal et les arts traditionnels de Hué'
+  },
+  'festivals.mid_autumn_festival': {
+    en: 'Mid-Autumn Festival',
+    vi: 'Tết Trung Thu',
+    zh: '中秋节',
+    es: 'Festival de Medio Otoño',
+    fr: 'Festival de la Mi-Automne'
+  },
+  'festivals.mid_autumn_festival_description': {
+    en: 'Traditional harvest festival celebrated with mooncakes, lanterns, and lion dances',
+    vi: 'Lễ hội mùa gặt truyền thống được tổ chức với bánh nướng, đèn lồng và múa lân',
+    zh: '庆祝丰收的传统节日，有月饼、灯笼和舞狮表演',
+    es: 'Festival tradicional de la cosecha celebrado con pasteles de luna, linternas y danzas del león',
+    fr: 'Festival traditionnel des récoltes célébré avec des gâteaux de lune, des lanternes et des danses du lion'
   }
 } as const;
 

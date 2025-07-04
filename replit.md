@@ -117,6 +117,8 @@ Preferred communication style: Simple, everyday language.
   - Added currency converter translations: "Refresh Rates", "Quick Convert (VND)"
   - Added saved items page translations: "Saved Items", "No saved items yet", "Start exploring..."
   - Added Sapa destination description: "Mountain town famous for terraced rice fields, ethnic minorities, and Fansipan peak"
+  - **FIXED HOI AN DESCRIPTION ISSUE**: Added missing Hoi An destination description to local translation system for Chinese language support
+  - **ADDED FESTIVAL TRANSLATION KEYS**: Added comprehensive festival translation keys including Lantern Festival, Tet Festival, Hue Festival, Mid-Autumn Festival with full descriptions across all 5 languages
   - Fixed destination description logic to use local translation fallbacks for instant loading
   - Removed duplicate translation keys causing build warnings and compilation errors
   - Festival cards and modals now properly display translated content across all 5 languages
