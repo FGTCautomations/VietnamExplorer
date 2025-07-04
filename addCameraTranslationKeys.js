@@ -13,6 +13,16 @@ async function addCameraTranslationKeys() {
   
   const newTranslations = [
     // English translations
+    { key: 'camera.object_recognition', language: 'en', value: 'Object Recognition' },
+    { key: 'camera.description', language: 'en', value: 'Take a photo to discover details about famous artworks, buildings, and sculptures' },
+    { key: 'camera.take_photo', language: 'en', value: 'Take Photo' },
+    { key: 'camera.use_device_camera', language: 'en', value: 'Use device camera' },
+    { key: 'camera.upload_photo', language: 'en', value: 'Upload Photo' },
+    { key: 'camera.choose_from_gallery', language: 'en', value: 'Choose from gallery' },
+    { key: 'camera.capture', language: 'en', value: 'Capture' },
+    { key: 'camera.cancel', language: 'en', value: 'Cancel' },
+    { key: 'camera.analyzing', language: 'en', value: 'Analyzing...' },
+    { key: 'camera.analyze_image', language: 'en', value: 'Analyze Image' },
     { key: 'camera.creator', language: 'en', value: 'Creator' },
     { key: 'camera.creation_date', language: 'en', value: 'Creation Date' },
     { key: 'camera.location', language: 'en', value: 'Location' },
@@ -24,6 +34,16 @@ async function addCameraTranslationKeys() {
     { key: 'camera.capture_failed', language: 'en', value: 'Failed to capture photo. Please try again.' },
     
     // Vietnamese translations
+    { key: 'camera.object_recognition', language: 'vi', value: 'Nhận dạng đối tượng' },
+    { key: 'camera.description', language: 'vi', value: 'Chụp ảnh để khám phá chi tiết về các tác phẩm nghệ thuật, tòa nhà và tượng điêu khắc nổi tiếng' },
+    { key: 'camera.take_photo', language: 'vi', value: 'Chụp ảnh' },
+    { key: 'camera.use_device_camera', language: 'vi', value: 'Sử dụng camera thiết bị' },
+    { key: 'camera.upload_photo', language: 'vi', value: 'Tải ảnh lên' },
+    { key: 'camera.choose_from_gallery', language: 'vi', value: 'Chọn từ thư viện' },
+    { key: 'camera.capture', language: 'vi', value: 'Chụp' },
+    { key: 'camera.cancel', language: 'vi', value: 'Hủy' },
+    { key: 'camera.analyzing', language: 'vi', value: 'Đang phân tích...' },
+    { key: 'camera.analyze_image', language: 'vi', value: 'Phân tích hình ảnh' },
     { key: 'camera.creator', language: 'vi', value: 'Người tạo' },
     { key: 'camera.creation_date', language: 'vi', value: 'Ngày tạo' },
     { key: 'camera.location', language: 'vi', value: 'Vị trí' },

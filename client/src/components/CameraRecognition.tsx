@@ -166,10 +166,10 @@ export const CameraRecognition: React.FC = () => {
         <div className="bg-blue-600 text-white p-4">
           <h2 className="text-xl font-bold flex items-center gap-2">
             <Camera className="w-6 h-6" />
-            Object Recognition
+            {t('camera.object_recognition') || 'Object Recognition'}
           </h2>
           <p className="text-blue-100 text-sm mt-1">
-            Take a photo to discover details about famous artworks, buildings, and sculptures
+            {t('camera.description') || 'Take a photo to discover details about famous artworks, buildings, and sculptures'}
           </p>
         </div>
 
@@ -183,20 +183,20 @@ export const CameraRecognition: React.FC = () => {
               >
                 <Camera className="w-12 h-12 text-blue-500 mb-3" />
                 <span className="text-lg font-medium text-gray-700">
-                  Take Photo
+                  {t('camera.take_photo') || 'Take Photo'}
                 </span>
                 <span className="text-sm text-gray-500 mt-1">
-                  Use device camera
+                  {t('camera.use_device_camera') || 'Use device camera'}
                 </span>
               </button>
 
               <label className="flex flex-col items-center justify-center p-8 border-2 border-dashed border-green-300 rounded-lg hover:border-green-500 hover:bg-green-50 transition-colors cursor-pointer">
                 <Upload className="w-12 h-12 text-green-500 mb-3" />
                 <span className="text-lg font-medium text-gray-700">
-                  Upload Photo
+                  {t('camera.upload_photo') || 'Upload Photo'}
                 </span>
                 <span className="text-sm text-gray-500 mt-1">
-                  Choose from gallery
+                  {t('camera.choose_from_gallery') || 'Choose from gallery'}
                 </span>
                 <input
                   ref={fileInputRef}
@@ -224,13 +224,13 @@ export const CameraRecognition: React.FC = () => {
                 onClick={capturePhoto}
                 className="bg-white text-blue-600 px-6 py-3 rounded-full font-medium shadow-lg hover:bg-gray-50 transition-colors"
               >
-                Capture
+{t('camera.capture') || 'Capture'}
               </button>
               <button
                 onClick={stopCamera}
                 className="bg-red-500 text-white px-6 py-3 rounded-full font-medium shadow-lg hover:bg-red-600 transition-colors"
               >
-                Cancel
+{t('camera.cancel') || 'Cancel'}
               </button>
             </div>
           </div>
@@ -262,12 +262,12 @@ export const CameraRecognition: React.FC = () => {
                 {isLoading ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    Analyzing...
+{t('camera.analyzing') || 'Analyzing...'}
                   </>
                 ) : (
                   <>
                     <Info className="w-4 h-4" />
-                    Analyze Image
+{t('camera.analyze_image') || 'Analyze Image'}
                   </>
                 )}
               </button>
