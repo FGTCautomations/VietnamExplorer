@@ -286,7 +286,8 @@ export const CameraRecognition: React.FC = () => {
         method: 'POST',
         headers,
         body: JSON.stringify({
-          image: base64Image
+          image: base64Image,
+          language: language
         }),
       });
 

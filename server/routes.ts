@@ -1887,11 +1887,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Camera Analysis API - Analyze images using OpenAI Vision
   app.post('/api/camera/analyze', supabaseAuth, async (req: any, res) => {
     try {
-      const { image } = req.body;
+      const { image, language = 'en' } = req.body;
 
       if (!image || typeof image !== 'string') {
         return res.status(400).json({ error: 'Base64 image data is required' });
       }
+
+      // Language mapping for OpenAI prompts
+      const languagePrompts: Record<string, string> = {
+        'en': 'English',
+        'vi': 'Vietnamese',
+        'zh': 'Chinese (Simplified)',
+        'es': 'Spanish',
+        'fr': 'French'
+      };
+
+      const targetLanguage = languagePrompts[language] || 'English';
 
       const apiKey = process.env.OPENAI_API_KEY;
       if (!apiKey) {
@@ -1923,27 +1934,29 @@ If it's a famous or historically significant object, provide detailed informatio
 
 If it's not a famous object, still provide a detailed description of what you see.
 
+IMPORTANT: Write ALL content in ${targetLanguage}. All field values must be in ${targetLanguage}.
+
 Always respond in JSON format with these fields:
 {
-  "objectName": "Name of the object/artwork/building",
-  "description": "Detailed description of what you see",
+  "objectName": "Name of the object/artwork/building in ${targetLanguage}",
+  "description": "Detailed description of what you see in ${targetLanguage}",
   "isHistorical": true/false,
-  "creator": "Artist/architect name (if known)",
-  "creationDate": "When it was made (if known)",
-  "historicalSignificance": "Why it's important historically/culturally",
-  "location": "Where it's located or housed",
-  "culturalContext": "Cultural background and context",
-  "additionalFacts": ["Array of interesting facts"]
+  "creator": "Artist/architect name in ${targetLanguage} (if known)",
+  "creationDate": "When it was made in ${targetLanguage} (if known)",
+  "historicalSignificance": "Why it's important historically/culturally in ${targetLanguage}",
+  "location": "Where it's located or housed in ${targetLanguage}",
+  "culturalContext": "Cultural background and context in ${targetLanguage}",
+  "additionalFacts": ["Array of interesting facts in ${targetLanguage}"]
 }
 
-Be precise and factual. If you're unsure about something, indicate that in your response.`
+Be precise and factual. If you're unsure about something, indicate that in your response in ${targetLanguage}.`
             },
             {
               role: 'user',
               content: [
                 {
                   type: 'text',
-                  text: 'Please analyze this image and provide detailed information about what you see, especially if it\'s a famous artwork, building, sculpture, or historical object.'
+                  text: `Please analyze this image and provide detailed information about what you see, especially if it's a famous artwork, building, sculpture, or historical object. Respond entirely in ${targetLanguage}.`
                 },
                 {
                   type: 'image_url',
