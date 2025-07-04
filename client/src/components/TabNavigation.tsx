@@ -4,7 +4,7 @@ import { MapPin, Calendar, Bus, Utensils, Camera, Calculator, Users, Heart, Mess
 import { useTranslation } from "@/lib/translationSystem";
 import { useLocation } from "wouter";
 
-type TabType = 'destinations' | 'calendar' | 'transport' | 'food' | 'photos' | 'currency' | 'culture' | 'saved' | 'support' | 'stories';
+type TabType = 'destinations' | 'calendar' | 'transport' | 'food' | 'photos' | 'currency' | 'culture' | 'saved' | 'support' | 'stories' | 'camera';
 
 interface TabNavigationProps {
   activeTab: TabType;
@@ -21,7 +21,7 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
     { id: 'transport' as TabType, label: t('tabs.transport'), icon: Bus },
     { id: 'food' as TabType, label: t('nav.food'), icon: Utensils },
     { id: 'culture' as TabType, label: t('tabs.culture'), icon: Users },
-    { id: 'photos' as TabType, label: t('tabs.photos'), icon: Camera },
+    { id: 'camera' as TabType, label: 'Camera', icon: Camera },
     { id: 'currency' as TabType, label: t('tabs.currency'), icon: Calculator },
     { id: 'saved' as TabType, label: t('nav.saved', 'Saved'), icon: Heart },
     { id: 'stories' as TabType, label: 'Stories', icon: BookOpen },
@@ -35,6 +35,8 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
       setLocation('/support');
     } else if (tabId === 'stories') {
       setLocation('/stories');
+    } else if (tabId === 'camera') {
+      setLocation('/camera');
     } else {
       setLocation(`/?tab=${tabId}`);
     }

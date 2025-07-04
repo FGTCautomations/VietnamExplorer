@@ -1884,6 +1884,102 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Camera Analysis API - Analyze images using OpenAI Vision
+  app.post('/api/camera/analyze', supabaseAuth, async (req: any, res) => {
+    try {
+      const { image } = req.body;
+
+      if (!image || typeof image !== 'string') {
+        return res.status(400).json({ error: 'Base64 image data is required' });
+      }
+
+      const apiKey = process.env.OPENAI_API_KEY;
+      if (!apiKey) {
+        return res.status(500).json({ 
+          error: 'OpenAI API key not configured. Please contact administrator.' 
+        });
+      }
+
+      const response = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          model: 'gpt-4o', // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
+          messages: [
+            {
+              role: 'system',
+              content: `You are an expert art historian, archaeologist, and cultural analyst. Analyze the image and identify what object, artwork, building, sculpture, or landmark is shown. 
+
+If it's a famous or historically significant object, provide detailed information including:
+- Creator/architect/artist name and biographical details
+- Exact creation date or construction period
+- Historical significance and cultural context
+- Location where it's housed or built
+- Meaning, symbolism, or purpose
+- Interesting facts and stories
+
+If it's not a famous object, still provide a detailed description of what you see.
+
+Always respond in JSON format with these fields:
+{
+  "objectName": "Name of the object/artwork/building",
+  "description": "Detailed description of what you see",
+  "isHistorical": true/false,
+  "creator": "Artist/architect name (if known)",
+  "creationDate": "When it was made (if known)",
+  "historicalSignificance": "Why it's important historically/culturally",
+  "location": "Where it's located or housed",
+  "culturalContext": "Cultural background and context",
+  "additionalFacts": ["Array of interesting facts"]
+}
+
+Be precise and factual. If you're unsure about something, indicate that in your response.`
+            },
+            {
+              role: 'user',
+              content: [
+                {
+                  type: 'text',
+                  text: 'Please analyze this image and provide detailed information about what you see, especially if it\'s a famous artwork, building, sculpture, or historical object.'
+                },
+                {
+                  type: 'image_url',
+                  image_url: {
+                    url: `data:image/jpeg;base64,${image}`
+                  }
+                }
+              ]
+            }
+          ],
+          response_format: { type: "json_object" },
+          max_tokens: 1500
+        })
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('OpenAI API error:', errorText);
+        return res.status(response.status).json({ 
+          error: 'Failed to analyze image with OpenAI API' 
+        });
+      }
+
+      const result = await response.json();
+      const analysisData = JSON.parse(result.choices[0].message.content);
+
+      res.json(analysisData);
+
+    } catch (error) {
+      console.error('Error analyzing image:', error);
+      res.status(500).json({ 
+        error: 'Failed to analyze image' 
+      });
+    }
+  });
+
   // Location Stories API - Get authentic stories about locations
   app.post('/api/location-stories', supabaseAuth, async (req: any, res) => {
     try {

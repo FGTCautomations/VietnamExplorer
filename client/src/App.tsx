@@ -12,6 +12,7 @@ import Payment from "@/pages/Payment";
 import Admin from "@/pages/Admin";
 import Support from "@/pages/Support";
 import Stories from "@/pages/Stories";
+import { Camera } from "@/pages/Camera";
 import DestinationDetail from "@/pages/DestinationDetail";
 import AttractionDetail from "@/pages/AttractionDetail";
 import Saved from "@/pages/Saved";
@@ -51,6 +52,7 @@ function Router() {
           <Route path="/offline" component={Offline} />
           <Route path="/support" component={Support} />
           <Route path="/stories" component={Stories} />
+          <Route path="/camera" component={Camera} />
           {user?.isAdmin && <Route path="/admin" component={Admin} />}
         </>
       )}

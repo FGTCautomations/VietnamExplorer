@@ -1,0 +1,352 @@
+import React, { useState, useRef, useCallback } from 'react';
+import { Camera, Upload, X, Loader2, Info, Clock, User, MapPin } from 'lucide-react';
+import { useTranslation } from '../lib/translationSystem';
+import { supabase } from '../lib/supabaseClient';
+
+interface RecognitionResult {
+  objectName: string;
+  description: string;
+  isHistorical: boolean;
+  creator?: string;
+  creationDate?: string;
+  historicalSignificance?: string;
+  location?: string;
+  culturalContext?: string;
+  additionalFacts?: string[];
+}
+
+export const CameraRecognition: React.FC = () => {
+  const { t } = useTranslation();
+  const [isLoading, setIsLoading] = useState(false);
+  const [result, setResult] = useState<RecognitionResult | null>(null);
+  const [capturedImage, setCapturedImage] = useState<string | null>(null);
+  const [isCameraOpen, setIsCameraOpen] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+
+  const startCamera = useCallback(async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ 
+        video: { 
+          facingMode: 'environment', // Use back camera on mobile
+          width: { ideal: 1280 },
+          height: { ideal: 720 }
+        } 
+      });
+      
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        streamRef.current = stream;
+        setIsCameraOpen(true);
+      }
+    } catch (error) {
+      console.error('Error accessing camera:', error);
+      alert('Unable to access camera. Please try uploading an image instead.');
+    }
+  }, []);
+
+  const stopCamera = useCallback(() => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach(track => track.stop());
+      streamRef.current = null;
+    }
+    setIsCameraOpen(false);
+  }, []);
+
+  const capturePhoto = useCallback(() => {
+    if (videoRef.current && canvasRef.current) {
+      const canvas = canvasRef.current;
+      const video = videoRef.current;
+      
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.drawImage(video, 0, 0);
+        const imageData = canvas.toDataURL('image/jpeg', 0.8);
+        setCapturedImage(imageData);
+        stopCamera();
+      }
+    }
+  }, [stopCamera]);
+
+  const handleFileUpload = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const result = e.target?.result as string;
+        setCapturedImage(result);
+      };
+      reader.readAsDataURL(file);
+    }
+  }, []);
+
+  const analyzeImage = useCallback(async (imageData: string) => {
+    setIsLoading(true);
+    setResult(null);
+
+    try {
+      if (!supabase) {
+        throw new Error('Authentication not available');
+      }
+      
+      const { data: { session } } = await supabase.auth.getSession();
+      
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+
+      if (session?.access_token) {
+        headers['Authorization'] = `Bearer ${session.access_token}`;
+      }
+
+      // Remove data URL prefix to get base64 string
+      const base64Image = imageData.split(',')[1];
+
+      const response = await fetch('/api/camera/analyze', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          image: base64Image
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to analyze image');
+      }
+
+      const analysisResult = await response.json();
+      setResult(analysisResult);
+    } catch (error) {
+      console.error('Error analyzing image:', error);
+      alert('Failed to analyze image. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  const resetCapture = useCallback(() => {
+    setCapturedImage(null);
+    setResult(null);
+    stopCamera();
+  }, [stopCamera]);
+
+  return (
+    <div className="max-w-2xl mx-auto p-4">
+      <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+        {/* Header */}
+        <div className="bg-blue-600 text-white p-4">
+          <h2 className="text-xl font-bold flex items-center gap-2">
+            <Camera className="w-6 h-6" />
+            Object Recognition
+          </h2>
+          <p className="text-blue-100 text-sm mt-1">
+            Take a photo to discover details about famous artworks, buildings, and sculptures
+          </p>
+        </div>
+
+        {/* Camera/Upload Section */}
+        {!capturedImage && !isCameraOpen && (
+          <div className="p-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <button
+                onClick={startCamera}
+                className="flex flex-col items-center justify-center p-8 border-2 border-dashed border-blue-300 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors"
+              >
+                <Camera className="w-12 h-12 text-blue-500 mb-3" />
+                <span className="text-lg font-medium text-gray-700">
+                  Take Photo
+                </span>
+                <span className="text-sm text-gray-500 mt-1">
+                  Use device camera
+                </span>
+              </button>
+
+              <label className="flex flex-col items-center justify-center p-8 border-2 border-dashed border-green-300 rounded-lg hover:border-green-500 hover:bg-green-50 transition-colors cursor-pointer">
+                <Upload className="w-12 h-12 text-green-500 mb-3" />
+                <span className="text-lg font-medium text-gray-700">
+                  Upload Photo
+                </span>
+                <span className="text-sm text-gray-500 mt-1">
+                  Choose from gallery
+                </span>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleFileUpload}
+                  className="hidden"
+                />
+              </label>
+            </div>
+          </div>
+        )}
+
+        {/* Camera View */}
+        {isCameraOpen && (
+          <div className="relative">
+            <video
+              ref={videoRef}
+              autoPlay
+              playsInline
+              className="w-full h-64 md:h-80 object-cover"
+            />
+            <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-4">
+              <button
+                onClick={capturePhoto}
+                className="bg-white text-blue-600 px-6 py-3 rounded-full font-medium shadow-lg hover:bg-gray-50 transition-colors"
+              >
+                Capture
+              </button>
+              <button
+                onClick={stopCamera}
+                className="bg-red-500 text-white px-6 py-3 rounded-full font-medium shadow-lg hover:bg-red-600 transition-colors"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Captured Image */}
+        {capturedImage && (
+          <div className="p-4">
+            <div className="relative">
+              <img
+                src={capturedImage}
+                alt="Captured"
+                className="w-full h-64 md:h-80 object-cover rounded-lg"
+              />
+              <button
+                onClick={resetCapture}
+                className="absolute top-2 right-2 bg-red-500 text-white p-2 rounded-full hover:bg-red-600 transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="mt-4 flex gap-3">
+              <button
+                onClick={() => analyzeImage(capturedImage)}
+                disabled={isLoading}
+                className="flex-1 bg-blue-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              >
+                {isLoading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Analyzing...
+                  </>
+                ) : (
+                  <>
+                    <Info className="w-4 h-4" />
+                    Analyze Image
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Analysis Result */}
+        {result && (
+          <div className="p-6 border-t bg-gray-50">
+            <h3 className="text-xl font-bold text-gray-800 mb-4">
+              {result.objectName}
+            </h3>
+
+            <div className="bg-white rounded-lg p-4 mb-4">
+              <p className="text-gray-700 leading-relaxed">
+                {result.description}
+              </p>
+            </div>
+
+            {result.isHistorical && (
+              <div className="space-y-4">
+                {result.creator && (
+                  <div className="bg-white rounded-lg p-4">
+                    <div className="flex items-center gap-2 mb-2">
+                      <User className="w-5 h-5 text-blue-600" />
+                      <span className="font-semibold text-gray-800">
+                        Creator
+                      </span>
+                    </div>
+                    <p className="text-gray-700">{result.creator}</p>
+                  </div>
+                )}
+
+                {result.creationDate && (
+                  <div className="bg-white rounded-lg p-4">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Clock className="w-5 h-5 text-green-600" />
+                      <span className="font-semibold text-gray-800">
+                        {t('camera.creation_date')}
+                      </span>
+                    </div>
+                    <p className="text-gray-700">{result.creationDate}</p>
+                  </div>
+                )}
+
+                {result.location && (
+                  <div className="bg-white rounded-lg p-4">
+                    <div className="flex items-center gap-2 mb-2">
+                      <MapPin className="w-5 h-5 text-red-600" />
+                      <span className="font-semibold text-gray-800">
+                        {t('camera.location')}
+                      </span>
+                    </div>
+                    <p className="text-gray-700">{result.location}</p>
+                  </div>
+                )}
+
+                {result.historicalSignificance && (
+                  <div className="bg-white rounded-lg p-4">
+                    <h4 className="font-semibold text-gray-800 mb-2">
+                      {t('camera.historical_significance')}
+                    </h4>
+                    <p className="text-gray-700 leading-relaxed">
+                      {result.historicalSignificance}
+                    </p>
+                  </div>
+                )}
+
+                {result.culturalContext && (
+                  <div className="bg-white rounded-lg p-4">
+                    <h4 className="font-semibold text-gray-800 mb-2">
+                      {t('camera.cultural_context')}
+                    </h4>
+                    <p className="text-gray-700 leading-relaxed">
+                      {result.culturalContext}
+                    </p>
+                  </div>
+                )}
+
+                {result.additionalFacts && result.additionalFacts.length > 0 && (
+                  <div className="bg-white rounded-lg p-4">
+                    <h4 className="font-semibold text-gray-800 mb-3">
+                      {t('camera.additional_facts')}
+                    </h4>
+                    <ul className="space-y-2">
+                      {result.additionalFacts.map((fact, index) => (
+                        <li key={index} className="flex items-start gap-2">
+                          <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mt-2 flex-shrink-0" />
+                          <span className="text-gray-700">{fact}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Hidden canvas for image capture */}
+        <canvas ref={canvasRef} className="hidden" />
+      </div>
+    </div>
+  );
+};
