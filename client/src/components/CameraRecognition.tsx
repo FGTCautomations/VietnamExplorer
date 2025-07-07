@@ -201,13 +201,9 @@ export const CameraRecognition: React.FC = () => {
 
       console.log('Requesting camera permission...');
       
-      // Request camera permission
+      // Request camera permission with simpler constraints
       const stream = await navigator.mediaDevices.getUserMedia({ 
-        video: { 
-          facingMode: 'environment', // Use back camera on mobile
-          width: { ideal: 1280 },
-          height: { ideal: 720 }
-        } 
+        video: true // Start with basic constraints first
       });
       
       console.log('Camera stream obtained:', stream);
@@ -221,22 +217,53 @@ export const CameraRecognition: React.FC = () => {
         console.log('Setting video source...');
         videoRef.current.srcObject = stream;
         streamRef.current = stream;
-        setIsCameraOpen(true);
         
-        // Wait for the video to be ready
-        videoRef.current.onloadedmetadata = () => {
-          console.log('Video metadata loaded, starting playback...');
-          setIsCameraLoading(false);
-          if (videoRef.current) {
-            videoRef.current.play().then(() => {
-              console.log('Video is now playing');
-            }).catch(playError => {
-              console.error('Video play error:', playError);
-              alert('Error starting video playback. Please try again.');
+        // Set camera open first
+        setIsCameraOpen(true);
+        console.log('Camera open state set to true');
+        
+        // Force the video to play immediately
+        const playVideo = async () => {
+          try {
+            if (videoRef.current) {
+              console.log('Attempting to play video...');
+              await videoRef.current.play();
+              console.log('Video is playing successfully');
               setIsCameraLoading(false);
-            });
+            }
+          } catch (error) {
+            console.error('Error playing video:', error);
+            // Try again after a short delay
+            setTimeout(() => {
+              if (videoRef.current) {
+                videoRef.current.play().catch(e => console.error('Retry play failed:', e));
+              }
+            }, 100);
+            setIsCameraLoading(false);
           }
         };
+
+        // Add event listeners
+        videoRef.current.onloadedmetadata = () => {
+          console.log('Video metadata loaded');
+          setIsCameraLoading(false);
+          playVideo();
+        };
+
+        videoRef.current.oncanplay = () => {
+          console.log('Video can play');
+          setIsCameraLoading(false);
+          playVideo();
+        };
+
+        // Try to play immediately
+        playVideo();
+
+        // Force loading to stop after 2 seconds
+        setTimeout(() => {
+          console.log('Timeout reached - stopping loading state');
+          setIsCameraLoading(false);
+        }, 2000);
       }
     } catch (error: any) {
       console.error('Error accessing camera:', error);
@@ -416,23 +443,46 @@ export const CameraRecognition: React.FC = () => {
         )}
 
         {/* Camera View */}
-        {isCameraOpen && !isCameraLoading && (
-          <div className="relative bg-black rounded-lg overflow-hidden">
+        {isCameraOpen && (
+          <div className="relative bg-black rounded-lg overflow-hidden min-h-64">
+            {isCameraLoading && (
+              <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-75 z-10">
+                <div className="text-white text-center">
+                  <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2" />
+                  <p>{ct('camera.initializing', 'Initializing camera...')}</p>
+                </div>
+              </div>
+            )}
             <video
               ref={videoRef}
               autoPlay
               playsInline
               muted
-              className="w-full h-64 md:h-80 object-cover bg-gray-900"
-              style={{ display: 'block' }}
+              className="w-full h-64 md:h-80 object-cover bg-gray-900 block"
+              style={{ 
+                display: 'block',
+                minHeight: '256px',
+                backgroundColor: '#111827'
+              }}
               onLoadedMetadata={() => {
-                console.log('Video metadata loaded');
+                console.log('Video metadata loaded in video element');
                 if (videoRef.current) {
                   console.log('Video dimensions:', videoRef.current.videoWidth, 'x', videoRef.current.videoHeight);
+                  console.log('Video readyState:', videoRef.current.readyState);
                 }
               }}
-              onPlay={() => console.log('Video started playing')}
-              onError={(e) => console.error('Video error:', e)}
+              onPlay={() => {
+                console.log('Video started playing in video element');
+                setIsCameraLoading(false);
+              }}
+              onError={(e) => {
+                console.error('Video error:', e);
+                setIsCameraLoading(false);
+              }}
+              onCanPlay={() => {
+                console.log('Video can play');
+                setIsCameraLoading(false);
+              }}
             />
             <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-4">
               <button
