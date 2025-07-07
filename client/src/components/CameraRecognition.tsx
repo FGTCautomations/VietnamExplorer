@@ -298,6 +298,21 @@ export const CameraRecognition: React.FC = () => {
           hasVideoRef: !!videoRef.current,
           hasStream: !!stream
         });
+        
+        // Try direct DOM approach if ref isn't working
+        const videoElement = document.querySelector('video[data-camera="true"]');
+        if (videoElement && stream) {
+          console.log('🔄 Using direct DOM approach for video element');
+          videoElement.srcObject = stream;
+          videoElement.play().then(() => {
+            console.log('✅ Direct DOM video playing successfully!');
+            setIsCameraLoading(false);
+          }).catch(error => {
+            console.error('❌ Direct DOM video play failed:', error);
+            setIsCameraLoading(false);
+          });
+        }
+        
         // Force camera to show anyway
         setIsCameraOpen(true);
         setIsCameraLoading(false);
@@ -500,6 +515,7 @@ export const CameraRecognition: React.FC = () => {
             )}
             <video
               ref={videoRef}
+              data-camera="true"
               autoPlay
               playsInline
               muted
