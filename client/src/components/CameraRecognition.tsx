@@ -201,9 +201,13 @@ export const CameraRecognition: React.FC = () => {
 
       console.log('Requesting camera permission...');
       
-      // Request camera permission with simpler constraints
+      // Request camera permission with back camera preference
       const stream = await navigator.mediaDevices.getUserMedia({ 
-        video: true // Start with basic constraints first
+        video: {
+          facingMode: { ideal: 'environment' }, // Use back camera on mobile
+          width: { ideal: 1280 },
+          height: { ideal: 720 }
+        }
       });
       
       console.log('Camera stream obtained:', stream);
