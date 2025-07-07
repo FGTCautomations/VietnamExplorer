@@ -189,7 +189,6 @@ export const CameraRecognition: React.FC = () => {
 
   const startCamera = useCallback(async () => {
     try {
-      console.log('Starting camera...');
       setIsCameraLoading(true);
       
       // Check if getUserMedia is supported
@@ -198,8 +197,6 @@ export const CameraRecognition: React.FC = () => {
         setIsCameraLoading(false);
         return;
       }
-
-      console.log('Requesting camera permission...');
       
       // Request camera permission with back camera preference
       const stream = await navigator.mediaDevices.getUserMedia({ 
@@ -210,21 +207,9 @@ export const CameraRecognition: React.FC = () => {
         }
       });
       
-      console.log('Camera stream obtained:', stream);
-      console.log('Stream tracks:', stream.getTracks().map(track => ({
-        kind: track.kind,
-        enabled: track.enabled,
-        readyState: track.readyState
-      })));
-      
-      console.log('🔍 Checking video ref and stream...', {
-        hasVideoRef: !!videoRef.current,
-        hasStream: !!stream,
-        streamTracks: stream.getTracks().length
-      });
+      // Camera stream obtained successfully
       
       if (videoRef.current && stream) {
-        console.log('✅ Setting video source...');
         const video = videoRef.current;
         
         // Force visibility before setting stream
@@ -237,41 +222,21 @@ export const CameraRecognition: React.FC = () => {
         
         video.srcObject = stream;
         streamRef.current = stream;
-        console.log('✅ Stream attached to video element');
         
         // Set camera open first
         setIsCameraOpen(true);
-        console.log('✅ Camera open state set to true');
         
         // Force immediate play
         const forcePlay = () => {
           if (video && stream) {
-            console.log('🎬 Force playing video with stream tracks:', stream.getTracks().length);
-            console.log('🎬 Video ready state before play:', video.readyState);
-            console.log('🎬 Video paused before play:', video.paused);
-            console.log('🎬 Video muted:', video.muted);
-            console.log('🎬 Video autoplay:', video.autoplay);
-            console.log('🎬 Video playsInline:', video.playsInline);
-            
             video.play()
               .then(() => {
-                console.log('✅ Video playing successfully!');
-                console.log('✅ Video ready state after play:', video.readyState);
-                console.log('✅ Video paused after play:', video.paused);
                 setIsCameraLoading(false);
               })
               .catch(error => {
-                console.error('❌ Video play failed:', error);
-                console.error('❌ Video error details:', {
-                  readyState: video.readyState,
-                  paused: video.paused,
-                  muted: video.muted,
-                  srcObject: !!video.srcObject
-                });
+                console.error('Video play failed:', error);
                 setIsCameraLoading(false);
               });
-          } else {
-            console.error('❌ Cannot play - missing video or stream');
           }
         };
 
@@ -298,21 +263,14 @@ export const CameraRecognition: React.FC = () => {
           });
         }, 3000);
       } else {
-        console.error('❌ Missing video ref or stream!', {
-          hasVideoRef: !!videoRef.current,
-          hasStream: !!stream
-        });
-        
         // Try direct DOM approach if ref isn't working
         const videoElement = document.querySelector('video[data-camera="true"]');
         if (videoElement && stream) {
-          console.log('🔄 Using direct DOM approach for video element');
           videoElement.srcObject = stream;
           videoElement.play().then(() => {
-            console.log('✅ Direct DOM video playing successfully!');
             setIsCameraLoading(false);
           }).catch(error => {
-            console.error('❌ Direct DOM video play failed:', error);
+            console.error('Video play failed:', error);
             setIsCameraLoading(false);
           });
         }
@@ -324,19 +282,15 @@ export const CameraRecognition: React.FC = () => {
       
       // Absolute fallback - force camera to show after 2 seconds regardless
       setTimeout(() => {
-        console.log('🚨 Absolute fallback - forcing camera to show');
         setIsCameraOpen(true);
         setIsCameraLoading(false);
         
         // Try direct DOM attachment in fallback
         const videoElement = document.querySelector('video[data-camera="true"]');
         if (videoElement && stream) {
-          console.log('🔄 Fallback: Using direct DOM approach for video element');
           videoElement.srcObject = stream;
-          videoElement.play().then(() => {
-            console.log('✅ Fallback: Direct DOM video playing successfully!');
-          }).catch(error => {
-            console.error('❌ Fallback: Direct DOM video play failed:', error);
+          videoElement.play().catch(error => {
+            console.error('Video play failed:', error);
           });
         }
       }, 2000);
@@ -545,15 +499,10 @@ export const CameraRecognition: React.FC = () => {
                 backgroundColor: '#000000',
                 border: '2px solid #3B82F6'
               }}
-              onLoadedMetadata={(e) => {
-                console.log('Video metadata loaded in video element');
-                const video = e.target as HTMLVideoElement;
-                console.log('Video dimensions:', video.videoWidth, 'x', video.videoHeight);
-                console.log('Video readyState:', video.readyState);
-                console.log('Video srcObject:', !!video.srcObject);
+              onLoadedMetadata={() => {
+                setIsCameraLoading(false);
               }}
               onPlay={() => {
-                console.log('Video started playing in video element');
                 setIsCameraLoading(false);
               }}
               onError={(e) => {
@@ -561,11 +510,8 @@ export const CameraRecognition: React.FC = () => {
                 setIsCameraLoading(false);
               }}
               onCanPlay={() => {
-                console.log('Video can play');
                 setIsCameraLoading(false);
               }}
-              onLoadStart={() => console.log('Video load start')}
-              onLoadedData={() => console.log('Video loaded data')}
             />
             <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-4">
               <button
@@ -582,13 +528,7 @@ export const CameraRecognition: React.FC = () => {
               </button>
             </div>
             
-            {/* Debug overlay */}
-            <div className="absolute top-2 left-2 bg-black bg-opacity-75 text-white text-xs p-2 rounded">
-              <div>Camera: {isCameraOpen ? 'Open' : 'Closed'}</div>
-              <div>Loading: {isCameraLoading ? 'Yes' : 'No'}</div>
-              <div>Video: {videoRef.current?.readyState || 'No ref'}</div>
-              <div>Stream: {streamRef.current ? 'Connected' : 'None'}</div>
-            </div>
+
           </div>
         )}
 
