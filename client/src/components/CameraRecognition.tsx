@@ -213,8 +213,14 @@ export const CameraRecognition: React.FC = () => {
         readyState: track.readyState
       })));
       
+      console.log('🔍 Checking video ref and stream...', {
+        hasVideoRef: !!videoRef.current,
+        hasStream: !!stream,
+        streamTracks: stream.getTracks().length
+      });
+      
       if (videoRef.current && stream) {
-        console.log('Setting video source...');
+        console.log('✅ Setting video source...');
         const video = videoRef.current;
         
         // Force visibility before setting stream
@@ -287,7 +293,23 @@ export const CameraRecognition: React.FC = () => {
             videoStyle: video.style.cssText
           });
         }, 3000);
+      } else {
+        console.error('❌ Missing video ref or stream!', {
+          hasVideoRef: !!videoRef.current,
+          hasStream: !!stream
+        });
+        // Force camera to show anyway
+        setIsCameraOpen(true);
+        setIsCameraLoading(false);
       }
+      
+      // Absolute fallback - force camera to show after 2 seconds regardless
+      setTimeout(() => {
+        console.log('🚨 Absolute fallback - forcing camera to show');
+        setIsCameraOpen(true);
+        setIsCameraLoading(false);
+      }, 2000);
+      
     } catch (error: any) {
       console.error('Error accessing camera:', error);
       setIsCameraLoading(false);
