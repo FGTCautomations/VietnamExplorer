@@ -53,6 +53,8 @@ export const HARDCODED_IMAGE_URLS: Record<string, string> = {
   'destination-9': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//Can%20tho.jpg'
 ,
   'festival-1587': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnam-travel-images//3%20Indiginous%20men%20AI.png'
+,
+  'destination-1013': 'https://wakwpailldteitdgxina.supabase.co/storage/v1/object/public/vietnamvideos//Lady%20walks%20on%20bridge%20in%20lotus%20field%20AI.mp4'
 };
 
 // Helper function to get hardcoded image URL by key

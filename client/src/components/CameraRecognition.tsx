@@ -181,6 +181,7 @@ export const CameraRecognition: React.FC = () => {
   const [result, setResult] = useState<RecognitionResult | null>(null);
   const [capturedImage, setCapturedImage] = useState<string | null>(null);
   const [isCameraOpen, setIsCameraOpen] = useState(false);
+  const [isCameraLoading, setIsCameraLoading] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -188,12 +189,18 @@ export const CameraRecognition: React.FC = () => {
 
   const startCamera = useCallback(async () => {
     try {
+      console.log('Starting camera...');
+      setIsCameraLoading(true);
+      
       // Check if getUserMedia is supported
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         alert('Camera not supported on this device. Please try uploading an image instead.');
+        setIsCameraLoading(false);
         return;
       }
 
+      console.log('Requesting camera permission...');
+      
       // Request camera permission
       const stream = await navigator.mediaDevices.getUserMedia({ 
         video: { 
@@ -203,18 +210,37 @@ export const CameraRecognition: React.FC = () => {
         } 
       });
       
+      console.log('Camera stream obtained:', stream);
+      console.log('Stream tracks:', stream.getTracks().map(track => ({
+        kind: track.kind,
+        enabled: track.enabled,
+        readyState: track.readyState
+      })));
+      
       if (videoRef.current && stream) {
+        console.log('Setting video source...');
         videoRef.current.srcObject = stream;
         streamRef.current = stream;
         setIsCameraOpen(true);
         
-        // Ensure video plays
-        videoRef.current.play().catch(playError => {
-          console.error('Video play error:', playError);
-        });
+        // Wait for the video to be ready
+        videoRef.current.onloadedmetadata = () => {
+          console.log('Video metadata loaded, starting playback...');
+          setIsCameraLoading(false);
+          if (videoRef.current) {
+            videoRef.current.play().then(() => {
+              console.log('Video is now playing');
+            }).catch(playError => {
+              console.error('Video play error:', playError);
+              alert('Error starting video playback. Please try again.');
+              setIsCameraLoading(false);
+            });
+          }
+        };
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error accessing camera:', error);
+      setIsCameraLoading(false);
       
       // Provide specific error messages
       if (error.name === 'NotAllowedError') {
@@ -227,7 +253,7 @@ export const CameraRecognition: React.FC = () => {
         alert(ct('camera.permission_failed', 'Unable to access camera. Please try uploading an image instead.'));
       }
     }
-  }, []);
+  }, [ct]);
 
   const stopCamera = useCallback(() => {
     if (streamRef.current) {
@@ -340,14 +366,19 @@ export const CameraRecognition: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <button
                 onClick={startCamera}
-                className="flex flex-col items-center justify-center p-8 border-2 border-dashed border-blue-300 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors"
+                disabled={isCameraLoading}
+                className="flex flex-col items-center justify-center p-8 border-2 border-dashed border-blue-300 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <Camera className="w-12 h-12 text-blue-500 mb-3" />
+                {isCameraLoading ? (
+                  <Loader2 className="w-12 h-12 text-blue-500 mb-3 animate-spin" />
+                ) : (
+                  <Camera className="w-12 h-12 text-blue-500 mb-3" />
+                )}
                 <span className="text-lg font-medium text-gray-700">
-                  {ct('camera.take_photo', 'Take Photo')}
+                  {isCameraLoading ? ct('camera.starting_camera', 'Starting Camera...') : ct('camera.take_photo', 'Take Photo')}
                 </span>
                 <span className="text-sm text-gray-500 mt-1">
-                  {ct('camera.use_device_camera', 'Use device camera')}
+                  {isCameraLoading ? ct('camera.please_wait', 'Please wait...') : ct('camera.use_device_camera', 'Use device camera')}
                 </span>
               </button>
 
@@ -371,14 +402,37 @@ export const CameraRecognition: React.FC = () => {
           </div>
         )}
 
+        {/* Camera Loading */}
+        {isCameraLoading && (
+          <div className="p-6 flex flex-col items-center justify-center">
+            <Loader2 className="w-16 h-16 text-blue-500 animate-spin mb-4" />
+            <p className="text-gray-600 text-center">
+              {ct('camera.initializing', 'Initializing camera...')}
+            </p>
+            <p className="text-gray-500 text-sm text-center mt-2">
+              {ct('camera.grant_permission', 'Please grant camera permission when prompted')}
+            </p>
+          </div>
+        )}
+
         {/* Camera View */}
-        {isCameraOpen && (
-          <div className="relative">
+        {isCameraOpen && !isCameraLoading && (
+          <div className="relative bg-black rounded-lg overflow-hidden">
             <video
               ref={videoRef}
               autoPlay
               playsInline
-              className="w-full h-64 md:h-80 object-cover"
+              muted
+              className="w-full h-64 md:h-80 object-cover bg-gray-900"
+              style={{ display: 'block' }}
+              onLoadedMetadata={() => {
+                console.log('Video metadata loaded');
+                if (videoRef.current) {
+                  console.log('Video dimensions:', videoRef.current.videoWidth, 'x', videoRef.current.videoHeight);
+                }
+              }}
+              onPlay={() => console.log('Video started playing')}
+              onError={(e) => console.error('Video error:', e)}
             />
             <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-4">
               <button
