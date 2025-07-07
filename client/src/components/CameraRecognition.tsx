@@ -227,24 +227,41 @@ export const CameraRecognition: React.FC = () => {
         
         video.srcObject = stream;
         streamRef.current = stream;
+        console.log('✅ Stream attached to video element');
         
         // Set camera open first
         setIsCameraOpen(true);
-        console.log('Camera open state set to true');
+        console.log('✅ Camera open state set to true');
         
         // Force immediate play
         const forcePlay = () => {
           if (video && stream) {
-            console.log('Force playing video with stream tracks:', stream.getTracks().length);
+            console.log('🎬 Force playing video with stream tracks:', stream.getTracks().length);
+            console.log('🎬 Video ready state before play:', video.readyState);
+            console.log('🎬 Video paused before play:', video.paused);
+            console.log('🎬 Video muted:', video.muted);
+            console.log('🎬 Video autoplay:', video.autoplay);
+            console.log('🎬 Video playsInline:', video.playsInline);
+            
             video.play()
               .then(() => {
                 console.log('✅ Video playing successfully!');
+                console.log('✅ Video ready state after play:', video.readyState);
+                console.log('✅ Video paused after play:', video.paused);
                 setIsCameraLoading(false);
               })
               .catch(error => {
                 console.error('❌ Video play failed:', error);
+                console.error('❌ Video error details:', {
+                  readyState: video.readyState,
+                  paused: video.paused,
+                  muted: video.muted,
+                  srcObject: !!video.srcObject
+                });
                 setIsCameraLoading(false);
               });
+          } else {
+            console.error('❌ Cannot play - missing video or stream');
           }
         };
 
