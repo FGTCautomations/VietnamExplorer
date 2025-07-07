@@ -323,6 +323,18 @@ export const CameraRecognition: React.FC = () => {
         console.log('🚨 Absolute fallback - forcing camera to show');
         setIsCameraOpen(true);
         setIsCameraLoading(false);
+        
+        // Try direct DOM attachment in fallback
+        const videoElement = document.querySelector('video[data-camera="true"]');
+        if (videoElement && stream) {
+          console.log('🔄 Fallback: Using direct DOM approach for video element');
+          videoElement.srcObject = stream;
+          videoElement.play().then(() => {
+            console.log('✅ Fallback: Direct DOM video playing successfully!');
+          }).catch(error => {
+            console.error('❌ Fallback: Direct DOM video play failed:', error);
+          });
+        }
       }, 2000);
       
     } catch (error: any) {
