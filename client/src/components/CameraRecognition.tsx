@@ -215,55 +215,61 @@ export const CameraRecognition: React.FC = () => {
       
       if (videoRef.current && stream) {
         console.log('Setting video source...');
-        videoRef.current.srcObject = stream;
+        const video = videoRef.current;
+        
+        // Force visibility before setting stream
+        video.style.display = 'block';
+        video.style.visibility = 'visible';
+        video.style.opacity = '1';
+        video.style.width = '100%';
+        video.style.height = '320px';
+        video.style.backgroundColor = '#000000';
+        
+        video.srcObject = stream;
         streamRef.current = stream;
         
         // Set camera open first
         setIsCameraOpen(true);
         console.log('Camera open state set to true');
         
-        // Force the video to play immediately
-        const playVideo = async () => {
-          try {
-            if (videoRef.current) {
-              console.log('Attempting to play video...');
-              await videoRef.current.play();
-              console.log('Video is playing successfully');
-              setIsCameraLoading(false);
-            }
-          } catch (error) {
-            console.error('Error playing video:', error);
-            // Try again after a short delay
-            setTimeout(() => {
-              if (videoRef.current) {
-                videoRef.current.play().catch(e => console.error('Retry play failed:', e));
-              }
-            }, 100);
-            setIsCameraLoading(false);
+        // Force immediate play
+        const forcePlay = () => {
+          if (video && stream) {
+            console.log('Force playing video with stream tracks:', stream.getTracks().length);
+            video.play()
+              .then(() => {
+                console.log('✅ Video playing successfully!');
+                setIsCameraLoading(false);
+              })
+              .catch(error => {
+                console.error('❌ Video play failed:', error);
+                setIsCameraLoading(false);
+              });
           }
         };
 
-        // Add event listeners
-        videoRef.current.onloadedmetadata = () => {
-          console.log('Video metadata loaded');
-          setIsCameraLoading(false);
-          playVideo();
-        };
+        // Multiple attempts to start video
+        setTimeout(forcePlay, 100);
+        setTimeout(forcePlay, 500);
+        setTimeout(forcePlay, 1000);
 
-        videoRef.current.oncanplay = () => {
-          console.log('Video can play');
-          setIsCameraLoading(false);
-          playVideo();
-        };
+        // Immediate attempt
+        forcePlay();
 
-        // Try to play immediately
-        playVideo();
-
-        // Force loading to stop after 2 seconds
+        // Force stop loading after 3 seconds regardless
         setTimeout(() => {
-          console.log('Timeout reached - stopping loading state');
+          console.log('🕐 Timeout - forcing camera to show');
           setIsCameraLoading(false);
-        }, 2000);
+          
+          console.log('Final debug state:', {
+            videoElement: !!video,
+            streamAttached: !!video.srcObject,
+            streamTracks: stream.getTracks().map(t => t.kind),
+            videoReadyState: video.readyState,
+            videoPaused: video.paused,
+            videoStyle: video.style.cssText
+          });
+        }, 3000);
       }
     } catch (error: any) {
       console.error('Error accessing camera:', error);
@@ -444,7 +450,7 @@ export const CameraRecognition: React.FC = () => {
 
         {/* Camera View */}
         {isCameraOpen && (
-          <div className="relative bg-black rounded-lg overflow-hidden min-h-64">
+          <div className="relative bg-black rounded-lg overflow-hidden" style={{ minHeight: '320px' }}>
             {isCameraLoading && (
               <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-75 z-10">
                 <div className="text-white text-center">
@@ -458,18 +464,22 @@ export const CameraRecognition: React.FC = () => {
               autoPlay
               playsInline
               muted
-              className="w-full h-64 md:h-80 object-cover bg-gray-900 block"
+              controls={false}
+              className="w-full h-80 object-cover"
               style={{ 
-                display: 'block',
-                minHeight: '256px',
-                backgroundColor: '#111827'
+                display: 'block !important',
+                visibility: 'visible',
+                minHeight: '320px',
+                maxHeight: '320px',
+                backgroundColor: '#000000',
+                border: '2px solid #3B82F6'
               }}
-              onLoadedMetadata={() => {
+              onLoadedMetadata={(e) => {
                 console.log('Video metadata loaded in video element');
-                if (videoRef.current) {
-                  console.log('Video dimensions:', videoRef.current.videoWidth, 'x', videoRef.current.videoHeight);
-                  console.log('Video readyState:', videoRef.current.readyState);
-                }
+                const video = e.target as HTMLVideoElement;
+                console.log('Video dimensions:', video.videoWidth, 'x', video.videoHeight);
+                console.log('Video readyState:', video.readyState);
+                console.log('Video srcObject:', !!video.srcObject);
               }}
               onPlay={() => {
                 console.log('Video started playing in video element');
@@ -483,6 +493,8 @@ export const CameraRecognition: React.FC = () => {
                 console.log('Video can play');
                 setIsCameraLoading(false);
               }}
+              onLoadStart={() => console.log('Video load start')}
+              onLoadedData={() => console.log('Video loaded data')}
             />
             <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-4">
               <button
@@ -497,6 +509,14 @@ export const CameraRecognition: React.FC = () => {
               >
                 {ct('camera.cancel', 'Cancel')}
               </button>
+            </div>
+            
+            {/* Debug overlay */}
+            <div className="absolute top-2 left-2 bg-black bg-opacity-75 text-white text-xs p-2 rounded">
+              <div>Camera: {isCameraOpen ? 'Open' : 'Closed'}</div>
+              <div>Loading: {isCameraLoading ? 'Yes' : 'No'}</div>
+              <div>Video: {videoRef.current?.readyState || 'No ref'}</div>
+              <div>Stream: {streamRef.current ? 'Connected' : 'None'}</div>
             </div>
           </div>
         )}
