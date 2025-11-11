@@ -31,31 +31,33 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200 shadow-sm">
+    <header className="sticky top-0 z-[100] bg-white border-b border-gray-200 shadow-sm" style={{ touchAction: 'auto' }}>
       <div className="max-w-md mx-auto px-4 py-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <img 
-              src={horizontalLogo} 
-              alt="Leo Loves Travel" 
+            <img
+              src={horizontalLogo}
+              alt="Leo Loves Travel"
               className="h-10 w-auto object-contain"
             />
           </div>
-          
-          <div className="flex items-center space-x-2">
+
+          <div className="flex items-center gap-2" style={{ touchAction: 'auto' }}>
             {/* Language Switcher */}
-            <LanguageSelector variant="compact" />
-            
+            <div style={{ touchAction: 'auto', position: 'relative', zIndex: 101 }}>
+              <LanguageSelector variant="compact" />
+            </div>
+
             {/* Admin Access */}
             {user?.isAdmin && (
               <Link href="/admin">
-                <Button variant="outline" size="sm" className="h-8 px-2">
-                  <Shield className="w-3 h-3 mr-1" />
+                <Button variant="outline" size="sm" className="h-9 px-3 touch-manipulation">
+                  <Shield className="w-4 h-4 mr-1" />
                   {t('admin')}
                 </Button>
               </Link>
             )}
-            
+
             {/* User Status */}
             <div className="flex items-center space-x-1">
               <div className={`w-2 h-2 rounded-full ${user?.hasPaidAccess ? 'bg-green-500' : 'bg-yellow-500'}`}></div>
@@ -66,13 +68,14 @@ export default function Header() {
 
             {/* Logout Button */}
             {isAuthenticated && (
-              <Button 
-                variant="ghost" 
-                size="sm" 
+              <Button
+                variant="ghost"
+                size="sm"
                 onClick={handleSignOut}
-                className="h-8 px-2 text-gray-600 hover:text-gray-900"
+                className="h-9 px-3 text-gray-600 hover:text-gray-900 touch-manipulation active:bg-gray-100"
+                style={{ touchAction: 'manipulation' }}
               >
-                <LogOut className="w-3 h-3 mr-1" />
+                <LogOut className="w-4 h-4 mr-1" />
                 {t('logout')}
               </Button>
             )}

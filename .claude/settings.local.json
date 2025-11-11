@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npx cap init:*)",
+      "Bash(npx cap:*)",
+      "Bash(npm run build:mobile:*)",
+      "Bash(npm run mobile:run:*)",
+      "Bash(npm run mobile:sync:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

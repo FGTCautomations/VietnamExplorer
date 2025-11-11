@@ -1,0 +1,12 @@
+node_modules
+.git
+android
+client_backup
+cache
+uploads
+.local
+.config
+*.sql
+*.md
+.env.local
+.env.development

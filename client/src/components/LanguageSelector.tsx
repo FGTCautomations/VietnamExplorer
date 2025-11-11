@@ -34,19 +34,25 @@ export default function LanguageSelector({ variant = "default", className = "" }
     return (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="sm" className={`flex items-center gap-2 ${className}`}>
+          <Button
+            variant="ghost"
+            size="sm"
+            className={`flex items-center gap-2 h-9 px-3 touch-manipulation active:bg-gray-100 ${className}`}
+            style={{ touchAction: 'manipulation' }}
+          >
             <Globe className="w-4 h-4" />
             <span className="text-sm">{currentLang.flag}</span>
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-48">
+        <DropdownMenuContent align="end" className="w-48 z-[102]" style={{ touchAction: 'auto' }}>
           {languages.map((lang) => (
             <DropdownMenuItem
               key={lang.code}
               onClick={() => handleLanguageChange(lang.code)}
-              className={`flex items-center gap-3 ${
+              className={`flex items-center gap-3 py-3 cursor-pointer touch-manipulation ${
                 language === lang.code ? 'bg-blue-50 text-blue-700' : ''
               }`}
+              style={{ touchAction: 'manipulation' }}
             >
               <span className="text-lg">{lang.flag}</span>
               <span className="font-medium">{lang.name}</span>

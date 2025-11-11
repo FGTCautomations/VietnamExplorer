@@ -1,0 +1,697 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vietnam Travel Guide - Premium Mobile App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0093DE',
+                        darkText: '#151E26',
+                        lightBg: '#F2F7FC',
+                        accent: '#FF6B6B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-b from-lightBg to-white min-h-screen font-sans">
+    
+    <!-- @COMPONENT: Header [navigation, language switcher, auth status] -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200 shadow-sm">
+        <div class="max-w-md mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-map-marked-alt text-white text-sm"></i>
+                    </div>
+                    <h1 class="text-lg font-bold text-darkText">Vietnam Guide</h1>
+                </div>
+                
+                <div class="flex items-center space-x-2">
+                    <!-- Language Switcher -->
+                    <select class="bg-gray-100 border-0 rounded-lg px-2 py-1 text-sm font-medium" data-implementation="Multi-language switching">
+                        <option value="en">🇺🇸 EN</option>
+                        <option value="vi">🇻🇳 VI</option>
+                        <option value="zh">🇨🇳 ZH</option>
+                    </select>
+                    
+                    <!-- User Status -->
+                    <div class="flex items-center space-x-1">
+                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                        <span class="text-xs text-gray-600">Paid</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: PaymentModal [Stripe integration for $5 lifetime access] -->
+    <div id="paymentModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 transform transition-all">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-crown text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-darkText mb-2">Unlock Full Access</h3>
+                <p class="text-gray-600 mb-6">Get lifetime access to all premium features for just $5</p>
+                
+                <div class="space-y-3 mb-6">
+                    <div class="flex items-center text-sm text-gray-700">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span>16 Vietnam destinations</span>
+                    </div>
+                    <div class="flex items-center text-sm text-gray-700">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span>Personalized itinerary planner</span>
+                    </div>
+                    <div class="flex items-center text-sm text-gray-700">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span>Offline maps & guides</span>
+                    </div>
+                    <div class="flex items-center text-sm text-gray-700">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span>Photo album & reviews</span>
+                    </div>
+                </div>
+                
+                <button class="w-full bg-primary text-white py-3 rounded-xl font-semibold mb-3 transition-all hover:bg-blue-600" data-event="click:initiateStripePayment">
+                    Pay $5.00 - Lifetime Access
+                </button>
+                <button class="text-gray-500 text-sm" onclick="closePaymentModal()">Maybe later</button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: PaymentModal -->
+
+    <!-- @COMPONENT: TravelPeriodSelector [date selection for personalized content] -->
+    <div class="max-w-md mx-auto px-4 py-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 mb-4">
+            <h3 class="font-semibold text-darkText mb-3 flex items-center">
+                <i class="fas fa-calendar-alt text-primary mr-2"></i>
+                Your Travel Period
+            </h3>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="text-xs text-gray-600 block mb-1">Start Date</label>
+                    <input type="date" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" value="2024-03-15" data-bind="travelPeriod.startDate">
+                </div>
+                <div>
+                    <label class="text-xs text-gray-600 block mb-1">End Date</label>
+                    <input type="date" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" value="2024-03-25" data-bind="travelPeriod.endDate">
+                </div>
+            </div>
+            <div class="mt-3 p-2 bg-blue-50 rounded-lg">
+                <p class="text-xs text-blue-700">✨ Perfect time for spring festivals and mild weather!</p>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: TravelPeriodSelector -->
+
+    <!-- @COMPONENT: TabNavigation [main feature tabs] -->
+    <div class="max-w-md mx-auto px-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="flex overflow-x-auto scrollbar-hide">
+                <button class="flex-shrink-0 px-4 py-3 bg-primary text-white font-medium text-sm border-b-2 border-primary tab-active">
+                    <i class="fas fa-map-marker-alt mr-1"></i> Destinations
+                </button>
+                <button class="flex-shrink-0 px-4 py-3 text-gray-600 font-medium text-sm hover:bg-gray-50 transition-colors tab-btn">
+                    <i class="fas fa-calendar mr-1"></i> Calendar
+                </button>
+                <button class="flex-shrink-0 px-4 py-3 text-gray-600 font-medium text-sm hover:bg-gray-50 transition-colors tab-btn">
+                    <i class="fas fa-bus mr-1"></i> Transport
+                </button>
+                <button class="flex-shrink-0 px-4 py-3 text-gray-600 font-medium text-sm hover:bg-gray-50 transition-colors tab-btn">
+                    <i class="fas fa-utensils mr-1"></i> Food
+                </button>
+                <button class="flex-shrink-0 px-4 py-3 text-gray-600 font-medium text-sm hover:bg-gray-50 transition-colors tab-btn">
+                    <i class="fas fa-camera mr-1"></i> Photos
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: TabNavigation -->
+
+    <!-- @COMPONENT: DestinationsTab [main destinations content] -->
+    <div id="destinations-tab" class="tab-content">
+        <div class="max-w-md mx-auto px-4 py-4">
+            
+            <!-- Search Bar -->
+            <div class="relative mb-4">
+                <input type="text" placeholder="Search destinations..." class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 pl-10 text-sm" data-implementation="Search functionality">
+                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+            </div>
+
+            <!-- Featured Destinations -->
+            <div class="mb-6">
+                <h3 class="font-bold text-darkText mb-3">🌟 Top Destinations</h3>
+                
+                <!-- Ho Chi Minh City -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-4 hover:shadow-md transition-all transform hover:-translate-y-1">
+                    <!-- Modern skyline of Ho Chi Minh City with Bitexco Financial Tower at sunset -->
+                    <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200" alt="Ho Chi Minh City skyline" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold text-darkText">Ho Chi Minh City</h4>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-400 text-xs mr-1"></i>
+                                <span class="text-xs font-medium">4.7</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-600 mb-3">Vietnam's bustling economic center with modern skyscrapers, historic landmarks, and vibrant street life.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-1">
+                                <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-xs">Culture</span>
+                                <span class="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs">History</span>
+                            </div>
+                            <span class="text-xs text-gray-500">15 attractions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hanoi -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-4 hover:shadow-md transition-all transform hover:-translate-y-1">
+                    <!-- Traditional narrow streets of Hanoi Old Quarter with motorbikes and vendors -->
+                    <img src="https://images.unsplash.com/photo-1509114397022-ed747cca3f65?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200" alt="Hanoi Old Quarter" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold text-darkText">Hanoi</h4>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-400 text-xs mr-1"></i>
+                                <span class="text-xs font-medium">4.8</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-600 mb-3">Vietnam's capital city blending ancient traditions with French colonial architecture and modern development.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-1">
+                                <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded-full text-xs">Historic</span>
+                                <span class="bg-orange-100 text-orange-700 px-2 py-1 rounded-full text-xs">Food</span>
+                            </div>
+                            <span class="text-xs text-gray-500">18 attractions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Halong Bay -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-4 hover:shadow-md transition-all transform hover:-translate-y-1">
+                    <!-- Dramatic limestone karsts and emerald waters of Halong Bay with traditional junk boats -->
+                    <img src="https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200" alt="Halong Bay limestone karsts" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold text-darkText">Hạ Long Bay</h4>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-400 text-xs mr-1"></i>
+                                <span class="text-xs font-medium">4.9</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-600 mb-3">UNESCO World Heritage site featuring thousands of limestone karsts and emerald waters.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-1">
+                                <span class="bg-teal-100 text-teal-700 px-2 py-1 rounded-full text-xs">Nature</span>
+                                <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-xs">Cruise</span>
+                            </div>
+                            <span class="text-xs text-gray-500">8 attractions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hoi An -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-4 hover:shadow-md transition-all transform hover:-translate-y-1">
+                    <!-- Colorful lanterns hanging over ancient streets of Hoi An at dusk -->
+                    <img src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200" alt="Hoi An Ancient Town with lanterns" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold text-darkText">Hội An</h4>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-400 text-xs mr-1"></i>
+                                <span class="text-xs font-medium">4.8</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-600 mb-3">Ancient trading port with well-preserved architecture, colorful lanterns, and riverside charm.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-1">
+                                <span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full text-xs">Ancient</span>
+                                <span class="bg-pink-100 text-pink-700 px-2 py-1 rounded-full text-xs">Shopping</span>
+                            </div>
+                            <span class="text-xs text-gray-500">12 attractions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Destinations Grid -->
+            <div class="mb-6">
+                <h3 class="font-bold text-darkText mb-3">🗺️ All Destinations</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- @MAP: destinations.map(destination => ( -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all">
+                        <div class="h-20 bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center">
+                            <i class="fas fa-map-marker-alt text-primary text-lg"></i>
+                        </div>
+                        <div class="p-3">
+                            <h5 class="font-medium text-darkText text-sm" data-mock="true">Da Nang</h5>
+                            <p class="text-xs text-gray-600">6 attractions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all">
+                        <div class="h-20 bg-gradient-to-br from-green-100 to-green-50 flex items-center justify-center">
+                            <i class="fas fa-mountain text-green-600 text-lg"></i>
+                        </div>
+                        <div class="p-3">
+                            <h5 class="font-medium text-darkText text-sm" data-mock="true">Sapa</h5>
+                            <p class="text-xs text-gray-600">9 attractions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all">
+                        <div class="h-20 bg-gradient-to-br from-purple-100 to-purple-50 flex items-center justify-center">
+                            <i class="fas fa-water text-purple-600 text-lg"></i>
+                        </div>
+                        <div class="p-3">
+                            <h5 class="font-medium text-darkText text-sm" data-mock="true">Mekong Delta</h5>
+                            <p class="text-xs text-gray-600">7 attractions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all">
+                        <div class="h-20 bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center">
+                            <i class="fas fa-temple text-orange-600 text-lg"></i>
+                        </div>
+                        <div class="p-3">
+                            <h5 class="font-medium text-darkText text-sm" data-mock="true">Hue</h5>
+                            <p class="text-xs text-gray-600">11 attractions</p>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: DestinationsTab -->
+
+    <!-- @COMPONENT: CalendarTab [itinerary planning] -->
+    <div id="calendar-tab" class="tab-content hidden">
+        <div class="max-w-md mx-auto px-4 py-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 mb-4">
+                <h3 class="font-bold text-darkText mb-3">📅 March 2024 Itinerary</h3>
+                
+                <!-- PDF Upload -->
+                <div class="border-2 border-dashed border-gray-200 rounded-xl p-4 mb-4 text-center">
+                    <i class="fas fa-upload text-gray-400 text-2xl mb-2"></i>
+                    <p class="text-sm text-gray-600 mb-2">Upload your travel PDF</p>
+                    <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm" data-implementation="PDF parsing functionality">
+                        Choose File
+                    </button>
+                </div>
+
+                <!-- Calendar Days -->
+                <div class="space-y-3">
+                    <div class="border-l-4 border-primary pl-4 py-2">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-medium text-darkText">March 15</span>
+                            <span class="text-xs text-gray-500">Day 1</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Arrival in Ho Chi Minh City</p>
+                        <p class="text-xs text-gray-500">Check-in Hotel, Ben Thanh Market</p>
+                    </div>
+                    
+                    <div class="border-l-4 border-green-500 pl-4 py-2">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-medium text-darkText">March 16</span>
+                            <span class="text-xs text-gray-500">Day 2</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Cu Chi Tunnels Tour</p>
+                        <p class="text-xs text-gray-500">Full day historical experience</p>
+                    </div>
+                    
+                    <div class="border-l-4 border-gray-200 pl-4 py-2 opacity-50" data-mock="true">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-medium text-darkText">March 17</span>
+                            <span class="text-xs text-gray-500">Day 3</span>
+                        </div>
+                        <p class="text-sm text-gray-400 italic">Add your plans...</p>
+                    </div>
+                </div>
+                
+                <button class="w-full mt-4 border border-gray-200 text-gray-600 py-2 rounded-lg text-sm hover:bg-gray-50 transition-colors">
+                    <i class="fas fa-plus mr-2"></i>Add Day
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: CalendarTab -->
+
+    <!-- @COMPONENT: TransportTab [transportation information] -->
+    <div id="transport-tab" class="tab-content hidden">
+        <div class="max-w-md mx-auto px-4 py-4">
+            <div class="space-y-4">
+                <!-- Transport Options -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+                    <h3 class="font-bold text-darkText mb-3">🚗 Transportation Options</h3>
+                    
+                    <!-- Grab/Taxi -->
+                    <div class="flex items-center justify-between p-3 border border-gray-100 rounded-xl mb-3">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-car text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-darkText">Grab / Taxi</h4>
+                                <p class="text-xs text-gray-600">Convenient & reliable</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-medium text-darkText">₫15,000-50,000</p>
+                            <p class="text-xs text-gray-500">per km</p>
+                        </div>
+                    </div>
+
+                    <!-- Motorbike -->
+                    <div class="flex items-center justify-between p-3 border border-gray-100 rounded-xl mb-3">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-motorcycle text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-darkText">Motorbike Rental</h4>
+                                <p class="text-xs text-gray-600">Freedom to explore</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-medium text-darkText">₫150,000-300,000</p>
+                            <p class="text-xs text-gray-500">per day</p>
+                        </div>
+                    </div>
+
+                    <!-- Public Bus -->
+                    <div class="flex items-center justify-between p-3 border border-gray-100 rounded-xl">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-bus text-yellow-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-darkText">Public Bus</h4>
+                                <p class="text-xs text-gray-600">Budget-friendly</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-medium text-darkText">₫7,000-25,000</p>
+                            <p class="text-xs text-gray-500">per trip</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Route Information -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+                    <h3 class="font-bold text-darkText mb-3">🛣️ Popular Routes</h3>
+                    
+                    <div class="space-y-3">
+                        <div class="p-3 bg-gray-50 rounded-xl">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-medium text-darkText">HCMC → Hanoi</span>
+                                <span class="text-sm text-primary">✈️ Flight</span>
+                            </div>
+                            <p class="text-xs text-gray-600">2h 15min • From ₫2,500,000</p>
+                        </div>
+                        
+                        <div class="p-3 bg-gray-50 rounded-xl">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-medium text-darkText">HCMC → Da Lat</span>
+                                <span class="text-sm text-orange-600">🚌 Bus</span>
+                            </div>
+                            <p class="text-xs text-gray-600">6h 30min • From ₫180,000</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: TransportTab -->
+
+    <!-- @COMPONENT: FoodTab [restaurant listings] -->
+    <div id="food-tab" class="tab-content hidden">
+        <div class="max-w-md mx-auto px-4 py-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 mb-4">
+                <h3 class="font-bold text-darkText mb-3">🍜 Vietnamese Cuisine</h3>
+                
+                <!-- Street Food -->
+                <div class="mb-4">
+                    <h4 class="font-semibold text-darkText mb-2">Street Food Must-Try</h4>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3 p-3 border border-gray-100 rounded-xl">
+                            <!-- Steaming bowl of pho with herbs and lime on the side -->
+                            <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100" alt="Vietnamese pho soup" class="w-16 h-16 rounded-lg object-cover">
+                            <div class="flex-1">
+                                <h5 class="font-medium text-darkText">Phở</h5>
+                                <p class="text-xs text-gray-600">Traditional noodle soup</p>
+                                <p class="text-sm font-medium text-primary">₫50,000 - ₫80,000</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3 p-3 border border-gray-100 rounded-xl">
+                            <!-- Fresh Vietnamese banh mi sandwich with vegetables and meat -->
+                            <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100" alt="Vietnamese banh mi sandwich" class="w-16 h-16 rounded-lg object-cover">
+                            <div class="flex-1">
+                                <h5 class="font-medium text-darkText">Bánh Mì</h5>
+                                <p class="text-xs text-gray-600">Vietnamese sandwich</p>
+                                <p class="text-sm font-medium text-primary">₫20,000 - ₫40,000</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3 p-3 border border-gray-100 rounded-xl">
+                            <!-- Colorful Vietnamese spring rolls with dipping sauce -->
+                            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100" alt="Vietnamese spring rolls" class="w-16 h-16 rounded-lg object-cover">
+                            <div class="flex-1">
+                                <h5 class="font-medium text-darkText">Gỏi Cuốn</h5>
+                                <p class="text-xs text-gray-600">Fresh spring rolls</p>
+                                <p class="text-sm font-medium text-primary">₫30,000 - ₫60,000</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurants by City -->
+                <div class="space-y-3">
+                    <h4 class="font-semibold text-darkText">Top Restaurants</h4>
+                    
+                    <div class="p-3 bg-gray-50 rounded-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-medium text-darkText">Ben Thanh Market</span>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-400 text-xs mr-1"></i>
+                                <span class="text-xs">4.5</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-600">Ho Chi Minh City • Food court with authentic local dishes</p>
+                        <span class="inline-block bg-orange-100 text-orange-700 px-2 py-1 rounded-full text-xs mt-2">Street Food</span>
+                    </div>
+                    
+                    <div class="p-3 bg-gray-50 rounded-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-medium text-darkText">Green Tangerine</span>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-400 text-xs mr-1"></i>
+                                <span class="text-xs">4.7</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-600">Hanoi • French-Vietnamese fusion in colonial villa</p>
+                        <span class="inline-block bg-purple-100 text-purple-700 px-2 py-1 rounded-full text-xs mt-2">Fine Dining</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: FoodTab -->
+
+    <!-- @COMPONENT: PhotosTab [user photo album] -->
+    <div id="photos-tab" class="tab-content hidden">
+        <div class="max-w-md mx-auto px-4 py-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 mb-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-darkText">📸 My Vietnam Photos</h3>
+                    <button class="bg-primary text-white px-3 py-1 rounded-lg text-sm" data-implementation="Photo upload functionality">
+                        <i class="fas fa-plus mr-1"></i>Add
+                    </button>
+                </div>
+                
+                <!-- Photo Upload Area -->
+                <div class="border-2 border-dashed border-gray-200 rounded-xl p-6 text-center mb-4">
+                    <i class="fas fa-camera text-gray-400 text-3xl mb-2"></i>
+                    <p class="text-sm text-gray-600 mb-2">Upload your travel memories</p>
+                    <p class="text-xs text-gray-500">Support JPG, PNG up to 10MB</p>
+                </div>
+
+                <!-- Sample Photos Grid -->
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- Traditional Vietnamese temple with intricate architecture -->
+                    <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200" alt="Vietnamese temple" class="w-full h-24 object-cover rounded-lg" data-mock-image="true">
+                    
+                    <!-- Bustling Vietnamese street market with vendors -->
+                    <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200" alt="Vietnamese market" class="w-full h-24 object-cover rounded-lg" data-mock-image="true">
+                    
+                    <!-- Traditional Vietnamese boats on calm water -->
+                    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200" alt="Vietnamese boats" class="w-full h-24 object-cover rounded-lg" data-mock-image="true">
+                    
+                    <!-- Vietnamese rice terraces in mountainous landscape -->
+                    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200" alt="Vietnamese rice terraces" class="w-full h-24 object-cover rounded-lg" data-mock-image="true">
+                </div>
+                
+                <p class="text-xs text-gray-500 text-center mt-4">4 photos • Last updated today</p>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: PhotosTab -->
+
+    <!-- @COMPONENT: FloatingCurrencyConverter [VND converter] -->
+    <div class="fixed bottom-20 right-4 z-40">
+        <button id="currencyToggle" class="bg-primary text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center hover:bg-blue-600 transition-all">
+            <i class="fas fa-dollar-sign"></i>
+        </button>
+        
+        <div id="currencyConverter" class="hidden absolute bottom-14 right-0 bg-white rounded-xl shadow-lg border border-gray-200 p-4 w-64">
+            <h4 class="font-semibold text-darkText mb-3">💱 Currency Converter</h4>
+            <div class="space-y-3">
+                <div>
+                    <label class="text-xs text-gray-600 block mb-1">Amount (USD)</label>
+                    <input type="number" value="10" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" data-bind="converter.usdAmount">
+                </div>
+                <div class="text-center text-gray-400">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <div>
+                    <label class="text-xs text-gray-600 block mb-1">Vietnamese Dong (VND)</label>
+                    <input type="text" value="246,500" readonly class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-gray-50" data-bind="converter.vndAmount">
+                </div>
+                <p class="text-xs text-gray-500 text-center">Rate: 1 USD = 24,650 VND</p>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: FloatingCurrencyConverter -->
+
+    <!-- @COMPONENT: FloatingMapButton [Google Maps integration] -->
+    <div class="fixed bottom-20 left-4 z-40">
+        <button class="bg-green-500 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center hover:bg-green-600 transition-all" data-event="click:openMaps">
+            <i class="fas fa-map"></i>
+        </button>
+    </div>
+    <!-- @END_COMPONENT: FloatingMapButton -->
+
+    <!-- @COMPONENT: BottomNavigation [main navigation] -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-30">
+        <div class="max-w-md mx-auto px-4 py-2">
+            <div class="flex items-center justify-around">
+                <button class="flex flex-col items-center py-2 text-primary">
+                    <i class="fas fa-home text-lg mb-1"></i>
+                    <span class="text-xs font-medium">Home</span>
+                </button>
+                <button class="flex flex-col items-center py-2 text-gray-400">
+                    <i class="fas fa-heart text-lg mb-1"></i>
+                    <span class="text-xs">Saved</span>
+                </button>
+                <button class="flex flex-col items-center py-2 text-gray-400">
+                    <i class="fas fa-user text-lg mb-1"></i>
+                    <span class="text-xs">Profile</span>
+                </button>
+                <button class="flex flex-col items-center py-2 text-gray-400" data-event="click:openSettings">
+                    <i class="fas fa-cog text-lg mb-1"></i>
+                    <span class="text-xs">Settings</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: BottomNavigation -->
+
+    <script>
+        (function() {
+            // @STATE: currentTab:string = 'destinations'
+            // @STATE: isPaymentModalOpen:boolean = false
+            // @STATE: isCurrencyConverterOpen:boolean = false
+            
+            // Tab switching functionality
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            function switchTab(tabName) {
+                // Remove active classes
+                document.querySelectorAll('.tab-active').forEach(el => {
+                    el.classList.remove('tab-active', 'bg-primary', 'text-white', 'border-primary');
+                    el.classList.add('text-gray-600');
+                });
+                
+                // Hide all tab contents
+                tabContents.forEach(content => content.classList.add('hidden'));
+                
+                // Show selected tab content
+                const targetTab = document.getElementById(tabName + '-tab');
+                if (targetTab) {
+                    targetTab.classList.remove('hidden');
+                }
+                
+                // Update active button
+                event.target.classList.remove('text-gray-600');
+                event.target.classList.add('tab-active', 'bg-primary', 'text-white', 'border-primary');
+            }
+            
+            // Add click listeners to tab buttons
+            tabButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const icon = e.target.querySelector('i');
+                    let tabName = 'destinations';
+                    
+                    if (icon) {
+                        if (icon.classList.contains('fa-calendar')) tabName = 'calendar';
+                        else if (icon.classList.contains('fa-bus')) tabName = 'transport';
+                        else if (icon.classList.contains('fa-utensils')) tabName = 'food';
+                        else if (icon.classList.contains('fa-camera')) tabName = 'photos';
+                    }
+                    
+                    switchTab(tabName);
+                });
+            });
+            
+            // Currency converter toggle
+            const currencyToggle = document.getElementById('currencyToggle');
+            const currencyConverter = document.getElementById('currencyConverter');
+            
+            currencyToggle.addEventListener('click', () => {
+                currencyConverter.classList.toggle('hidden');
+            });
+            
+            // Payment modal functions
+            function openPaymentModal() {
+                document.getElementById('paymentModal').classList.remove('hidden');
+            }
+            
+            function closePaymentModal() {
+                document.getElementById('paymentModal').classList.add('hidden');
+            }
+            
+            // Make functions globally available
+            window.closePaymentModal = closePaymentModal;
+            
+            // TODO: Implement Stripe payment integration
+            // TODO: Implement photo upload functionality  
+            // TODO: Implement PDF parsing for itinerary
+            // TODO: Implement Google Maps integration
+            // TODO: Implement multi-language switching
+            // TODO: Implement search functionality
+            // TODO: Implement real-time currency conversion
+            // TODO: Implement user authentication with Supabase
+            // TODO: Implement database operations for user data
+            
+        })();
+    </script>
+</body>
+</html>
